@@ -113,6 +113,9 @@ if (m) {
   // A single "</script>" inside any article title would close the tag and blank
   // the page, so the escape is load-bearing rather than decorative.
   check('inlined blob contains no raw "<"', !m[1].includes('<'));
+  // People live only in the gitignored index.local.html; the published page and
+  // data.json must never carry them.
+  check('published payload carries no people', !('people' in inlined) && !('people' in data));
 }
 
 // ── 3. re-derive the derived numbers ────────────────────────────────────────
@@ -250,7 +253,7 @@ if (!htmSrc) {
     .replace(/import \{ createRoot \}[^;]*;/, "import { createRoot } from './.verify-dom.mjs';")
     .replace(/import htm from 'htm';/, "import htm from './.verify-htm.mjs';")
     .replace(/createRoot\(document[\s\S]*?\);\s*$/m, '')
-    + '\nexport { App, DATA, fmtUsd, logTicks, domainFor, valueAt, loadState };\n';
+    + '\nexport { App, Chart, DATA, fmtUsd, fmtMult, logTicks, log2Ticks, domainFor, valueAt, loadState, personSeries, PEOPLE_AXIS };\n';
 
   writeFileSync(tmpHtm, htmSrc);
   writeFileSync(tmpReact, reactStub);
@@ -290,6 +293,8 @@ if (!htmSrc) {
       // rather than the empty-window branch.
       ['zoom window via URL', null, `?c=${data.companies[0].slug}&x=0-${Math.ceil(data.companies[0].ageYears)}`],
       ['zoom window with no data in range', null, `?c=${data.companies[0].slug}&x=0-0.5`],
+      // The published page has no people, so a stored People tab must fall back.
+      ['stored People tab on the published page', JSON.stringify({ tab: 'people', pSelected: ['x'] }), ''],
     ];
 
     for (const [label, store, search] of scenarios) {
@@ -315,6 +320,7 @@ if (!htmSrc) {
           check(`renders: ${label} — one line per selected company`, lines === expected, `${lines} paths vs ${expected} selected`);
         }
         if (label === 'defaults') {
+          check('renders: no People tab control on the published page', !out.classes.includes('tabs'));
           check('renders: methodology present', out.components.includes('Methodology'));
           check('renders: sidebar lists every company',
             out.classes.filter((c) => c === 'row-btn').length === data.companies.length);
@@ -327,6 +333,58 @@ if (!htmSrc) {
         check(`renders: ${label}`, false, String(e.message).slice(0, 220));
       }
     }
+
+    // ── people: the curve math, against a synthetic career ──────────────────
+    // A fixture rather than people.json, so no real person is ever written into a
+    // tracked file. Quarter-end dates land exactly on Microsoft's vertices, which
+    // makes every expected multiple a plain ratio of shipped values.
+    console.log('5b. people curve');
+    const m3 = await import(pathToFileURL(tmpApp).href + '?s=people');
+    const ms = data.companies.find((c) => c.slug === 'microsoft');
+    const n = ms.t.length, a = n - 20, b = n - 12;
+    const fixture = {
+      slug: 'fixture', name: 'Fixture', careerStart: ms.dates[a - 4], careerStartBasis: 'inferred',
+      stints: [
+        { company: 'microsoft', start: ms.dates[a], end: ms.dates[b], precision: 'day' },
+        { employer: 'No Data Co', start: ms.dates[b + 1], end: ms.dates[b + 3], precision: 'month' },
+        { company: 'microsoft', start: ms.dates[b + 3], end: null, precision: 'day' },
+      ],
+    };
+    const ps = m3.personSeries(fixture, 0);
+    const rel = (x, y) => Math.abs(x / y - 1);
+    const [s0, s1, s2] = ps.stints;
+    check('people: starts at (0, 1×)', ps.t[0] === 0 && ps.vNom[0] === 1 && ps.vGdp[0] === 1);
+    check('people: t is strictly increasing', ps.t.every((x, i) => i === 0 || x > ps.t[i - 1]));
+    check('people: stint multiple is the ratio of company values',
+      rel(s0.multN, ms.vNom[b] / ms.vNom[a]) < 1e-9, `${s0.multN} vs ${ms.vNom[b] / ms.vNom[a]}`);
+    check('people: GDP multiple is the ratio of GDP-adjusted values', rel(s0.multG, ms.vGdp[b] / ms.vGdp[a]) < 1e-9);
+    const ji = ps.events.findIndex((e) => e && e.joinOf === 0);
+    let follows = true;
+    for (let j = 1; j <= b - a; j++) follows &&= rel(ps.vNom[ji + j], ms.vNom[a + j] / ms.vNom[a]) < 1e-9;
+    check('people: a stint follows the company curve vertex by vertex', follows);
+    check('people: a no-data stint is flat', s1.unmeasured && s1.multN === 1 && s1.multG === 1);
+    // Gains are summed, not compounded: 1 + each stint's (multiple - 1).
+    check('people: stint gains add up', rel(s2.cumN, 1 + (s0.multN - 1) + (s1.multN - 1) + (s2.multN - 1)) < 1e-9,
+      `${s2.cumN} vs ${1 + (s0.multN - 1) + (s2.multN - 1)}`);
+    check('people: a stint runs on from the previous total', rel(s2.cumN - s2.multN + 1, s0.cumN) < 1e-9);
+    const flat = ps.gap.every((gp, i) => !gp || i === 0 || ps.vNom[i] === ps.vNom[i - 1]);
+    check('people: every dotted gap is flat', ps.gap.some(Boolean) && flat);
+    const age = (Date.parse(data.meta.generated) - Date.parse(fixture.careerStart)) / (365.2425 * 864e5);
+    check('people: an ongoing stint runs to the build date', Math.abs(ps.ageYears - age) < 1e-9);
+    check('people: one dot per join and leave', ps.kind.filter((k) => k === 0).length === 5,
+      `${ps.kind.filter((k) => k === 0).length} dots`);
+
+    const pdom = m3.domainFor([ps], 'gdp', null, null, m3.PEOPLE_AXIS);
+    check('people: the value axis snaps to doublings',
+      Number.isInteger(Math.log2(pdom.yMin)) && Number.isInteger(Math.log2(pdom.yMax)), `${pdom.yMin}..${pdom.yMax}`);
+    check('people: doubling ticks include 1×', m3.log2Ticks(pdom.yMin, pdom.yMax).includes(1));
+    check('people: multiples format as ×', m3.fmtMult(12.34) === '12.3×' && m3.fmtMult(1) === '1×' && m3.fmtMult(0.5) === '0.5×');
+    const pout = { tags: [], classes: [], components: [] };
+    walk(m3.Chart({ shown: [ps], dollars: 'gdp', dark: false, dom: pdom, hi: null, setHi: () => {},
+      onRange: () => {}, axis: m3.PEOPLE_AXIS }), pout);
+    check('people: renders one line per person', pout.classes.filter((c) => c === 'line').length === 1);
+    check('people: renders the dotted gaps', pout.classes.includes('gapline'));
+    check('people: labels stints when one person is shown', pout.classes.includes('stintlabel'));
   } finally {
     for (const f of [tmpHtm, tmpReact, tmpDom, tmpApp]) { try { unlinkSync(f); } catch { /* already gone */ } }
   }

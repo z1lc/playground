@@ -1,0 +1,224 @@
+{
+  "slug": "invoice2go",
+  "name": "Invoice2go",
+  "cohort": "fintech",
+  "colorSlot": 4,
+  "dashSlot": 4,
+  "status": "private",
+  "founded": "2002-04-29",
+  "foundedPrecision": "day",
+  "foundedBasis": "incorporation",
+  "foundedNote": "Dated to the incorporation of Cimrid Pty Ltd (ACN 100 373 706), which ASIC's company dataset records as registered on 2002-04-29. Its ABN is active from the same day. Cimrid was Invoice2go's Australian operating company: the Australian Business Register shows it holding the business name INVOICE2GO.COM from 2006-11-24 until 2022-05-19, and Exhibit 21.1 of Bill.com's FY2022 10-K lists 'Cimrid Pty, Ltd' as 100% owned by Invoice2go, LLC. Every secondary source gives only the year, saying founder Chris Strode started the company in 2002 (PR Newswire, SmartCompany, VentureBeat, AVCJ), and that matches the filing. SmartCompany placed the company on the Central Coast of New South Wales in 2014. The ABR's main-business-location history agrees from 2010-10-14 (postcode NSW 2251) but shows VIC 3691 from 2002 to 2010, which may be a registered or accountant's address and is not relied on. The US parent was Invoice2go, Inc., a Delaware corporation. It is the entity the 2014-2018 investors bought into, it is named as the borrower in venture-debt filings from 2016, and it is what Bill.com acquired. Its equity plan is the 'Invoice2go 2014 Equity Incentive Plan'. Its incorporation date was not retrieved, but everything points to a 2014 holding-company flip on top of the Australian company. Under the earliest-formal-founding rule, a later Delaware parent does not reset t=0. One step here is inference: no document says outright that Cimrid is the company Strode set up in 2002. That rests on the matching year, the trading name and the subsidiary listing.",
+  "events": [
+    {
+      "id": "2014-09-23-accel-ribbit",
+      "date": "2014-09-23",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "$35M first round led by Accel Partners",
+      "charterSeries": null,
+      "nameConflict": "TechCrunch and AVCJ call it a Series A, and the company called it 'the first round of funding for the startup'. SmartCompany's November 2015 piece says the $35M was 'series A and B rounds', and the next round was press-labelled Series C. Databases split it into a $20M Series A and a $15M Series B with no attribution: Multiples dates them April and September 2014, StartupIntros March and August 2014. It is recorded as one event because no primary source splits it.",
+      "institutional": true,
+      "lead": "Accel Partners and Ribbit Capital",
+      "amountRaisedUsd": 35000000,
+      "valuationUsd": 100000000,
+      "valuationBasis": "unspecified",
+      "valuationConfidence": "soft",
+      "valuationMethod": "reported",
+      "note": "This was the first outside money after twelve bootstrapped years, and it is the inclusion floor: the first round with a named venture lead. It was announced on 2014-09-23 (PR Newswire, TechCrunch, SmartCompany, VentureBeat; AVCJ followed on 2014-09-26). The closing date is not disclosed. TechCrunch and AVCJ say Accel and Ribbit co-led. The press-release headline and SmartCompany name Accel as lead, 'supported by Ribbit Capital'. Accel's CEO-in-residence, Greg Waldorf, joined as CEO. No outlet reported a valuation at announcement. The figure comes from one later report: Business Insider Australia wrote on 2015-04-20 that the company 'raised $35 million in its first round, valuing it at over $100 million'. That report is unattributed and gives a floor rather than a price. The company never confirmed it, and Strode declined to give a valuation at the next round. It is therefore marked soft and plotted hollow at the $100M floor. A CB Insights search excerpt carries the same $100M for September 2014. Its pages return 403 and were not read, and the figure may share the same press origin.",
+      "sourceRefs": [0, 1, 4, 5, 2, 3, 19, 20],
+      "plot": true
+    },
+    {
+      "id": "2015-11-03-ribbit",
+      "date": "2015-11-03",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "$15M Series C led by Ribbit Capital",
+      "charterSeries": null,
+      "nameConflict": "Press-labelled Series C (SiliconANGLE, SmartCompany), which only makes sense if the 2014 $35M was two series. Dealroom dates it October 2015.",
+      "institutional": true,
+      "lead": "Ribbit Capital",
+      "amountRaisedUsd": 15000000,
+      "valuationUsd": null,
+      "note": "Announced on 2015-11-03 by SiliconANGLE and SmartCompany. The closing date is not disclosed. Both investors already held shares: Accel participated, and Ribbit's Micky Malka said 'We've now significantly increased our ownership through the Series C financing.' SiliconANGLE wrote 'Including the new round Invoice2go has raised $50 million to-date', which matches $35M + $15M. No valuation was published. SmartCompany reported that Strode 'wouldn't disclose the startup's valuation, he says it wasn't a down round.' That remark is not turned into a number, because carrying the 2014 floor forward is exactly the extrapolation the dataset forbids. Dealroom shows a $60M valuation against this round with no attribution. It would mean a down round from the reported >$100M, contradicting the founder, so it is not used. No valuation, so no vertex.",
+      "sourceRefs": [6, 7, 21],
+      "plot": false
+    },
+    {
+      "id": "2018-09-11-ocv",
+      "date": "2018-09-11",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "$10M round led by OCV Partners",
+      "charterSeries": null,
+      "nameConflict": "The company called it only 'a $10 million equity round'. Multiples labels it Series C, and StartupIntros labels it Series C-2 and also lists it a second time as a separate $10M 'Venture Round' on 2018-09-11.",
+      "institutional": true,
+      "lead": "OCV Partners",
+      "amountRaisedUsd": 10000000,
+      "valuationUsd": null,
+      "note": "From the company's press release (PR Newswire, Redwood City dateline): Invoice2go 'closed a $10 million equity round led by OCV Partners, with additional participation from existing investors Accel and Ribbit Capital'. OCV's Hemi Zucker joined the board. The release says the round 'brings the total equity raised by Invoice2go to $60 million'. That is exactly $35M + $15M + $10M, so the company itself confirms there was no undisclosed equity round between November 2015 and September 2018. No valuation was disclosed anywhere. The only other financing in 2015-2019 was venture debt (see curatorNotes). No valuation, so no vertex.",
+      "sourceRefs": [8, 20, 19],
+      "plot": false
+    },
+    {
+      "id": "2021-09-01-billcom-acquisition",
+      "date": "2021-09-01",
+      "datePrecision": "day",
+      "kind": "acquisition",
+      "roundName": "Acquired by Bill.com",
+      "institutional": false,
+      "lead": null,
+      "amountRaisedUsd": null,
+      "valuationUsd": 674305000,
+      "valuationBasis": "unspecified",
+      "valuationConfidence": "confirmed",
+      "valuationMethod": "reported",
+      "note": "A completed acquisition of 100% of the outstanding equity of Invoice2go, Inc., and the line's last vertex; the company never listed. The merger agreement is dated 2021-07-16 and was announced on 2021-07-19. Bill.com put the price at 'approximately $625 million, with approximately 25% payable in cash', subject to customary purchase-price adjustments. The share count for the stock leg was set from a 20-trading-day VWAP ending three trading days before closing. The deal completed on 2021-09-01 (8-K Item 2.01), and Bill.com's completion release repeats ~$625M. The plotted figure is the larger, filed one. Bill.com's 10-Q for the quarter ended 2021-09-30 states 'The acquisition purchase consideration totaled $674.3 million', and the FY2022 10-K repeats it unchanged. It breaks down as $510,218K of equity consideration and $164,087K of cash. The equity part is 1,788,372 Bill.com shares valued at the opening price on the acquisition date (the equity statement carries them at $488,263K net of issuance costs, about $273 a share) plus $21.7M of assumed options attributable to pre-combination service. The gap from $625M is mostly the stock leg being valued at the closing-day price rather than the pre-closing VWAP, plus the price adjustments. Following the conflict rule, the higher filed figure is used and the $625M headline is recorded here. The figure excludes the separate $30.0M of Bill.com RSUs granted to continuing Invoice2go employees, which is post-combination compensation, not purchase price. An equity purchase price is neither pre- nor post-money, so the basis is 'unspecified'.",
+      "sourceRefs": [11, 12, 13, 9, 10, 15],
+      "plot": true
+    }
+  ],
+  "curatorNotes": "Four transactions in nineteen years: three venture rounds and a sale. Only two carry a figure: a soft ~$100M floor for 2014, and the filed $674.3M acquisition price. Chris Strode bootstrapped the company from 2002 to 2014. No angel, friends-and-family or accelerator money is reported anywhere, and every 2014 source calls the Accel/Ribbit cheque the first outside funding, so there are no sub-floor events to record. The 2015-04 to 2019-03 stretch has been checked closely. It contains the November 2015 Series C and the September 2018 OCV round, neither with a disclosed price, and the company's own '$60 million total equity' statement in 2018 rules out a hidden equity round in between. The other activity in that window is venture debt. Schedules of investments for Western Technology Investment's Venture Lending & Leasing VII, VIII and IX funds list senior secured loans to Invoice2Go, Inc. at 11.8-12.0%. They appear from the 2016-09-30 schedules through the 2021-06-30 ones, and VIII's 2018 10-K also shows a $4.0M unfunded commitment expiring 2019-12-31. This is debt, not equity, and is not modelled; any warrant coverage is not broken out by company. Invoice2go never filed a Form D or anything else on EDGAR under its own name, so there is no cap-table or amount-sold record for any round. Aggregator conflicts not used: StartupIntros' '$70M across 5 rounds' counts the September 2018 round twice. Dealroom's $60M Series C valuation is unattributed and contradicts the founder's 'not a down round'. Tracxn's funding table is visibly misaligned (amounts and valuations in the wrong columns) and is unusable. Multiples and Dealroom both list the acquisition at the $625M headline.",
+  "unresolved": [
+    "Whether the 2014 $35M closed as a single Series A or as a separate Series A (~$20M) and Series B (~$15M), and on what dates. Only unattributed aggregators split it (Multiples: April and September 2014; StartupIntros: March and August 2014). The press label 'Series C' on the 2015 round suggests two series.",
+    "The 2014 round's actual post-money. The only figure is Business Insider Australia's unattributed 'over $100 million', a floor reported seven months after the round, and its pre/post basis is unknown.",
+    "Post-money valuations for the November 2015 Series C and the September 2018 OCV round. Neither was ever published, and with no Form D, S-1 or acquirer disclosure of the preferred stack, none can be derived.",
+    "Closing dates for all three rounds. Announcement dates are used.",
+    "The incorporation date of Invoice2go, Inc. (Delaware) and the date of the holding-company flip above Cimrid Pty Ltd. It is not on EDGAR, and the Delaware registry was not searched."
+  ],
+  "sources": [
+    {
+      "outlet": "PR Newswire",
+      "title": "Invoice2go Raises $35 Million in Financing Led by Accel Partners (2014-09-23)",
+      "url": "https://www.prnewswire.com/news-releases/invoice2go-raises-35-million-in-financing-led-by-accel-partners-276459911.html",
+      "type": "company"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Mobile Invoicing App Invoice2go Raises $35M, Former eHarmony Exec Greg Waldorf Joins As CEO",
+      "url": "https://techcrunch.com/2014/09/23/greg-waldorf-joins-invoice2go/",
+      "type": "press"
+    },
+    {
+      "outlet": "SmartCompany",
+      "title": "Invoice2go looks to expand on the back of $35 million capital raise (2014-09-23)",
+      "url": "https://www.smartcompany.com.au/growth/invoice2go-looks-to-expand-on-the-back-of-35-million-capital-raise/",
+      "type": "press"
+    },
+    {
+      "outlet": "VentureBeat",
+      "title": "Invoice2go, founded in 2002, scores first financing -- $35M",
+      "url": "https://venturebeat.com/business/invoice2go-founded-in-2002-scores-first-financing-35m",
+      "type": "press"
+    },
+    {
+      "outlet": "AVCJ",
+      "title": "Accel, Ribbit lead $35m round for Australian invoice app (2014-09-26)",
+      "url": "https://www.avcj.com/avcj/news/51865/accel-ribbit-lead-usd35m-round-for-australian-invoice-app",
+      "type": "press"
+    },
+    {
+      "outlet": "Business Insider Australia",
+      "title": "SIX MONTHS ON: Here's how Invoice2Go is handling life after landing $35 million funding (2015-04-20, Wayback Machine capture)",
+      "url": "https://web.archive.org/web/20150423215758/http://www.businessinsider.com.au/six-months-on-heres-how-invoice2go-is-handling-life-after-landing-35-million-funding-2015-4",
+      "type": "press"
+    },
+    {
+      "outlet": "SiliconANGLE",
+      "title": "Australian fintech app maker Invoice2go raises $15m Series C",
+      "url": "https://siliconangle.com/2015/11/03/australian-fintech-app-maker-invoice2go-raises-15m-series-c/",
+      "type": "press"
+    },
+    {
+      "outlet": "SmartCompany",
+      "title": "Invoice2go to offer SMEs mobile payments (2015-11-03)",
+      "url": "https://www.smartcompany.com.au/technology/invoice2go-to-offer-smes-mobile-payments/",
+      "type": "press"
+    },
+    {
+      "outlet": "PR Newswire",
+      "title": "Invoice2go Raises $10 Million, Attracting New and Existing Investors, and Hemi Zucker from OCV Partners to Join the Board of Directors (2018-09-11)",
+      "url": "https://www.prnewswire.com/news-releases/invoice2go-raises-10-million-attracting-new-and-existing-investors-and-hemi-zucker-from-ocv-partners-to-join-the-board-of-directors-300710137.html",
+      "type": "company"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Bill.com Holdings, Inc., Form 8-K (2021-07-19) — Agreement and Plan of Merger with Invoice2go",
+      "url": "https://www.sec.gov/Archives/edgar/data/1786352/000119312521218141/d183904d8k.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Bill.com Holdings, Inc., Form 8-K Exhibit 99.1 — Bill.com to Acquire Invoice2go press release (2021-07-19)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1786352/000119312521218141/d183904dex991.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Bill.com Holdings, Inc., Form 8-K (2021-09-01) — Item 2.01 completion of acquisition of Invoice2go",
+      "url": "https://www.sec.gov/Archives/edgar/data/1786352/000119312521263249/d187351d8k.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Bill.com Holdings, Inc., Form 10-Q for the quarter ended 2021-09-30 — Note 3, Business Combinations",
+      "url": "https://www.sec.gov/Archives/edgar/data/1786352/000095017021003282/bill-20210930.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Bill.com Holdings, Inc., Form 10-K for fiscal 2022 — business combinations note",
+      "url": "https://www.sec.gov/Archives/edgar/data/1786352/000178635222000017/bill-20220630.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Bill.com Holdings, Inc., Form 10-K for fiscal 2022, Exhibit 21.1 — List of Subsidiaries",
+      "url": "https://www.sec.gov/Archives/edgar/data/1786352/000178635222000017/bill-20220630xex211.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "Bill.com",
+      "title": "Bill.com Completes Acquisition of Invoice2go (2021-09-01)",
+      "url": "https://www.bill.com/press-release/billcom-completes-acquisition-invoice2go",
+      "type": "company"
+    },
+    {
+      "outlet": "ASIC (via data.gov.au)",
+      "title": "ASIC Company Dataset — CIMRID PTY. LTD., ACN 100373706, date of registration 29/04/2002",
+      "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=5c3914e6-413e-4a2c-b890-bf8efe3eabf2&q=CIMRID",
+      "type": "filing"
+    },
+    {
+      "outlet": "Australian Business Register",
+      "title": "Historical details for ABN 90 100 373 706 (Cimrid Pty Ltd) — business names INVOICE2GO.COM",
+      "url": "https://abr.business.gov.au/AbnHistory/View?id=90100373706",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Venture Lending & Leasing VIII, Inc., Form 10-K for 2018 — schedule of investments (Invoice2Go, Inc. loans)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1642862/000164286219000002/vll810k12312018.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "Multiples",
+      "title": "Invoice2go Acquisition, Valuation, Funding & Investors",
+      "url": "https://multiples.vc/private-comps/invoice2go",
+      "type": "database"
+    },
+    {
+      "outlet": "StartupIntros",
+      "title": "Invoice2go: Funding, Team & Investors",
+      "url": "https://startupintros.com/orgs/invoice2go",
+      "type": "database"
+    },
+    {
+      "outlet": "Dealroom",
+      "title": "Invoice2go company profile",
+      "url": "https://dealroom.co/companies/invoice2go/",
+      "type": "database"
+    }
+  ]
+}

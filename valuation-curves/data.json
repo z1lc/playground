@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-11-08",
+    "generated": "2026-11-21",
     "gdpBase": "2026-07-01",
     "gdpBaseLabel": "Q3 2026",
     "gdpSourceUrl": "https://fred.stlouisfed.org/series/GDP",
@@ -361,33 +361,33 @@
       "openai"
     ],
     "domain": {
-      "tMax": 51.599,
+      "tMax": 51.634,
       "vMin": 5200000,
       "vMax": 5503958000000
     },
     "counts": {
-      "companies": 33,
-      "points": 975
+      "companies": 39,
+      "points": 1072
     },
     "disclosure": {
-      "rounds": 183,
-      "valued": 116,
+      "rounds": 217,
+      "valued": 134,
       "byDecade": {
         "1990s": {
           "rounds": 10,
           "valued": 5
         },
         "2000s": {
-          "rounds": 20,
+          "rounds": 21,
           "valued": 10
         },
         "2010s": {
-          "rounds": 73,
-          "valued": 40
+          "rounds": 103,
+          "valued": 55
         },
         "2020s": {
-          "rounds": 77,
-          "valued": 59
+          "rounds": 80,
+          "valued": 62
         }
       }
     }
@@ -407,12 +407,12 @@
       "foundedNote": "Gates and Allen formed the Micro-Soft partnership on 1975-04-04 in Albuquerque, New Mexico, to sell a BASIC interpreter for the MITS Altair 8800. The company was not an incorporated business until the 1981-06-25 restructuring in Washington state, which Microsoft's own Facts About Microsoft page also gives as the incorporation date. This chart clocks from the earliest formal founding, so t=0 is the 1975 partnership and the 1986-03-13 IPO lands eleven years in \u2014 an unusually long private stretch that will look wrong to anyone who dates Microsoft from the 1981 incorporation (five years to IPO) rather than the partnership. The gap is real rather than a data error: Microsoft funded those eleven years out of licensing revenue and took exactly one outside equity cheque, in 1981.",
       "ticker": "MSFT",
       "ipoDate": "1986-03-13",
-      "ageYears": 51.599,
+      "ageYears": 51.634,
       "latest": {
-        "t": 51.599,
+        "t": 51.634,
         "vNom": 3940000000000,
         "vGdp": 3940000000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -476,7 +476,7 @@
         50.991,
         51.24,
         51.492,
-        51.599
+        51.634
       ],
       "vNom": [
         99410000000,
@@ -791,7 +791,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": null,
       "labels": {},
@@ -859,12 +859,12 @@
       "foundedNote": "The Apple Computer Company partnership was formed 1976-04-01 by Steve Jobs, Steve Wozniak and Ronald Wayne. Apple Computer, Inc. was incorporated in Cupertino, California on 1977-01-03. This chart clocks from the earliest formal founding, so t=0 is the 1976 partnership \u2014 nine months before the incorporation.",
       "ticker": "AAPL",
       "ipoDate": "1980-12-12",
-      "ageYears": 50.605,
+      "ageYears": 50.64,
       "latest": {
-        "t": 50.605,
+        "t": 50.64,
         "vNom": 4975000000000,
         "vGdp": 4975000000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -942,7 +942,7 @@
         49.997,
         50.246,
         50.498,
-        50.605
+        50.64
       ],
       "vNom": [
         5200000,
@@ -1327,7 +1327,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 1,
       "labels": {
@@ -1413,12 +1413,12 @@
       "foundedNote": "Cisco Systems, Inc. was organized under the General Corporation Law of the State of California on 1984-12-10, per the company description Nasdaq filed with the SEC as Exhibit C to its 2005 Form 1 exchange application. Cisco's own 10-Ks say only 'December 1984' (FY1995) or '1984' (FY2026). The History of Computer Communications (following Bunnell and Brate's Making the Cisco Connection) and Wikipedia give the same day. No earlier partnership is recorded anywhere I read. Before incorporating, Len Bosack and Sandy Lerner were Stanford staff linking campus networks, which is a team origin and not a formal founding. Cisco reincorporated in Delaware in 2021 (FY2026 10-K). Under the methodology the original California incorporation is the clock start.",
       "ticker": "CSCO",
       "ipoDate": "1990-02-16",
-      "ageYears": 41.912,
+      "ageYears": 41.947,
       "latest": {
-        "t": 41.912,
+        "t": 41.947,
         "vNom": 370010000000,
         "vGdp": 370010000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -1489,7 +1489,7 @@
         41.304,
         41.553,
         41.805,
-        41.912
+        41.947
       ],
       "vNom": [
         7812500,
@@ -1839,7 +1839,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 1,
       "labels": {
@@ -2022,12 +2022,12 @@
       "foundedNote": "NVIDIA's IPO prospectus states flatly that the company 'was incorporated in California in April 1993 and reincorporated in Delaware in April 1998.' This chart uses the original California incorporation, not the 1998 Delaware reincorporation, so t=0 is April 1993 and the 1999-01-22 IPO lands at 5.8 years. NVIDIA's own materials and Wikipedia give the specific day as 1993-04-05, and that is very likely right, but the primary filing commits only to the month, so the month is what is recorded here \u2014 the four-day difference is 0.01 years on a 33-year axis. Founded by Jen-Hsun (Jensen) Huang, Chris Malachowsky and Curtis Priem.",
       "ticker": "NVDA",
       "ipoDate": "1999-01-22",
-      "ageYears": 33.605,
+      "ageYears": 33.641,
       "latest": {
-        "t": 33.605,
+        "t": 33.641,
         "vNom": 4506000000000,
         "vGdp": 4506000000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -2092,7 +2092,7 @@
         32.997,
         33.246,
         33.498,
-        33.605
+        33.641
       ],
       "vNom": [
         7834150,
@@ -2412,7 +2412,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 4,
       "labels": {
@@ -2504,12 +2504,12 @@
       "foundedNote": "Jeff Bezos filed articles of incorporation in Washington State on 1994-07-05 under the name Cadabra, Inc., and renamed it Amazon.com, Inc. within a few months after a lawyer misheard 'Cadabra' as 'cadaver'. The filings corroborate the month but not the day: the IPO prospectus says only 'The Company was incorporated in Washington in July 1994', and records Bezos buying 10,200,000 founder shares for $10,000 in July 1994. The 1994-07-05 date and the Cadabra name come from Wikipedia rather than from a filing. Amazon reincorporated in Delaware on 1996-05-28 through a Washington-into-Delaware merger (S-1 Exhibit 2.1, 'Agreement and Plan of Merger dated May 28, 1996'), five weeks before the Kleiner Perkins round; per the brief this chart clocks from the original Washington incorporation, so t=0 is 22 months before the Delaware entity existed.",
       "ticker": "AMZN",
       "ipoDate": "1997-05-15",
-      "ageYears": 32.346,
+      "ageYears": 32.381,
       "latest": {
-        "t": 32.346,
+        "t": 32.381,
         "vNom": 2803000000000,
         "vGdp": 2803000000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -2574,7 +2574,7 @@
         31.738,
         31.987,
         32.239,
-        32.346
+        32.381
       ],
       "vNom": [
         44400000,
@@ -2894,7 +2894,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 1,
       "labels": {
@@ -2980,12 +2980,12 @@
       "foundedNote": "Note 1 to the audited financial statements in Netflix's 2002 S-1 states it plainly: 'Netflix, Inc. (the Company), was incorporated on August 29, 1997 (inception) and began operations on April 14, 1998.' Founded by Reed Hastings and Marc Randolph; the company was originally NetFlix.com, Inc. and renamed Netflix, Inc. in 2002 (EDGAR records the filing-system rename as 2002-03-06). There is no earlier partnership to date from \u2014 the first equity event on the record is 1997-09-01, three days after incorporation, when the company issued 3,200,000 common shares to its two founding officers and directors in exchange for a business plan carried at a stated value of $160,000.",
       "ticker": "NFLX",
       "ipoDate": "2002-05-23",
-      "ageYears": 29.194,
+      "ageYears": 29.23,
       "latest": {
-        "t": 29.194,
+        "t": 29.23,
         "vNom": 260380000000,
         "vGdp": 260380000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -3044,7 +3044,7 @@
         28.586,
         28.836,
         29.088,
-        29.194
+        29.23
       ],
       "vNom": [
         309721110,
@@ -3334,7 +3334,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 0,
       "labels": {
@@ -3405,12 +3405,12 @@
       "foundedNote": "Google Inc. was incorporated in California on September 4, 1998. The S-1 states only 'We were incorporated in California in September 1998. In August 2003, we reincorporated in Delaware'; the day comes from Wikipedia's history of the company. This chart clocks from that original California incorporation, so t=0 is 1998-09-04 rather than the 2003 Delaware reincorporation. On 2015-08-10 Larry Page announced a reorganisation under a new Delaware holding company, Alphabet Inc., completed 2015-10-02: every Google share converted one-for-one into an Alphabet share and Alphabet took over the listing. The ticker and CIK in the public block are therefore Alphabet's (CIK 0001652044), a legal entity seventeen years younger than t=0; Google Inc. filed under CIK 0001288776 until the reorganisation and became Google LLC in 2017.",
       "ticker": "GOOGL",
       "ipoDate": "2004-08-19",
-      "ageYears": 28.179,
+      "ageYears": 28.214,
       "latest": {
-        "t": 28.179,
+        "t": 28.214,
         "vNom": 3490000000000,
         "vGdp": 3490000000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -3467,7 +3467,7 @@
         27.571,
         27.82,
         28.072,
-        28.179
+        28.214
       ],
       "vNom": [
         23053669655,
@@ -3747,7 +3747,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 0,
       "labels": {},
@@ -3828,12 +3828,12 @@
       "foundedNote": "Exhibit 3.1 to the 2003 S-1 \u2014 the Eighth Amended and Restated Certificate of Incorporation \u2014 states that 'the date of filing of its original Certificate of Incorporation with the Secretary of State of the State of Delaware was February 3, 1999.' The prospectus body says only 'We were incorporated in Delaware in February 1999' and 'We were founded in February 1999'; the exhibit supplies the day, which is exactly the case RESEARCH.md makes for reading the exhibits. Popular accounts date the founding to March 1999, when Marc Benioff, Parker Harris, Dave Moellenhoff and Frank Dominguez started work in a rented apartment on Telegraph Hill in San Francisco; that is a team-founding date a month after the charter. This chart clocks from the earliest formal founding, so t=0 is the Delaware filing.",
       "ticker": "CRM",
       "ipoDate": "2004-06-23",
-      "ageYears": 27.762,
+      "ageYears": 27.798,
       "latest": {
-        "t": 27.762,
+        "t": 27.798,
         "vNom": 175830000000,
         "vGdp": 175830000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -3890,7 +3890,7 @@
         27.155,
         27.404,
         27.656,
-        27.762
+        27.798
       ],
       "vNom": [
         1113825680,
@@ -4170,7 +4170,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 0,
       "labels": {
@@ -4242,12 +4242,12 @@
       "foundedNote": "The IPO prospectus states it twice. The business section says 'We were founded and incorporated as Space Exploration Technologies Corp., a Delaware corporation, on March 14, 2002 and reincorporated as a Texas corporation on February 14, 2024', and Note 1 says 'SpaceX was incorporated in the state of Delaware on March 14, 2002 and converted into a corporation organized under the laws of the State of Texas on February 14, 2024.' No earlier partnership exists, and the 2024 Texas conversion is a change of domicile, not a new founding, so the original Delaware incorporation is used. The widely repeated date of 2002-05-06 is a de facto team-founding date: Wikipedia's History of SpaceX says the 'de facto founding date might instead be May 6' or around June, while 'According to filings, SpaceX was incorporated on March 14, 2002'. Later anchors from S-1 Exhibit 4.2: Musk's founding Class B shares were issued 2002-07-08 and the Series A purchase agreement is dated 2002-08-05.",
       "ticker": "SPCX",
       "ipoDate": "2026-06-12",
-      "ageYears": 24.655,
+      "ageYears": 24.69,
       "latest": {
-        "t": 24.655,
+        "t": 24.69,
         "vNom": 1823000000000,
         "vGdp": 1823000000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -4269,7 +4269,7 @@
         23.338,
         23.749,
         24.247,
-        24.655
+        24.69
       ],
       "vNom": [
         12000000000,
@@ -4374,7 +4374,7 @@
         "2025-07-15",
         "2025-12-12",
         "2026-06-12",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 17,
       "labels": {
@@ -4838,12 +4838,12 @@
       "foundedNote": "Palantir's S-1 states flatly that the company \"was incorporated in Delaware on May 6, 2003.\" Founded by Peter Thiel, Alex Karp, Joe Lonsdale, Stephen Cohen and Nathan Gettings. There is no earlier partnership, so the incorporation is the earliest formal founding. Note that the company barely operated in its first year - most narrative accounts say Palantir 'started' in 2004, when Thiel and his fund began bankrolling roughly $30M of development, and the S-1's own business section says only 'founded in 2003'. Clocking from 2003-05-06 makes Palantir 17.4 years old at its direct listing, the longest private run in this dataset.",
       "ticker": "PLTR",
       "ipoDate": "2020-09-30",
-      "ageYears": 23.51,
+      "ageYears": 23.546,
       "latest": {
-        "t": 23.51,
+        "t": 23.546,
         "vNom": 386430000000,
         "vGdp": 386430000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -4880,7 +4880,7 @@
         22.903,
         23.152,
         23.404,
-        23.51
+        23.546
       ],
       "vNom": [
         400000000,
@@ -5060,7 +5060,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 9,
       "labels": {
@@ -5250,12 +5250,12 @@
       "foundedNote": "Tesla Motors, Inc. was incorporated in Delaware on 2003-07-01 by Martin Eberhard and Marc Tarpenning. The S-1 says only 'We were incorporated in Delaware in 2003'; the day comes from Wikipedia. There is no earlier partnership to date from \u2014 unlike Apple and Microsoft, the incorporation IS the founding. Elon Musk arrived seven months later with the Series A and became chairman and largest shareholder; a 2009 settlement lets five people call themselves founders, but the filing date is unaffected by that.",
       "ticker": "TSLA",
       "ipoDate": "2010-06-29",
-      "ageYears": 23.357,
+      "ageYears": 23.393,
       "latest": {
-        "t": 23.357,
+        "t": 23.393,
         "vNom": 1415000000000,
         "vGdp": 1415000000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -5309,7 +5309,7 @@
         22.749,
         22.998,
         23.25,
-        23.357
+        23.393
       ],
       "vNom": [
         86400000,
@@ -5574,7 +5574,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 4,
       "labels": {
@@ -5667,12 +5667,12 @@
       "foundedNote": "TheFacebook launched at thefacebook.com on 2004-02-04 from Mark Zuckerberg's Harvard dorm room, and this chart clocks from that launch as the earliest formal founding. No entity existed on that date. Wikipedia, citing David Kirkpatrick's The Facebook Effect (pp. 37-38), says the company 'was initially incorporated as a Florida LLC' during 2004 but gives no filing date, and no Florida filing is cited by any source retrieved here \u2014 the frequently repeated 'April 2004' could not be tied to a document. The Delaware entity is precisely dated by a primary source: the restated certificate of incorporation filed as Exhibit 3.3 to the S-1 states 'The date of filing its original Certificate of Incorporation with the Secretary of State was July 29, 2004, under the name TheFacebook, Inc.' The S-1 and every 10-K say only 'We were incorporated in Delaware in July 2004.' The entity became Facebook, Inc. in 2005 and Meta Platforms, Inc. on 2021-10-28, announced by Zuckerberg at Connect; EDGAR records the former name 'Facebook Inc' with a date of 2021-10-27, which is a filing-system date rather than a charter date. The rebrand renamed the parent only, not the Facebook service, and did not change the corporate structure. The stock ticker did not move with the name: the October 2021 announcement said the company intended to trade as MVRS from December 1, but it in fact became META later, in 2022.",
       "ticker": "META",
       "ipoDate": "2012-05-18",
-      "ageYears": 22.76,
+      "ageYears": 22.796,
       "latest": {
-        "t": 22.76,
+        "t": 22.796,
         "vNom": 1560000000000,
         "vGdp": 1560000000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -5726,7 +5726,7 @@
         22.152,
         22.402,
         22.653,
-        22.76
+        22.796
       ],
       "vNom": [
         98000000,
@@ -5991,7 +5991,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 5,
       "labels": {
@@ -6133,12 +6133,12 @@
       "foundedNote": "Shopify's F-1 gives the date three times, twice in audited notes: 'We were incorporated under the CBCA on September 28, 2004 under the name 4261607 Canada Ltd.' It filed articles of amendment on 2006-01-19 to become Jaded Pixel Technologies Inc. and again on 2011-11-30 to become Shopify Inc. The F-1 also says Tobias Lutke 'co-founded Shopify in September 2004', so the numbered-company incorporation and the team founding are the same month. The business began as an online snowboard shop that Lutke and Scott Lake set out to run \u2014 the letter from Tobi in the F-1 puts it as 'In 2004, we took something we loved, snowboarding, and built a business around it' \u2014 and when the available store software proved 'incredibly expensive, unnecessarily complex, and infuriatingly inflexible' they built their own and shifted the business onto it, launching under the name Shopify in 2006. The snowboard shop was called Snowdevil; that name appears in secondary accounts and never in the F-1, which describes the business without naming it.",
       "ticker": "SHOP",
       "ipoDate": "2015-05-21",
-      "ageYears": 22.111,
+      "ageYears": 22.147,
       "latest": {
-        "t": 22.111,
+        "t": 22.147,
         "vNom": 191570000000,
         "vGdp": 191570000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -6163,7 +6163,7 @@
         21.504,
         21.753,
         22.005,
-        22.111
+        22.147
       ],
       "vNom": [
         1265436089,
@@ -6283,7 +6283,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 0,
       "labels": {
@@ -6360,12 +6360,12 @@
       "foundedNote": "Two separate S-1 exhibits certify the same charter date: Exhibit 3.1 (Restated Certificate, dated 2022-09-22) and Exhibit 3.2 (post-IPO Amended and Restated Certificate) both open 'The date of the filing of its original Certificate of Incorporation with the Secretary of State of the State of Delaware was January 5, 2007 ... originally incorporated under the name of MAJ I, Inc.' The S-1 body agrees: 'We were incorporated in the State of Delaware in January 2007 as MAJ I, Inc. We changed our name to Kaching Group Inc. in January 2008 and then to Wealthfront Inc. in October 2010. In August 2018, we changed our name to Wealthfront Corporation.' Two dates in circulation are wrong for this purpose. EDGAR's former-name metadata records the Wealthfront Inc. rename as 2011-06-30, which is the date the name first reached the filing system, not the charter date (the S-1 says October 2010). And every secondary source dates the company to the team founding: Forbes says 'Cofounded in 2008 by Andy Rachleff', VatorNews says January 2008 with Daniel Carroll, and both are describing kaChing, the mutual-fund marketplace that preceded the robo-advisor. Because MAJ I, Inc. is the same continuously existing Delaware corporation that trades today as WLTH \u2014 never dissolved, never reincorporated \u2014 the earliest-formal-founding rule puts t=0 at 2007-01-05, roughly a year before the founding date every profile of the company prints.",
       "ticker": "WLTH",
       "ipoDate": "2025-12-12",
-      "ageYears": 19.842,
+      "ageYears": 19.877,
       "latest": {
-        "t": 19.842,
+        "t": 19.877,
         "vNom": 1660000000,
         "vGdp": 1660000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -6376,7 +6376,7 @@
         17.906,
         18.935,
         18.987,
-        19.842
+        19.877
       ],
       "vNom": [
         700000000,
@@ -6426,7 +6426,7 @@
         "2024-12-01",
         "2025-12-12",
         "2025-12-31",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 5,
       "labels": {
@@ -6608,12 +6608,12 @@
       "foundedNote": "The S-1 states it plainly: \"We were incorporated in May 2007 as Evenflow, Inc., a Delaware corporation, and changed our name to Dropbox, Inc. in October 2009.\" The 2009 Form D filed under the Evenflow name independently gives jurisdiction Delaware and year of incorporation 2007. No source fixes the day \u2014 Delaware's registry is captcha-gated and the S-1 gives only the month \u2014 so this is dated to the month rather than inventing a date. There is no earlier partnership: Drew Houston conceived Dropbox in early 2007, applied to Y Combinator alone in April 2007, and recruited Arash Ferdowsi as co-founder before the Summer 2007 batch, so the Delaware incorporation is the earliest formal founding.",
       "ticker": "DBX",
       "ipoDate": "2018-03-23",
-      "ageYears": 19.524,
+      "ageYears": 19.56,
       "latest": {
-        "t": 19.524,
+        "t": 19.56,
         "vNom": 7530000000,
         "vGdp": 7530000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -6652,7 +6652,7 @@
         18.916,
         19.165,
         19.417,
-        19.524
+        19.56
       ],
       "vNom": [
         4000000000,
@@ -6842,7 +6842,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 2,
       "labels": {
@@ -6954,6 +6954,636 @@
       ]
     },
     {
+      "slug": "invoice2go",
+      "name": "Invoice2go",
+      "cohort": "fintech",
+      "status": "private",
+      "colorSlot": 4,
+      "dashSlot": 4,
+      "founded": "2002-04-29",
+      "foundedDisplay": "Apr 29, 2002",
+      "foundedPrecision": "day",
+      "foundedBasis": "incorporation",
+      "foundedNote": "Dated to the incorporation of Cimrid Pty Ltd (ACN 100 373 706), which ASIC's company dataset records as registered on 2002-04-29. Its ABN is active from the same day. Cimrid was Invoice2go's Australian operating company: the Australian Business Register shows it holding the business name INVOICE2GO.COM from 2006-11-24 until 2022-05-19, and Exhibit 21.1 of Bill.com's FY2022 10-K lists 'Cimrid Pty, Ltd' as 100% owned by Invoice2go, LLC. Every secondary source gives only the year, saying founder Chris Strode started the company in 2002 (PR Newswire, SmartCompany, VentureBeat, AVCJ), and that matches the filing. SmartCompany placed the company on the Central Coast of New South Wales in 2014. The ABR's main-business-location history agrees from 2010-10-14 (postcode NSW 2251) but shows VIC 3691 from 2002 to 2010, which may be a registered or accountant's address and is not relied on. The US parent was Invoice2go, Inc., a Delaware corporation. It is the entity the 2014-2018 investors bought into, it is named as the borrower in venture-debt filings from 2016, and it is what Bill.com acquired. Its equity plan is the 'Invoice2go 2014 Equity Incentive Plan'. Its incorporation date was not retrieved, but everything points to a 2014 holding-company flip on top of the Australian company. Under the earliest-formal-founding rule, a later Delaware parent does not reset t=0. One step here is inference: no document says outright that Cimrid is the company Strode set up in 2002. That rests on the matching year, the trading name and the subsidiary listing.",
+      "ticker": null,
+      "ipoDate": null,
+      "ageYears": 19.343,
+      "latest": {
+        "t": 19.343,
+        "vNom": 674305000,
+        "vGdp": 927496021,
+        "dateDisplay": "Sep 1, 2021",
+        "kind": 0
+      },
+      "t": [
+        12.403,
+        19.343
+      ],
+      "vNom": [
+        100000000,
+        674305000
+      ],
+      "vGdp": [
+        185405601,
+        927496021
+      ],
+      "kind": [
+        0,
+        0
+      ],
+      "quality": [
+        1,
+        0
+      ],
+      "dates": [
+        "2014-09-23",
+        "2021-09-01"
+      ],
+      "ipoIndex": null,
+      "labels": {
+        "0": "$35M first round led by Accel Partners",
+        "1": "Acquired by Bill.com"
+      },
+      "amounts": {
+        "0": 35000000
+      },
+      "basis": {
+        "0": "unspecified",
+        "1": "unspecified"
+      },
+      "method": {
+        "0": "reported",
+        "1": "reported"
+      },
+      "leads": {
+        "0": "Accel Partners and Ribbit Capital"
+      },
+      "notes": {
+        "0": "This was the first outside money after twelve bootstrapped years, and it is the inclusion floor: the first round with a named venture lead. It was announced on 2014-09-23 (PR Newswire, TechCrunch, SmartCompany, VentureBeat; AVCJ followed on 2014-09-26). The closing date is not disclosed. TechCrunch and AVCJ say Accel and Ribbit co-led. The press-release headline and SmartCompany name Accel as lead, 'supported by Ribbit Capital'. Accel's CEO-in-residence, Greg Waldorf, joined as CEO. No outlet reported a valuation at announcement. The figure comes from one later report: Business Insider Australia wrote on 2015-04-20 that the company 'raised $35 million in its first round, valuing it at over $100 million'. That report is unattributed and gives a floor rather than a price. The company never confirmed it, and Strode declined to give a valuation at the next round. It is therefore marked soft and plotted hollow at the $100M floor. A CB Insights search excerpt carries the same $100M for September 2014. Its pages return 403 and were not read, and the figure may share the same press origin.",
+        "1": "A completed acquisition of 100% of the outstanding equity of Invoice2go, Inc., and the line's last vertex; the company never listed. The merger agreement is dated 2021-07-16 and was announced on 2021-07-19. Bill.com put the price at 'approximately $625 million, with approximately 25% payable in cash', subject to customary purchase-price adjustments. The share count for the stock leg was set from a 20-trading-day VWAP ending three trading days before closing. The deal completed on 2021-09-01 (8-K Item 2.01), and Bill.com's completion release repeats ~$625M. The plotted figure is the larger, filed one. Bill.com's 10-Q for the quarter ended 2021-09-30 states 'The acquisition purchase consideration totaled $674.3 million', and the FY2022 10-K repeats it unchanged. It breaks down as $510,218K of equity consideration and $164,087K of cash. The equity part is 1,788,372 Bill.com shares valued at the opening price on the acquisition date (the equity statement carries them at $488,263K net of issuance costs, about $273 a share) plus $21.7M of assumed options attributable to pre-combination service. The gap from $625M is mostly the stock leg being valued at the closing-day price rather than the pre-closing VWAP, plus the price adjustments. Following the conflict rule, the higher filed figure is used and the $625M headline is recorded here. The figure excludes the separate $30.0M of Bill.com RSUs granted to continuing Invoice2go employees, which is post-combination compensation, not purchase price. An equity purchase price is neither pre- nor post-money, so the basis is 'unspecified'."
+      },
+      "unresolved": [
+        "Whether the 2014 $35M closed as a single Series A or as a separate Series A (~$20M) and Series B (~$15M), and on what dates. Only unattributed aggregators split it (Multiples: April and September 2014; StartupIntros: March and August 2014). The press label 'Series C' on the 2015 round suggests two series.",
+        "The 2014 round's actual post-money. The only figure is Business Insider Australia's unattributed 'over $100 million', a floor reported seven months after the round, and its pre/post basis is unknown.",
+        "Post-money valuations for the November 2015 Series C and the September 2018 OCV round. Neither was ever published, and with no Form D, S-1 or acquirer disclosure of the preferred stack, none can be derived.",
+        "Closing dates for all three rounds. Announcement dates are used.",
+        "The incorporation date of Invoice2go, Inc. (Delaware) and the date of the holding-company flip above Cimrid Pty Ltd. It is not on EDGAR, and the Delaware registry was not searched."
+      ],
+      "curatorNotes": "Four transactions in nineteen years: three venture rounds and a sale. Only two carry a figure: a soft ~$100M floor for 2014, and the filed $674.3M acquisition price. Chris Strode bootstrapped the company from 2002 to 2014. No angel, friends-and-family or accelerator money is reported anywhere, and every 2014 source calls the Accel/Ribbit cheque the first outside funding, so there are no sub-floor events to record. The 2015-04 to 2019-03 stretch has been checked closely. It contains the November 2015 Series C and the September 2018 OCV round, neither with a disclosed price, and the company's own '$60 million total equity' statement in 2018 rules out a hidden equity round in between. The other activity in that window is venture debt. Schedules of investments for Western Technology Investment's Venture Lending & Leasing VII, VIII and IX funds list senior secured loans to Invoice2Go, Inc. at 11.8-12.0%. They appear from the 2016-09-30 schedules through the 2021-06-30 ones, and VIII's 2018 10-K also shows a $4.0M unfunded commitment expiring 2019-12-31. This is debt, not equity, and is not modelled; any warrant coverage is not broken out by company. Invoice2go never filed a Form D or anything else on EDGAR under its own name, so there is no cap-table or amount-sold record for any round. Aggregator conflicts not used: StartupIntros' '$70M across 5 rounds' counts the September 2018 round twice. Dealroom's $60M Series C valuation is unattributed and contradicts the founder's 'not a down round'. Tracxn's funding table is visibly misaligned (amounts and valuations in the wrong columns) and is unusable. Multiples and Dealroom both list the acquisition at the $625M headline.",
+      "sources": [
+        {
+          "outlet": "PR Newswire",
+          "title": "Invoice2go Raises $35 Million in Financing Led by Accel Partners (2014-09-23)",
+          "url": "https://www.prnewswire.com/news-releases/invoice2go-raises-35-million-in-financing-led-by-accel-partners-276459911.html",
+          "type": "company"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Mobile Invoicing App Invoice2go Raises $35M, Former eHarmony Exec Greg Waldorf Joins As CEO",
+          "url": "https://techcrunch.com/2014/09/23/greg-waldorf-joins-invoice2go/",
+          "type": "press"
+        },
+        {
+          "outlet": "SmartCompany",
+          "title": "Invoice2go looks to expand on the back of $35 million capital raise (2014-09-23)",
+          "url": "https://www.smartcompany.com.au/growth/invoice2go-looks-to-expand-on-the-back-of-35-million-capital-raise/",
+          "type": "press"
+        },
+        {
+          "outlet": "VentureBeat",
+          "title": "Invoice2go, founded in 2002, scores first financing -- $35M",
+          "url": "https://venturebeat.com/business/invoice2go-founded-in-2002-scores-first-financing-35m",
+          "type": "press"
+        },
+        {
+          "outlet": "AVCJ",
+          "title": "Accel, Ribbit lead $35m round for Australian invoice app (2014-09-26)",
+          "url": "https://www.avcj.com/avcj/news/51865/accel-ribbit-lead-usd35m-round-for-australian-invoice-app",
+          "type": "press"
+        },
+        {
+          "outlet": "Business Insider Australia",
+          "title": "SIX MONTHS ON: Here's how Invoice2Go is handling life after landing $35 million funding (2015-04-20, Wayback Machine capture)",
+          "url": "https://web.archive.org/web/20150423215758/http://www.businessinsider.com.au/six-months-on-heres-how-invoice2go-is-handling-life-after-landing-35-million-funding-2015-4",
+          "type": "press"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "title": "Australian fintech app maker Invoice2go raises $15m Series C",
+          "url": "https://siliconangle.com/2015/11/03/australian-fintech-app-maker-invoice2go-raises-15m-series-c/",
+          "type": "press"
+        },
+        {
+          "outlet": "SmartCompany",
+          "title": "Invoice2go to offer SMEs mobile payments (2015-11-03)",
+          "url": "https://www.smartcompany.com.au/technology/invoice2go-to-offer-smes-mobile-payments/",
+          "type": "press"
+        },
+        {
+          "outlet": "PR Newswire",
+          "title": "Invoice2go Raises $10 Million, Attracting New and Existing Investors, and Hemi Zucker from OCV Partners to Join the Board of Directors (2018-09-11)",
+          "url": "https://www.prnewswire.com/news-releases/invoice2go-raises-10-million-attracting-new-and-existing-investors-and-hemi-zucker-from-ocv-partners-to-join-the-board-of-directors-300710137.html",
+          "type": "company"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Bill.com Holdings, Inc., Form 8-K (2021-07-19) \u2014 Agreement and Plan of Merger with Invoice2go",
+          "url": "https://www.sec.gov/Archives/edgar/data/1786352/000119312521218141/d183904d8k.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Bill.com Holdings, Inc., Form 8-K Exhibit 99.1 \u2014 Bill.com to Acquire Invoice2go press release (2021-07-19)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1786352/000119312521218141/d183904dex991.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Bill.com Holdings, Inc., Form 8-K (2021-09-01) \u2014 Item 2.01 completion of acquisition of Invoice2go",
+          "url": "https://www.sec.gov/Archives/edgar/data/1786352/000119312521263249/d187351d8k.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Bill.com Holdings, Inc., Form 10-Q for the quarter ended 2021-09-30 \u2014 Note 3, Business Combinations",
+          "url": "https://www.sec.gov/Archives/edgar/data/1786352/000095017021003282/bill-20210930.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Bill.com Holdings, Inc., Form 10-K for fiscal 2022 \u2014 business combinations note",
+          "url": "https://www.sec.gov/Archives/edgar/data/1786352/000178635222000017/bill-20220630.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Bill.com Holdings, Inc., Form 10-K for fiscal 2022, Exhibit 21.1 \u2014 List of Subsidiaries",
+          "url": "https://www.sec.gov/Archives/edgar/data/1786352/000178635222000017/bill-20220630xex211.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "Bill.com",
+          "title": "Bill.com Completes Acquisition of Invoice2go (2021-09-01)",
+          "url": "https://www.bill.com/press-release/billcom-completes-acquisition-invoice2go",
+          "type": "company"
+        },
+        {
+          "outlet": "ASIC (via data.gov.au)",
+          "title": "ASIC Company Dataset \u2014 CIMRID PTY. LTD., ACN 100373706, date of registration 29/04/2002",
+          "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=5c3914e6-413e-4a2c-b890-bf8efe3eabf2&q=CIMRID",
+          "type": "filing"
+        },
+        {
+          "outlet": "Australian Business Register",
+          "title": "Historical details for ABN 90 100 373 706 (Cimrid Pty Ltd) \u2014 business names INVOICE2GO.COM",
+          "url": "https://abr.business.gov.au/AbnHistory/View?id=90100373706",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Venture Lending & Leasing VIII, Inc., Form 10-K for 2018 \u2014 schedule of investments (Invoice2Go, Inc. loans)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1642862/000164286219000002/vll810k12312018.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "Multiples",
+          "title": "Invoice2go Acquisition, Valuation, Funding & Investors",
+          "url": "https://multiples.vc/private-comps/invoice2go",
+          "type": "database"
+        },
+        {
+          "outlet": "StartupIntros",
+          "title": "Invoice2go: Funding, Team & Investors",
+          "url": "https://startupintros.com/orgs/invoice2go",
+          "type": "database"
+        },
+        {
+          "outlet": "Dealroom",
+          "title": "Invoice2go company profile",
+          "url": "https://dealroom.co/companies/invoice2go/",
+          "type": "database"
+        }
+      ]
+    },
+    {
+      "slug": "twilio",
+      "name": "Twilio",
+      "cohort": "saas",
+      "status": "public",
+      "colorSlot": 6,
+      "dashSlot": 4,
+      "founded": "2008-03-13",
+      "foundedDisplay": "Mar 13, 2008",
+      "foundedPrecision": "day",
+      "foundedBasis": "incorporation",
+      "foundedNote": "Twilio's S-1 states that \"Twilio Inc. (the \"Company\") was incorporated in the state of Delaware on March 13, 2008\", and the prospectus summary says \"incorporated in Delaware in March 2008\". There is no earlier partnership on record, so the incorporation is the earliest formal founding. The founders were Jeff Lawson, Evan Cooke and John Wolthuis, the three executive officers on the December 2009 Form D. EDGAR's earliest Twilio filing is a paper Regulation D notice dated 2008-10-07, seven months after incorporation.",
+      "ticker": "TWLO",
+      "ipoDate": "2016-06-23",
+      "ageYears": 18.692,
+      "latest": {
+        "t": 18.692,
+        "vNom": 26620000000,
+        "vGdp": 26620000000,
+        "dateDisplay": "Nov 21, 2026",
+        "kind": 1
+      },
+      "t": [
+        3.384,
+        5.175,
+        7.113,
+        8.279,
+        8.802,
+        9.802,
+        10.801,
+        11.8,
+        12.802,
+        13.802,
+        14.801,
+        15.297,
+        15.549,
+        15.8,
+        16.05,
+        16.299,
+        16.551,
+        16.803,
+        17.049,
+        17.298,
+        17.55,
+        17.802,
+        18.048,
+        18.297,
+        18.549,
+        18.692
+      ],
+      "vNom": [
+        151860140,
+        500000000,
+        1100000000,
+        1233011895,
+        2510000000,
+        2190000000,
+        8930000000,
+        13600000000,
+        54320000000,
+        46960000000,
+        9020000000,
+        11517946880,
+        10596438713,
+        13735721940,
+        10467151840,
+        9123677308,
+        10003684718,
+        16496640028,
+        14948332293,
+        19081003242,
+        15174926954,
+        21551351218,
+        19096187065,
+        31687175143,
+        45253514999,
+        26620000000
+      ],
+      "vGdp": [
+        320361145,
+        986629614,
+        1986404194,
+        2175203893,
+        4340381652,
+        3607908437,
+        14092240929,
+        20468337572,
+        81183146929,
+        62447706784,
+        11120834525,
+        13808704759,
+        12463954694,
+        15929307243,
+        12000096101,
+        10302510426,
+        11168125461,
+        18194548359,
+        16354412388,
+        20563533330,
+        16065329212,
+        22611374159,
+        19756798380,
+        32122157926,
+        45253514999,
+        26620000000
+      ],
+      "kind": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "quality": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dates": [
+        "2011-08-01",
+        "2013-05-16",
+        "2015-04-24",
+        "2016-06-23",
+        "2016-12-31",
+        "2017-12-31",
+        "2018-12-31",
+        "2019-12-31",
+        "2020-12-31",
+        "2021-12-31",
+        "2022-12-31",
+        "2023-06-30",
+        "2023-09-30",
+        "2023-12-31",
+        "2024-03-31",
+        "2024-06-30",
+        "2024-09-30",
+        "2024-12-31",
+        "2025-03-31",
+        "2025-06-30",
+        "2025-09-30",
+        "2025-12-31",
+        "2026-03-31",
+        "2026-06-30",
+        "2026-09-30",
+        "2026-11-21"
+      ],
+      "ipoIndex": 3,
+      "labels": {
+        "0": "Series C",
+        "1": "Series D",
+        "2": "Series E",
+        "3": "IPO (NYSE: TWLO)"
+      },
+      "amounts": {
+        "0": 25250000,
+        "1": 70000000,
+        "2": 129999956,
+        "3": 150000000
+      },
+      "basis": {
+        "0": "post",
+        "1": "unspecified",
+        "2": "unspecified",
+        "3": "post"
+      },
+      "method": {
+        "0": "s1-cap-table",
+        "1": "reported",
+        "2": "reported",
+        "3": "s1-cap-table"
+      },
+      "leads": {
+        "0": "Bessemer Venture Partners",
+        "1": "Redpoint Ventures (with Bessemer Venture Partners)",
+        "2": "Fidelity and T. Rowe Price (co-led)"
+      },
+      "notes": {
+        "0": "S-1: \"In August 2011, January 2012, April 2012 and May 2012, we issued an aggregate of 8,452,864 shares of our Series C convertible preferred stock at a purchase price of $2.98715 per share for an aggregate purchase price of $25.3 million.\" The December 2011 announcement covered the closings up to that point. Neither TechCrunch nor Twilio's own post names a lead; both say the money came from Bessemer and Union Square Ventures. Bessemer is recorded as lead because the S-1 shows it bought 6,025,808 of the 8,452,864 shares ($18.0M), against USV's $3.25M. No valuation was ever reported. The post-money here is derived: $2.98715 times 50,837,802 as-converted shares on the S-1's 2012-12-31 equity statement (Series A 13,173,240 + B 11,416,062 + C 8,452,864 + common 17,795,636). It counts outstanding shares only, without options, and the share count is from seven months after the last closing, so it is good to several per cent and is soft.",
+        "1": "S-1: \"On May 16, 2013, we issued an aggregate of 9,440,324 shares of our Series D convertible preferred stock at a purchase price of $7.415 per share for an aggregate purchase price of $70.0 million.\" Announced 2013-06-07 (TechCrunch, \"led by Redpoint Ventures\") and 2013-06-12 (press release: Redpoint \"led the round with existing investor Bessemer Venture Partners\"). Bessemer actually wrote the larger cheque, $38.2M to Redpoint's $23.3M. Twilio never disclosed a valuation. The only figure is Om Malik's in GigaOm on 2013-06-08, \"now valued at close to $500 million\", which he does not attribute. That makes it single-outlet and soft. The S-1 gives a lower derived figure: $7.415 times the 59,440,620 as-converted shares at 2013-12-31 is $440.8M. That figure is rejected under the take-the-higher rule. The gap fits $500M counting the option pool, which the S-1 figure leaves out. In the same month the company also repurchased 1,498,464 common shares from founders at $6.67 ($10.0M).",
+        "2": "The date is the Form D date of first sale; the Form D reports $129,999,956 sold. The S-1 records closings in April, May and July 2015: 11,494,249 shares at $11.31. Fidelity took 4,420,866 of them ($50.0M). Announced 2015-07-29 with Altimeter, Arrowpoint, Amazon.com and Salesforce Ventures participating. Twilio never disclosed the valuation; TechCrunch wrote that \"it's not talking about its valuation\" and guessed more than $1B. Global Venturing: \"Twilio secured the capital at a $1.1bn valuation\" (unattributed). Fortune: \"now worth just over $1 billion\". The specific, higher figure is used; Fortune's vaguer \"just over $1 billion\" is the alternative. Soft either way. Cross-check from filings: $11.31 times the 71,832,444 as-converted shares outstanding at 2015-12-31 is $812M. Adding the 16,883,837 options outstanding at that date (Q2 2016 10-Q) gives $1.003B, so the press figures read as fully diluted.",
+        "3": "THIS IS THE OFFERING PRICE, NOT THE FIRST-DAY CLOSE. The final prospectus (424B4, filed 2016-06-23) prices 10,000,000 Class A shares at $15.00 for $150,000,000. It states 82,200,793 total Class A and Class B shares outstanding after the offering, so 82,200,793 x $15.00 = $1.233B. Fortune, citing the Wall Street Journal, put the market capitalization at $1.2 billion. The deal priced on 2016-06-22 above the $12-$14 range and began trading on the NYSE on 2016-06-23. The stock opened at $23.99 and closed at $28.79 (+92%, CNBC), about $2.37B on the same share count. The pipeline picks up that market valuation from the next quote. The underwriters' 1,500,000-share option was exercised: the Q2 2016 10-Q reports 11,500,000 shares sold ($172.5M gross) and 84,526,093 Class A + B shares outstanding at 2016-06-30 ($1.268B at $15). The base-deal figures are used, matching the Snowflake convention."
+      },
+      "unresolved": [
+        "EDGAR lists a paper Regulation D notice (REGDEX, 2008-10-07) that is not digitised. It points to a 2008 offering, probably pre-seed angel money, whose size and investors are unknown.",
+        "Seed size: $800K (Bessemer's 2009-11-06 memo) or $600K (TechCrunch, 2009-12-30). Also unknown: whether the proposed $125K extension at an $8.5M cap closed, and at what price the notes converted into Series A.",
+        "Series B closing date. There is no Form D on EDGAR, and the S-1's related-party section begins in 2012, so the round is dated to its 2010-11-09 announcement.",
+        "No source names a Series C lead. Bessemer is inferred from its $18.0M of the $25.3M in the S-1.",
+        "No company-confirmed post-money exists for any private round. The Series D (~$500M, GigaOm) and Series E ($1.1B, Global Venturing; 'just over $1 billion', Fortune) figures are unattributed.",
+        "Quarterly public market cap for 2016Q4-2023Q1 (26 quarters, including all of 2021) is not computed. Twilio's dual-class cover counts are invisible to the SEC companyfacts API, and resolving this needs a pipeline change that sums class-level counts (see public.sharesNote)."
+      ],
+      "curatorNotes": "The S-1 preferred-stock note gives the issue price and share count for every series, A through E. All per-share figures are on the post-split basis, because a 2-for-1 split of common and preferred on 2014-07-09 is restated throughout the S-1. Series T (897,618 shares) is not a financing. It was part of the consideration for the February 2015 Authy acquisition, which is the $6.35M business-combination Form D of 2015-03-02, so it is excluded. EDGAR's later Form Ds (2020-11-16, 2021-07-28) are post-IPO and were not used. No private-round valuation was ever confirmed by Twilio. Series D and E rest on unattributed press figures, and Series C is derived from the S-1's year-end share count. Four of the six financings (seed, A, B, C) had no reported valuation at all, which is normal for 2009-2012. Only the IPO point rests on a filed share count. PUBLIC SIDE, AND THE 2021 GAP: because of the share-class tagging described in sharesNote, the pipeline computes quarterly market cap only from 2023Q2. The 2021 window shows only companiesmarketcap's year-end rows: $54.32B at 2020-12-31 and $46.96B at 2021-12-31. Filed Class A + B balance-sheet counts times stockanalysis closes give the true quarter-ends: 2020-12-31 164,047,524 x $338.50 = $55.53B; 2021-03-31 170,931,560 x $340.76 = $58.25B; 2021-06-30 175,933,921 x $394.16 = $69.35B (the peak); 2021-09-30 178,266,114 x $319.05 = $56.88B; 2021-12-31 180,468,099 x $263.34 = $47.52B. So the two year-end fallbacks are 2.2% and 1.2% low. Because 2021 has no interior points, the line between the two year-ends passes about 27% below the true 2021-06-30 peak. These figures are recorded here and not as annualOverrides, because public market caps are meant to be computed by the pipeline.",
+      "sources": [
+        {
+          "outlet": "SEC",
+          "title": "Twilio Inc. Form S-1 (2016-05-26)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1447669/000104746916013448/a2227414zs-1.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Twilio Inc. Form 424B4 final IPO prospectus (2016-06-23)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1447669/000104746916013968/a2229005z424b4.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Twilio Inc. Form D - Series A (0001447669-09-000002)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1447669/000144766909000002/primary_doc.xml",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Twilio Inc. Form D - Series E (0001447669-15-000001)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1447669/000144766915000001/primary_doc.xml",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Twilio Inc. Form 10-Q for the quarter ended 2016-06-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1447669/000110465916138271/a16-13296_110q.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Twilio Inc. Form 10-K, FY2023",
+          "url": "https://www.sec.gov/Archives/edgar/data/1447669/000144766924000034/twlo-20231231.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "Bessemer Venture Partners",
+          "title": "Twilio investment memo (2009-11-06)",
+          "url": "https://www.bvp.com/memos/twilio",
+          "type": "company"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Twilio Raises $3.7 Million For Powerful Telephony API",
+          "url": "https://techcrunch.com/2009/12/30/twilio-raises-3-7-million-for-powerful-telephony-api",
+          "type": "press"
+        },
+        {
+          "outlet": "Twilio",
+          "title": "Announcing $3.7M in Venture Capital Investment Raised",
+          "url": "https://www.twilio.com/blog/2009/12/announcing-series-a-investment-of-37m-in-twilio.html",
+          "type": "company"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Twilio Raises $12 Million For Powerful Telephony API",
+          "url": "https://techcrunch.com/2010/11/09/twilio-raises-12-million-for-powerful-telephony-api",
+          "type": "press"
+        },
+        {
+          "outlet": "Twilio",
+          "title": "We've Raised $12M Series B with Bessemer, USV, and 500 Startups",
+          "url": "https://www.twilio.com/en-us/blog/archive/2010/12m-raised-for-series-b-html",
+          "type": "company"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Twilio Raises $17 Million Series C From Bessemer and Union Square To Expand Abroad",
+          "url": "https://techcrunch.com/2011/12/07/twilio-series-c",
+          "type": "press"
+        },
+        {
+          "outlet": "Twilio",
+          "title": "Announcing Twilio's Series C Funding Round",
+          "url": "https://www.twilio.com/en-us/blog/archive/2011/announcing-twilios-series-c-funding-round-html",
+          "type": "company"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Twilio Raises A $70M Series D As They Consider An IPO",
+          "url": "https://techcrunch.com/2013/06/07/twilio-raises-a-70m-series-d-as-they-consider-an-ipo/",
+          "type": "press"
+        },
+        {
+          "outlet": "Twilio (PR Newswire)",
+          "title": "Twilio Announces $70 Million in Series D Funding, Redpoint Ventures and Draper Fisher Jurvetson Join as Investors",
+          "url": "https://prnewswire.com/news-releases/twilio-announces-70-million-in-series-d-funding-redpoint-ventures-and-draper-fisher-jurvetson-join-as-investors-211238191.html",
+          "type": "company"
+        },
+        {
+          "outlet": "GigaOm (Om Malik)",
+          "title": "From zero to half-a-billion: CEO Jeff Lawson writes the perfect story for Twilio",
+          "url": "https://om.co/gigaom/from-zero-to-half-a-billion-ceo-jeff-lawson-writes-the-perfect-story-for-twilio/",
+          "type": "press"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Twilio Closes $130M Series E Round Led By Fidelity And T. Rowe Price",
+          "url": "https://techcrunch.com/2015/07/29/twilio-closes-130m-series-e-round-led-by-fidelity-and-t-rowe-price",
+          "type": "press"
+        },
+        {
+          "outlet": "Fortune",
+          "title": "Twilio lands $130 million to make it easier to communicate via software",
+          "url": "https://fortune.com/2015/07/29/twilio-lands-million-communicate-software/",
+          "type": "press"
+        },
+        {
+          "outlet": "Global Venturing",
+          "title": "Twilio enlists corporates for $130m series E",
+          "url": "https://globalventuring.com/blog/2015/07/29/twilio-enlists-corporates-for-130m-series-e/",
+          "type": "press"
+        },
+        {
+          "outlet": "Twilio",
+          "title": "Twilio Closes $130 Million Series E Round of Financing Led by Fidelity and T. Rowe Price",
+          "url": "https://www.twilio.com/en-us/press/releases/twilio-closes-130-million-series-e-round-financing-led-by-fidelity-and-t-rowe-price-adds-strategic-investors-amazoncom-and-salesforce-ventures",
+          "type": "company"
+        },
+        {
+          "outlet": "Twilio",
+          "title": "Twilio Announces Pricing of Initial Public Offering (2016-06-22)",
+          "url": "https://twilio.com/en-us/press/releases/twilio-announces-pricing-of-initial-public-offering",
+          "type": "company"
+        },
+        {
+          "outlet": "CNBC",
+          "title": "Twilio soars almost 92% in first day of trading",
+          "url": "https://www.cnbc.com/2016/06/23/twilio-ipo.html",
+          "type": "press"
+        },
+        {
+          "outlet": "Fortune",
+          "title": "Twilio Sets Price For High-Profile IPO",
+          "url": "https://fortune.com/2016/06/22/twilio-sets-price-for-high-profile-ipo/",
+          "type": "press"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Twilio Inc. Form 10-K, FY2021 (balance-sheet Class A and B counts at 2020-12-31 and 2021-12-31)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1447669/000144766922000049/twlo-20211231.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Twilio Inc. Form 10-Q for the quarter ended 2021-03-31",
+          "url": "https://www.sec.gov/Archives/edgar/data/1447669/000144766921000126/twlo-20210331.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Twilio Inc. Form 10-Q for the quarter ended 2021-06-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1447669/000144766921000200/twlo-20210630.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Twilio Inc. Form 10-Q for the quarter ended 2021-09-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1447669/000144766921000266/twlo-20210930.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "companiesmarketcap",
+          "title": "Twilio (TWLO) - Market capitalization",
+          "url": "https://companiesmarketcap.com/twilio/marketcap/",
+          "type": "database"
+        },
+        {
+          "outlet": "stockanalysis.com",
+          "title": "Twilio (TWLO) market cap history",
+          "url": "https://stockanalysis.com/stocks/twlo/market-cap/",
+          "type": "database"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Twilio Inc. Form D - Authy acquisition consideration (0000909518-15-000088)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1447669/000090951815000088/primary_doc.xml",
+          "type": "filing"
+        }
+      ]
+    },
+    {
       "slug": "airbnb",
       "name": "Airbnb",
       "cohort": "marketplace",
@@ -6967,12 +7597,12 @@
       "foundedNote": "Airbnb, Inc. \"was incorporated in Delaware in June 2008\", stated verbatim in the audited financial statements of the S-1/A. The commonly told founding story starts earlier \u2014 Brian Chesky and Joe Gebbia rented air mattresses during a San Francisco design conference in October 2007, and AirBed & Breakfast launched in August 2008 \u2014 but no day-level incorporation date is given in the filing, so this is dated to the month.",
       "ticker": "ABNB",
       "ipoDate": "2020-12-10",
-      "ageYears": 18.437,
+      "ageYears": 18.473,
       "latest": {
-        "t": 18.437,
+        "t": 18.473,
         "vNom": 113760000000,
         "vGdp": 113760000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -7002,7 +7632,7 @@
         17.829,
         18.078,
         18.33,
-        18.437
+        18.473
       ],
       "vNom": [
         10000000000,
@@ -7147,7 +7777,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 2,
       "labels": {
@@ -7210,12 +7840,12 @@
       "foundedNote": "The S-1 states it plainly: 'We were founded in 2009 and incorporated as Ubercab, Inc., a Delaware corporation, in July 2010. In February 2011, we changed our name to Uber Technologies, Inc.' The 2009 founding is the idea and the founding team (Garrett Camp and Travis Kalanick, in Paris in late 2008 by Kalanick's own telling); the July 2010 Delaware incorporation is corroborated by every Uber Form D, each of which answers 'Year of Incorporation/Organization: 2010'. This chart clocks from the earliest formal founding, so t=0 is 2009 \u2014 eighteen months before the incorporation. No month is sourceable for 2009: the S-1 gives only the year, and the commonly repeated 'March 2009' traces to no filing. Dated to the year rather than inventing a month.",
       "ticker": "UBER",
       "ipoDate": "2019-05-10",
-      "ageYears": 17.851,
+      "ageYears": 17.887,
       "latest": {
-        "t": 17.851,
+        "t": 17.887,
         "vNom": 140050000000,
         "vGdp": 140050000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -7256,7 +7886,7 @@
         17.243,
         17.492,
         17.744,
-        17.851
+        17.887
       ],
       "vNom": [
         60000000,
@@ -7456,7 +8086,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 8,
       "labels": {
@@ -7644,12 +8274,12 @@
       "foundedNote": "Exhibit 3.1 to the S-1 \u2014 the Restated Certificate of Incorporation signed by Jack Dorsey \u2014 states that the certificate 'was originally filed with the Secretary of State of Delaware on June 17, 2009, under the name of Seashell, Inc.' That is the earliest formal founding on record and is what t=0 clocks from. The company's own prospectus separately says 'We started Square in February 2009' and 'Square was incorporated in Delaware in June 2009'; Wikipedia dates the founding to 2009-02-14 and adds Tristan O'Tierney as a third co-founder. No partnership agreement or other formal entity predating the Delaware filing is retrievable, so the February date is a team founding rather than a formal one and is not used. Dorsey and McKelvey both joined the board in July 2009. Two later renames matter for identification but not for the timeline: Square, Inc. became Block, Inc. \u2014 announced 2021-12-01, legally effective 'on or about December 10, 2021', with the press release stating explicitly that 'the company's NYSE ticker symbol \u201cSQ\u201d will not change at this time' \u2014 and the ticker itself changed only three years later, announced 2025-01-09 and effective 2025-01-21 on the NYSE (2025-01-22 on the ASX), when SQ and SQ2 became XYZ.",
       "ticker": "XYZ",
       "ipoDate": "2015-11-19",
-      "ageYears": 17.394,
+      "ageYears": 17.43,
       "latest": {
-        "t": 17.394,
+        "t": 17.43,
         "vNom": 51670000000,
         "vGdp": 51670000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -7700,7 +8330,7 @@
         16.786,
         17.035,
         17.287,
-        17.394
+        17.43
       ],
       "vNom": [
         45000000,
@@ -7950,7 +8580,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 5,
       "labels": {
@@ -8112,6 +8742,417 @@
           "title": "Block, Inc.",
           "url": "https://en.wikipedia.org/wiki/Block,_Inc.",
           "type": "reference"
+        }
+      ]
+    },
+    {
+      "slug": "nutanix",
+      "name": "Nutanix",
+      "cohort": "saas",
+      "status": "public",
+      "colorSlot": 2,
+      "dashSlot": 4,
+      "founded": "2009-09-22",
+      "foundedDisplay": "Sep 22, 2009",
+      "foundedPrecision": "day",
+      "foundedBasis": "incorporation",
+      "foundedNote": "Exhibit 3.1 to the 2015 S-1, the pre-IPO amended and restated charter, says \"The Certificate of Incorporation of this corporation was originally filed with the Secretary of State of Delaware on September 22, 2009.\" The prospectus says only that Nutanix was \"incorporated in the State of Delaware in September 2009\", and the 2014 Form D gives 2009 as the year of incorporation. No earlier partnership is on record, so the Delaware filing is the earliest formal founding. Wikipedia gives 2009-09-23, one day later, without citing a filing, and the charter date is used here. Nutanix's own August 2012 press release says the company was \"Conceived in December 2009\", three months after the charter filing, so that phrase describes the company's own origin story and not a legal date. The founders were Dheeraj Pandey, Mohit Aron and Ajeet Singh.",
+      "ticker": "NTNX",
+      "ipoDate": "2016-09-30",
+      "ageYears": 17.164,
+      "latest": {
+        "t": 17.164,
+        "vNom": 14780000000,
+        "vGdp": 14780000000,
+        "dateDisplay": "Nov 21, 2026",
+        "kind": 1
+      },
+      "t": [
+        4.192,
+        4.925,
+        7.023,
+        7.275,
+        8.274,
+        9.273,
+        10.273,
+        11.275,
+        12.022,
+        12.274,
+        12.52,
+        12.77,
+        13.021,
+        13.273,
+        13.52,
+        13.769,
+        14.021,
+        14.273,
+        14.522,
+        14.771,
+        15.023,
+        15.275,
+        15.521,
+        15.77,
+        16.022,
+        16.274,
+        16.521,
+        16.77,
+        17.022,
+        17.164
+      ],
+      "vNom": [
+        1000000000,
+        2000000000,
+        2196370592,
+        3770000000,
+        5650000000,
+        7450000000,
+        6000000000,
+        6420000000,
+        8315342762,
+        7027236615,
+        5915583365,
+        3281421088,
+        4729078331,
+        5994381026,
+        6126987262,
+        6613050216,
+        8357734890,
+        11573871602,
+        15079996126,
+        14021530674,
+        15713967598,
+        16391850090,
+        18615707031,
+        20491840507,
+        19996032521,
+        13976972072,
+        10080711807,
+        13775533139,
+        19050846303,
+        14780000000
+      ],
+      "vGdp": [
+        1920079079,
+        3708112028,
+        3837593695,
+        6519218657,
+        9308074277,
+        11756684761,
+        9030148929,
+        9594915377,
+        11437624409,
+        9344863962,
+        7730549552,
+        4187187374,
+        5927656313,
+        7390523223,
+        7424469600,
+        7928293032,
+        9830701789,
+        13422210900,
+        17288504598,
+        15833195441,
+        17543092028,
+        18078972969,
+        20366750197,
+        22083987928,
+        21169317412,
+        14664442240,
+        10429442800,
+        13964635503,
+        19050846303,
+        14780000000
+      ],
+      "kind": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "quality": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dates": [
+        "2013-12-01",
+        "2014-08-26",
+        "2016-09-30",
+        "2016-12-31",
+        "2017-12-31",
+        "2018-12-31",
+        "2019-12-31",
+        "2020-12-31",
+        "2021-09-30",
+        "2021-12-31",
+        "2022-03-31",
+        "2022-06-30",
+        "2022-09-30",
+        "2022-12-31",
+        "2023-03-31",
+        "2023-06-30",
+        "2023-09-30",
+        "2023-12-31",
+        "2024-03-31",
+        "2024-06-30",
+        "2024-09-30",
+        "2024-12-31",
+        "2025-03-31",
+        "2025-06-30",
+        "2025-09-30",
+        "2025-12-31",
+        "2026-03-31",
+        "2026-06-30",
+        "2026-09-30",
+        "2026-11-21"
+      ],
+      "ipoIndex": 2,
+      "labels": {
+        "0": "Series D",
+        "1": "Series E",
+        "2": "IPO (NASDAQ: NTNX)"
+      },
+      "amounts": {
+        "0": 101000000,
+        "1": 145000019,
+        "2": 237920000
+      },
+      "basis": {
+        "0": "unspecified",
+        "1": "unspecified",
+        "2": "post"
+      },
+      "method": {
+        "0": "reported",
+        "1": "reported",
+        "2": "s1-cap-table"
+      },
+      "leads": {
+        "0": "Riverwood Capital and SAP Ventures (co-led)",
+        "1": "Fidelity Investments and Wellington Management"
+      },
+      "notes": {
+        "0": "The S-1 says \"In December 2013 and January 2014, we sold an aggregate of 13,857,438 shares of our Series D convertible preferred stock at a purchase price of $7.2885 per share for an aggregate purchase price of approximately $101.0 million.\" The event is dated to the first sales in December 2013. The investors' rights agreement for this series is dated 2013-12-11, and the round was announced on 2014-01-14. The valuation comes from Nutanix's own release, subtitled \"Approximate $1 Billion Valuation\", and TechCrunch ran the same $1B the same day. Neither says pre- or post-money, so the basis is unspecified. Riverwood bought 6,174,108 shares for $45.0M, the largest block. The headline overstates what common holders were worth. The Series D carried a 1.5x liquidation preference ($10.9328 per share, so $151.5M ahead of the junior series) and an IPO ratchet: an IPO priced under $10.9328 would have converted the Series D at 66.67% of the IPO price. The $16 IPO cleared that bar, so the ratchet never triggered.",
+        "1": "This is the last priced private round before the IPO. The Form D gives a first-sale date of 2014-08-26 and $145,000,019 sold, which matches the S-1 to the dollar: \"In August and September 2014, we sold an aggregate of 10,823,724 shares of our Series E convertible preferred stock at a purchase price of $13.3965 per share for an aggregate purchase price of approximately $145.0 million.\" Fidelity alone bought 7,464,637 shares for $100.0M. The 2014-08-27 announcement said $140M, $5M short of the filed total; the filings do not say who took the difference. The valuation is the company's own \"at over a $2 billion valuation\", and SiliconANGLE, Data Center Knowledge and later TechCrunch all carry $2B. It is recorded at the $2B floor because no more specific figure was found, and it is unspecified as pre or post. The round has no ratchet, but it carries a 1x senior liquidation preference of $13.3965 per share.",
+        "2": "This is the offer-price valuation, not the first-day market cap. Priced on 2016-09-29 and first traded on 2016-09-30 on the NASDAQ Global Select Market. The final prospectus (424B4) sells 14,870,000 Class A shares at $16.00, above the raised $13-$15 range, for $237,920,000 gross. Its summary says 137,273,162 Class A and Class B shares will be outstanding after the offering. 137,273,162 x $16.00 = $2.196B, the figure recorded here. That count is struck as of 2016-07-31. It excludes the 528,517 Calm.io and 1,711,019 PernixData shares issued in August and September 2016 and the over-allotment. The first 10-Q confirms the underwriters took all 2,230,500 option shares, so 17,100,500 shares were sold in total, about $273.6M gross. It also reports 142,246,228 Class A and B shares at 2016-10-31, which is $2.28B at $16. Either way the IPO priced only about 10% above the 2014 Series E's ~$2B. The stock then gained 131% on its first day, which TechCrunch put at about $5B. The pipeline picks up that market view from the next quote on its own."
+      },
+      "unresolved": [
+        "How much was actually drawn under the Blumberg-led convertible note facility (capped at $1.5M), its conversion terms and any cap. Exhibit 4.3 is an unfilled form, and the purchase agreement itself was not filed.",
+        "Whether the ~$2.3M gap between the announced Series A cash ($13.2M) and the S-1's Series A liquidation preference ($15.49M) is the Blumberg notes converting at a discount, a second closing, or both.",
+        "Post-money valuations for Series A, B and C. None was ever reported, and the S-1 gives no fully diluted share count at those dates.",
+        "Who bought the $5M of Series E that separates the filed $145.0M from the announced $140M. Dell Products L.P. is listed among the new Series E investors, but its amount is not disclosed.",
+        "Whether the ~$1B (Series D) and ~$2B (Series E) headline valuations are pre- or post-money. Neither the company nor the press says."
+      ],
+      "curatorNotes": "The S-1 preferred-stock note gives the full legal cap table: Series A 27,396,198 shares at $0.56555, B 16,558,441 at $1.5249, C 7,683,710 at $4.2948, D 13,857,438 at $7.2885, E 10,823,724 at $13.3965, for a total liquidation preference of $370.2M. Every series converted one-for-one into 76,319,511 Class B shares at the IPO. Only Series D (~$1B) and Series E (~$2B) ever had a valuation reported. The S-1 gives no fully diluted share count at either date, so no post-money is derived for the earlier series. Excluded financings: (1) TriplePoint Capital's growth-capital loan (2013-12-12) and a Comerica warrant (2013-11-26). Both are venture debt, with small Series D warrants attached. (2) $75.0M of senior notes due 2019, issued in April 2016 to Goldman Sachs Specialty Lending Group. These were straight secured debt with a guaranteed minimum return, not convertible, and were repaid in September 2016 before the IPO became effective. (3) Two Form Ds from 2016 (0001618732-16-000002 for $6.5M and -000003 for $21.1M). These are Class B shares issued as acquisition consideration for Calm.io and PernixData, not capital raises. EDGAR also lists two EquityZen Nutanix special-purpose funds. They are secondary-market vehicles with no disclosed per-share price, and are excluded. Public side: Nutanix's cover-page share count is tagged per class (Class A and Class B) until FY2022, and SEC's companyfacts API carries only non-dimensional facts. The dei cover series therefore begins at 2022-02-28. With sharesTag 'auto', quarters from Q4 2016 to mid-2021 have no cover count within the pipeline's 200-day window, so the 2016-2021 public points are companiesmarketcap year-end figures, not computed quarters. The non-dimensional us-gaap CommonStockSharesOutstanding series cannot be pinned instead. Its first row (2016-07-31, 46,083,651) is the pre-IPO common-only count and would price Q4 2016 at about a third of its real value, and the series also stops at 2022-07-31. The regression checkpoint is a hand computation: 242,689,696 Class A shares (10-Q cover, as of 2023-11-30) x the $47.69 Q4-2023 close = $11.574B. companiesmarketcap ($11.57B) and stockanalysis ($11.57B) both agree with it.",
+      "sources": [
+        {
+          "outlet": "SEC",
+          "title": "Nutanix, Inc. Form 424B4 final IPO prospectus (2016-09-30)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1618732/000119312516727084/d937439d424b4.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Nutanix, Inc. Form S-1 (2015-12-22)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1618732/000119312515411021/d937439ds1.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Nutanix S-1 Exhibit 3.1 - Amended and Restated Certificate of Incorporation",
+          "url": "https://www.sec.gov/Archives/edgar/data/1618732/000119312515411021/d937439dex31.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Nutanix S-1 Exhibit 4.1 - Amended and Restated Investors' Rights Agreement (2014-08-26) and 2015 amendment",
+          "url": "https://www.sec.gov/Archives/edgar/data/1618732/000119312515411021/d937439dex41.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Nutanix S-1 Exhibit 4.3 - Form of warrant issued with the Blumberg convertible note financing",
+          "url": "https://www.sec.gov/Archives/edgar/data/1618732/000119312515411021/d937439dex43.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Nutanix, Inc. Form D - Series E (0001618732-14-000001)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1618732/000161873214000001/primary_doc.xml",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Nutanix, Inc. Form 10-Q for the quarter ended 2016-10-31",
+          "url": "https://www.sec.gov/Archives/edgar/data/1618732/000162828016021886/ntnx-10312016x10q.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "Nutanix",
+          "title": "Nutanix Raises $13.2 Million In Oversubscribed Series A Round Of Funding",
+          "url": "https://www.nutanix.com/press-releases/2011/press-release-1",
+          "type": "company"
+        },
+        {
+          "outlet": "VentureBeat",
+          "title": "Virtual storage startup Nutanix emerges from stealth, grabs $13.2M",
+          "url": "https://venturebeat.com/technology/nutanix-gets-13-2m",
+          "type": "press"
+        },
+        {
+          "outlet": "Lightspeed Venture Partners",
+          "title": "Nutanix - portfolio company page",
+          "url": "https://lsvp.com/company/nutanix/",
+          "type": "company"
+        },
+        {
+          "outlet": "Nutanix",
+          "title": "Nutanix Adds $25 Million In Series B Round Led By Khosla Ventures",
+          "url": "https://www.nutanix.com/en_au/press-releases/2011/nutanix-adds-25-million-in-series-b-round-led-by-khosla-ventures",
+          "type": "company"
+        },
+        {
+          "outlet": "Nutanix",
+          "title": "Nutanix Raises $33M in Massively Oversubscribed Series C",
+          "url": "https://www.nutanix.com/press-releases/2012/nutanix-raises-33m-in-massively-oversubscribed-series-c",
+          "type": "company"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Storage Provider Nutanix Raises $33 Million And Shows Signs Of Readying For An IPO",
+          "url": "https://techcrunch.com/2012/08/22/storage-provider-nutanix-raises-33-million-and-shows-signs-of-readying-for-an-ipo/",
+          "type": "press"
+        },
+        {
+          "outlet": "Nutanix",
+          "title": "Nutanix Accelerates Transformation of Enterprise Datacenters with Historic $101 Million Funding Round",
+          "url": "https://www.nutanix.com/press-releases/2014/nutanix-accelerates-transformation-of-enterprise-datacenters-with-historic-101-million-funding-round",
+          "type": "company"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "No IPO Yet, Storage Provider Nutanix Raises Another $101M At A $1 Billion Valuation",
+          "url": "https://techcrunch.com/2014/01/14/storage-provider-nutanix-raises-101m-delays-intended-plan-for-ipo/",
+          "type": "press"
+        },
+        {
+          "outlet": "Nutanix",
+          "title": "Nutanix Raises $140M Series E from Premier Public Market Investors at Over $2B Valuation",
+          "url": "https://www.nutanix.com/press-releases/2014/nutanix-raises-140m-series-e-from-premier-public-market-investors-at-over-2b-valuation",
+          "type": "company"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "title": "Nutanix could\u2019ve gotten more than $140M in fresh funding round, says analyst",
+          "url": "https://siliconangle.com/2014/08/27/nutanix-couldve-gotten-more-than-140m-in-fresh-funding-round-says-analyst/",
+          "type": "press"
+        },
+        {
+          "outlet": "Data Center Knowledge",
+          "title": "Nutanix Raises $140 Million With $2 Billion Valuation",
+          "url": "https://datacenterknowledge.com/infrastructure/nutanix-raises-140-million-with-2-billion-valuation",
+          "type": "press"
+        },
+        {
+          "outlet": "Nutanix",
+          "title": "Nutanix Announces Pricing of Initial Public Offering",
+          "url": "https://nutanix.com/press-releases/2016/nutanix-announces-pricing-initial-public-offering",
+          "type": "company"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Nutanix up 131% on first day of trading",
+          "url": "https://techcrunch.com/2016/09/30/nutanix-up-131-on-first-day-of-trading/",
+          "type": "press"
+        },
+        {
+          "outlet": "Fortune",
+          "title": "Nutanix\u2019s IPO Buzz Shows Investors\u2019 Demand for More Tech Offerings",
+          "url": "https://fortune.com/2016/09/30/nutanix-ipo-2/",
+          "type": "press"
+        },
+        {
+          "outlet": "Wikipedia",
+          "title": "Nutanix",
+          "url": "https://en.wikipedia.org/wiki/Nutanix",
+          "type": "reference"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Blumberg Capital closes $200 million fund",
+          "url": "https://techcrunch.com/2017/03/09/blumberg-closes-200-million-dollar-fund",
+          "type": "press"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Nutanix, Inc. Form 10-Q for the quarter ended 2023-10-31 (cover count as of 2023-11-30)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1618732/000095017023068799/ntnx-20231031.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "companiesmarketcap",
+          "title": "Nutanix (NTNX) - Market capitalization",
+          "url": "https://companiesmarketcap.com/nutanix/marketcap/",
+          "type": "database"
+        },
+        {
+          "outlet": "stockanalysis",
+          "title": "Nutanix (NTNX) market cap history",
+          "url": "https://stockanalysis.com/stocks/ntnx/market-cap/",
+          "type": "database"
         }
       ]
     },
@@ -8593,12 +9634,12 @@
       "foundedNote": "PLACEHOLDER - research in progress.",
       "ticker": "COIN",
       "ipoDate": "2021-04-14",
-      "ageYears": 14.853,
+      "ageYears": 14.889,
       "latest": {
-        "t": 14.853,
+        "t": 14.889,
         "vNom": 35670000000,
         "vGdp": 35670000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -8623,7 +9664,7 @@
         14.245,
         14.494,
         14.746,
-        14.853
+        14.889
       ],
       "vNom": [
         47680717920,
@@ -8743,7 +9784,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 0,
       "labels": {},
@@ -8777,12 +9818,12 @@
       "foundedNote": "Snowflake's own S-1 states the company \"was incorporated in the state of Delaware on July 23, 2012 and is headquartered in San Mateo, California\"; the business section separately says \"incorporated in Delaware in July 2012 under the name Snowflake Computing, Inc.\" There is no earlier partnership on record, so the incorporation IS the earliest formal founding here. Founded by Benoit Dageville, Thierry Cruanes and Marcin Zukowski, with Mike Speiser of Sutter Hill Ventures acting as founding CEO. The company operated in stealth for just over two years and only announced itself on 2014-10-21, so secondary sources that date Snowflake to 2014 are dating the launch, not the founding.",
       "ticker": "SNOW",
       "ipoDate": "2020-09-16",
-      "ageYears": 14.295,
+      "ageYears": 14.33,
       "latest": {
-        "t": 14.295,
+        "t": 14.33,
         "vNom": 97330000000,
         "vGdp": 97330000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -8814,7 +9855,7 @@
         13.687,
         13.936,
         14.188,
-        14.295
+        14.33
       ],
       "vNom": [
         1500000000,
@@ -8969,7 +10010,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 3,
       "labels": {
@@ -9103,6 +10144,473 @@
           "title": "Snowflake (SNOW) - Market capitalization",
           "url": "https://companiesmarketcap.com/snowflake/marketcap/",
           "type": "database"
+        }
+      ]
+    },
+    {
+      "slug": "doordash",
+      "name": "DoorDash",
+      "cohort": "marketplace",
+      "status": "public",
+      "colorSlot": 5,
+      "dashSlot": 4,
+      "founded": "2013-05-21",
+      "foundedDisplay": "May 21, 2013",
+      "foundedPrecision": "day",
+      "foundedBasis": "incorporation",
+      "foundedNote": "DoorDash's restated certificate of incorporation (S-1 Exhibit 3.1) states that the corporation \"was originally incorporated pursuant to the General Corporation Law on May 21, 2013 under the name Palo Alto Delivery Inc.\"; the prospectus adds that it changed its name to DoorDash, Inc. in 2015. Founded by Tony Xu, Andy Fang, Stanley Tang and Evan Moore, who started the business as PaloAltoDelivery.com while at Stanford. Secondary accounts put the team's start in early 2013, a few months before the incorporation (recalled, not verified against a fetched source). There is no earlier partnership on record, so the incorporation is the earliest formal founding. DoorDash reincorporated from Delaware to Nevada by statutory conversion effective 2026-09-18 (8-K filed that day) - same entity and CIK; per the dataset rule the original 2013 Delaware incorporation is used.",
+      "ticker": "DASH",
+      "ipoDate": "2020-12-09",
+      "ageYears": 13.503,
+      "latest": {
+        "t": 13.503,
+        "vNom": 66520000000,
+        "vGdp": 66520000000,
+        "dateDisplay": "Nov 21, 2026",
+        "kind": 1
+      },
+      "t": [
+        1.821,
+        2.836,
+        4.778,
+        5.238,
+        5.755,
+        6.004,
+        7.075,
+        7.614,
+        7.861,
+        8.11,
+        8.362,
+        8.613,
+        8.86,
+        9.109,
+        9.361,
+        9.613,
+        9.859,
+        10.108,
+        10.36,
+        10.612,
+        10.861,
+        11.11,
+        11.362,
+        11.614,
+        11.861,
+        12.11,
+        12.362,
+        12.614,
+        12.86,
+        13.109,
+        13.361,
+        13.503
+      ],
+      "vNom": [
+        600000000,
+        717000000,
+        1400000000,
+        4000000000,
+        7100000000,
+        12600000000,
+        16000000000,
+        45340000000,
+        42986380950,
+        59688299310,
+        70068010620,
+        50651164100,
+        40924974610,
+        23355377370,
+        19026184200,
+        18783787920,
+        24813633320,
+        29707281540,
+        31248954990,
+        38885229130,
+        55842981040,
+        44652231960,
+        58962619380,
+        69298531500,
+        77023298940,
+        104794605630,
+        116659502890,
+        97139763280,
+        65379664350,
+        80164445250,
+        79735771950,
+        66520000000
+      ],
+      "vGdp": [
+        1096464683,
+        1277571057,
+        2273356613,
+        6348471469,
+        11101539230,
+        19437688510,
+        26463216515,
+        67762221682,
+        62497417166,
+        83997844412,
+        96377456890,
+        67356240289,
+        53481207958,
+        29802131030,
+        23848342742,
+        23158691488,
+        30068295948,
+        35615642633,
+        36756269704,
+        45095173353,
+        64021344994,
+        50421564658,
+        65825938073,
+        76431047801,
+        84268316336,
+        112936795738,
+        123504602385,
+        101917671475,
+        67641400994,
+        81264895301,
+        79735771950,
+        66520000000
+      ],
+      "kind": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "quality": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "dates": [
+        "2015-03-17",
+        "2016-03-22",
+        "2018-03-01",
+        "2018-08-16",
+        "2019-02-21",
+        "2019-05-23",
+        "2020-06-17",
+        "2020-12-31",
+        "2021-03-31",
+        "2021-06-30",
+        "2021-09-30",
+        "2021-12-31",
+        "2022-03-31",
+        "2022-06-30",
+        "2022-09-30",
+        "2022-12-31",
+        "2023-03-31",
+        "2023-06-30",
+        "2023-09-30",
+        "2023-12-31",
+        "2024-03-31",
+        "2024-06-30",
+        "2024-09-30",
+        "2024-12-31",
+        "2025-03-31",
+        "2025-06-30",
+        "2025-09-30",
+        "2025-12-31",
+        "2026-03-31",
+        "2026-06-30",
+        "2026-09-30",
+        "2026-11-21"
+      ],
+      "ipoIndex": 7,
+      "labels": {
+        "0": "Series B",
+        "1": "Series C",
+        "2": "Series D",
+        "3": "Series E",
+        "4": "Series F",
+        "5": "Series G",
+        "6": "Series H"
+      },
+      "amounts": {
+        "0": 40000000,
+        "1": 127000000,
+        "2": 535000000,
+        "3": 250000021,
+        "4": 408731832,
+        "5": 603000000,
+        "6": 382003624
+      },
+      "basis": {
+        "0": "post",
+        "1": "post",
+        "2": "post",
+        "3": "unspecified",
+        "4": "post",
+        "5": "post",
+        "6": "post"
+      },
+      "method": {
+        "0": "reported",
+        "1": "estimate",
+        "2": "reported",
+        "3": "reported",
+        "4": "reported",
+        "5": "reported",
+        "6": "reported"
+      },
+      "leads": {
+        "0": "Kleiner Perkins",
+        "1": "Sequoia Capital",
+        "2": "SoftBank Vision Fund",
+        "3": "Coatue Management and DST Global (co-led)",
+        "4": "Temasek and Dragoneer Investment Group (co-led)",
+        "5": "Darsana Capital Partners",
+        "6": "Durable Capital Partners and Fidelity Management & Research (co-led)"
+      },
+      "notes": {
+        "0": "Single-outlet figure. Fortune broke the round on 2015-03-17 at 'nearly $600 million', noting that DoorDash and Kleiner Perkins both declined to comment. Its 2016-03-04 follow-up states that the $40M round set 'a \"post-money\" valuation of $600 million' and gives the Series B price from Delaware filings as $28.3915/share. That is $5.68 after the November 2020 five-for-one split, matching the S-1 to the cent. Arithmetic cross-check: $45M of Series B is 7.5% of $600M, and 7,925,000 Series B shares are ~7.5% of the ~105.7M post-split shares that $600M / $5.68 implies. John Doerr took the board seat, and the S-1 confirms him as the Series B designee.",
+        "1": "ESTIMATE, not a disclosed figure; DoorDash never published a valuation for this round. The heuristic is Fortune's (2016-03-04): working from Delaware charter filings, it put the Series C price at $23.9389/share, 15.68% below Series B's $28.3915. Those are $4.79 and $5.68 after the 2020 five-for-one split, both matching the S-1. Fortune projected a $700M post-money on a $110M raise and $740M on the full $150M authorized. VentureBeat applied that to the $127M actually raised and got 'around $717M post-money'; VC News Daily says 'closer to $700 million'. Up in total value but down per share, so outlets disagree on the label: TechCrunch called it a flat round, VC News Daily a down round. The S-1 shows the price cut triggered Series B anti-dilution (B conversion price $5.48 against a $5.68 issue price). Per WSJ, as relayed by VC News Daily, Sequoia had sought to raise at a $1B valuation in October 2015. Participants: Kleiner Perkins, Khosla Ventures, Y Combinator Continuity Fund and the Wellcome Trust. The S-1 shows 26,839,000 Series C shares, $128M of liquidation preference.",
+        "2": "TechCrunch: the round 'values the company at $1.4 billion (post-money)', per 'a source close to DoorDash'; DoorDash itself was 'not saying anything about valuation'. Crunchbase News carried the same $1.4B the same day, and CNBC repeated it in August 2018. Confirmed on multi-outlet agreement on a specific number, not company confirmation. Sequoia, GIC and the Wellcome Trust participated. Per the S-1, 86,255,750 shares sold at $5.50688 for $475,000,060 between March and May 2018, plus the $60M of 2017 notes converting, gives $535M, matching the announcement. SoftBank's Jeffrey Housenbold took the Series D board seat.",
+        "3": "Company-stated: DoorDash's own release (PR Newswire, 2018-08-16) is headlined 'DoorDash Raises $250 Million from Coatue Management and DST Global at $4 Billion Valuation'. Neither it nor TechCrunch or CNBC says pre- or post-money. The amount is the S-1 figure: 18,055,210 shares at $13.84642 for $250,000,021.",
+        "4": "Company-stated. TechCrunch says DoorDash 'now says the funding came at a $7.1 billion valuation', and Crunchbase News reports it as a post-money valuation announced by the company. Announced as $400M. The S-1 shows 18,185,985 shares at $22.4751 for $408,731,832 in two closings: 13,736,615 shares ($309M) in February 2019, and 4,449,370 shares ($100M) in May 2019 to an existing investor whose regulatory approvals ran late. That deferred sale at the February price was accounted for as a forward contract, and by May it was worth $68M because the Series G term sheet had priced the stock at ~$37.76. The WSJ had earlier reported DoorDash seeking $500M at $6B or more.",
+        "5": "SiliconANGLE reports DoorDash 'today announced' the $600M at $12.6B; TechCrunch and Global Venturing carry the same figure, and Crunchbase News states it as '$12 billion before the investment and $12.6 billion after'. The lead is the one soft element: only Global Venturing names one (Darsana, 'according to Forbes'), and DoorDash's announcement coverage lists Darsana and Sands Capital simply as new investors. Coatue, Dragoneer, DST, Sequoia, SoftBank Vision Fund and Temasek also participated. The S-1 amount is $603M at $37.93942/share in two closings: 9,304,310 shares ($353M) in May 2019 and 6,589,450 shares ($250M) in July 2019. The Sixth Amended and Restated Investors' Rights Agreement is dated 2019-05-21.",
+        "6": "Dated to the Series H Preferred Stock Purchase Agreement of 2020-06-17, which Exhibit 4.2 names; announced 2020-06-18. Axios reported a $16B post-money, and CNBC repeated it citing Axios. DoorDash told TechCrunch the valuation was 'slightly under the $16 billion mark'. The specific figure is single-sourced and the company puts the true number a little below it, so it is soft. Funds and accounts advised by T. Rowe Price participated. Announced as ~$400M; the S-1 records 8,321,395 shares at $45.9062 for $382,003,624."
+      },
+      "unresolved": [
+        "PIPELINE: the public series fails the cross-check (594% in 2021) because detect_splits reads the IPO preferred-to-common conversion in the weighted-average share series (45.0M in Q3 2020 to 327.8M in Q1 2021, ratio 7.28) as a 7:1 split. The listing-conversion filter keys on the row's filing date (2022-05-06), not its period end. This needs a change in build_data.py, not in this shard. See public.sharesNote.",
+        "Dates of first sale for the seed, Series A, B and C. DoorDash filed no Form D, so these are press dates.",
+        "Whether Series A-1 (13,330,000 shares at $0.15, $2M liquidation preference, $7M carrying value) is the 2013 seed converted. Also why the S-1's Series A ($20M) and Series B ($45M) liquidation preferences exceed the announced $17.3M and $35M-$40M.",
+        "Post-money for the seed and Series A. None was reported in a loadable source; the $73.5M Series A figure in a Vator retrospective could not be loaded (HTTP 404).",
+        "Series G lead. Only Global Venturing, citing Forbes, names Darsana Capital Partners; DoorDash's own announcement coverage names no lead.",
+        "Holders of the 2017 ($60M) and 2020 ($340M) convertible notes; the S-1 does not name them."
+      ],
+      "curatorNotes": "The private history rests mainly on the S-1/424B4, whose preferred-stock note gives the complete charter cap table. Post-split issue prices: A-1 $0.15 (13.33M shares), A $0.73 (27.16M), B $5.68 (7.93M), C $4.79 (26.84M), D $5.50688 (98.01M, including 11.75M from the 2017 notes), E $13.84642 (18.06M), F $22.4751 (18.19M), G $37.93942 (21.17M, including 2.64M issued to Square for Caviar) and H $45.9062 (8.32M). Its Note 11 and related-party section date and dollar every closing from Series D onward. Two independent checks tie the press record to the filing. Fortune's 2016 per-share prices from Delaware filings ($28.3915 for B, $23.9389 for C) are exactly 5x the S-1's post-split $5.68 and $4.79, consistent with the five-for-one forward split of 2020-11-09. And Fortune's $600M Series B post-money is consistent with the S-1's Series B share count. DoorDash never filed a Form D: its CIK's first filing is 2020-02-13, so seed through Series C carry press dates, not dates of first sale. Seven of ten priced rounds carry a valuation, which is high for the 2010s. Four are company-stated or multi-outlet (D, E, F, G). Two are single-outlet (B, H), and one, Series C, is an explicitly labelled estimate. Share-count history worth knowing: the 2022 Wolt acquisition was paid in stock and shows up as a ~21M jump in the weighted-average series between Q2 and Q3 2022. The 2025 Deliveroo acquisition was all cash (180p per share, $3,724M of consideration) and issued no DoorDash stock. The public series is affected by a pipeline defect described in public.sharesNote: the IPO preferred conversion is misread as a 7:1 split and inflates the three middle quarters of 2021 sevenfold. Every point from 2022-03-31 onward is unaffected and agrees with both aggregators.",
+      "sources": [
+        {
+          "outlet": "SEC",
+          "title": "DoorDash, Inc. Form 424B4 final IPO prospectus (dated 2020-12-08, filed 2020-12-09)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1792789/000119312520313884/d752207d424b4.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "DoorDash, Inc. Form S-1 Exhibit 3.1 - Restated Certificate of Incorporation (filed 2020-11-13)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1792789/000119312520292381/d752207dex31.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "DoorDash, Inc. Form S-1 Exhibit 4.2 - Seventh Amended and Restated Investors' Rights Agreement (2020-06-17)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1792789/000119312520292381/d752207dex42.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "Y Combinator",
+          "title": "DoorDash (YC S13) raises $2.4M to improve food delivery - growing over 20% weekly",
+          "url": "https://www.ycombinator.com/blog/doordasy-yc-s13-raises-2-dollars-dot-4m-to-improve-food-delivery-growing-over-20-percent-weekly/",
+          "type": "company"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "DoorDash Raises $17.3 Million From Sequoia To Expand Its On-Demand Delivery Service",
+          "url": "https://techcrunch.com/2014/05/22/doordash-17-3m-sequoia/",
+          "type": "press"
+        },
+        {
+          "outlet": "Fortune",
+          "title": "Exclusive: DoorDash raises new VC from Kleiner Perkins",
+          "url": "https://fortune.com/2015/03/17/exclusive-doordash-raises-new-vc-from-kleiner-perkins/",
+          "type": "press"
+        },
+        {
+          "outlet": "Fortune",
+          "title": "Did DoorDash really have a down round?",
+          "url": "https://fortune.com/2016/03/04/did-doordash-really-have-a-down-round/",
+          "type": "press"
+        },
+        {
+          "outlet": "VentureBeat",
+          "title": "DoorDash gets $127M in quest to be best at food delivery and avoids getting crunched too badly",
+          "url": "https://venturebeat.com/2016/03/22/doordash-gets-127m-in-quest-to-be-best-at-food-delivery-and-avoids-getting-crunched-too-badly/",
+          "type": "press"
+        },
+        {
+          "outlet": "VC News Daily",
+          "title": "DoorDash venture capital funding ($127M, March 2016)",
+          "url": "https://vcnewsdaily.com/doordash/venture-capital-funding/ppshhdftby",
+          "type": "press"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Why DoorDash has to strike a balance between profitability and growth",
+          "url": "https://techcrunch.com/2016/05/11/why-doordash-has-to-strike-a-balance-between-profitability-and-growth",
+          "type": "press"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "DoorDash raises $535M, now valued at $1.4B",
+          "url": "https://techcrunch.com/2018/03/01/doordash-series-d",
+          "type": "press"
+        },
+        {
+          "outlet": "Crunchbase News",
+          "title": "SoftBank leads $535M round in DoorDash",
+          "url": "https://news.crunchbase.com/startups/softbank-leads-535m-round-doordash/",
+          "type": "press"
+        },
+        {
+          "outlet": "CNBC",
+          "title": "Food delivery start-up DoorDash nearly triples its value in about 5 months to $4 billion",
+          "url": "https://www.cnbc.com/amp/2018/08/17/doordash-nearly-triples-its-value-in-about-5-months-to-4-billion-dollars.html",
+          "type": "press"
+        },
+        {
+          "outlet": "DoorDash (PR Newswire)",
+          "title": "DoorDash Raises $250 Million from Coatue Management and DST Global at $4 Billion Valuation",
+          "url": "https://www.prnewswire.com/news-releases/doordash-raises-250-million-from-coatue-management-and-dst-global-at-4-billion-valuation-300698555.html",
+          "type": "company"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "DoorDash raises another $250M, nearly triples valuation to $4B",
+          "url": "https://techcrunch.com/2018/08/16/doordash-4-billion",
+          "type": "press"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "DoorDash raises $400M round, now valued at $7.1B",
+          "url": "https://techcrunch.com/?p=1787109",
+          "type": "press"
+        },
+        {
+          "outlet": "Crunchbase News",
+          "title": "DoorDash is valued at over $7B after $400M Series F round",
+          "url": "https://news.crunchbase.com/venture/doordash-is-valued-at-over-7b-after-400m-series-f-round/",
+          "type": "press"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "title": "DoorDash pulls in $600M at $12.6B valuation to keep growth streak going",
+          "url": "https://siliconangle.com/2019/05/23/doordash-pulls-600m-12-6b-valuation-keep-growth-streak/",
+          "type": "press"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "DoorDash, now valued at $12.6B, shoots for the moon",
+          "url": "https://techcrunch.com/2019/05/23/doordash-now-valued-at-12-6b-shoots-for-the-moon/",
+          "type": "press"
+        },
+        {
+          "outlet": "Global Venturing",
+          "title": "DoorDash jumps to $600m series G round",
+          "url": "https://globalventuring.com/doordash-jumps-to-600m-series-g-round",
+          "type": "press"
+        },
+        {
+          "outlet": "Crunchbase News",
+          "title": "DoorDash said to seek $100M more at similar valuation to its $12.6B Series G",
+          "url": "https://news.crunchbase.com/venture/doordash-said-to-seek-100m-more-at-similar-valuation-to-its-12-6b-series-g/",
+          "type": "press"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "After IPO delays, DoorDash confirms $400M raise",
+          "url": "https://techcrunch.com/2020/06/18/after-ipo-delays-doordash-confirms-400m-raise",
+          "type": "press"
+        },
+        {
+          "outlet": "CNBC",
+          "title": "DoorDash scores $16 billion valuation, now top of food delivery chain",
+          "url": "https://www.cnbc.com/2020/06/19/doordash-scores-16-billion-valuation-now-top-of-food-delivery-chain.html",
+          "type": "press"
+        },
+        {
+          "outlet": "Crunchbase News",
+          "title": "DoorDash stock pops on first day of trading",
+          "url": "https://news.crunchbase.com/venture/doordash-stock-pops-on-first-day-of-trading/",
+          "type": "press"
+        },
+        {
+          "outlet": "SEC",
+          "title": "DoorDash, Inc. Form 10-K, FY2025 (filed 2026-02-18)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000013/dash-20251231.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "DoorDash, Inc. Form 10-Q for the quarter ended 2026-09-30 (filed 2026-10-30)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000070/dash-20260930.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "DoorDash, Inc. Form 8-K - Nevada reincorporation effective 2026-09-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/1792789/000114036126037109/ef20081998_8k.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "DoorDash, Inc. Form 8-A - transfer of listing from NYSE to Nasdaq (filed 2023-09-26)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1792789/000162828023033027/dash-form8xa092723.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "DoorDash, Inc. Form 10-Q for the quarter ended 2025-09-30 (filed 2025-11-06)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278925000020/dash-20250930.htm",
+          "type": "filing"
         }
       ]
     },
@@ -9472,12 +10980,12 @@
       "foundedNote": "Opendoor Labs Inc. was incorporated in Delaware on 2013-12-30. The date is a primary-filing fact repeated verbatim in the S-4/A audited financials ('we ... were incorporated in Delaware on December 30, 2013') and in Note 1 of every Opendoor 10-K from FY2020 through FY2025, and all seven Form D filings by OpenDoor Labs Inc. (CIK 0001609437) report Year of Incorporation 2013, jurisdiction Delaware. Opendoor's own narrative dates the company to 2014 - the same filings say 'In 2014, we founded Opendoor' and 'Since our inception in 2014' - and secondary sources universally repeat 2014, with Wikipedia adding an uncorroborated 'March 2014'. This chart clocks from the earliest formal founding, so t=0 is the incorporation, two days before the 2014 the company claims. Founders: Eric Wu (CEO and an Opendoor Labs director from April 2014), Keith Rabois, JD Ross and Ian Wong (CTO from April 2014). The precise anchors that follow: the first Form D reports a date of first sale of 2014-05-16, and the first market, Phoenix, launched around December 2014.",
       "ticker": "OPEN",
       "ipoDate": "2020-12-18",
-      "ageYears": 12.857,
+      "ageYears": 12.893,
       "latest": {
-        "t": 12.857,
+        "t": 12.893,
         "vNom": 1350000000,
         "vGdp": 1350000000,
-        "dateDisplay": "Nov 8, 2026",
+        "dateDisplay": "Nov 21, 2026",
         "kind": 1
       },
       "t": [
@@ -9507,7 +11015,7 @@
         12.249,
         12.499,
         12.75,
-        12.857
+        12.893
       ],
       "vNom": [
         2000000000,
@@ -9652,7 +11160,7 @@
         "2026-03-31",
         "2026-06-30",
         "2026-09-30",
-        "2026-11-08"
+        "2026-11-21"
       ],
       "ipoIndex": 2,
       "labels": {
@@ -10121,6 +11629,234 @@
           "title": "OpenAI raises $11 billion at $1.25 trillion valuation: report",
           "url": "https://www.thedailystar.net/news/technology/news/openai-raises-11-billion-125-trillion-valuation-report-4318321",
           "type": "press"
+        }
+      ]
+    },
+    {
+      "slug": "algolia",
+      "name": "Algolia",
+      "cohort": "saas",
+      "status": "private",
+      "colorSlot": 3,
+      "dashSlot": 3,
+      "founded": "2012-10-08",
+      "foundedDisplay": "Oct 8, 2012",
+      "foundedPrecision": "day",
+      "foundedBasis": "incorporation",
+      "foundedNote": "Dated to the creation of Algolia SAS, the original Paris company: the French government's company register (INSEE SIRENE, read via recherche-entreprises.api.gouv.fr) gives SIREN 788 680 858, legal form SAS (nature juridique 5710), registered office 55 rue d'Amsterdam, 75008 Paris, and a legal-unit creation date of 2012-10-08. Wikipedia's infobox prints the same 8 October 2012, without a citation. The US parent that raised every round from the Series A on, Algolia, Inc., is a later Delaware corporation: its first Form D (2015) ticks 'Within Last Five Years' and gives the year of incorporation as 2014, which fits the Y Combinator Winter 2014 batch. The exact Delaware date is not in any filing I read. Because the Delaware entity came after the French one, the earliest-formal-founding rule puts t=0 at the SAS. Secondary sources (Alven, VentureBeat, Unquote, Y Combinator) say only 'founded in 2012', by Nicolas Dessaigne and Julien Lemoine, which agrees with this date.",
+      "ticker": null,
+      "ipoDate": null,
+      "ageYears": 8.78,
+      "latest": {
+        "t": 8.78,
+        "vNom": 2250000000,
+        "vGdp": 3094839943,
+        "dateDisplay": "Jul 20, 2021",
+        "kind": 0
+      },
+      "t": [
+        8.78
+      ],
+      "vNom": [
+        2250000000
+      ],
+      "vGdp": [
+        3094839943
+      ],
+      "kind": [
+        0
+      ],
+      "quality": [
+        0
+      ],
+      "dates": [
+        "2021-07-20"
+      ],
+      "ipoIndex": null,
+      "labels": {
+        "0": "$150M Series D led by Lone Pine Capital"
+      },
+      "amounts": {
+        "0": 150000143
+      },
+      "basis": {
+        "0": "post"
+      },
+      "method": {
+        "0": "reported"
+      },
+      "leads": {
+        "0": "Lone Pine Capital"
+      },
+      "notes": {
+        "0": "This is Algolia's only round with a published valuation, and the line's only vertex. The company's release says it 'closed $150 million in series D funding led by Lone Pine Capital at a post-money valuation of $2.25 billion', and TechCrunch reports the same figure as post-money. The amount is the exact Form D figure ($150,000,143 fully sold to 37 investors). Dated to the Form D first sale of 2021-07-20; announced 2021-07-28. New investors were Fidelity Management & Research, STEADFAST Capital Ventures, Glynn Capital and Twilio. Accel, Salesforce Ventures, DAG, Owl Rock and World Innovation Lab followed on. The release puts total funding at $315M. This round made Algolia a unicorn. It is still the latest primary price as of 2026-11: no later round, tender or acquisition of Algolia has been reported."
+      },
+      "unresolved": [
+        "Post-money valuations for the 2013 seed, the 2014 Storm-led extension, the 2015 Series A, the 2017 Series B and the 2019 Series C. None was ever published by the company, a filing or a named outlet, so the 2018-09 to 2019-12 window has no plotted point and the line starts at 2021-07-20.",
+        "Why the Series C Form D ($90,751,730 sold of a $91,210,814 offering) is about $19M short of the announced $110M. Direct secondary purchases are the likeliest explanation, given that $13.0M of proceeds was earmarked for repurchases from officers and directors, but no source confirms it.",
+        "Why the Series A Form D ($19,397,976) is about $1.1M above the announced $18.3M. A converted seed instrument or the 'Series A-1' that only Sacra mentions are both possible; neither is verified.",
+        "The 'Series A-1' itself: Sacra's 'a Series A and A-1 in 2015' is the only reference, with no date, amount or investors.",
+        "The 2013 seed's amount ($1.5M per Alven, EUR 1.2M per Unquote) and whether any one firm led it. Unquote names only the Alven deal partner.",
+        "The size, instrument and date of the Y Combinator W14, 500 Startups and TheFamily investments.",
+        "The exact Delaware incorporation date of Algolia, Inc. The Form D gives only the year 2014."
+      ],
+      "curatorNotes": "Six institutional rounds and one public valuation. Only the July 2021 Series D ($2.25B post-money, stated by the company) ever had a price attached, so the private line is a single vertex and nothing is plotted before 2021-07. That matters for the 2018-09 to 2019-12 window in particular. Neither round around it has a disclosed valuation. For the June 2017 Series B ($53M, Accel), TechCrunch and VentureBeat are silent and the company never published one. For the October 2019 Series C ($110M, Accel), TechCrunch says outright that Algolia was not disclosing it. The only numbers in circulation for either round are aggregator estimates with no primary attribution (multiples.vc $303M for B; multiples.vc $578M, an unnamed '$468M' and a Forge-attributed $646.19M for C), and they disagree with each other. The 2021 'nearly quadrupled since Series C' language would give about $560M if divided out, but that would be a back-solve, and the company ('near quadruples') and TechCrunch ('more than quadrupled') disagree on which side of 4x it falls. The SEC filings are useful even without a valuation. Algolia, Inc. (CIK 0001642852) has five Form Ds on EDGAR. Four are the Series A to D, giving exact amounts and first-sale dates; they show the Series C was about $19M short of its headline, with $13.0M earmarked to repurchase stock from officers and directors. The fifth, first sale 2021-01-13 and filed 2021-01-26, reports $324,169 of equity issued to 2 investors with 'Business combination transaction: Yes'. It was filed the same day Algolia announced its acquisition of MorphL (terms undisclosed), so it is consistent with acquisition consideration rather than a financing, and it is not modelled as a round. Algolia's own later acquisitions (MorphL 2021, Search.io 2022, Velou 2026) are buy-side and not events here. Excluded after 2021: (a) Mutual-fund fair-value marks. Contrary Research reports, citing Bloomberg, that Lone Pine and Fidelity cut their marks on Algolia by 9% and 39% between July 2021 and June 2022. It also says, without a source, that Fidelity was down 43% (~$1.3B) by September 2022. These are holders' accounting marks, not transactions. (b) Secondary-platform marks. Forge and Notice.co (via TrueUp) publish indicative prices; both pages returned 403 and were not read, and such marks are excluded by rule anyway. (c) A $1.33M 'secondary' in May 2023 that appears only in CB Insights' aggregator listing (seen in a search snippet, not read). Sacra's $2.25B 'latest valuation' is simply the Series D.",
+      "sources": [
+        {
+          "outlet": "INSEE SIRENE (recherche-entreprises.api.gouv.fr)",
+          "title": "ALGOLIA SAS, SIREN 788680858 \u2014 French government company register record (date_creation 2012-10-08)",
+          "url": "https://recherche-entreprises.api.gouv.fr/search?q=788680858",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Algolia, Inc., Form D filed 2015-05-20 (Series A; first sale 2015-05-06)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1642852/000164285215000001/xslFormDX01/primary_doc.xml",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Algolia, Inc., Form D filed 2017-06-09 (Series B; first sale 2017-05-26)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1642852/000164285217000001/xslFormDX01/primary_doc.xml",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Algolia, Inc., Form D filed 2019-10-16 (Series C; first sale 2019-08-30)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1642852/000164285219000001/xslFormDX01/primary_doc.xml",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Algolia, Inc., Form D filed 2021-01-26 ($324,169, business combination; first sale 2021-01-13)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1642852/000164285221000001/xslFormDX01/primary_doc.xml",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Algolia, Inc., Form D filed 2021-08-03 (Series D; first sale 2021-07-20)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1642852/000164285221000002/xslFormDX01/primary_doc.xml",
+          "type": "filing"
+        },
+        {
+          "outlet": "Alven",
+          "title": "Algolia raises $1.5M from Alven, Index & Point Nine",
+          "url": "https://alven.co/news/algolia-raises-1-5m-from-alven-index-point-nine",
+          "type": "company"
+        },
+        {
+          "outlet": "Unquote",
+          "title": "Alven et al inject EUR 1.2m into Algolia (2013-10-02)",
+          "url": "https://www.unquote.com/france/official-record/90010/alven-et-al-inject-eur12m-into-algolia",
+          "type": "press"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Algolia Raises Another $1.2 Million For Its Real-Time Search API (2014-06-19)",
+          "url": "https://techcrunch.com/2014/06/19/algolia-raises-another-1-2-million-for-its-real-time-search-api/",
+          "type": "press"
+        },
+        {
+          "outlet": "Y Combinator",
+          "title": "Algolia \u2014 Y Combinator company profile (Winter 2014)",
+          "url": "https://www.ycombinator.com/companies/algolia",
+          "type": "company"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Algolia Grabs $18.3 Million From Accel For Its Search API On Steroids (2015-05-20)",
+          "url": "https://techcrunch.com/2015/05/20/algolia-grabs-18-3-million-from-accel-for-its-search-api-on-steroids/",
+          "type": "press"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Algolia raises $53 million for its search engine API (2017-06-08)",
+          "url": "https://techcrunch.com/2017/06/08/algolia-raises-53-million-for-its-search-engine-api/",
+          "type": "press"
+        },
+        {
+          "outlet": "VentureBeat",
+          "title": "Powering Twitch and Medium search, startup Algolia raises $53 million (2017-06-08)",
+          "url": "https://venturebeat.com/business/powering-twitch-and-medium-search-startup-algolia-raises-53-million",
+          "type": "press"
+        },
+        {
+          "outlet": "Algolia",
+          "title": "Algolia Raises $110 Million in Funding (2019-10-15)",
+          "url": "https://www.algolia.com/about/news/algolia-raises-110-million-in-funding/",
+          "type": "company"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Algolia finds $110M from Accel and Salesforce for its search-as-a-service, used by Slack, Twitch and 8K others (2019-10-15)",
+          "url": "https://techcrunch.com/2019/10/15/algolia-finds-110m-from-accel-and-salesforce-for-its-search-as-a-service-used-by-slack-twitch-and-8k-others",
+          "type": "press"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "title": "Enterprise search startup Algolia nabs $110M from Accel, Salesforce (2019-10-15)",
+          "url": "https://siliconangle.com/2019/10/15/enterprise-search-startup-algolia-nabs-110m-accel-salesforce/",
+          "type": "press"
+        },
+        {
+          "outlet": "tech.eu",
+          "title": "French search engine Algolia raises $110 million Series C, led by Accel (2019-10-15)",
+          "url": "https://tech.eu/2019/10/15/french-search-engine-algolia-raises-110-million-series-c-led-by-accel/",
+          "type": "press"
+        },
+        {
+          "outlet": "Maddyness",
+          "title": "Algolia l\u00e8ve 110 millions de dollars et vise de nouveaux march\u00e9s (2019-10-15)",
+          "url": "https://www.maddyness.com/2019/10/15/algolia-leve-110-millions-de-dollars-et-vise-de-nouveaux-marches/",
+          "type": "press"
+        },
+        {
+          "outlet": "Algolia",
+          "title": "Algolia Advances API-First Software Development; Valuation Soars to $2.25 Billion With $150 Million Series D Funding (2021-07-28)",
+          "url": "https://www.algolia.com/about/news/algolia-advances-api-first-software-development-valuation-soars-to-2-25-billion-with-150-million-series-d-funding",
+          "type": "company"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Search API startup Algolia raises $150 million at $2.25 billion valuation (2021-07-28)",
+          "url": "https://techcrunch.com/2021/07/28/search-api-startup-algolia-raises-150-million-at-2-25-billion-valuation/",
+          "type": "press"
+        },
+        {
+          "outlet": "Contrary Research",
+          "title": "Algolia business breakdown & founding story (2023-02-11) \u2014 Lone Pine / Fidelity markdowns",
+          "url": "https://research.contrary.com/report/algolia",
+          "type": "database"
+        },
+        {
+          "outlet": "Sacra",
+          "title": "Algolia company profile",
+          "url": "https://sacra.com/c/algolia/",
+          "type": "database"
+        },
+        {
+          "outlet": "multiples.vc",
+          "title": "Algolia Revenue, Valuation, Funding & Investors",
+          "url": "https://multiples.vc/private-comps/algolia",
+          "type": "database"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "title": "Algolia acquires MorphL to embed AI into its enterprise search tech (2021-01-26)",
+          "url": "https://siliconangle.com/2021/01/26/algolia-acquires-morphl-embed-ai-enterprise-search-tech/",
+          "type": "press"
+        },
+        {
+          "outlet": "Wikipedia",
+          "title": "Algolia",
+          "url": "https://en.wikipedia.org/wiki/Algolia",
+          "type": "reference"
+        },
+        {
+          "outlet": "SEC",
+          "title": "EDGAR filing index for Algolia, Inc. (CIK 0001642852) \u2014 Form D filings",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?company=algolia&type=D&dateb=&owner=include&count=40&action=getcompany",
+          "type": "filing"
         }
       ]
     },
@@ -10706,10 +12442,324 @@
       ]
     },
     {
+      "slug": "zoox",
+      "name": "Zoox",
+      "cohort": "ai",
+      "status": "private",
+      "colorSlot": 7,
+      "dashSlot": 4,
+      "founded": "2014-01-01",
+      "foundedDisplay": "2014",
+      "foundedPrecision": "year",
+      "foundedBasis": "incorporation",
+      "foundedNote": "Dated to the year of the Delaware incorporation, the only founding date a primary record supports. Zoox's Form D filings of 2016-06-06, 2016-10-07 and 2018-07-23 each say the issuer is a Delaware corporation and give 2014 as its year of incorporation. The 2019 Form D says 'over five years ago', which agrees. Wikipedia's infobox gives 2014-07-29, citing OpenCorporates' record for Delaware file no. 5577330. OpenCorporates now hides incorporation dates behind a login, its API needs a token, and the only Wayback capture of the page returns a 403. Delaware's own search is captcha-gated. So the day is unverified and is not used. The supporting anchors fit a mid-2014 incorporation. Blackbird says it was introduced to Tim Kentley-Klay 'in early 2014', and its November 2014 memo calls Zoox 'a months-old company'. It also says Blackbird invested in 'Zoox's very first round of financing' 'after the company was formed'. The WSJ (2016), Fortune and TechCrunch (2020) all say 'founded in 2014'. There is earlier history that might push the date back. IEEE Spectrum (2015) says Kentley-Klay first 'formed a company called Zoox Pty. in his hometown of Melbourne', but it gives no date. Computerworld says the company was 'initially formed in 2013', and Kentley-Klay was showing the concept that year. No registration for a Zoox Pty could be found, and the Australian Business Register search returns no Zoox entity, active or cancelled. Nothing shows that it was a legal predecessor of the Delaware corporation, so it is not used as t=0.",
+      "ticker": null,
+      "ipoDate": null,
+      "ageYears": 6.483,
+      "latest": {
+        "t": 6.483,
+        "vNom": 1200000000,
+        "vGdp": 1984741239,
+        "dateDisplay": "Jun 26, 2020",
+        "kind": 0
+      },
+      "t": [
+        2.39,
+        2.754,
+        4.518,
+        6.483
+      ],
+      "vNom": [
+        1000000000,
+        1550000000,
+        3200000000,
+        1200000000
+      ],
+      "vGdp": [
+        1764138612,
+        2680315363,
+        5078777175,
+        1984741239
+      ],
+      "kind": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "quality": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "dates": [
+        "2016-05-23",
+        "2016-10-03",
+        "2018-07-09",
+        "2020-06-26"
+      ],
+      "ipoIndex": null,
+      "labels": {
+        "0": "$200M Series A",
+        "1": "$50M Series A extension (Composite Capital)",
+        "2": "Series B led by Grok Ventures",
+        "3": "Acquisition by Amazon"
+      },
+      "amounts": {
+        "0": 200000000,
+        "1": 50000000,
+        "2": 462387468
+      },
+      "basis": {
+        "0": "unspecified",
+        "1": "unspecified",
+        "2": "post",
+        "3": "unspecified"
+      },
+      "method": {
+        "0": "reported",
+        "1": "reported",
+        "2": "reported",
+        "3": "reported"
+      },
+      "leads": {
+        "0": "No lead named (Lux Capital and DFJ reported participating; AID Partners Capital put in $20M per the WSJ)",
+        "1": "Composite Capital Management",
+        "2": "Grok Ventures (Mike Cannon-Brookes)",
+        "3": "Amazon (acquirer)"
+      },
+      "notes": {
+        "0": "Dated to the Form D's first sale on 2016-05-23. Lux Capital says it celebrated 'closing Zoox's Series A in June of 2016'. The WSJ, citing people familiar with the matter, says Zoox raised '$200 million this past summer at a valuation of $1 billion'. TechCrunch 'confirmed reports' of 'about $200 million at a $1 billion valuation' on 2016-06-30 and named Lux Capital and DFJ as participants. The Form D was filed 2016-06-06 for a $200,000,000 offering. At that point it recorded only $103,050,301 sold, to 26 investors, and no amendment was ever filed. The final amount therefore rests on press reports, and the $200M figure is used. Bloomberg reported on 2016-05-27 that a securities filing showed Zoox seeking 'as much as $252 million'. It cited venture research firm VC Experts as saying the round 'could give Zoox a valuation of more than $1 billion', and it relayed the WSJ's report that Hong Kong-based AID Partners Capital had invested $20M. The valuation is marked confirmed because the WSJ and TechCrunch independently give the same $1B figure and Bloomberg's VC Experts estimate agrees. Zoox declined to comment, and no source says whether $1B is pre- or post-money. No source names a lead.",
+        "1": "Dated to the Form D's first sale on 2016-10-03. The WSJ says Zoox 'raised $50 million in October'. The Form D records exactly $50,000,000 sold to a single investor, with the offering fully subscribed. That matches the WSJ's 'investment from Composite Capital', a Hong Kong hedge fund launched that summer by David Ma, a former Hillhouse partner. The $1.55B comes from the WSJ alone, which cites 'people familiar with the matter'. TechCrunch confirmed the $50M but headlined '$1.5 billion' and credited the WSJ with the round. SiliconANGLE, Computerworld and SmartCompany all relay the WSJ. SmartCompany's '$2.01 billion' is the Australian-dollar conversion. Zoox did not comment and the basis is not stated, so the valuation is soft. It is a 55% step-up on the summer's $1B, about four months later. A year on, TechCrunch (2017-09-11) still described Zoox as having 'a valuation above $1.5 billion', so no higher mark existed in between.",
+        "2": "The Form D, signed 2018-07-20 by Tim Kentley-Klay as CEO, gives a first sale of 2018-07-09 and $462,387,468 sold to 17 investors, against a $500,000,000 offering. That figure is used because it is cash actually received; $500M was the target. The round was announced on 2018-07-17. TechCrunch said Zoox 'is closing a $500 million raise at a $3.2 billion post-money valuation', and that 'Prior to the deal, Zoox was valued at $2.7 billion, Zoox confirmed to TechCrunch.' Crunchbase News gives the same $3.2B post-money, Bloomberg Businessweek's feature (cited by TechCrunch and Wikipedia) the same, and the WSJ repeated $3.2B in 2020. The company confirmed the $2.7B pre-money, so the figure is marked confirmed. Cannon-Brookes, an Atlassian co-founder, joined the board and is listed as a director on the Form D. SmartCompany's '$675 million Series B' and '$4.3 billion' valuation are Australian-dollar conversions. They are the same round, not different numbers. This is the only closed financing between October 2016 and October 2019. In September 2017 Zoox had been in early talks with SoftBank in a '$3 billion to $4 billion' range, which never closed (see curatorNotes). This round priced at the bottom of that range.",
+        "3": "A DOWN ROUND in effect: $3.2B at the July 2018 Series B fell to about $1.2B, a cut of about 62%. The WSJ reported on 2020-05-27 that the talks would 'value Zoox at less than the $3.2 billion it achieved in a funding round' in 2018. It described a startup that had 'struggled to raise money' after its board removed co-founder and CEO Kentley-Klay in 2018. The Information, via Reuters and SiliconANGLE, reported that a majority of Zoox's investors still got their money back, and some made a positive return. THE DEAL: Amazon and Zoox announced on 2020-06-26 that they had 'signed an agreement for Amazon to acquire Zoox', subject to customary closing conditions, and disclosed no price. Completion is confirmed by Zoox's counsel Goodwin, whose 2020-08-11 notice says it 'represented Zoox in the completion of its sale to Amazon'. Amazon's 2020 10-K also books it among that year's acquisitions. No closing date was published, so the event is dated to the signing, when the price was struck. ITPro wrote on 2020-06-26 that the deal 'has now finally closed, according to the Financial Times', which conflicts with Amazon's same-day 'subject to customary closing conditions'. THE PRICE, where reports differ: $1.2B is the best-sourced figure. It starts with the Financial Times, which is paywalled and was not read. TechCrunch ('worth $1.2 billion') and NBC News ('$1.2 billion') relay it, while CNBC relays it as 'more than $1.2 billion'. Wikipedia gives the FT's headline as 'for over $1.2bn'. SiliconANGLE separately attributes 'about $1.2 billion' to Axios. The Information, which broke the deal on 2020-06-25, said only 'more than $1 billion' (Reuters relay), and Crunchbase News and Fortune/Bloomberg reported the terms as undisclosed. The figure is soft because Amazon never confirmed it, the FT original could not be read, and the relays disagree on whether it is $1.2B or more than $1.2B. The only filing evidence is consistent but not specific. Amazon's 2020 10-K says 'During 2020, we acquired certain companies for an aggregate purchase price of $1.2 billion, net of cash acquired, of which $1.1 billion was capitalized to in-process research and development intangible assets'. It does not name Zoox. Because the figure is net of cash acquired, Zoox's gross equity price could be somewhat higher. No figure is derived from it. This is the line's last vertex; Zoox has been a wholly owned Amazon subsidiary since."
+      },
+      "unresolved": [
+        "The exact Delaware incorporation date. Wikipedia says 2014-07-29, citing OpenCorporates (file no. 5577330), but that field is login-gated and Delaware's registry is captcha-gated, so only the year 2014 (from the Form Ds) is verified.",
+        "Zoox Pty, the Melbourne company Kentley-Klay formed first (IEEE Spectrum). Its registration date, and whether it was a legal predecessor of Zoox, Inc., could not be found.",
+        "The lead and instrument of the November 2014 $1.3M round, and whether IEEE Spectrum's late-2014 'seed funding from a major venture capital firm' (apparently DFJ) is the same round.",
+        "The dates and amounts of the 2015 seed tranches. Only the total (about $40M over four rounds, per SmartCompany) and Lux's lead of one are sourced.",
+        "The final amount of the 2016 Series A first closing. The Form D shows $103,050,301 sold as of 2016-06-01 and was never amended. The $200M figure is press.",
+        "Whether the $1B (2016) and $1.55B (2016) valuations are pre- or post-money.",
+        "The investors, conversion terms and cap of the October 2019 $200M convertible note, and whether the planned Series C ever priced.",
+        "The date of The Information's '$2.7 billion, is for sale' report.",
+        "The exact Amazon closing date, sometime between the 2020-06-26 signing and Goodwin's 2020-08-11 completion notice.",
+        "The exact acquisition price. The FT says $1.2B or 'over $1.2bn' depending on the relay, Axios about $1.2B and The Information more than $1B. Amazon's 10-K gives only a $1.2B aggregate for all 2020 acquisitions, net of cash acquired."
+      ],
+      "curatorNotes": "WINDOW 2017-07 TO 2019-07: this window contains exactly one closed financing, the July 2018 Series B. The line from the October 2016 vertex ($1.55B) to the July 2018 vertex ($3.2B) is an interpolation, not a series of marks. The Form D record backs this up. Zoox filed four Form Ds (2016-06-06, 2016-10-07, 2018-07-23, 2019-10-31) and none between October 2016 and July 2018, and it filed one for each of its large rounds. One thing did happen in the window. On 2017-09-11 TechCrunch confirmed an Axios report of early-stage talks with SoftBank 'in the $3 billion to $4 billion valuation range'. It said 'nothing has been finalized' and that Zoox 'presently has a valuation above $1.5 billion'. Those were unconsummated talks, so they are not recorded as an event or a terminated deal, the same treatment as thinking-machines. The Series B, in July 2018, priced at $2.7B pre and $3.2B post, the bottom of that range. The board then removed Kentley-Klay in 2018 (WSJ); he signed the July 2018 Form D as CEO. Aicha Evans is listed as an executive officer on the October 2019 Form D. FUNDING TOTALS: the components are about $1.3M (2014), about $40M of seeds (2015), about $250M of Series A including the Composite tranche (2016), $462.4M of Series B and the $200M note. Together that is about $955M, which matches Crunchbase News' '$955 million' at the Amazon deal. Press totals along the way agree: $240M before the Composite tranche (WSJ), $290M after it (SiliconANGLE, Robot Report), about $800M including the Series B (TechCrunch), and $790M before the note (Robot Report, citing Crunchbase). SmartCompany's '$966 million' (2018) is in Australian dollars. BOARD (Form D related persons): the 2016 filings list Heidi Roizen of DFJ, Thomas Tull, Laurie Yoler and Dan Cooperman. The 2018 filing adds Carl Bass, Fred Hu and Mike Cannon-Brookes. Fred Hu founded Primavera Capital, which the WSJ names as a Zoox investor in 2020, but when Primavera invested is not established. AGGREGATOR DISAGREEMENTS (not used as sources): CB Insights dates the Series A to 2016-05-27 and a 'Series A-II' to November 2016. Seedtable lists a $250M Series A on 2016-10-01. A funding table reproduced alongside Blackbird's memo lists a $40M seed on 2015-07-03 (Lux, Threshold), a 2016-03-07 'private equity' entry, an October 2016 Series A (Blackbird, Lux, Thomas Tull, Threshold) and a $465M Series B on 2018-07-08 (Grok). The Information ran a headline 'Zoox, Self-Driving Car Startup Valued at $2.7 Billion, Is for Sale' (Amir Efrati; paywalled, date not visible). Its $2.7B matches the Series B pre-money and is not treated as a new mark. No tender offer, company-run secondary or secondary-platform mark was found.",
+      "sources": [
+        {
+          "outlet": "SEC",
+          "title": "Zoox, Inc., Form D filed 2016-06-06 (Series A; first sale 2016-05-23, $103,050,301 of $200M sold)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1675949/000167594916000001/xslFormDX01/primary_doc.xml",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Zoox, Inc., Form D filed 2016-10-07 (first sale 2016-10-03, $50,000,000 sold to one investor)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1675949/000167594916000003/xslFormDX01/primary_doc.xml",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Zoox, Inc., Form D filed 2018-07-23 (Series B; first sale 2018-07-09, $462,387,468 of $500M sold)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1675949/000167594918000001/xslFormDX01/primary_doc.xml",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Zoox, Inc., Form D filed 2019-10-31 (debt plus conversion right; first sale 2019-10-16, $200,000,000 sold)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1675949/000167594919000002/xslFormDX01/primary_doc.xml",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Amazon.com, Inc., Form 10-K for fiscal 2020 (filed 2021-02-03), Note 4 \u2014 2020 Acquisition Activity",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872421000004/amzn-20201231.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "Blackbird Ventures",
+          "title": "Zoox memory lane (2018-07-18, republishing the November 2014 investment memo)",
+          "url": "https://blackbird.vc/blog/zoox-memory-lane",
+          "type": "reference"
+        },
+        {
+          "outlet": "SmartCompany",
+          "title": "Zoox is Blackbird Ventures' largest single investment to date, with the self-driving car startup raising nearly $1 billion since 2014 (2018-07-23)",
+          "url": "https://www.smartcompany.com.au/startupsmart/news/zoox-is-blackbird-ventures-largest-single-investment-to-date-with-the-self-driving-car-startup-raising-nearly-1-billion-since-2014/",
+          "type": "press"
+        },
+        {
+          "outlet": "IEEE Spectrum",
+          "title": "Meet Zoox, the Robo-Taxi Start-up Taking on Google and Uber (2015-05-20)",
+          "url": "https://spectrum.ieee.org/meet-zoox-the-robotaxi-startup-taking-on-google-and-uber",
+          "type": "press"
+        },
+        {
+          "outlet": "Lux Capital (Medium, via Wayback Machine)",
+          "title": "Reinvent, Don't Retrofit: A Map for Founders Who Want to Create Radical Step Change (Shahin Farshchi, 2020)",
+          "url": "https://web.archive.org/web/20220824130730/https://medium.com/lux-capital/reinvent-dont-retrofit-a-map-for-founders-who-want-to-create-radical-step-change-581b69d335a3",
+          "type": "reference"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Zoox raises $200 million at $1 billion valuation for its self-driving cars (2016-06-30)",
+          "url": "https://techcrunch.com/2016/06/30/zoox-raises-200-million-at-1-billion-valuation-for-its-self-driving-cars",
+          "type": "press"
+        },
+        {
+          "outlet": "Bloomberg (syndicated by New Equipment Digest)",
+          "title": "Autonomous-Car Startup Zoox Seeks $252 Million in Funding (Ellen Huet, originally 2016-05-27)",
+          "url": "https://www.newequipment.com/technology-innovations/article/22058507/autonomous-car-startup-zoox-seeks-252-million-in-funding",
+          "type": "press"
+        },
+        {
+          "outlet": "The Wall Street Journal (via AITopics repost)",
+          "title": "Startup Zoox's Valuation Soars to $1.55 Billion (2016-11-07)",
+          "url": "https://aitopics.org/doc/news:C1B246BE",
+          "type": "press"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Stealth Uber competitor Zoox valued at $1.5 billion (2016-11-07)",
+          "url": "https://techcrunch.com/2016/11/07/stealth-uber-competitor-zoox-valued-at-1-5-billion",
+          "type": "press"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "title": "Secretive Silicon Valley self-driving vehicle startup Zoox raises $50 million (2016-11-08)",
+          "url": "https://siliconangle.com/2016/11/08/secretive-silicon-valley-self-driving-vehicle-startup-zoox-raises-50-million/",
+          "type": "press"
+        },
+        {
+          "outlet": "Computerworld",
+          "title": "Self-driving car startup now valued at $1.5B (2016-11-08)",
+          "url": "https://www.computerworld.com/article/1674078/self-driving-car-startup-now-valued-at-15b.html",
+          "type": "press"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Zoox in talks with SoftBank to fund self-driving cars (2017-09-11)",
+          "url": "https://techcrunch.com/2017/09/11/zoox-in-talks-with-softbank-to-fund-self-driving-cars/",
+          "type": "press"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Self-driving car startup Zoox is raising $500 million at a $3.2 billion valuation (2018-07-17)",
+          "url": "https://techcrunch.com/2018/07/17/self-driving-car-startup-zoox-is-raising-500-million-at-a-3-2-billion-valuation/",
+          "type": "press"
+        },
+        {
+          "outlet": "Crunchbase News",
+          "title": "A Quick Peek At Zoox's $500M Round (2018-07-18)",
+          "url": "https://news.crunchbase.com/startups/a-quick-peek-at-zooxs-500m-round/",
+          "type": "press"
+        },
+        {
+          "outlet": "The Robot Report",
+          "title": "Zoox raises $200M more for robotaxi development, testing in Las Vegas (2019-10-22)",
+          "url": "https://www.therobotreport.com/zoox-raises-200m-more-robotaxi-development-las-vegas/",
+          "type": "press"
+        },
+        {
+          "outlet": "FreightWaves",
+          "title": "Self-driving startup Zoox raises $200M (2019-10-23)",
+          "url": "https://www.freightwaves.com/news/self-driving-startup-zoox-raises-200m",
+          "type": "press"
+        },
+        {
+          "outlet": "The Wall Street Journal (via Fox Business)",
+          "title": "Amazon in advanced talks to buy self-driving-car tech company Zoox (2020-05-27)",
+          "url": "https://foxbusiness.com/markets/amazon-in-advanced-talks-to-buy-self-driving-car-tech-company-zoox",
+          "type": "press"
+        },
+        {
+          "outlet": "Reuters (via Fox Business)",
+          "title": "Amazon agrees to buy self-driving startup Zoox for over $1 billion: Report (2020-06-26, relaying The Information)",
+          "url": "https://www.foxbusiness.com/markets/amazon-agrees-to-buy-self-driving-startup-zoox-for-over-1-billion-report",
+          "type": "press"
+        },
+        {
+          "outlet": "Amazon",
+          "title": "We're acquiring Zoox to help bring their vision of autonomous ride-hailing to reality (2020-06-26)",
+          "url": "https://www.aboutamazon.com/news/company-news/were-acquiring-zoox-to-help-bring-their-vision-of-autonomous-ride-hailing-to-reality",
+          "type": "company"
+        },
+        {
+          "outlet": "TechCrunch",
+          "title": "Amazon to acquire autonomous driving startup Zoox (2020-06-26)",
+          "url": "https://techcrunch.com/2020/06/26/amazon-to-acquire-autonomous-driving-startup-zoox",
+          "type": "press"
+        },
+        {
+          "outlet": "CNBC",
+          "title": "Amazon to buy self-driving technology company Zoox (2020-06-26)",
+          "url": "https://www.cnbc.com/2020/06/26/amazon-buys-self-driving-technology-company-zoox.html",
+          "type": "press"
+        },
+        {
+          "outlet": "NBC News",
+          "title": "Why did Amazon just buy autonomous driving start-up Zoox? (2020-06-26)",
+          "url": "https://www.nbcnews.com/business/autos/amazon-closes-1-2b-deal-autonomous-driving-start-zoox-n1232295",
+          "type": "press"
+        },
+        {
+          "outlet": "SiliconANGLE",
+          "title": "Amazon acquires autonomous vehicle startup Zoox in reported $1.2B deal (2020-06-26)",
+          "url": "https://siliconangle.com/2020/06/26/amazon-acquires-autonomous-vehicle-startup-zoox-reported-1-2b-deal/",
+          "type": "press"
+        },
+        {
+          "outlet": "ITPro",
+          "title": "Amazon snaps up driverless car startup Zoox for $1.2 billion (2020-06-26)",
+          "url": "https://www.itpro.com/business-strategy/acquisition/356241/amazon-snaps-up-driverless-car-startup-zoox-for-12bn",
+          "type": "press"
+        },
+        {
+          "outlet": "Crunchbase News",
+          "title": "Amazon To Acquire Self-driving Car Startup Zoox (2020-06-26)",
+          "url": "https://news.crunchbase.com/startups/amazon-to-acquire-self-driving-car-startup-zoox/",
+          "type": "press"
+        },
+        {
+          "outlet": "Goodwin",
+          "title": "Zoox Acquired by Amazon (2020-08-11)",
+          "url": "https://www.goodwinlaw.com/en/news-and-events/news/2020/08/08_11-zoox-acquired-by-amazon",
+          "type": "reference"
+        },
+        {
+          "outlet": "Wikipedia",
+          "title": "Zoox (company)",
+          "url": "https://en.wikipedia.org/wiki/Zoox_(company)",
+          "type": "reference"
+        },
+        {
+          "outlet": "Fortune (Bloomberg)",
+          "title": "Amazon buying Zoox \u2014 Bloomberg report syndicated by Fortune (2020-06-26)",
+          "url": "https://fortune.com/2020/06/26/amazon-buying-zoox-self-driving/",
+          "type": "press"
+        },
+        {
+          "outlet": "SmartCompany",
+          "title": "Australian-founded self-driving startup Zoox hits $2 billion valuation despite operating in 'stealth' mode (2016-11-09)",
+          "url": "https://www.smartcompany.com.au/startupsmart/advice/startupsmart-funding/australian-founded-self-driving-startup-zoox-hits-2-billion-valuation-despite-operating-in-stealth-mode/",
+          "type": "press"
+        },
+        {
+          "outlet": "The Robot Report",
+          "title": "Zoox raises $50 million for their stealthy Silicon Valley venture (2016-11-07)",
+          "url": "https://www.therobotreport.com/zoox-raises-50-million-for-their-stealthy-silicon-valley-venture/",
+          "type": "press"
+        }
+      ]
+    },
+    {
       "slug": "anthropic",
       "name": "Anthropic",
       "cohort": "ai",
-      "status": "private",
+      "status": "public",
       "colorSlot": 4,
       "dashSlot": 1,
       "founded": "2021-01-26",
@@ -10717,15 +12767,15 @@
       "foundedPrecision": "day",
       "foundedBasis": "team-founding",
       "foundedNote": "Founded by seven former OpenAI staff \u2014 Dario Amodei, Daniela Amodei, Jared Kaplan, Jack Clark, Chris Olah, Ben Mann, Sam McCandlish and Tom Brown. Wikipedia's infobox gives 2021-01-26 and the body says 'founded in January 2021'; Anthropic's own materials say only '2021' and its Series A announcement gives no founding date. Anthropic is a Delaware public benefit corporation, but the certificate of incorporation is not publicly retrievable: Anthropic has never filed with the SEC as an issuer (all 35 EDGAR company matches for 'Anthropic' are third-party SPVs), Delaware's registry is captcha-gated, and the copy Zach Stein-Perlman obtained from Delaware and posted to LessWrong is not quoted with a filing date. So the day is sourced but the BASIS is not: 2021-01-26 may be the incorporation date or the date the team formally started, and it is recorded here as the conservative team-founding reading. Anchors that are firm: the Series A closed 2021-05-28, and Dario Amodei left OpenAI at the end of 2020.",
-      "ticker": null,
-      "ipoDate": null,
-      "ageYears": 5.333,
+      "ticker": "ANT",
+      "ipoDate": "2026-11-19",
+      "ageYears": 5.818,
       "latest": {
-        "t": 5.333,
-        "vNom": 965000000000,
-        "vGdp": 978246948764,
-        "dateDisplay": "May 28, 2026",
-        "kind": 0
+        "t": 5.818,
+        "vNom": 1175000000000,
+        "vGdp": 1175000000000,
+        "dateDisplay": "Nov 21, 2026",
+        "kind": 1
       },
       "t": [
         2.319,
@@ -10733,7 +12783,8 @@
         4.099,
         4.6,
         5.046,
-        5.333
+        5.333,
+        5.818
       ],
       "vNom": [
         4100000000,
@@ -10741,7 +12792,8 @@
         61500000000,
         183000000000,
         380000000000,
-        965000000000
+        965000000000,
+        1175000000000
       ],
       "vGdp": [
         4915432420,
@@ -10749,7 +12801,8 @@
         67284854401,
         193737686829,
         393145676615,
-        978246948764
+        978246948764,
+        1175000000000
       ],
       "kind": [
         0,
@@ -10757,11 +12810,13 @@
         0,
         0,
         0,
-        0
+        0,
+        1
       ],
       "quality": [
         1,
         1,
+        0,
         0,
         0,
         0,
@@ -10773,9 +12828,10 @@
         "2025-03-03",
         "2025-09-02",
         "2026-02-12",
-        "2026-05-28"
+        "2026-05-28",
+        "2026-11-21"
       ],
-      "ipoIndex": null,
+      "ipoIndex": 6,
       "labels": {
         "0": "Series C",
         "1": "Series D",
@@ -10825,14 +12881,16 @@
         "5": "Company-confirmed $965B post-money \u2014 the current valuation as of 2026-08-06 and the last private mark before the IPO. Co-led by Capital Group, Coatue, D1, GIC, ICONIQ and XN, with Blackstone, Brookfield, Fidelity, MGX, T. Rowe Price and Temasek among the significant investors and Micron, Samsung and SK hynix as strategic infrastructure partners. The $65B includes $15B of previously committed hyperscaler money, $5B of it Amazon's, so it is not $65B of new cheques. Anthropic disclosed run-rate revenue crossing $47B earlier that month."
       },
       "unresolved": [
-        "Whether 2021-01-26 is Anthropic's Delaware incorporation date or the team founding. The certificate of incorporation exists (obtained from Delaware and posted publicly by Zach Stein-Perlman) but is not quoted with a filing date, and Anthropic has never filed with the SEC as an issuer, so nothing corroborates the day from a filing.",
+        "Whether 2021-01-26 is Anthropic's Delaware incorporation date or the team founding. The 424B4 says only 'We were incorporated as a Delaware PBC in January 2021' and that the seven co-founders 'co-founded Anthropic in January 2021', which corroborates the month but not the day. founded is left unchanged. The foundedNote's statement that Anthropic has never filed with the SEC as an issuer predates the 2026 S-1 and is now stale.",
         "Series A and Series B post-money valuations. Neither was disclosed and neither has ever been reported. The FTX estate's '8% for $500M' implies ~$6.3B for the Series B, which contradicts the ~$4.1B reported for the Series C a year later, so the stake percentage cannot be back-solved.",
         "The Series D close date. Talks reported 2023-12-21, Menlo's $500M SPV Form D filed 2024-01-09 with no sales yet, Forbes detailed it 2024-01-11, retrospectives usually say February 2024, and third-party Series D SPVs kept filing into May 2024. Dated to January 2024 at month precision.",
-        "Conversion prices on every Amazon and Google tranche. Amazon's 10-Qs confirm the notes converted to nonvoting preferred in Q1 2025 and Q1 2026 but never state the price, so ~$13B of hyperscaler money is unplottable.",
+        "Hyperscaler conversion prices are now disclosed but not yet applied. The 424B4 gives Amazon's ($20.9280 or $50.4779, capped at the latest round price) and Google's ($44.8692, $50.4779, $53.2822, $233.2228) per-share conversion prices, but not a company valuation at any of them, and turning a per-share price into one would be back-solving. The hyperscaler events stay valuationUsd null until they are reconciled against the 424B4.",
         "The actual size of the April 2026 employee tender. Investors had lined up $5-6B; Bloomberg says employees sold only 'low billions' but no figure was published.",
-        "Whether Google's April 2026 $10B had closed at announcement, and whether it is part of the '$15 billion of previously committed investments from hyperscalers' folded into the Series H. The arithmetic fits ($15B minus Amazon's named $5B) but Anthropic does not name Google."
+        "Google's April 2026 $10B, largely answered by the 424B4 but not yet applied to the event. It was 38.6M Series G-2 shares at the $259.1364 Series G price, sold in Q2 2026 alongside Amazon's 19.3M, which is consistent with the recorded $350B pre-money mark. Google separately invested $10.0B in the Series H in May 2026, so the event note's inference that the April $10B was part of the Series H's '$15 billion of previously committed investments' is not supported. What that $15B consists of is still unconfirmed.",
+        "Pre-IPO events vs the 424B4 cap table: the Series B and Series D amounts, the instrument and dates of Google's 2023-2024 money, and Amazon's 2024 tranche schedule differ from what is recorded (curatorNotes lists each). They were left unedited in the IPO update, pending a dedicated reconciliation pass.",
+        "Public market cap: as of 2026-11-21, SEC companyfacts for CIK 0002130357 holds only filing-fee (ffd) facts and no share counts. No quarter-end has passed since the listing; the first periodic report is expected to cover 2026-12-31. So the pipeline cannot compute a quarterly cap: it falls back to companiesmarketcap's single 2026 row ($1.175T, which at the 2026-11-20 close of $88.91 implies ~13.22B shares, the 424B4's pre-option count), and no regression checkpoint can exist yet. Because that row is dated two days after the listing, join_series drops the IPO vertex as the same event seen twice, and the IPO marker lands on the public point."
       ],
-      "curatorNotes": "IPO status as of 2026-08-06: Anthropic, PBC confidentially submitted a draft Form S-1 to the SEC on 2026-06-01 and said the submission 'gives us the option to go public after the SEC completes its review', with share count and price not yet set. Nothing is public on EDGAR (confidential submissions are not published), no public S-1 exists, no underwriters have been formally announced, and no shares have priced. Anthropic is therefore still private and status stays 'private'. Reporting of an October 2026 Nasdaq listing with Goldman Sachs, JPMorgan and Morgan Stanley leading appears only on low-quality IPO-tracker sites; Fortune says those banks are 'expected to be under consideration' with no formal appointments. Treat any IPO date, size or listing valuation as unsourced.\n\nStructure: Amazon's and Google's money is genuinely different from the lettered rounds. Amazon's first $8B (Sept 2023, Mar 2024, Nov 2024) was convertible notes tied to an AWS cloud-and-chips commercial agreement, confirmed by Amazon's own 10-Qs rather than by either party's press release; those notes converted to nonvoting preferred in tranches during Q1 2025 and Q1 2026, and $42.2B of notes were still outstanding at 2026-03-31. Only the April 2026 $5B was straight preferred stock, and even there the contingent $20B facility draws as new convertible notes. Google's tranches (Feb 2023, Oct 2023, Jan 2025, Apr 2026) were never characterised as notes by any source and are recorded as equity investments, each tied to a cloud-compute commitment. None of the six hyperscaler events carries a disclosed conversion price, which is why they are all valuationUsd null and unplotted \u2014 five of the eight unplotted events in this file.\n\nPlotting decisions worth defending: seven of the nineteen events are plotted. The two April 2026 marks at $350B (the employee tender and Google's $10B) are recorded with their prices but not plotted, because $350B is the February Series G's pre-money \u2014 the same per-share price already represented by the $380B post-money vertex \u2014 and plotting it would draw a down round that did not occur. This is a deliberate departure from the default that company-run tender offers are plottable.\n\nValuation provenance: the first five events (2021-2023, through SK Telecom) have no defensible valuation at all. PitchBook's and Forge's $623M Series A post-money has no primary support and is excluded. The curve therefore starts at the Series C. The Series C ($4.1B) and Series D ($18.4B) are soft \u2014 both trace to single-outlet reporting on pitch decks and talks rather than to closed prices, and Anthropic confirmed neither. Everything from the Series E onward is company-confirmed post-money from Anthropic's own posts.\n\nRevenue for context (all Anthropic-disclosed): ~$1B run-rate January 2025, over $5B August 2025, ~$9B end-2025, $14B February 2026, over $30B April 2026, over $47B May 2026. Claude Code alone passed $2.5B run-rate by February 2026.\n\nExcluded: secondary-market platform marks. Coverage of the April 2026 tender noted secondary pricing implying $500B-$800B, but these are indicative platform quotes with no disclosed share count and cannot be converted to a company valuation. Also excluded: Anthropic's compute and infrastructure partnerships that carry no investment (the April 2026 Google/Broadcom TPU expansion, the reported Meta compute-leasing talks).\n\nDisclosure: this file was researched by Claude, made by Anthropic. It was held to the same evidence standard as the rest of the dataset \u2014 every figure is either from a fetched primary filing, a fetched company post, or fetched press, and unconfirmed numbers are marked soft. Nothing here rests on the researcher's familiarity with the subject.",
+      "curatorNotes": "IPO status as of 2026-11-21: Anthropic is public. Anthropic, PBC (CIK 0002130357) confidentially submitted a draft S-1 on 2026-06-01, followed by five DRS/A amendments between July and October 2026. It filed its public S-1 on 2026-10-26, with amendments on 2026-11-02, 2026-11-10 and 2026-11-17, and the SEC declared it effective on 2026-11-18. It priced that evening at $83, above the $70-$78 range and upsized from 825M to 980M Class A shares. It listed on the Nasdaq Global Select Market as ANT on 2026-11-19 and closed on 2026-11-20, with the underwriters' 147M-share option exercised in full. Goldman Sachs and Morgan Stanley were the lead bookrunners. ipoDate and publicFrom are both the first trading day, as for SpaceX. The IPO vertex is the 424B4's post-offering share count x $83; its note gives the arithmetic.\n\nCOMPARABILITY at the IPO: the private post-money figures are company-stated headline valuations, normally fully diluted, while the IPO vertex counts outstanding shares only, the same method as every other IPO in this dataset. Per share, the step-up is larger than the line shows. The Series H price was $589.0095 per preferred share, and each preferred share converted into roughly ten common shares after the 2026-09-17 10-for-1 split (4,408,209,450 Class A for 438,406,253 voting preferred; 4,153,032,598 Class N for 414,987,790 non-voting preferred). That puts the Series H at about $58.90 per common share, so $83 is ~41% above it, against the 15% rise from $965B to $1.109T on the chart. That is my arithmetic from filed figures, not a filed comparison.\n\nS-1 RECONCILIATION PENDING. The 424B4's preferred-stock and convertible-note notes were read for this update, but the earlier events were deliberately not reworked, and several conflict with it. (1) Series B shows 87.43M shares at $11.23 with a $982M liquidation preference, against the $580M recorded. (2) Series C-1 and C-2 were issued at the same $11.23 as Series B, ~$446M in all. (3) Series D-1, D-2 and D-3 ($30.00, $27.00, $30.00) carry ~$1.32B of liquidation preference, against the $750M recorded. (4) Google's 2023-2024 money was convertible notes: a September 2023 note purchase agreement for up to $2.0B ($500M September 2023, $750M September 2024, $750M September 2025) and a ~$1.3B note in August 2024. They converted at $44.8692, $50.4779, $53.2822 and $233.2228 per share into Series E-3, E-4, E-5 and G-4, which contradicts the structure paragraph below. (5) Amazon's notes convert at the lesser of $20.9280 (2023 agreement) or $50.4779 (2024 agreement) and the latest round price, so conversion prices are now disclosed. The 2024 agreement's $4B arrived in three tranches (November 2024, May 2025, November 2025), not at once. (6) Google's April 2026 $10B and Amazon's April 2026 $5B bought 38.6M and 19.3M Series G-2 shares at the $259.1364 Series G price. Google separately put $10.0B into the Series H in May 2026. Series A ($125M), E-1 ($3.57B), F-1 ($13.0B), the Q1 2026 Series G closing ($30.2B) and the Series H ($65.2B at $589.0095) agree with the recorded amounts.\n\nStructure: Amazon's and Google's money is genuinely different from the lettered rounds. Amazon's first $8B (Sept 2023, Mar 2024, Nov 2024) was convertible notes tied to an AWS cloud-and-chips commercial agreement, confirmed by Amazon's own 10-Qs rather than by either party's press release; those notes converted to nonvoting preferred in tranches during Q1 2025 and Q1 2026, and $42.2B of notes were still outstanding at 2026-03-31. Only the April 2026 $5B was straight preferred stock, and even there the contingent $20B facility draws as new convertible notes. Google's tranches (Feb 2023, Oct 2023, Jan 2025, Apr 2026) were never characterised as notes by any source and are recorded as equity investments, each tied to a cloud-compute commitment. None of the six hyperscaler events carries a disclosed conversion price, which is why they are all valuationUsd null and unplotted \u2014 five of the eight unplotted events in this file.\n\nPlotting decisions worth defending: seven of the twenty-one events are plotted, the IPO among them. The two April 2026 marks at $350B (the employee tender and Google's $10B) are recorded with their prices but not plotted, because $350B is the February Series G's pre-money \u2014 the same per-share price already represented by the $380B post-money vertex \u2014 and plotting it would draw a down round that did not occur. This is a deliberate departure from the default that company-run tender offers are plottable.\n\nValuation provenance: the first five events (2021-2023, through SK Telecom) have no defensible valuation at all. PitchBook's and Forge's $623M Series A post-money has no primary support and is excluded. The curve therefore starts at the Series C. The Series C ($4.1B) and Series D ($18.4B) are soft \u2014 both trace to single-outlet reporting on pitch decks and talks rather than to closed prices, and Anthropic confirmed neither. Everything from the Series E onward is company-confirmed post-money from Anthropic's own posts.\n\nRevenue for context (all Anthropic-disclosed): ~$1B run-rate January 2025, over $5B August 2025, ~$9B end-2025, $14B February 2026, over $30B April 2026, over $47B May 2026. Claude Code alone passed $2.5B run-rate by February 2026.\n\nExcluded: secondary-market platform marks. Coverage of the April 2026 tender noted secondary pricing implying $500B-$800B, but these are indicative platform quotes with no disclosed share count and cannot be converted to a company valuation. Also excluded: Anthropic's compute and infrastructure partnerships that carry no investment (the April 2026 Google/Broadcom TPU expansion, the reported Meta compute-leasing talks).\n\nDisclosure: this file was researched by Claude, made by Anthropic. It was held to the same evidence standard as the rest of the dataset \u2014 every figure is either from a fetched primary filing, a fetched company post, or fetched press, and unconfirmed numbers are marked soft. Nothing here rests on the researcher's familiarity with the subject.",
       "sources": [
         {
           "outlet": "Anthropic",
@@ -11043,6 +13101,66 @@
           "title": "Menlo Inflection AI Partners, L.P. Form D, filed 2024-01-09",
           "url": "https://www.sec.gov/Archives/edgar/data/2004604/000110465924002628/primary_doc.xml",
           "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Anthropic, PBC Form 424B4 final IPO prospectus (dated 2026-11-18, filed 2026-11-19)",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Anthropic, PBC Form S-1 registration statement (filed 2026-10-26)",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "SEC",
+          "title": "Anthropic, PBC free writing prospectus: pricing term sheet (filed 2026-11-19)",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074937/anthropicpbc-fwppricing.htm",
+          "type": "filing"
+        },
+        {
+          "outlet": "Anthropic",
+          "title": "Anthropic announces closing of initial public offering, including full exercise of underwriters' option to purchase additional shares, and closing of concurrent private placement",
+          "url": "https://www.anthropic.com/news/ipo-close",
+          "type": "company"
+        },
+        {
+          "outlet": "CNBC",
+          "title": "Anthropic IPO raises over $81 billion in largest offering on record, topping SpaceX",
+          "url": "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
+          "type": "press"
+        },
+        {
+          "outlet": "CNBC",
+          "title": "Anthropic IPO guide: Everything you need to know",
+          "url": "https://www.cnbc.com/2026/11/16/anthropic-ipo-date-price-range.html",
+          "type": "press"
+        },
+        {
+          "outlet": "CNBC",
+          "title": "Anthropic IPO live updates: ANT stock price and Nasdaq debut",
+          "url": "https://www.cnbc.com/2026/11/19/anthropic-ipo-ant-live-updates.html",
+          "type": "press"
+        },
+        {
+          "outlet": "CNBC",
+          "title": "Anthropic raises $93.5 billion total as underwriters scoop up 'greenshoe' overallotment",
+          "url": "https://www.cnbc.com/2026/11/20/anthropic-ipo-greenshoe.html",
+          "type": "press"
+        },
+        {
+          "outlet": "Renaissance Capital",
+          "title": "Anthropic prices upsized IPO at $83, above the range",
+          "url": "https://www.renaissancecapital.com/IPO-Center/News/122776/anthropic-prices-upsized-ipo-at-83-above-the-range",
+          "type": "press"
+        },
+        {
+          "outlet": "companiesmarketcap",
+          "title": "Anthropic (ANT) - Market capitalization",
+          "url": "https://companiesmarketcap.com/anthropic/marketcap/",
+          "type": "database"
         }
       ]
     },
@@ -11060,33 +13178,37 @@
       "foundedNote": "Founded in 2023 by Bret Taylor and Clay Bavor. No state incorporation filing is publicly retrievable \u2014 Sierra appears never to have filed a Form D, California's registry is behind bot protection, and Delaware's is captcha-gated. Forbes and Sequoia both say only '2023'; Contrary says March 2023 and Sacra says June 2023, neither citing a filing. Dated to the year rather than inventing a month. Anchors that are precise: Taylor's Salesforce resignation was announced 2022-11-30, Bavor's Google departure 2023-02-08, and the company launched publicly 2024-02-13.",
       "ticker": null,
       "ipoDate": null,
-      "ageYears": 3.338,
+      "ageYears": 3.88,
       "latest": {
-        "t": 3.338,
-        "vNom": 15800000000,
-        "vGdp": 16016893047,
-        "dateDisplay": "May 4, 2026",
+        "t": 3.88,
+        "vNom": 30000000000,
+        "vGdp": 30000000000,
+        "dateDisplay": "Nov 18, 2026",
         "kind": 0
       },
       "t": [
         1.117,
         1.823,
         2.675,
-        3.338
+        3.338,
+        3.88
       ],
       "vNom": [
         1000000000,
         4500000000,
         10000000000,
-        15800000000
+        15800000000,
+        30000000000
       ],
       "vGdp": [
         1146452854,
         4963160224,
         10586758843,
-        16016893047
+        16016893047,
+        30000000000
       ],
       "kind": [
+        0,
         0,
         0,
         0,
@@ -11096,54 +13218,62 @@
         1,
         0,
         0,
-        0
+        0,
+        1
       ],
       "dates": [
         "2024-02-13",
         "2024-10-28",
         "2025-09-04",
-        "2026-05-04"
+        "2026-05-04",
+        "2026-11-18"
       ],
       "ipoIndex": null,
       "labels": {
         "0": "$110M launch round",
         "1": "$175M round",
         "2": "$350M round",
-        "3": "$950M round"
+        "3": "$950M round",
+        "4": "~$1.5B round (in talks)"
       },
       "amounts": {
         "0": 110000000,
         "1": 175000000,
         "2": 350000000,
-        "3": 950000000
+        "3": 950000000,
+        "4": 1500000000
       },
       "basis": {
         "0": "unspecified",
         "1": "post",
         "2": "post",
-        "3": "post"
+        "3": "post",
+        "4": "unspecified"
       },
       "method": {
         "0": "reported",
         "1": "reported",
         "2": "reported",
-        "3": "reported"
+        "3": "reported",
+        "4": "reported"
       },
       "leads": {
         "0": "Sequoia Capital and Benchmark (co-led)",
         "1": "Greenoaks",
         "2": "Greenoaks",
-        "3": "Tiger Global and GV (co-led)"
+        "3": "Tiger Global and GV (co-led)",
+        "4": "Not yet named (Lightspeed, Greenoaks and Benchmark reported in talks to invest)"
       },
       "notes": {
         "0": "Sierra never confirmed a valuation for this round. The ~$1B figure traces to a January 2024 Bloomberg report that the company was SEEKING funds at almost $1B, not to a closed price. Plotted hollow.",
         "1": "Crunchbase records Sequoia as the lead; TechCrunch and SiliconANGLE both name Greenoaks alone, with ICONIQ and Thrive participating.",
-        "3": "Sierra said only 'over $15 billion'. Axios Pro, Quartz and Sacra independently report $15.8B post-money, so the specific multi-source figure is used. The sierra/ timeline tool in this repo deliberately records the conservative $15B floor instead \u2014 a difference in sourcing policy, not an error."
+        "3": "Sierra said only 'over $15 billion'. Axios Pro, Quartz and Sacra independently report $15.8B post-money, so the specific multi-source figure is used. The sierra/ timeline tool in this repo deliberately records the conservative $15B floor instead \u2014 a difference in sourcing policy, not an error.",
+        "4": "NOT CLOSED. On 2026-11-18 The Information reported, citing two people with knowledge of the fundraise, that Sierra is in early talks to raise about $1.5B at about $30B. It also said terms could change. The article is paywalled, so the terms come from same-day relays (AI Weekly, Let's Data Science). Neither relay says whether $30B is pre- or post-money, and Sierra has not commented or announced a round. This is plotted as a soft (hollow) point by explicit request, which departs from the dataset default of leaving unclosed talks unplotted (compare thinking-machines). Update it to the closed price if the round is announced, or set plot=false if the talks fall through."
       },
       "unresolved": [
         "Legal incorporation date \u2014 no state filing or Form D is publicly retrievable."
       ],
-      "curatorNotes": "No inter-round valuation marks exist. Sierra has never run a reported tender offer or company-sponsored secondary. Hiive ($67.27/share, 2026-08-04) and Notice.co ($54.03/share) publish indicative secondary prices, but these are platform estimates with no disclosed share count and cannot be converted to a company valuation \u2014 excluded. SoftBank Vision Fund 2 made a strategic investment announced 2025-12-04 alongside the Japan expansion, with amount and valuation undisclosed \u2014 excluded. ARR for context: ~$26M end-2024, $100M Nov 2025, $150M Feb 2026, ~$200M May 2026.",
+      "curatorNotes": "No inter-round valuation marks exist. Sierra has never run a reported tender offer or company-sponsored secondary. Hiive ($67.27/share, 2026-08-04) and Notice.co ($54.03/share) publish indicative secondary prices, but these are platform estimates with no disclosed share count and cannot be converted to a company valuation \u2014 excluded. SoftBank Vision Fund 2 made a strategic investment announced 2025-12-04 alongside the Japan expansion, with amount and valuation undisclosed \u2014 excluded. ARR for context: ~$26M end-2024, $100M Nov 2025, $150M Feb 2026, ~$200M May 2026, over $400M October 2026 (Sierra, per AI Weekly).",
       "sources": [
         {
           "outlet": "Fortune",
@@ -11192,6 +13322,24 @@
           "title": "Sierra company profile",
           "url": "https://sacra.com/c/sierra/",
           "type": "database"
+        },
+        {
+          "outlet": "The Information",
+          "title": "Bret Taylor's Sierra in Talks to Raise at $30 Billion Valuation",
+          "url": "https://www.theinformation.com/articles/bret-taylors-sierra-talks-raise-30-billion-valuation",
+          "type": "press"
+        },
+        {
+          "outlet": "AI Weekly",
+          "title": "Bret Taylor's Sierra in Talks to Raise $1.5B at $30B Valuation, Nearly Doubling May Round",
+          "url": "https://aiweekly.co/alerts/bret-taylors-sierra-in-talks-to-raise-15b-at-30b-valuation-nearly-doubling-may",
+          "type": "press"
+        },
+        {
+          "outlet": "Let's Data Science",
+          "title": "Bret Taylor's Sierra Reportedly in Talks at $30 Billion Valuation",
+          "url": "https://letsdatascience.com/news/bret-taylors-sierra-reportedly-in-talks-at-30-billion-valuat-334df43c",
+          "type": "press"
         }
       ]
     },

@@ -1,0 +1,402 @@
+{
+  "slug": "zoox",
+  "name": "Zoox",
+  "cohort": "ai",
+  "colorSlot": 7,
+  "dashSlot": 4,
+  "status": "private",
+  "founded": "2014-01-01",
+  "foundedPrecision": "year",
+  "foundedBasis": "incorporation",
+  "foundedNote": "Dated to the year of the Delaware incorporation, the only founding date a primary record supports. Zoox's Form D filings of 2016-06-06, 2016-10-07 and 2018-07-23 each say the issuer is a Delaware corporation and give 2014 as its year of incorporation. The 2019 Form D says 'over five years ago', which agrees. Wikipedia's infobox gives 2014-07-29, citing OpenCorporates' record for Delaware file no. 5577330. OpenCorporates now hides incorporation dates behind a login, its API needs a token, and the only Wayback capture of the page returns a 403. Delaware's own search is captcha-gated. So the day is unverified and is not used. The supporting anchors fit a mid-2014 incorporation. Blackbird says it was introduced to Tim Kentley-Klay 'in early 2014', and its November 2014 memo calls Zoox 'a months-old company'. It also says Blackbird invested in 'Zoox's very first round of financing' 'after the company was formed'. The WSJ (2016), Fortune and TechCrunch (2020) all say 'founded in 2014'. There is earlier history that might push the date back. IEEE Spectrum (2015) says Kentley-Klay first 'formed a company called Zoox Pty. in his hometown of Melbourne', but it gives no date. Computerworld says the company was 'initially formed in 2013', and Kentley-Klay was showing the concept that year. No registration for a Zoox Pty could be found, and the Australian Business Register search returns no Zoox entity, active or cancelled. Nothing shows that it was a legal predecessor of the Delaware corporation, so it is not used as t=0.",
+  "events": [
+    {
+      "id": "2014-11-first-round",
+      "date": "2014-11-01",
+      "datePrecision": "month",
+      "kind": "priced_round",
+      "roundName": "$1.3M first round",
+      "charterSeries": null,
+      "nameConflict": "Blackbird calls it 'the seed round' and 'Zoox's very first round of financing'. No outlet gives it a name.",
+      "institutional": null,
+      "lead": null,
+      "amountRaisedUsd": 1300000,
+      "valuationUsd": null,
+      "note": "Known only from Blackbird Ventures' memo to its LPs, dated November 2014 and republished in 2018. It says: 'We're investing $500k of a $1.3M round into Zoox', in 'a months-old company at an astronomical valuation', and the founders 'raised the remaining portion of the round in Silicon Valley in a week'. No valuation figure is given. No source names a lead, so `institutional` is null rather than crediting Blackbird with the lead just because its cheque is the largest one disclosed. The instrument is also unknown. IEEE Spectrum (May 2015) separately says 'Late last year, Zoox secured seed funding from a major venture capital firm', and that DFJ's money bought the first research vehicle, though DFJ would not confirm it had invested. It is unresolved whether that is this round or a separate one. Dated to the memo's month.",
+      "sourceRefs": [
+        5,
+        6,
+        7
+      ],
+      "plot": false
+    },
+    {
+      "id": "2015-lux-seed",
+      "date": "2015-01-01",
+      "datePrecision": "year",
+      "kind": "priced_round",
+      "roundName": "Seed financing led by Lux Capital",
+      "charterSeries": null,
+      "institutional": true,
+      "lead": "Lux Capital",
+      "amountRaisedUsd": null,
+      "valuationUsd": null,
+      "note": "This is the inclusion floor, the first round with a named venture-firm lead. The source is Lux Capital's own account: it met the founders 'in the Summer of 2015', and 'From there, Lux led a Seed financing'. Lux discloses neither the amount nor the date. SmartCompany (2018, reporting Blackbird's figures) says that after the 2014 round 'Zoox raised a further $40 million over four seed rounds, with Blackbird participating in three'. That total fits the WSJ's November 2016 figure of $240M raised before the Composite tranche, $200M of it from the summer Series A. Which of the four seed tranches Lux led, and how big it was, is not disclosed. Aggregator tables list a single $40M seed on 2015-07-03, co-led by Lux and Threshold (DFJ's later name), but no primary source carries it, so it is not used. Dated to the year because the only sourced timing is 'summer 2015' onward. No valuation was ever published.",
+      "sourceRefs": [
+        8,
+        6,
+        11
+      ],
+      "plot": false
+    },
+    {
+      "id": "2016-05-23-series-a",
+      "date": "2016-05-23",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "$200M Series A",
+      "charterSeries": null,
+      "nameConflict": "Lux Capital calls it the Series A. SiliconANGLE describes the October 2016 $50M as an extension of it, and CB Insights labels that tranche Series A-II.",
+      "institutional": true,
+      "lead": "No lead named (Lux Capital and DFJ reported participating; AID Partners Capital put in $20M per the WSJ)",
+      "amountRaisedUsd": 200000000,
+      "valuationUsd": 1000000000,
+      "valuationBasis": "unspecified",
+      "valuationConfidence": "confirmed",
+      "valuationMethod": "reported",
+      "note": "Dated to the Form D's first sale on 2016-05-23. Lux Capital says it celebrated 'closing Zoox's Series A in June of 2016'. The WSJ, citing people familiar with the matter, says Zoox raised '$200 million this past summer at a valuation of $1 billion'. TechCrunch 'confirmed reports' of 'about $200 million at a $1 billion valuation' on 2016-06-30 and named Lux Capital and DFJ as participants. The Form D was filed 2016-06-06 for a $200,000,000 offering. At that point it recorded only $103,050,301 sold, to 26 investors, and no amendment was ever filed. The final amount therefore rests on press reports, and the $200M figure is used. Bloomberg reported on 2016-05-27 that a securities filing showed Zoox seeking 'as much as $252 million'. It cited venture research firm VC Experts as saying the round 'could give Zoox a valuation of more than $1 billion', and it relayed the WSJ's report that Hong Kong-based AID Partners Capital had invested $20M. The valuation is marked confirmed because the WSJ and TechCrunch independently give the same $1B figure and Bloomberg's VC Experts estimate agrees. Zoox declined to comment, and no source says whether $1B is pre- or post-money. No source names a lead.",
+      "sourceRefs": [
+        0,
+        11,
+        9,
+        10,
+        8
+      ],
+      "plot": true
+    },
+    {
+      "id": "2016-10-03-composite",
+      "date": "2016-10-03",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "$50M Series A extension (Composite Capital)",
+      "charterSeries": null,
+      "nameConflict": "SiliconANGLE calls it 'an extension of their initial Series A round'; CB Insights calls it Series A-II; The Robot Report calls it 'a Series A round led by Composite Capital Management'.",
+      "institutional": true,
+      "lead": "Composite Capital Management",
+      "amountRaisedUsd": 50000000,
+      "valuationUsd": 1550000000,
+      "valuationBasis": "unspecified",
+      "valuationConfidence": "soft",
+      "valuationMethod": "reported",
+      "note": "Dated to the Form D's first sale on 2016-10-03. The WSJ says Zoox 'raised $50 million in October'. The Form D records exactly $50,000,000 sold to a single investor, with the offering fully subscribed. That matches the WSJ's 'investment from Composite Capital', a Hong Kong hedge fund launched that summer by David Ma, a former Hillhouse partner. The $1.55B comes from the WSJ alone, which cites 'people familiar with the matter'. TechCrunch confirmed the $50M but headlined '$1.5 billion' and credited the WSJ with the round. SiliconANGLE, Computerworld and SmartCompany all relay the WSJ. SmartCompany's '$2.01 billion' is the Australian-dollar conversion. Zoox did not comment and the basis is not stated, so the valuation is soft. It is a 55% step-up on the summer's $1B, about four months later. A year on, TechCrunch (2017-09-11) still described Zoox as having 'a valuation above $1.5 billion', so no higher mark existed in between.",
+      "sourceRefs": [
+        1,
+        11,
+        12,
+        13,
+        14,
+        32,
+        33,
+        15
+      ],
+      "plot": true
+    },
+    {
+      "id": "2018-07-09-series-b",
+      "date": "2018-07-09",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "Series B led by Grok Ventures",
+      "charterSeries": null,
+      "nameConflict": "Announced and widely reported as a $500M round. Crunchbase and The Robot Report record $465M, and the Form D shows $462.4M sold.",
+      "institutional": true,
+      "lead": "Grok Ventures (Mike Cannon-Brookes)",
+      "amountRaisedUsd": 462387468,
+      "valuationUsd": 3200000000,
+      "valuationBasis": "post",
+      "valuationConfidence": "confirmed",
+      "valuationMethod": "reported",
+      "note": "The Form D, signed 2018-07-20 by Tim Kentley-Klay as CEO, gives a first sale of 2018-07-09 and $462,387,468 sold to 17 investors, against a $500,000,000 offering. That figure is used because it is cash actually received; $500M was the target. The round was announced on 2018-07-17. TechCrunch said Zoox 'is closing a $500 million raise at a $3.2 billion post-money valuation', and that 'Prior to the deal, Zoox was valued at $2.7 billion, Zoox confirmed to TechCrunch.' Crunchbase News gives the same $3.2B post-money, Bloomberg Businessweek's feature (cited by TechCrunch and Wikipedia) the same, and the WSJ repeated $3.2B in 2020. The company confirmed the $2.7B pre-money, so the figure is marked confirmed. Cannon-Brookes, an Atlassian co-founder, joined the board and is listed as a director on the Form D. SmartCompany's '$675 million Series B' and '$4.3 billion' valuation are Australian-dollar conversions. They are the same round, not different numbers. This is the only closed financing between October 2016 and October 2019. In September 2017 Zoox had been in early talks with SoftBank in a '$3 billion to $4 billion' range, which never closed (see curatorNotes). This round priced at the bottom of that range.",
+      "sourceRefs": [
+        2,
+        16,
+        17,
+        20,
+        5,
+        6
+      ],
+      "plot": true
+    },
+    {
+      "id": "2019-10-16-convertible-note",
+      "date": "2019-10-16",
+      "datePrecision": "day",
+      "kind": "convertible_note",
+      "roundName": "$200M convertible note (toward a Series C)",
+      "charterSeries": null,
+      "institutional": null,
+      "lead": null,
+      "amountRaisedUsd": 200000000,
+      "valuationUsd": null,
+      "note": "The Form D was filed 2019-10-31 and signed by CFO Jon Foster. It checks debt plus an option or right to acquire another security, which is a convertible note. It gives a first sale of 2019-10-16 and $200,000,000 sold to 11 investors, against a $292,644,187 offering. Zoox announced that it 'has signed a $200 million convertible note that will be part of a Series C round' (The Robot Report, 2019-10-22). FreightWaves reported that the Series C was 'expected to close later this year or early in 2020'. 'Existing and new investors participated', but no investor, lead, conversion price, cap or valuation was ever disclosed. So `institutional` is null and the note is not plotted. No source shows the Series C ever pricing. The company was sold to Amazon eight months later.",
+      "sourceRefs": [
+        3,
+        18,
+        19
+      ],
+      "plot": false
+    },
+    {
+      "id": "2020-06-26-amazon",
+      "date": "2020-06-26",
+      "datePrecision": "day",
+      "kind": "acquisition",
+      "roundName": "Acquisition by Amazon",
+      "charterSeries": null,
+      "institutional": false,
+      "lead": "Amazon (acquirer)",
+      "amountRaisedUsd": null,
+      "valuationUsd": 1200000000,
+      "valuationBasis": "unspecified",
+      "valuationConfidence": "soft",
+      "valuationMethod": "reported",
+      "note": "A DOWN ROUND in effect: $3.2B at the July 2018 Series B fell to about $1.2B, a cut of about 62%. The WSJ reported on 2020-05-27 that the talks would 'value Zoox at less than the $3.2 billion it achieved in a funding round' in 2018. It described a startup that had 'struggled to raise money' after its board removed co-founder and CEO Kentley-Klay in 2018. The Information, via Reuters and SiliconANGLE, reported that a majority of Zoox's investors still got their money back, and some made a positive return. THE DEAL: Amazon and Zoox announced on 2020-06-26 that they had 'signed an agreement for Amazon to acquire Zoox', subject to customary closing conditions, and disclosed no price. Completion is confirmed by Zoox's counsel Goodwin, whose 2020-08-11 notice says it 'represented Zoox in the completion of its sale to Amazon'. Amazon's 2020 10-K also books it among that year's acquisitions. No closing date was published, so the event is dated to the signing, when the price was struck. ITPro wrote on 2020-06-26 that the deal 'has now finally closed, according to the Financial Times', which conflicts with Amazon's same-day 'subject to customary closing conditions'. THE PRICE, where reports differ: $1.2B is the best-sourced figure. It starts with the Financial Times, which is paywalled and was not read. TechCrunch ('worth $1.2 billion') and NBC News ('$1.2 billion') relay it, while CNBC relays it as 'more than $1.2 billion'. Wikipedia gives the FT's headline as 'for over $1.2bn'. SiliconANGLE separately attributes 'about $1.2 billion' to Axios. The Information, which broke the deal on 2020-06-25, said only 'more than $1 billion' (Reuters relay), and Crunchbase News and Fortune/Bloomberg reported the terms as undisclosed. The figure is soft because Amazon never confirmed it, the FT original could not be read, and the relays disagree on whether it is $1.2B or more than $1.2B. The only filing evidence is consistent but not specific. Amazon's 2020 10-K says 'During 2020, we acquired certain companies for an aggregate purchase price of $1.2 billion, net of cash acquired, of which $1.1 billion was capitalized to in-process research and development intangible assets'. It does not name Zoox. Because the figure is net of cash acquired, Zoox's gross equity price could be somewhat higher. No figure is derived from it. This is the line's last vertex; Zoox has been a wholly owned Amazon subsidiary since.",
+      "sourceRefs": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        21,
+        28,
+        27,
+        29,
+        4,
+        20,
+        30,
+        31
+      ],
+      "plot": true
+    }
+  ],
+  "curatorNotes": "WINDOW 2017-07 TO 2019-07: this window contains exactly one closed financing, the July 2018 Series B. The line from the October 2016 vertex ($1.55B) to the July 2018 vertex ($3.2B) is an interpolation, not a series of marks. The Form D record backs this up. Zoox filed four Form Ds (2016-06-06, 2016-10-07, 2018-07-23, 2019-10-31) and none between October 2016 and July 2018, and it filed one for each of its large rounds. One thing did happen in the window. On 2017-09-11 TechCrunch confirmed an Axios report of early-stage talks with SoftBank 'in the $3 billion to $4 billion valuation range'. It said 'nothing has been finalized' and that Zoox 'presently has a valuation above $1.5 billion'. Those were unconsummated talks, so they are not recorded as an event or a terminated deal, the same treatment as thinking-machines. The Series B, in July 2018, priced at $2.7B pre and $3.2B post, the bottom of that range. The board then removed Kentley-Klay in 2018 (WSJ); he signed the July 2018 Form D as CEO. Aicha Evans is listed as an executive officer on the October 2019 Form D. FUNDING TOTALS: the components are about $1.3M (2014), about $40M of seeds (2015), about $250M of Series A including the Composite tranche (2016), $462.4M of Series B and the $200M note. Together that is about $955M, which matches Crunchbase News' '$955 million' at the Amazon deal. Press totals along the way agree: $240M before the Composite tranche (WSJ), $290M after it (SiliconANGLE, Robot Report), about $800M including the Series B (TechCrunch), and $790M before the note (Robot Report, citing Crunchbase). SmartCompany's '$966 million' (2018) is in Australian dollars. BOARD (Form D related persons): the 2016 filings list Heidi Roizen of DFJ, Thomas Tull, Laurie Yoler and Dan Cooperman. The 2018 filing adds Carl Bass, Fred Hu and Mike Cannon-Brookes. Fred Hu founded Primavera Capital, which the WSJ names as a Zoox investor in 2020, but when Primavera invested is not established. AGGREGATOR DISAGREEMENTS (not used as sources): CB Insights dates the Series A to 2016-05-27 and a 'Series A-II' to November 2016. Seedtable lists a $250M Series A on 2016-10-01. A funding table reproduced alongside Blackbird's memo lists a $40M seed on 2015-07-03 (Lux, Threshold), a 2016-03-07 'private equity' entry, an October 2016 Series A (Blackbird, Lux, Thomas Tull, Threshold) and a $465M Series B on 2018-07-08 (Grok). The Information ran a headline 'Zoox, Self-Driving Car Startup Valued at $2.7 Billion, Is for Sale' (Amir Efrati; paywalled, date not visible). Its $2.7B matches the Series B pre-money and is not treated as a new mark. No tender offer, company-run secondary or secondary-platform mark was found.",
+  "unresolved": [
+    "The exact Delaware incorporation date. Wikipedia says 2014-07-29, citing OpenCorporates (file no. 5577330), but that field is login-gated and Delaware's registry is captcha-gated, so only the year 2014 (from the Form Ds) is verified.",
+    "Zoox Pty, the Melbourne company Kentley-Klay formed first (IEEE Spectrum). Its registration date, and whether it was a legal predecessor of Zoox, Inc., could not be found.",
+    "The lead and instrument of the November 2014 $1.3M round, and whether IEEE Spectrum's late-2014 'seed funding from a major venture capital firm' (apparently DFJ) is the same round.",
+    "The dates and amounts of the 2015 seed tranches. Only the total (about $40M over four rounds, per SmartCompany) and Lux's lead of one are sourced.",
+    "The final amount of the 2016 Series A first closing. The Form D shows $103,050,301 sold as of 2016-06-01 and was never amended. The $200M figure is press.",
+    "Whether the $1B (2016) and $1.55B (2016) valuations are pre- or post-money.",
+    "The investors, conversion terms and cap of the October 2019 $200M convertible note, and whether the planned Series C ever priced.",
+    "The date of The Information's '$2.7 billion, is for sale' report.",
+    "The exact Amazon closing date, sometime between the 2020-06-26 signing and Goodwin's 2020-08-11 completion notice.",
+    "The exact acquisition price. The FT says $1.2B or 'over $1.2bn' depending on the relay, Axios about $1.2B and The Information more than $1B. Amazon's 10-K gives only a $1.2B aggregate for all 2020 acquisitions, net of cash acquired."
+  ],
+  "sources": [
+    {
+      "outlet": "SEC",
+      "title": "Zoox, Inc., Form D filed 2016-06-06 (Series A; first sale 2016-05-23, $103,050,301 of $200M sold)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675949/000167594916000001/xslFormDX01/primary_doc.xml",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Zoox, Inc., Form D filed 2016-10-07 (first sale 2016-10-03, $50,000,000 sold to one investor)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675949/000167594916000003/xslFormDX01/primary_doc.xml",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Zoox, Inc., Form D filed 2018-07-23 (Series B; first sale 2018-07-09, $462,387,468 of $500M sold)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675949/000167594918000001/xslFormDX01/primary_doc.xml",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Zoox, Inc., Form D filed 2019-10-31 (debt plus conversion right; first sale 2019-10-16, $200,000,000 sold)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675949/000167594919000002/xslFormDX01/primary_doc.xml",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Amazon.com, Inc., Form 10-K for fiscal 2020 (filed 2021-02-03), Note 4 — 2020 Acquisition Activity",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872421000004/amzn-20201231.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "Blackbird Ventures",
+      "title": "Zoox memory lane (2018-07-18, republishing the November 2014 investment memo)",
+      "url": "https://blackbird.vc/blog/zoox-memory-lane",
+      "type": "reference"
+    },
+    {
+      "outlet": "SmartCompany",
+      "title": "Zoox is Blackbird Ventures' largest single investment to date, with the self-driving car startup raising nearly $1 billion since 2014 (2018-07-23)",
+      "url": "https://www.smartcompany.com.au/startupsmart/news/zoox-is-blackbird-ventures-largest-single-investment-to-date-with-the-self-driving-car-startup-raising-nearly-1-billion-since-2014/",
+      "type": "press"
+    },
+    {
+      "outlet": "IEEE Spectrum",
+      "title": "Meet Zoox, the Robo-Taxi Start-up Taking on Google and Uber (2015-05-20)",
+      "url": "https://spectrum.ieee.org/meet-zoox-the-robotaxi-startup-taking-on-google-and-uber",
+      "type": "press"
+    },
+    {
+      "outlet": "Lux Capital (Medium, via Wayback Machine)",
+      "title": "Reinvent, Don't Retrofit: A Map for Founders Who Want to Create Radical Step Change (Shahin Farshchi, 2020)",
+      "url": "https://web.archive.org/web/20220824130730/https://medium.com/lux-capital/reinvent-dont-retrofit-a-map-for-founders-who-want-to-create-radical-step-change-581b69d335a3",
+      "type": "reference"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Zoox raises $200 million at $1 billion valuation for its self-driving cars (2016-06-30)",
+      "url": "https://techcrunch.com/2016/06/30/zoox-raises-200-million-at-1-billion-valuation-for-its-self-driving-cars",
+      "type": "press"
+    },
+    {
+      "outlet": "Bloomberg (syndicated by New Equipment Digest)",
+      "title": "Autonomous-Car Startup Zoox Seeks $252 Million in Funding (Ellen Huet, originally 2016-05-27)",
+      "url": "https://www.newequipment.com/technology-innovations/article/22058507/autonomous-car-startup-zoox-seeks-252-million-in-funding",
+      "type": "press"
+    },
+    {
+      "outlet": "The Wall Street Journal (via AITopics repost)",
+      "title": "Startup Zoox's Valuation Soars to $1.55 Billion (2016-11-07)",
+      "url": "https://aitopics.org/doc/news:C1B246BE",
+      "type": "press"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Stealth Uber competitor Zoox valued at $1.5 billion (2016-11-07)",
+      "url": "https://techcrunch.com/2016/11/07/stealth-uber-competitor-zoox-valued-at-1-5-billion",
+      "type": "press"
+    },
+    {
+      "outlet": "SiliconANGLE",
+      "title": "Secretive Silicon Valley self-driving vehicle startup Zoox raises $50 million (2016-11-08)",
+      "url": "https://siliconangle.com/2016/11/08/secretive-silicon-valley-self-driving-vehicle-startup-zoox-raises-50-million/",
+      "type": "press"
+    },
+    {
+      "outlet": "Computerworld",
+      "title": "Self-driving car startup now valued at $1.5B (2016-11-08)",
+      "url": "https://www.computerworld.com/article/1674078/self-driving-car-startup-now-valued-at-15b.html",
+      "type": "press"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Zoox in talks with SoftBank to fund self-driving cars (2017-09-11)",
+      "url": "https://techcrunch.com/2017/09/11/zoox-in-talks-with-softbank-to-fund-self-driving-cars/",
+      "type": "press"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Self-driving car startup Zoox is raising $500 million at a $3.2 billion valuation (2018-07-17)",
+      "url": "https://techcrunch.com/2018/07/17/self-driving-car-startup-zoox-is-raising-500-million-at-a-3-2-billion-valuation/",
+      "type": "press"
+    },
+    {
+      "outlet": "Crunchbase News",
+      "title": "A Quick Peek At Zoox's $500M Round (2018-07-18)",
+      "url": "https://news.crunchbase.com/startups/a-quick-peek-at-zooxs-500m-round/",
+      "type": "press"
+    },
+    {
+      "outlet": "The Robot Report",
+      "title": "Zoox raises $200M more for robotaxi development, testing in Las Vegas (2019-10-22)",
+      "url": "https://www.therobotreport.com/zoox-raises-200m-more-robotaxi-development-las-vegas/",
+      "type": "press"
+    },
+    {
+      "outlet": "FreightWaves",
+      "title": "Self-driving startup Zoox raises $200M (2019-10-23)",
+      "url": "https://www.freightwaves.com/news/self-driving-startup-zoox-raises-200m",
+      "type": "press"
+    },
+    {
+      "outlet": "The Wall Street Journal (via Fox Business)",
+      "title": "Amazon in advanced talks to buy self-driving-car tech company Zoox (2020-05-27)",
+      "url": "https://foxbusiness.com/markets/amazon-in-advanced-talks-to-buy-self-driving-car-tech-company-zoox",
+      "type": "press"
+    },
+    {
+      "outlet": "Reuters (via Fox Business)",
+      "title": "Amazon agrees to buy self-driving startup Zoox for over $1 billion: Report (2020-06-26, relaying The Information)",
+      "url": "https://www.foxbusiness.com/markets/amazon-agrees-to-buy-self-driving-startup-zoox-for-over-1-billion-report",
+      "type": "press"
+    },
+    {
+      "outlet": "Amazon",
+      "title": "We're acquiring Zoox to help bring their vision of autonomous ride-hailing to reality (2020-06-26)",
+      "url": "https://www.aboutamazon.com/news/company-news/were-acquiring-zoox-to-help-bring-their-vision-of-autonomous-ride-hailing-to-reality",
+      "type": "company"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Amazon to acquire autonomous driving startup Zoox (2020-06-26)",
+      "url": "https://techcrunch.com/2020/06/26/amazon-to-acquire-autonomous-driving-startup-zoox",
+      "type": "press"
+    },
+    {
+      "outlet": "CNBC",
+      "title": "Amazon to buy self-driving technology company Zoox (2020-06-26)",
+      "url": "https://www.cnbc.com/2020/06/26/amazon-buys-self-driving-technology-company-zoox.html",
+      "type": "press"
+    },
+    {
+      "outlet": "NBC News",
+      "title": "Why did Amazon just buy autonomous driving start-up Zoox? (2020-06-26)",
+      "url": "https://www.nbcnews.com/business/autos/amazon-closes-1-2b-deal-autonomous-driving-start-zoox-n1232295",
+      "type": "press"
+    },
+    {
+      "outlet": "SiliconANGLE",
+      "title": "Amazon acquires autonomous vehicle startup Zoox in reported $1.2B deal (2020-06-26)",
+      "url": "https://siliconangle.com/2020/06/26/amazon-acquires-autonomous-vehicle-startup-zoox-reported-1-2b-deal/",
+      "type": "press"
+    },
+    {
+      "outlet": "ITPro",
+      "title": "Amazon snaps up driverless car startup Zoox for $1.2 billion (2020-06-26)",
+      "url": "https://www.itpro.com/business-strategy/acquisition/356241/amazon-snaps-up-driverless-car-startup-zoox-for-12bn",
+      "type": "press"
+    },
+    {
+      "outlet": "Crunchbase News",
+      "title": "Amazon To Acquire Self-driving Car Startup Zoox (2020-06-26)",
+      "url": "https://news.crunchbase.com/startups/amazon-to-acquire-self-driving-car-startup-zoox/",
+      "type": "press"
+    },
+    {
+      "outlet": "Goodwin",
+      "title": "Zoox Acquired by Amazon (2020-08-11)",
+      "url": "https://www.goodwinlaw.com/en/news-and-events/news/2020/08/08_11-zoox-acquired-by-amazon",
+      "type": "reference"
+    },
+    {
+      "outlet": "Wikipedia",
+      "title": "Zoox (company)",
+      "url": "https://en.wikipedia.org/wiki/Zoox_(company)",
+      "type": "reference"
+    },
+    {
+      "outlet": "Fortune (Bloomberg)",
+      "title": "Amazon buying Zoox — Bloomberg report syndicated by Fortune (2020-06-26)",
+      "url": "https://fortune.com/2020/06/26/amazon-buying-zoox-self-driving/",
+      "type": "press"
+    },
+    {
+      "outlet": "SmartCompany",
+      "title": "Australian-founded self-driving startup Zoox hits $2 billion valuation despite operating in 'stealth' mode (2016-11-09)",
+      "url": "https://www.smartcompany.com.au/startupsmart/advice/startupsmart-funding/australian-founded-self-driving-startup-zoox-hits-2-billion-valuation-despite-operating-in-stealth-mode/",
+      "type": "press"
+    },
+    {
+      "outlet": "The Robot Report",
+      "title": "Zoox raises $50 million for their stealthy Silicon Valley venture (2016-11-07)",
+      "url": "https://www.therobotreport.com/zoox-raises-50-million-for-their-stealthy-silicon-valley-venture/",
+      "type": "press"
+    }
+  ]
+}

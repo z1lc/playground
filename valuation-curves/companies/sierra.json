@@ -84,9 +84,27 @@
       "note": "Sierra said only 'over $15 billion'. Axios Pro, Quartz and Sacra independently report $15.8B post-money, so the specific multi-source figure is used. The sierra/ timeline tool in this repo deliberately records the conservative $15B floor instead — a difference in sourcing policy, not an error.",
       "sourceRefs": [5, 6, 7],
       "plot": true
+    },
+    {
+      "id": "2026-11-18-talks-30b",
+      "date": "2026-11-18",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "~$1.5B round (in talks)",
+      "charterSeries": null,
+      "institutional": true,
+      "lead": "Not yet named (Lightspeed, Greenoaks and Benchmark reported in talks to invest)",
+      "amountRaisedUsd": 1500000000,
+      "valuationUsd": 30000000000,
+      "valuationBasis": "unspecified",
+      "valuationConfidence": "soft",
+      "valuationMethod": "reported",
+      "note": "NOT CLOSED. On 2026-11-18 The Information reported, citing two people with knowledge of the fundraise, that Sierra is in early talks to raise about $1.5B at about $30B. It also said terms could change. The article is paywalled, so the terms come from same-day relays (AI Weekly, Let's Data Science). Neither relay says whether $30B is pre- or post-money, and Sierra has not commented or announced a round. This is plotted as a soft (hollow) point by explicit request, which departs from the dataset default of leaving unclosed talks unplotted (compare thinking-machines). Update it to the closed price if the round is announced, or set plot=false if the talks fall through.",
+      "sourceRefs": [8, 9, 10],
+      "plot": true
     }
   ],
-  "curatorNotes": "No inter-round valuation marks exist. Sierra has never run a reported tender offer or company-sponsored secondary. Hiive ($67.27/share, 2026-08-04) and Notice.co ($54.03/share) publish indicative secondary prices, but these are platform estimates with no disclosed share count and cannot be converted to a company valuation — excluded. SoftBank Vision Fund 2 made a strategic investment announced 2025-12-04 alongside the Japan expansion, with amount and valuation undisclosed — excluded. ARR for context: ~$26M end-2024, $100M Nov 2025, $150M Feb 2026, ~$200M May 2026.",
+  "curatorNotes": "No inter-round valuation marks exist. Sierra has never run a reported tender offer or company-sponsored secondary. Hiive ($67.27/share, 2026-08-04) and Notice.co ($54.03/share) publish indicative secondary prices, but these are platform estimates with no disclosed share count and cannot be converted to a company valuation — excluded. SoftBank Vision Fund 2 made a strategic investment announced 2025-12-04 alongside the Japan expansion, with amount and valuation undisclosed — excluded. ARR for context: ~$26M end-2024, $100M Nov 2025, $150M Feb 2026, ~$200M May 2026, over $400M October 2026 (Sierra, per AI Weekly).",
   "unresolved": [
     "Legal incorporation date — no state filing or Form D is publicly retrievable."
   ],
@@ -138,6 +156,24 @@
       "title": "Sierra company profile",
       "url": "https://sacra.com/c/sierra/",
       "type": "database"
+    },
+    {
+      "outlet": "The Information",
+      "title": "Bret Taylor's Sierra in Talks to Raise at $30 Billion Valuation",
+      "url": "https://www.theinformation.com/articles/bret-taylors-sierra-talks-raise-30-billion-valuation",
+      "type": "press"
+    },
+    {
+      "outlet": "AI Weekly",
+      "title": "Bret Taylor's Sierra in Talks to Raise $1.5B at $30B Valuation, Nearly Doubling May Round",
+      "url": "https://aiweekly.co/alerts/bret-taylors-sierra-in-talks-to-raise-15b-at-30b-valuation-nearly-doubling-may",
+      "type": "press"
+    },
+    {
+      "outlet": "Let's Data Science",
+      "title": "Bret Taylor's Sierra Reportedly in Talks at $30 Billion Valuation",
+      "url": "https://letsdatascience.com/news/bret-taylors-sierra-reportedly-in-talks-at-30-billion-valuat-334df43c",
+      "type": "press"
     }
   ]
 }

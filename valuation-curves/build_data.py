@@ -11,6 +11,11 @@
     uv run build_data.py --offline      # fail on cache miss instead of fetching
     uv run build_data.py --check-links  # HEAD every cited URL (slow, pre-publish)
 
+PEOPLE: an optional, gitignored `people.json` lists careers (stints at dataset companies,
+or named `employer` stints with no valuation data). It is validated against the corpus
+and inlined ONLY into the gitignored `index.local.html` -- never into data.json or the
+published index.html -- so names and employment histories stay on this machine.
+
 Two kinds of data meet here.
 
 PRIVATE valuations are hand-curated in `companies/<slug>.json` by researchers, because
@@ -63,11 +68,13 @@ COMPANIES_DIR = HERE / "companies"
 CACHE = HERE / "raw_responses"
 DATA_JSON = HERE / "data.json"
 INDEX_HTML = HERE / "index.html"
+PEOPLE_JSON = HERE / "people.json"  # gitignored: private career data
+LOCAL_HTML = HERE / "index.local.html"  # gitignored: index.html plus the people
 
 TODAY = date.today()
 
 # SEC asks for a contact address in the User-Agent and blocks requests without one.
-SEC_UA = "rsanek playground rsanek@gmail.com"
+SEC_UA = "valuation-curves kevyn_baracuda@aleeas.com"
 WEB_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 
 # ── vocabulary ────────────────────────────────────────────────────────────────
@@ -87,7 +94,9 @@ COHORTS = ("ai", "fintech", "marketplace", "mega-cap", "saas")
 # recorded so the research isn't lost and the methodology can explain the exclusion.
 # A terminated acquisition in particular must never be a vertex: nobody ever
 # transacted at that price, so plotting it asserts a mark-to-market that never was.
-PLOTTABLE_KINDS = ("priced_round", "convertible_note", "tender_offer", "ipo")
+# A completed acquisition is a transaction at a stated price -- the buyer paid it -- so it
+# plots, and for a company that never listed it is the line's last vertex.
+PLOTTABLE_KINDS = ("priced_round", "convertible_note", "tender_offer", "ipo", "acquisition")
 KINDS = PLOTTABLE_KINDS + ("terminated_deal", "secondary_mark")
 
 # Validated categorical palette (dataviz skill). Eight hues cannot identify 30+
@@ -545,17 +554,25 @@ def _shares_from_unit(unit: list[dict[str, Any]], tag: str) -> list[ShareRow]:
     return out
 
 
-def detect_splits(rows: list[ShareRow]) -> list[tuple[date, float]]:
+def detect_splits(rows: list[ShareRow], listed: date | None = None) -> list[tuple[date, float]]:
     """Splits show up as a clean N-fold jump between consecutive cover pages.
 
     Issuance and buybacks move a share count by well under 5% a quarter, so there is
     no overlap with the integer ratios a split produces. The effective date is only
     known to within one filing interval, which is fine: the factor is applied to the
     share row's own date, and both sides of the jump are unambiguous.
+
+    With `listed`, a jump OUT of a pre-listing row is skipped: that is the preferred-to-
+    common conversion, not a split. Testing the earlier row's period rather than only the
+    later row's basis matters for weighted averages, whose basis is a filing date that can
+    land long after the listing -- DoorDash's Q1 2021 average is first filed under its
+    current tag in May 2022, so its 7.3x conversion jump otherwise reads as a 7:1 split.
     """
     splits: list[tuple[date, float]] = []
     for a, b in zip(rows, rows[1:]):
         if a.val <= 0:
+            continue
+        if listed and (b.basis <= listed or a.at < listed):
             continue
         ratio = b.val / a.val
         for n in SPLIT_RATIOS:
@@ -712,7 +729,7 @@ class Point:
     is_ipo: bool = False
 
 
-def nearest_share_row(rows: list[ShareRow], d: date) -> ShareRow | None:
+def nearest_share_row(rows: list[ShareRow], d: date, listed: date | None = None) -> ShareRow | None:
     """Which share count to price a quarter end with.
 
     Cover-page counts are instants and are printed a few weeks AFTER the period they
@@ -725,7 +742,13 @@ def nearest_share_row(rows: list[ShareRow], d: date) -> ShareRow | None:
     previous one -- so a naive nearest match picks the future row every single time.
     Block issued ~80M shares for Afterpay in January 2022; letting December 2021 reach
     forward into Q1 2022 put its market cap 16% high.
+
+    Nor may a pre-listing average price a post-listing quarter: it counts common stock
+    before the preferred converted, so it understates the listed company several-fold.
+    With no post-listing row yet, the quarter falls back to the annual figure.
     """
+    if rows and rows[0].period and listed and d >= listed:
+        rows = [r for r in rows if r.at >= listed]
     if not rows:
         return None
     if rows[0].period:
@@ -753,15 +776,14 @@ def public_series(company: dict[str, Any], fetcher: Fetcher, errors: list[str], 
             f"{f}: share count falls {leak[1]:.3f}x at {leak[0]} - a split-restated value has mixed "
             f"in among as-printed ones, which squares the split factor and inflates every earlier quarter"
         )
-    splits = detect_splits(rows)
     # The preferred-to-common conversion at a listing is a clean multiple-fold jump in
     # the share count and looks exactly like a split to the detector. It is not one, and
     # every direct listing trips it. Quarters before publicFrom are never priced, so
     # dropping these is safe as well as correct.
-    dropped = [s for s in splits if s[0] <= public_from]
+    splits = detect_splits(rows, listed=public_from)
+    dropped = len(detect_splits(rows)) - len(splits)
     if dropped:
-        print(f"    ignoring {len(dropped)} share-count jump(s) at or before listing (conversion, not a split)")
-    splits = [s for s in splits if s[0] > public_from]
+        print(f"    ignoring {dropped} share-count jump(s) at or before listing (conversion, not a split)")
     if splits:
         print(f"    splits detected: {', '.join(f'{n:g}:1 by {d}' for d, n in splits)}")
 
@@ -791,7 +813,7 @@ def public_series(company: dict[str, Any], fetcher: Fetcher, errors: list[str], 
     for d, close in sorted(closes.items()):
         if d < public_from or d > TODAY:
             continue
-        row = nearest_share_row(rows, d)
+        row = nearest_share_row(rows, d, listed=public_from)
         if row is None:
             stale += 1
             continue
@@ -1126,7 +1148,9 @@ def validate_payload(payload: dict[str, Any], errors: list[str]) -> None:
                 _payload_warnings.append(errors_note)
 
 
-def inline_into_html(payload: dict[str, Any]) -> bool:
+def inline_into_html(payload: dict[str, Any], dest: Path = INDEX_HTML) -> bool:
+    """Write `payload` between the sentinels of index.html, saving the result to `dest`.
+    The local page is always derived from the published one, so the two never drift."""
     if not INDEX_HTML.exists():
         print(f"  WARNING: {INDEX_HTML} does not exist yet - skipping inline", file=sys.stderr)
         return False
@@ -1140,8 +1164,79 @@ def inline_into_html(payload: dict[str, Any]) -> bool:
     if not pattern.search(text):
         print(f"  WARNING: no DATA_START/DATA_END sentinels in {INDEX_HTML}", file=sys.stderr)
         return False
-    INDEX_HTML.write_text(pattern.sub(lambda m: m.group(1) + js + m.group(3), text))
+    dest.write_text(pattern.sub(lambda m: m.group(1) + js + m.group(3), text))
     return True
+
+
+# ── people (local only) ───────────────────────────────────────────────────────
+
+STINT_PRECISIONS = ("day", "month", "year")
+CAREER_START_BASES = ("graduation", "inferred")
+MAX_STINT_OVERLAP_DAYS = 31  # a shared transition month is normal; more is two jobs at once
+
+
+def load_people(company_slugs: set[str], errors: list[str], warnings: list[str]) -> list[dict[str, Any]] | None:
+    """Validate people.json against the full corpus. None when there is no file."""
+    if not PEOPLE_JSON.exists():
+        return None
+    try:
+        doc = json.loads(PEOPLE_JSON.read_text())
+    except json.JSONDecodeError as exc:
+        errors.append(f"people.json: invalid JSON - {exc}")
+        return None
+    people = doc.get("people")
+    if not isinstance(people, list):
+        errors.append("people.json: needs a top-level `people` list")
+        return None
+
+    seen: set[str] = set()
+    for p in people:
+        where = f"people.json/{p.get('slug', '?')}"
+        for key in ("slug", "name", "careerStart"):
+            _req(p, key, None, errors, where)
+        _req(p, "careerStartBasis", CAREER_START_BASES, errors, where)
+        if p.get("slug") in seen:
+            errors.append(f"{where}: duplicate slug")
+        seen.add(p.get("slug"))
+        try:
+            start0 = parse_date(p["careerStart"])
+        except (KeyError, ValueError):
+            errors.append(f"{where}: careerStart must be an ISO date")
+            start0 = None
+
+        stints = p.get("stints")
+        if not isinstance(stints, list) or not stints:
+            errors.append(f"{where}: needs at least one stint")
+            continue
+        prev_end: date | None = None
+        for i, st in enumerate(stints):
+            sw = f"{where}/stints[{i}]"
+            if bool(st.get("company")) == bool(st.get("employer")):
+                errors.append(f"{sw}: needs exactly one of `company` (a dataset slug) or `employer` (a name)")
+            if st.get("company") and st["company"] not in company_slugs:
+                errors.append(
+                    f"{sw}: company {st['company']!r} is not in companies/ - research it per RESEARCH.md, "
+                    "or record it as an `employer` stint with no valuation data"
+                )
+            _req(st, "precision", STINT_PRECISIONS, errors, sw)
+            try:
+                s0 = parse_date(st["start"])
+                s1 = parse_date(st["end"]) if st.get("end") else None
+            except (KeyError, ValueError):
+                errors.append(f"{sw}: start/end must be ISO dates (end may be null)")
+                continue
+            if s1 is None and i != len(stints) - 1:
+                errors.append(f"{sw}: only the last stint may be ongoing (end: null)")
+            if s1 and s1 < s0:
+                errors.append(f"{sw}: ends before it starts")
+            if s0 > TODAY:
+                errors.append(f"{sw}: starts in the future")
+            if prev_end and (prev_end - s0).days > MAX_STINT_OVERLAP_DAYS:
+                errors.append(f"{sw}: overlaps the previous stint by {(prev_end - s0).days} days")
+            if i == 0 and start0 and s0 < start0:
+                warnings.append(f"{sw}: starts before careerStart {start0} - the pre-career part is not plotted")
+            prev_end = s1 or TODAY
+    return people
 
 
 def check_links(companies: list[dict[str, Any]], fetcher: Fetcher) -> None:
@@ -1198,6 +1293,12 @@ def main() -> int:
 
     fetcher = Fetcher(refresh=args.refresh, offline=args.offline)
 
+    # People reference companies across the whole corpus, so a --only subset cannot
+    # validate them; iterating on one shard must not fail on someone's career.
+    people = None if only else load_people({c["slug"] for c in companies}, errors, warnings)
+    if people is not None:
+        print(f"Loaded {len(people)} people from {PEOPLE_JSON.name} (local only)")
+
     if args.check:
         return report(errors, warnings)
 
@@ -1245,6 +1346,8 @@ def main() -> int:
     print(f"\nWrote {DATA_JSON} ({DATA_JSON.stat().st_size:,} bytes)")
     if inline_into_html(payload):
         print(f"Inlined into {INDEX_HTML}")
+    if people is not None and inline_into_html({**payload, "people": people}, LOCAL_HTML):
+        print(f"Inlined companies + {len(people)} people into {LOCAL_HTML} (gitignored)")
     return report(errors, warnings)
 
 

@@ -76,6 +76,10 @@ record the rejected figure in `note`.
 Plot (`"plot": true`): closed priced rounds, closed convertible notes, and company-run
 tender offers — all of them events where money changed hands at a stated price.
 
+A **completed acquisition** at a disclosed price is plotted too, as `"kind": "acquisition"`.
+The buyer paid that price, so it is a transaction. For a company that never listed, it is
+the line's last vertex. Keep `status: "private"`.
+
 Never plot: **terminated deals** (UBS's announced $1.4B acquisition of Wealthfront was
 cancelled; nobody ever transacted at that price) and **secondary-market platform marks**
 (Hiive, Forge, EquityZen publish indicative prices with no disclosed share count, so they

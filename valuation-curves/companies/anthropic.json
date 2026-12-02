@@ -4,11 +4,19 @@
   "cohort": "ai",
   "colorSlot": 4,
   "dashSlot": 1,
-  "status": "private",
+  "status": "public",
   "founded": "2021-01-26",
   "foundedPrecision": "day",
   "foundedBasis": "team-founding",
   "foundedNote": "Founded by seven former OpenAI staff — Dario Amodei, Daniela Amodei, Jared Kaplan, Jack Clark, Chris Olah, Ben Mann, Sam McCandlish and Tom Brown. Wikipedia's infobox gives 2021-01-26 and the body says 'founded in January 2021'; Anthropic's own materials say only '2021' and its Series A announcement gives no founding date. Anthropic is a Delaware public benefit corporation, but the certificate of incorporation is not publicly retrievable: Anthropic has never filed with the SEC as an issuer (all 35 EDGAR company matches for 'Anthropic' are third-party SPVs), Delaware's registry is captcha-gated, and the copy Zach Stein-Perlman obtained from Delaware and posted to LessWrong is not quoted with a filing date. So the day is sourced but the BASIS is not: 2021-01-26 may be the incorporation date or the date the team formally started, and it is recorded here as the conservative team-founding reading. Anchors that are firm: the Series A closed 2021-05-28, and Dario Amodei left OpenAI at the end of 2020.",
+  "public": {
+    "ticker": "ANT",
+    "cik": "0002130357",
+    "cmcSlug": "anthropic",
+    "ipoDate": "2026-11-19",
+    "publicFrom": "2026-11-19",
+    "sharesTag": "auto"
+  },
   "events": [
     {
       "id": "2021-05-28-series-a",
@@ -353,16 +361,37 @@
       "note": "Company-confirmed $965B post-money — the current valuation as of 2026-08-06 and the last private mark before the IPO. Co-led by Capital Group, Coatue, D1, GIC, ICONIQ and XN, with Blackstone, Brookfield, Fidelity, MGX, T. Rowe Price and Temasek among the significant investors and Micron, Samsung and SK hynix as strategic infrastructure partners. The $65B includes $15B of previously committed hyperscaler money, $5B of it Amazon's, so it is not $65B of new cheques. Anthropic disclosed run-rate revenue crossing $47B earlier that month.",
       "sourceRefs": [28, 29],
       "plot": true
+    },
+    {
+      "id": "2026-11-19-ipo",
+      "date": "2026-11-19",
+      "datePrecision": "day",
+      "kind": "ipo",
+      "roundName": "IPO (Nasdaq: ANT)",
+      "charterSeries": null,
+      "nameConflict": null,
+      "institutional": false,
+      "lead": null,
+      "amountRaisedUsd": 91578162382,
+      "valuationUsd": 1109431308908,
+      "valuationBasis": "post",
+      "valuationConfidence": "confirmed",
+      "valuationMethod": "s1-cap-table",
+      "note": "THE FIGURE IS THE OFFERING PRICE x POST-OFFERING SHARES, NOT THE FIRST-DAY CLOSE. The 424B4 (prospectus dated 2026-11-18, filed 2026-11-19) prices 980,000,000 Class A shares at a fixed $83.00, above the $70-$78 range: 956,351,354 sold by Anthropic and 23,648,646 by selling stockholders (the seven co-founders, 3.38M each per CNBC), with a 147,000,000-share option from Anthropic. Anthropic's closing release (2026-11-20) confirms the option was exercised in full: 1,127,000,000 Class A shares, 1,103,351,354 of them primary, for $91,578,162,382 to Anthropic (the amount recorded; $93.5B including the secondary). A concurrent private placement sold 313,253,007 Class N shares (about $26.0B) at the same $83 to Google, NVIDIA, AMD, Broadcom, Micron, Microsoft and TSMC, for $119.5B gross in all. Shares outstanding after the offering and the placement with full exercise, per the 424B4, are 7,730,103,996 Class A + 5,636,538,278 Class N + 1 Class T + 1 Class F (no Class E) = 13,366,642,276, x $83 = $1,109,431,308,908. The base case without the option is 13,219,642,276 shares, $1,097,230,308,908. The count is built from 2026-09-30 balances after the preferred conversion and the 2026-09-17 10-for-1 split. It includes 846,840,960 Class N shares contributed to Anthropic's wholly owned Public Benefit Fund, which are legally outstanding but not outstanding for accounting purposes; without them the offering value is ~$1.04T. It excludes 1.77B options, 1.03B unvested RSUs and the ~1.55B further Class N shares Amazon would hold if its remaining notes converted in full, which is why press 'fully diluted' figures run higher: $1.38T at pricing (Renaissance Capital), ~$1.5T (CNBC). Pricing was 2026-11-18 and trading opened 2026-11-19 at $111.50. CNBC reports a first close of $97.17, about $1.28T on the base count and ~$1.8T fully diluted. That close is left to the pipeline's public series, as plotting it here would assert Anthropic sold stock at that price.",
+      "sourceRefs": [35, 36, 37, 38, 39, 40, 41, 42, 43],
+      "plot": true
     }
   ],
-  "curatorNotes": "IPO status as of 2026-08-06: Anthropic, PBC confidentially submitted a draft Form S-1 to the SEC on 2026-06-01 and said the submission 'gives us the option to go public after the SEC completes its review', with share count and price not yet set. Nothing is public on EDGAR (confidential submissions are not published), no public S-1 exists, no underwriters have been formally announced, and no shares have priced. Anthropic is therefore still private and status stays 'private'. Reporting of an October 2026 Nasdaq listing with Goldman Sachs, JPMorgan and Morgan Stanley leading appears only on low-quality IPO-tracker sites; Fortune says those banks are 'expected to be under consideration' with no formal appointments. Treat any IPO date, size or listing valuation as unsourced.\n\nStructure: Amazon's and Google's money is genuinely different from the lettered rounds. Amazon's first $8B (Sept 2023, Mar 2024, Nov 2024) was convertible notes tied to an AWS cloud-and-chips commercial agreement, confirmed by Amazon's own 10-Qs rather than by either party's press release; those notes converted to nonvoting preferred in tranches during Q1 2025 and Q1 2026, and $42.2B of notes were still outstanding at 2026-03-31. Only the April 2026 $5B was straight preferred stock, and even there the contingent $20B facility draws as new convertible notes. Google's tranches (Feb 2023, Oct 2023, Jan 2025, Apr 2026) were never characterised as notes by any source and are recorded as equity investments, each tied to a cloud-compute commitment. None of the six hyperscaler events carries a disclosed conversion price, which is why they are all valuationUsd null and unplotted — five of the eight unplotted events in this file.\n\nPlotting decisions worth defending: seven of the nineteen events are plotted. The two April 2026 marks at $350B (the employee tender and Google's $10B) are recorded with their prices but not plotted, because $350B is the February Series G's pre-money — the same per-share price already represented by the $380B post-money vertex — and plotting it would draw a down round that did not occur. This is a deliberate departure from the default that company-run tender offers are plottable.\n\nValuation provenance: the first five events (2021-2023, through SK Telecom) have no defensible valuation at all. PitchBook's and Forge's $623M Series A post-money has no primary support and is excluded. The curve therefore starts at the Series C. The Series C ($4.1B) and Series D ($18.4B) are soft — both trace to single-outlet reporting on pitch decks and talks rather than to closed prices, and Anthropic confirmed neither. Everything from the Series E onward is company-confirmed post-money from Anthropic's own posts.\n\nRevenue for context (all Anthropic-disclosed): ~$1B run-rate January 2025, over $5B August 2025, ~$9B end-2025, $14B February 2026, over $30B April 2026, over $47B May 2026. Claude Code alone passed $2.5B run-rate by February 2026.\n\nExcluded: secondary-market platform marks. Coverage of the April 2026 tender noted secondary pricing implying $500B-$800B, but these are indicative platform quotes with no disclosed share count and cannot be converted to a company valuation. Also excluded: Anthropic's compute and infrastructure partnerships that carry no investment (the April 2026 Google/Broadcom TPU expansion, the reported Meta compute-leasing talks).\n\nDisclosure: this file was researched by Claude, made by Anthropic. It was held to the same evidence standard as the rest of the dataset — every figure is either from a fetched primary filing, a fetched company post, or fetched press, and unconfirmed numbers are marked soft. Nothing here rests on the researcher's familiarity with the subject.",
+  "curatorNotes": "IPO status as of 2026-11-21: Anthropic is public. Anthropic, PBC (CIK 0002130357) confidentially submitted a draft S-1 on 2026-06-01, followed by five DRS/A amendments between July and October 2026. It filed its public S-1 on 2026-10-26, with amendments on 2026-11-02, 2026-11-10 and 2026-11-17, and the SEC declared it effective on 2026-11-18. It priced that evening at $83, above the $70-$78 range and upsized from 825M to 980M Class A shares. It listed on the Nasdaq Global Select Market as ANT on 2026-11-19 and closed on 2026-11-20, with the underwriters' 147M-share option exercised in full. Goldman Sachs and Morgan Stanley were the lead bookrunners. ipoDate and publicFrom are both the first trading day, as for SpaceX. The IPO vertex is the 424B4's post-offering share count x $83; its note gives the arithmetic.\n\nCOMPARABILITY at the IPO: the private post-money figures are company-stated headline valuations, normally fully diluted, while the IPO vertex counts outstanding shares only, the same method as every other IPO in this dataset. Per share, the step-up is larger than the line shows. The Series H price was $589.0095 per preferred share, and each preferred share converted into roughly ten common shares after the 2026-09-17 10-for-1 split (4,408,209,450 Class A for 438,406,253 voting preferred; 4,153,032,598 Class N for 414,987,790 non-voting preferred). That puts the Series H at about $58.90 per common share, so $83 is ~41% above it, against the 15% rise from $965B to $1.109T on the chart. That is my arithmetic from filed figures, not a filed comparison.\n\nS-1 RECONCILIATION PENDING. The 424B4's preferred-stock and convertible-note notes were read for this update, but the earlier events were deliberately not reworked, and several conflict with it. (1) Series B shows 87.43M shares at $11.23 with a $982M liquidation preference, against the $580M recorded. (2) Series C-1 and C-2 were issued at the same $11.23 as Series B, ~$446M in all. (3) Series D-1, D-2 and D-3 ($30.00, $27.00, $30.00) carry ~$1.32B of liquidation preference, against the $750M recorded. (4) Google's 2023-2024 money was convertible notes: a September 2023 note purchase agreement for up to $2.0B ($500M September 2023, $750M September 2024, $750M September 2025) and a ~$1.3B note in August 2024. They converted at $44.8692, $50.4779, $53.2822 and $233.2228 per share into Series E-3, E-4, E-5 and G-4, which contradicts the structure paragraph below. (5) Amazon's notes convert at the lesser of $20.9280 (2023 agreement) or $50.4779 (2024 agreement) and the latest round price, so conversion prices are now disclosed. The 2024 agreement's $4B arrived in three tranches (November 2024, May 2025, November 2025), not at once. (6) Google's April 2026 $10B and Amazon's April 2026 $5B bought 38.6M and 19.3M Series G-2 shares at the $259.1364 Series G price. Google separately put $10.0B into the Series H in May 2026. Series A ($125M), E-1 ($3.57B), F-1 ($13.0B), the Q1 2026 Series G closing ($30.2B) and the Series H ($65.2B at $589.0095) agree with the recorded amounts.\n\nStructure: Amazon's and Google's money is genuinely different from the lettered rounds. Amazon's first $8B (Sept 2023, Mar 2024, Nov 2024) was convertible notes tied to an AWS cloud-and-chips commercial agreement, confirmed by Amazon's own 10-Qs rather than by either party's press release; those notes converted to nonvoting preferred in tranches during Q1 2025 and Q1 2026, and $42.2B of notes were still outstanding at 2026-03-31. Only the April 2026 $5B was straight preferred stock, and even there the contingent $20B facility draws as new convertible notes. Google's tranches (Feb 2023, Oct 2023, Jan 2025, Apr 2026) were never characterised as notes by any source and are recorded as equity investments, each tied to a cloud-compute commitment. None of the six hyperscaler events carries a disclosed conversion price, which is why they are all valuationUsd null and unplotted — five of the eight unplotted events in this file.\n\nPlotting decisions worth defending: seven of the twenty-one events are plotted, the IPO among them. The two April 2026 marks at $350B (the employee tender and Google's $10B) are recorded with their prices but not plotted, because $350B is the February Series G's pre-money — the same per-share price already represented by the $380B post-money vertex — and plotting it would draw a down round that did not occur. This is a deliberate departure from the default that company-run tender offers are plottable.\n\nValuation provenance: the first five events (2021-2023, through SK Telecom) have no defensible valuation at all. PitchBook's and Forge's $623M Series A post-money has no primary support and is excluded. The curve therefore starts at the Series C. The Series C ($4.1B) and Series D ($18.4B) are soft — both trace to single-outlet reporting on pitch decks and talks rather than to closed prices, and Anthropic confirmed neither. Everything from the Series E onward is company-confirmed post-money from Anthropic's own posts.\n\nRevenue for context (all Anthropic-disclosed): ~$1B run-rate January 2025, over $5B August 2025, ~$9B end-2025, $14B February 2026, over $30B April 2026, over $47B May 2026. Claude Code alone passed $2.5B run-rate by February 2026.\n\nExcluded: secondary-market platform marks. Coverage of the April 2026 tender noted secondary pricing implying $500B-$800B, but these are indicative platform quotes with no disclosed share count and cannot be converted to a company valuation. Also excluded: Anthropic's compute and infrastructure partnerships that carry no investment (the April 2026 Google/Broadcom TPU expansion, the reported Meta compute-leasing talks).\n\nDisclosure: this file was researched by Claude, made by Anthropic. It was held to the same evidence standard as the rest of the dataset — every figure is either from a fetched primary filing, a fetched company post, or fetched press, and unconfirmed numbers are marked soft. Nothing here rests on the researcher's familiarity with the subject.",
   "unresolved": [
-    "Whether 2021-01-26 is Anthropic's Delaware incorporation date or the team founding. The certificate of incorporation exists (obtained from Delaware and posted publicly by Zach Stein-Perlman) but is not quoted with a filing date, and Anthropic has never filed with the SEC as an issuer, so nothing corroborates the day from a filing.",
+    "Whether 2021-01-26 is Anthropic's Delaware incorporation date or the team founding. The 424B4 says only 'We were incorporated as a Delaware PBC in January 2021' and that the seven co-founders 'co-founded Anthropic in January 2021', which corroborates the month but not the day. founded is left unchanged. The foundedNote's statement that Anthropic has never filed with the SEC as an issuer predates the 2026 S-1 and is now stale.",
     "Series A and Series B post-money valuations. Neither was disclosed and neither has ever been reported. The FTX estate's '8% for $500M' implies ~$6.3B for the Series B, which contradicts the ~$4.1B reported for the Series C a year later, so the stake percentage cannot be back-solved.",
     "The Series D close date. Talks reported 2023-12-21, Menlo's $500M SPV Form D filed 2024-01-09 with no sales yet, Forbes detailed it 2024-01-11, retrospectives usually say February 2024, and third-party Series D SPVs kept filing into May 2024. Dated to January 2024 at month precision.",
-    "Conversion prices on every Amazon and Google tranche. Amazon's 10-Qs confirm the notes converted to nonvoting preferred in Q1 2025 and Q1 2026 but never state the price, so ~$13B of hyperscaler money is unplottable.",
+    "Hyperscaler conversion prices are now disclosed but not yet applied. The 424B4 gives Amazon's ($20.9280 or $50.4779, capped at the latest round price) and Google's ($44.8692, $50.4779, $53.2822, $233.2228) per-share conversion prices, but not a company valuation at any of them, and turning a per-share price into one would be back-solving. The hyperscaler events stay valuationUsd null until they are reconciled against the 424B4.",
     "The actual size of the April 2026 employee tender. Investors had lined up $5-6B; Bloomberg says employees sold only 'low billions' but no figure was published.",
-    "Whether Google's April 2026 $10B had closed at announcement, and whether it is part of the '$15 billion of previously committed investments from hyperscalers' folded into the Series H. The arithmetic fits ($15B minus Amazon's named $5B) but Anthropic does not name Google."
+    "Google's April 2026 $10B, largely answered by the 424B4 but not yet applied to the event. It was 38.6M Series G-2 shares at the $259.1364 Series G price, sold in Q2 2026 alongside Amazon's 19.3M, which is consistent with the recorded $350B pre-money mark. Google separately invested $10.0B in the Series H in May 2026, so the event note's inference that the April $10B was part of the Series H's '$15 billion of previously committed investments' is not supported. What that $15B consists of is still unconfirmed.",
+    "Pre-IPO events vs the 424B4 cap table: the Series B and Series D amounts, the instrument and dates of Google's 2023-2024 money, and Amazon's 2024 tranche schedule differ from what is recorded (curatorNotes lists each). They were left unedited in the IPO update, pending a dedicated reconciliation pass.",
+    "Public market cap: as of 2026-11-21, SEC companyfacts for CIK 0002130357 holds only filing-fee (ffd) facts and no share counts. No quarter-end has passed since the listing; the first periodic report is expected to cover 2026-12-31. So the pipeline cannot compute a quarterly cap: it falls back to companiesmarketcap's single 2026 row ($1.175T, which at the 2026-11-20 close of $88.91 implies ~13.22B shares, the 424B4's pre-option count), and no regression checkpoint can exist yet. Because that row is dated two days after the listing, join_series drops the IPO vertex as the same event seen twice, and the IPO marker lands on the public point."
   ],
   "sources": [
     {
@@ -574,6 +603,66 @@
       "title": "Menlo Inflection AI Partners, L.P. Form D, filed 2024-01-09",
       "url": "https://www.sec.gov/Archives/edgar/data/2004604/000110465924002628/primary_doc.xml",
       "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Anthropic, PBC Form 424B4 final IPO prospectus (dated 2026-11-18, filed 2026-11-19)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Anthropic, PBC Form S-1 registration statement (filed 2026-10-26)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Anthropic, PBC free writing prospectus: pricing term sheet (filed 2026-11-19)",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074937/anthropicpbc-fwppricing.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "Anthropic",
+      "title": "Anthropic announces closing of initial public offering, including full exercise of underwriters' option to purchase additional shares, and closing of concurrent private placement",
+      "url": "https://www.anthropic.com/news/ipo-close",
+      "type": "company"
+    },
+    {
+      "outlet": "CNBC",
+      "title": "Anthropic IPO raises over $81 billion in largest offering on record, topping SpaceX",
+      "url": "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
+      "type": "press"
+    },
+    {
+      "outlet": "CNBC",
+      "title": "Anthropic IPO guide: Everything you need to know",
+      "url": "https://www.cnbc.com/2026/11/16/anthropic-ipo-date-price-range.html",
+      "type": "press"
+    },
+    {
+      "outlet": "CNBC",
+      "title": "Anthropic IPO live updates: ANT stock price and Nasdaq debut",
+      "url": "https://www.cnbc.com/2026/11/19/anthropic-ipo-ant-live-updates.html",
+      "type": "press"
+    },
+    {
+      "outlet": "CNBC",
+      "title": "Anthropic raises $93.5 billion total as underwriters scoop up 'greenshoe' overallotment",
+      "url": "https://www.cnbc.com/2026/11/20/anthropic-ipo-greenshoe.html",
+      "type": "press"
+    },
+    {
+      "outlet": "Renaissance Capital",
+      "title": "Anthropic prices upsized IPO at $83, above the range",
+      "url": "https://www.renaissancecapital.com/IPO-Center/News/122776/anthropic-prices-upsized-ipo-at-83-above-the-range",
+      "type": "press"
+    },
+    {
+      "outlet": "companiesmarketcap",
+      "title": "Anthropic (ANT) - Market capitalization",
+      "url": "https://companiesmarketcap.com/anthropic/marketcap/",
+      "type": "database"
     }
   ]
 }

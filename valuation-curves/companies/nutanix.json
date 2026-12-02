@@ -1,0 +1,306 @@
+{
+  "slug": "nutanix",
+  "name": "Nutanix",
+  "cohort": "saas",
+  "colorSlot": 2,
+  "dashSlot": 4,
+  "status": "public",
+  "founded": "2009-09-22",
+  "foundedPrecision": "day",
+  "foundedBasis": "incorporation",
+  "foundedNote": "Exhibit 3.1 to the 2015 S-1, the pre-IPO amended and restated charter, says \"The Certificate of Incorporation of this corporation was originally filed with the Secretary of State of Delaware on September 22, 2009.\" The prospectus says only that Nutanix was \"incorporated in the State of Delaware in September 2009\", and the 2014 Form D gives 2009 as the year of incorporation. No earlier partnership is on record, so the Delaware filing is the earliest formal founding. Wikipedia gives 2009-09-23, one day later, without citing a filing, and the charter date is used here. Nutanix's own August 2012 press release says the company was \"Conceived in December 2009\", three months after the charter filing, so that phrase describes the company's own origin story and not a legal date. The founders were Dheeraj Pandey, Mohit Aron and Ajeet Singh.",
+  "public": {
+    "ticker": "NTNX",
+    "cik": "0001618732",
+    "cmcSlug": "nutanix",
+    "ipoDate": "2016-09-30",
+    "publicFrom": "2016-09-30",
+    "sharesTag": "auto",
+    "regressions": [
+      { "date": "2023-12-31", "capUsd": 11573871602, "tolPct": 1.0 }
+    ]
+  },
+  "events": [
+    {
+      "id": "2009-12-21-blumberg-note",
+      "date": "2009-12-21",
+      "datePrecision": "day",
+      "kind": "convertible_note",
+      "roundName": "Blumberg-led convertible note (up to $1.5M)",
+      "charterSeries": null,
+      "institutional": true,
+      "lead": "Blumberg Capital",
+      "amountRaisedUsd": null,
+      "valuationUsd": null,
+      "note": "This is the first round with a named venture lead, so it is where the floor starts. It was never announced publicly and shows up only in the S-1 exhibits. Exhibit 4.3, the form of warrant, refers to \"the Convertible Note and Warrant Purchase Agreement dated as of December 21, 2009\" and defines the \"Blumberg Convertible Note Financing\" as \"the convertible note loan financing led by Blumberg Capital II, L.P. pursuant to which the Company is to receive loans of up to One Million Five Hundred Thousand Dollars ($1,500,000).\" The prospectus's warrant note lists Series A warrants issued under the notes on 2009-12-21 (683,644 shares) and 2010-05-10 (85,450 shares), both at $0.234. $1.5M is a ceiling, and the filings never say how much was actually drawn, so amountRaisedUsd is left null. No conversion cap or valuation is disclosed. TechCrunch's 2017 piece on Blumberg's fund calls the firm \"the first investor in Nutanix\", which fits the exhibit.",
+      "sourceRefs": [4, 0, 22],
+      "plot": false
+    },
+    {
+      "id": "2010-07-series-a",
+      "date": "2010-07-01",
+      "datePrecision": "month",
+      "kind": "priced_round",
+      "roundName": "Series A",
+      "charterSeries": "A",
+      "institutional": true,
+      "lead": "Lightspeed Venture Partners",
+      "amountRaisedUsd": 13200000,
+      "valuationUsd": null,
+      "note": "Nutanix announced the round on 2011-04-19 as \"$13.2 million in Series A funding in a significantly oversubscribed round\" from Lightspeed and Blumberg Capital. Its August 2012 release dates the close: \"Nutanix raised Series A ($13.3M) in July 2010.\" Neither release names a lead. Lightspeed is recorded as the lead because it holds the Series A board seat: the February 2015 voting-agreement amendment (in Exhibit 4.1) gives Lightspeed the Series A director \"for so long as Lightspeed ... continues to hold at least 12,000,000 shares of Series A Preferred Stock\", which is at least 44% of the series. Both Series A directors (Ravi Mhatre and Bipul Sinha) are Lightspeed partners, and Lightspeed's own portfolio page lists its entry as \"2010 / Series A\". The S-1 cap table has 27,396,198 Series A shares at $0.56555, an aggregate liquidation preference of $15,494K. That is about $2.3M more than the announced cash, which is consistent with the Blumberg notes converting into the series, but the filings do not itemise it. No valuation was ever reported.",
+      "sourceRefs": [7, 11, 8, 9, 3, 0],
+      "plot": false
+    },
+    {
+      "id": "2011-08-series-b",
+      "date": "2011-08-01",
+      "datePrecision": "month",
+      "kind": "priced_round",
+      "roundName": "Series B",
+      "charterSeries": "B",
+      "institutional": true,
+      "lead": "Khosla Ventures",
+      "amountRaisedUsd": 25250000,
+      "valuationUsd": null,
+      "note": "Announced 2011-10-25 as \"$25 million in new funding in a Series B round\" led by Khosla Ventures, with Lightspeed and Blumberg participating. Nutanix's August 2012 release dates the close two months earlier, \"Series B ($25.3M) in August 2011\", and that date is used. The amount comes from the S-1 cap table: 16,558,441 shares at $1.5249 = $25.25M, liquidation preference $25,250K. No valuation was reported.",
+      "sourceRefs": [10, 11, 0],
+      "plot": false
+    },
+    {
+      "id": "2012-08-22-series-c",
+      "date": "2012-08-22",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "Series C",
+      "charterSeries": "C",
+      "nameConflict": "No source names a single lead. The company's headline says \"Existing Investors Preempt With Increased Stake; Joined by Battery Ventures and Goldman Sachs.\"",
+      "institutional": true,
+      "lead": "Lightspeed Venture Partners and Khosla Ventures (existing investors, pre-empted)",
+      "amountRaisedUsd": 33000000,
+      "valuationUsd": null,
+      "note": "Dated to the 2012-08-22 announcement. The S-1 says only \"In August 2012, we sold an aggregate of 7,683,710 shares of our Series C convertible preferred stock at a purchase price of $4.2948 per share for an aggregate purchase price of approximately $33.0 million.\" In the S-1's related-party table Lightspeed bought 3,725,435 shares for $16.0M and Khosla 2,095,557 shares for $9.0M, so the two pre-empting insiders took three quarters of the round, Lightspeed the largest block. Battery Ventures and Goldman Sachs were new investors. No valuation was reported.",
+      "sourceRefs": [11, 12, 1],
+      "plot": false
+    },
+    {
+      "id": "2013-12-series-d",
+      "date": "2013-12-01",
+      "datePrecision": "month",
+      "kind": "priced_round",
+      "roundName": "Series D",
+      "charterSeries": "D",
+      "institutional": true,
+      "lead": "Riverwood Capital and SAP Ventures (co-led)",
+      "amountRaisedUsd": 101000000,
+      "valuationUsd": 1000000000,
+      "valuationBasis": "unspecified",
+      "valuationConfidence": "confirmed",
+      "valuationMethod": "reported",
+      "note": "The S-1 says \"In December 2013 and January 2014, we sold an aggregate of 13,857,438 shares of our Series D convertible preferred stock at a purchase price of $7.2885 per share for an aggregate purchase price of approximately $101.0 million.\" The event is dated to the first sales in December 2013. The investors' rights agreement for this series is dated 2013-12-11, and the round was announced on 2014-01-14. The valuation comes from Nutanix's own release, subtitled \"Approximate $1 Billion Valuation\", and TechCrunch ran the same $1B the same day. Neither says pre- or post-money, so the basis is unspecified. Riverwood bought 6,174,108 shares for $45.0M, the largest block. The headline overstates what common holders were worth. The Series D carried a 1.5x liquidation preference ($10.9328 per share, so $151.5M ahead of the junior series) and an IPO ratchet: an IPO priced under $10.9328 would have converted the Series D at 66.67% of the IPO price. The $16 IPO cleared that bar, so the ratchet never triggered.",
+      "sourceRefs": [13, 14, 0],
+      "plot": true
+    },
+    {
+      "id": "2014-08-26-series-e",
+      "date": "2014-08-26",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "Series E",
+      "charterSeries": "E",
+      "nameConflict": "Nutanix named the leads only as \"two premier Boston-based public market investors\". SiliconANGLE, citing Reuters, names them as Fidelity and Wellington Management. The S-1 exhibits agree: the new-investor schedule of the 2014-08-26 investors' rights agreement lists Fidelity funds, Wellington-managed funds and Dell Products L.P.",
+      "institutional": true,
+      "lead": "Fidelity Investments and Wellington Management",
+      "amountRaisedUsd": 145000019,
+      "valuationUsd": 2000000000,
+      "valuationBasis": "unspecified",
+      "valuationConfidence": "confirmed",
+      "valuationMethod": "reported",
+      "note": "This is the last priced private round before the IPO. The Form D gives a first-sale date of 2014-08-26 and $145,000,019 sold, which matches the S-1 to the dollar: \"In August and September 2014, we sold an aggregate of 10,823,724 shares of our Series E convertible preferred stock at a purchase price of $13.3965 per share for an aggregate purchase price of approximately $145.0 million.\" Fidelity alone bought 7,464,637 shares for $100.0M. The 2014-08-27 announcement said $140M, $5M short of the filed total; the filings do not say who took the difference. The valuation is the company's own \"at over a $2 billion valuation\", and SiliconANGLE, Data Center Knowledge and later TechCrunch all carry $2B. It is recorded at the $2B floor because no more specific figure was found, and it is unspecified as pre or post. The round has no ratchet, but it carries a 1x senior liquidation preference of $13.3965 per share.",
+      "sourceRefs": [5, 0, 3, 15, 16, 17],
+      "plot": true
+    },
+    {
+      "id": "2016-09-30-ipo",
+      "date": "2016-09-30",
+      "datePrecision": "day",
+      "kind": "ipo",
+      "roundName": "IPO (NASDAQ: NTNX)",
+      "institutional": false,
+      "lead": null,
+      "amountRaisedUsd": 237920000,
+      "valuationUsd": 2196370592,
+      "valuationBasis": "post",
+      "valuationConfidence": "confirmed",
+      "valuationMethod": "s1-cap-table",
+      "note": "This is the offer-price valuation, not the first-day market cap. Priced on 2016-09-29 and first traded on 2016-09-30 on the NASDAQ Global Select Market. The final prospectus (424B4) sells 14,870,000 Class A shares at $16.00, above the raised $13-$15 range, for $237,920,000 gross. Its summary says 137,273,162 Class A and Class B shares will be outstanding after the offering. 137,273,162 x $16.00 = $2.196B, the figure recorded here. That count is struck as of 2016-07-31. It excludes the 528,517 Calm.io and 1,711,019 PernixData shares issued in August and September 2016 and the over-allotment. The first 10-Q confirms the underwriters took all 2,230,500 option shares, so 17,100,500 shares were sold in total, about $273.6M gross. It also reports 142,246,228 Class A and B shares at 2016-10-31, which is $2.28B at $16. Either way the IPO priced only about 10% above the 2014 Series E's ~$2B. The stock then gained 131% on its first day, which TechCrunch put at about $5B. The pipeline picks up that market view from the next quote on its own.",
+      "sourceRefs": [0, 6, 18, 19, 20],
+      "plot": true
+    }
+  ],
+  "curatorNotes": "The S-1 preferred-stock note gives the full legal cap table: Series A 27,396,198 shares at $0.56555, B 16,558,441 at $1.5249, C 7,683,710 at $4.2948, D 13,857,438 at $7.2885, E 10,823,724 at $13.3965, for a total liquidation preference of $370.2M. Every series converted one-for-one into 76,319,511 Class B shares at the IPO. Only Series D (~$1B) and Series E (~$2B) ever had a valuation reported. The S-1 gives no fully diluted share count at either date, so no post-money is derived for the earlier series. Excluded financings: (1) TriplePoint Capital's growth-capital loan (2013-12-12) and a Comerica warrant (2013-11-26). Both are venture debt, with small Series D warrants attached. (2) $75.0M of senior notes due 2019, issued in April 2016 to Goldman Sachs Specialty Lending Group. These were straight secured debt with a guaranteed minimum return, not convertible, and were repaid in September 2016 before the IPO became effective. (3) Two Form Ds from 2016 (0001618732-16-000002 for $6.5M and -000003 for $21.1M). These are Class B shares issued as acquisition consideration for Calm.io and PernixData, not capital raises. EDGAR also lists two EquityZen Nutanix special-purpose funds. They are secondary-market vehicles with no disclosed per-share price, and are excluded. Public side: Nutanix's cover-page share count is tagged per class (Class A and Class B) until FY2022, and SEC's companyfacts API carries only non-dimensional facts. The dei cover series therefore begins at 2022-02-28. With sharesTag 'auto', quarters from Q4 2016 to mid-2021 have no cover count within the pipeline's 200-day window, so the 2016-2021 public points are companiesmarketcap year-end figures, not computed quarters. The non-dimensional us-gaap CommonStockSharesOutstanding series cannot be pinned instead. Its first row (2016-07-31, 46,083,651) is the pre-IPO common-only count and would price Q4 2016 at about a third of its real value, and the series also stops at 2022-07-31. The regression checkpoint is a hand computation: 242,689,696 Class A shares (10-Q cover, as of 2023-11-30) x the $47.69 Q4-2023 close = $11.574B. companiesmarketcap ($11.57B) and stockanalysis ($11.57B) both agree with it.",
+  "unresolved": [
+    "How much was actually drawn under the Blumberg-led convertible note facility (capped at $1.5M), its conversion terms and any cap. Exhibit 4.3 is an unfilled form, and the purchase agreement itself was not filed.",
+    "Whether the ~$2.3M gap between the announced Series A cash ($13.2M) and the S-1's Series A liquidation preference ($15.49M) is the Blumberg notes converting at a discount, a second closing, or both.",
+    "Post-money valuations for Series A, B and C. None was ever reported, and the S-1 gives no fully diluted share count at those dates.",
+    "Who bought the $5M of Series E that separates the filed $145.0M from the announced $140M. Dell Products L.P. is listed among the new Series E investors, but its amount is not disclosed.",
+    "Whether the ~$1B (Series D) and ~$2B (Series E) headline valuations are pre- or post-money. Neither the company nor the press says."
+  ],
+  "sources": [
+    {
+      "outlet": "SEC",
+      "title": "Nutanix, Inc. Form 424B4 final IPO prospectus (2016-09-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1618732/000119312516727084/d937439d424b4.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Nutanix, Inc. Form S-1 (2015-12-22)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1618732/000119312515411021/d937439ds1.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Nutanix S-1 Exhibit 3.1 - Amended and Restated Certificate of Incorporation",
+      "url": "https://www.sec.gov/Archives/edgar/data/1618732/000119312515411021/d937439dex31.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Nutanix S-1 Exhibit 4.1 - Amended and Restated Investors' Rights Agreement (2014-08-26) and 2015 amendment",
+      "url": "https://www.sec.gov/Archives/edgar/data/1618732/000119312515411021/d937439dex41.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Nutanix S-1 Exhibit 4.3 - Form of warrant issued with the Blumberg convertible note financing",
+      "url": "https://www.sec.gov/Archives/edgar/data/1618732/000119312515411021/d937439dex43.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Nutanix, Inc. Form D - Series E (0001618732-14-000001)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1618732/000161873214000001/primary_doc.xml",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Nutanix, Inc. Form 10-Q for the quarter ended 2016-10-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/1618732/000162828016021886/ntnx-10312016x10q.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "Nutanix",
+      "title": "Nutanix Raises $13.2 Million In Oversubscribed Series A Round Of Funding",
+      "url": "https://www.nutanix.com/press-releases/2011/press-release-1",
+      "type": "company"
+    },
+    {
+      "outlet": "VentureBeat",
+      "title": "Virtual storage startup Nutanix emerges from stealth, grabs $13.2M",
+      "url": "https://venturebeat.com/technology/nutanix-gets-13-2m",
+      "type": "press"
+    },
+    {
+      "outlet": "Lightspeed Venture Partners",
+      "title": "Nutanix - portfolio company page",
+      "url": "https://lsvp.com/company/nutanix/",
+      "type": "company"
+    },
+    {
+      "outlet": "Nutanix",
+      "title": "Nutanix Adds $25 Million In Series B Round Led By Khosla Ventures",
+      "url": "https://www.nutanix.com/en_au/press-releases/2011/nutanix-adds-25-million-in-series-b-round-led-by-khosla-ventures",
+      "type": "company"
+    },
+    {
+      "outlet": "Nutanix",
+      "title": "Nutanix Raises $33M in Massively Oversubscribed Series C",
+      "url": "https://www.nutanix.com/press-releases/2012/nutanix-raises-33m-in-massively-oversubscribed-series-c",
+      "type": "company"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Storage Provider Nutanix Raises $33 Million And Shows Signs Of Readying For An IPO",
+      "url": "https://techcrunch.com/2012/08/22/storage-provider-nutanix-raises-33-million-and-shows-signs-of-readying-for-an-ipo/",
+      "type": "press"
+    },
+    {
+      "outlet": "Nutanix",
+      "title": "Nutanix Accelerates Transformation of Enterprise Datacenters with Historic $101 Million Funding Round",
+      "url": "https://www.nutanix.com/press-releases/2014/nutanix-accelerates-transformation-of-enterprise-datacenters-with-historic-101-million-funding-round",
+      "type": "company"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "No IPO Yet, Storage Provider Nutanix Raises Another $101M At A $1 Billion Valuation",
+      "url": "https://techcrunch.com/2014/01/14/storage-provider-nutanix-raises-101m-delays-intended-plan-for-ipo/",
+      "type": "press"
+    },
+    {
+      "outlet": "Nutanix",
+      "title": "Nutanix Raises $140M Series E from Premier Public Market Investors at Over $2B Valuation",
+      "url": "https://www.nutanix.com/press-releases/2014/nutanix-raises-140m-series-e-from-premier-public-market-investors-at-over-2b-valuation",
+      "type": "company"
+    },
+    {
+      "outlet": "SiliconANGLE",
+      "title": "Nutanix could’ve gotten more than $140M in fresh funding round, says analyst",
+      "url": "https://siliconangle.com/2014/08/27/nutanix-couldve-gotten-more-than-140m-in-fresh-funding-round-says-analyst/",
+      "type": "press"
+    },
+    {
+      "outlet": "Data Center Knowledge",
+      "title": "Nutanix Raises $140 Million With $2 Billion Valuation",
+      "url": "https://datacenterknowledge.com/infrastructure/nutanix-raises-140-million-with-2-billion-valuation",
+      "type": "press"
+    },
+    {
+      "outlet": "Nutanix",
+      "title": "Nutanix Announces Pricing of Initial Public Offering",
+      "url": "https://nutanix.com/press-releases/2016/nutanix-announces-pricing-initial-public-offering",
+      "type": "company"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Nutanix up 131% on first day of trading",
+      "url": "https://techcrunch.com/2016/09/30/nutanix-up-131-on-first-day-of-trading/",
+      "type": "press"
+    },
+    {
+      "outlet": "Fortune",
+      "title": "Nutanix’s IPO Buzz Shows Investors’ Demand for More Tech Offerings",
+      "url": "https://fortune.com/2016/09/30/nutanix-ipo-2/",
+      "type": "press"
+    },
+    {
+      "outlet": "Wikipedia",
+      "title": "Nutanix",
+      "url": "https://en.wikipedia.org/wiki/Nutanix",
+      "type": "reference"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Blumberg Capital closes $200 million fund",
+      "url": "https://techcrunch.com/2017/03/09/blumberg-closes-200-million-dollar-fund",
+      "type": "press"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Nutanix, Inc. Form 10-Q for the quarter ended 2023-10-31 (cover count as of 2023-11-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1618732/000095017023068799/ntnx-20231031.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "companiesmarketcap",
+      "title": "Nutanix (NTNX) - Market capitalization",
+      "url": "https://companiesmarketcap.com/nutanix/marketcap/",
+      "type": "database"
+    },
+    {
+      "outlet": "stockanalysis",
+      "title": "Nutanix (NTNX) market cap history",
+      "url": "https://stockanalysis.com/stocks/ntnx/market-cap/",
+      "type": "database"
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "slug": "algolia",
+  "name": "Algolia",
+  "cohort": "saas",
+  "colorSlot": 3,
+  "dashSlot": 3,
+  "status": "private",
+  "founded": "2012-10-08",
+  "foundedPrecision": "day",
+  "foundedBasis": "incorporation",
+  "foundedNote": "Dated to the creation of Algolia SAS, the original Paris company: the French government's company register (INSEE SIRENE, read via recherche-entreprises.api.gouv.fr) gives SIREN 788 680 858, legal form SAS (nature juridique 5710), registered office 55 rue d'Amsterdam, 75008 Paris, and a legal-unit creation date of 2012-10-08. Wikipedia's infobox prints the same 8 October 2012, without a citation. The US parent that raised every round from the Series A on, Algolia, Inc., is a later Delaware corporation: its first Form D (2015) ticks 'Within Last Five Years' and gives the year of incorporation as 2014, which fits the Y Combinator Winter 2014 batch. The exact Delaware date is not in any filing I read. Because the Delaware entity came after the French one, the earliest-formal-founding rule puts t=0 at the SAS. Secondary sources (Alven, VentureBeat, Unquote, Y Combinator) say only 'founded in 2012', by Nicolas Dessaigne and Julien Lemoine, which agrees with this date.",
+  "events": [
+    {
+      "id": "2013-10-01-seed",
+      "date": "2013-10-01",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "Seed round (Alven, Index Ventures, Point Nine)",
+      "charterSeries": null,
+      "nameConflict": "Some databases date this seed to 2014 (Sacra: 'a seed round in 2014 led by Alven'). Both contemporaneous sources date it to October 2013.",
+      "institutional": true,
+      "lead": "Alven Capital, Index Ventures and Point Nine Capital (syndicate; no single lead named)",
+      "amountRaisedUsd": 1500000,
+      "valuationUsd": null,
+      "note": "This is the inclusion floor. Unquote calls it Algolia's 'first institutional funding round' and frames it as 'Alven et al', but neither it nor Alven names a single lead. Unquote says only that Raffi Kamber led the investment for Alven. The money came from three named venture firms plus two angels (Ilan Abehassera of Producteev and Thibaud Elziere of Fotolia), so it is recorded as institutional. On a stricter test that demands a named single lead, the floor moves to the June 2014 Storm-led extension; the chart is the same either way because neither round has a valuation. The sources disagree on the amount: Alven's own post says $1.5M (used here because it is stated in USD), Unquote says EUR 1.2M, and a FrenchWeb URL slug says EUR 1.1M (that page was not read). Alven dates the round 1 October 2013 and Unquote's record is dated 2 October 2013. No valuation was disclosed.",
+      "sourceRefs": [
+        6,
+        7,
+        21
+      ],
+      "plot": false
+    },
+    {
+      "id": "2014-y-combinator-w14",
+      "date": "2014-01-01",
+      "datePrecision": "year",
+      "kind": "priced_round",
+      "roundName": "Y Combinator Winter 2014",
+      "charterSeries": null,
+      "institutional": false,
+      "lead": null,
+      "amountRaisedUsd": null,
+      "valuationUsd": null,
+      "note": "Below the inclusion floor because it is an accelerator investment. Y Combinator lists Algolia in its Winter 2014 batch, and TechCrunch's June 2014 piece says the company 'was also accelerated by Y Combinator and TheFamily' and names 500 Startups among its prior investors. The YC cheque, the instrument and the date are not disclosed in anything I read, and neither are the 500 Startups and TheFamily investments, so the amount is null. Aggregators list a '$120K pre-seed, March 2014' (ZoomInfo, via search snippet) or '$100K' (multiples.vc), but nothing primary backs either figure. Dated to the year only; W14 ran January to March 2014.",
+      "sourceRefs": [
+        9,
+        8,
+        22
+      ],
+      "plot": false
+    },
+    {
+      "id": "2014-06-19-storm",
+      "date": "2014-06-19",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "$1.2M seed extension led by Storm Ventures",
+      "charterSeries": null,
+      "nameConflict": "TechCrunch calls it 'an extension of the company's existing seed round'; databases list it as a separate seed round.",
+      "institutional": true,
+      "lead": "Storm Ventures",
+      "amountRaisedUsd": 1200000,
+      "valuationUsd": null,
+      "note": "TechCrunch (2014-06-19): 'The round extension was led by Storm Ventures', with angels from Box, Eventbrite, Google, Microsoft and Stripe, and Christoph Janz of Point Nine Capital joining the board. TechCrunch says this brought total funding to $2.8M. No valuation disclosed. Dated to the TechCrunch announcement because no Form D covers it, and the closing date is not public.",
+      "sourceRefs": [
+        8
+      ],
+      "plot": false
+    },
+    {
+      "id": "2015-05-06-accel",
+      "date": "2015-05-06",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "$18.3M Series A led by Accel",
+      "charterSeries": null,
+      "nameConflict": "Sacra refers to 'a Series A and A-1 in 2015'. No other source mentions an A-1.",
+      "institutional": true,
+      "lead": "Accel Partners",
+      "amountRaisedUsd": 18300000,
+      "valuationUsd": null,
+      "note": "Dated to the date of first sale on Algolia, Inc.'s first Form D (2015-05-06; signed and announced 2015-05-20). The Form D shows $19,397,976 of 'Convertible preferred stock' sold to 37 investors against a $19,597,993 offering. That is about $1.1M more than the $18.3M the company and TechCrunch announced, and nothing I read explains the gap: converted seed money and the A-1 that Sacra mentions are both possible, and neither is verified. Following the dataset convention, the announced size is used when the filing does not reconcile with it. Existing investors Alven, Point Nine and Storm participated, along with Lead Edge Capital and angels including Ilya Sukhar, Solomon Hykes, Kevin Rose and Erik Swan. Accel's Philippe Botteri joined the board. No valuation was disclosed by the company, the press or the filing.",
+      "sourceRefs": [
+        1,
+        10,
+        21
+      ],
+      "plot": false
+    },
+    {
+      "id": "2017-05-26-accel",
+      "date": "2017-05-26",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "$53M Series B led by Accel",
+      "charterSeries": null,
+      "institutional": true,
+      "lead": "Accel",
+      "amountRaisedUsd": 52995132,
+      "valuationUsd": null,
+      "note": "The amount is the exact Form D figure ($52,995,132 fully sold to 30 investors; first sale 2017-05-26). The press said $53M. Dated to the first sale; the round was announced 2017-06-08. Existing investors Alven, Point Nine and Storm participated, as did Jason Lemkin's SaaStr Fund and angels Jyoti Bansal, Clark Valberg and Des Traynor. Neither TechCrunch nor VentureBeat mentions a valuation, and the company never published one. multiples.vc lists '$303M' for this round with no source or method. That is an aggregator figure with no primary attribution, so it stays out of valuationUsd. Not plotted.",
+      "sourceRefs": [
+        2,
+        11,
+        12,
+        22
+      ],
+      "plot": false
+    },
+    {
+      "id": "2019-08-30-accel",
+      "date": "2019-08-30",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "$110M Series C led by Accel",
+      "charterSeries": null,
+      "institutional": true,
+      "lead": "Accel",
+      "amountRaisedUsd": 110000000,
+      "valuationUsd": null,
+      "note": "This is the only priced round inside the 2018-09 to 2019-12 window, and it disclosed no valuation. TechCrunch (2019-10-15) says explicitly that 'Algolia is not disclosing its valuation'. The company's release, SiliconANGLE, tech.eu and Maddyness give none either. Salesforce Ventures was new to the cap table, alongside Alven, DAG Ventures, Founders Circle, Owl Rock Capital, SaaStr Fund and World Innovation Lab. Accel's Nate Niparko joined the board. Dated to the Form D first sale of 2019-08-30; announced 2019-10-15. The Form D, filed the day of the announcement, records only $90,751,730 sold against a $91,210,814 offering to 22 investors, about $19M short of the announced $110M. It also states that 'Approximately $13047784 of aggregate proceeds ... have been proposed to be used to make certain repurchases' of stock from officers and directors. So part of the headline was not new primary money, and the rest of the gap is most likely direct secondary purchases, but that is not confirmed. Following the dataset convention, the announced size is used because no filing accounts for the balance. NOT BACK-SOLVED: the 2021 Series D release says the valuation 'near QUADRUPLES since Series C' and TechCrunch says it 'more than quadrupled'. Those two disagree on direction, and dividing $2.25B by four would be exactly the back-solve the methodology forbids. Aggregator estimates disagree with each other as well: multiples.vc gives $578M and itself notes 'one source reports a $468 million post-money valuation', and search snippets attribute $646.19M to Forge (that page returned 403 and was not read). None has primary attribution, so valuationUsd stays null.",
+      "sourceRefs": [
+        3,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        22
+      ],
+      "plot": false
+    },
+    {
+      "id": "2021-07-20-lone-pine",
+      "date": "2021-07-20",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "$150M Series D led by Lone Pine Capital",
+      "charterSeries": null,
+      "institutional": true,
+      "lead": "Lone Pine Capital",
+      "amountRaisedUsd": 150000143,
+      "valuationUsd": 2250000000,
+      "valuationBasis": "post",
+      "valuationConfidence": "confirmed",
+      "valuationMethod": "reported",
+      "note": "This is Algolia's only round with a published valuation, and the line's only vertex. The company's release says it 'closed $150 million in series D funding led by Lone Pine Capital at a post-money valuation of $2.25 billion', and TechCrunch reports the same figure as post-money. The amount is the exact Form D figure ($150,000,143 fully sold to 37 investors). Dated to the Form D first sale of 2021-07-20; announced 2021-07-28. New investors were Fidelity Management & Research, STEADFAST Capital Ventures, Glynn Capital and Twilio. Accel, Salesforce Ventures, DAG, Owl Rock and World Innovation Lab followed on. The release puts total funding at $315M. This round made Algolia a unicorn. It is still the latest primary price as of 2026-11: no later round, tender or acquisition of Algolia has been reported.",
+      "sourceRefs": [
+        5,
+        18,
+        19
+      ],
+      "plot": true
+    }
+  ],
+  "curatorNotes": "Six institutional rounds and one public valuation. Only the July 2021 Series D ($2.25B post-money, stated by the company) ever had a price attached, so the private line is a single vertex and nothing is plotted before 2021-07. That matters for the 2018-09 to 2019-12 window in particular. Neither round around it has a disclosed valuation. For the June 2017 Series B ($53M, Accel), TechCrunch and VentureBeat are silent and the company never published one. For the October 2019 Series C ($110M, Accel), TechCrunch says outright that Algolia was not disclosing it. The only numbers in circulation for either round are aggregator estimates with no primary attribution (multiples.vc $303M for B; multiples.vc $578M, an unnamed '$468M' and a Forge-attributed $646.19M for C), and they disagree with each other. The 2021 'nearly quadrupled since Series C' language would give about $560M if divided out, but that would be a back-solve, and the company ('near quadruples') and TechCrunch ('more than quadrupled') disagree on which side of 4x it falls. The SEC filings are useful even without a valuation. Algolia, Inc. (CIK 0001642852) has five Form Ds on EDGAR. Four are the Series A to D, giving exact amounts and first-sale dates; they show the Series C was about $19M short of its headline, with $13.0M earmarked to repurchase stock from officers and directors. The fifth, first sale 2021-01-13 and filed 2021-01-26, reports $324,169 of equity issued to 2 investors with 'Business combination transaction: Yes'. It was filed the same day Algolia announced its acquisition of MorphL (terms undisclosed), so it is consistent with acquisition consideration rather than a financing, and it is not modelled as a round. Algolia's own later acquisitions (MorphL 2021, Search.io 2022, Velou 2026) are buy-side and not events here. Excluded after 2021: (a) Mutual-fund fair-value marks. Contrary Research reports, citing Bloomberg, that Lone Pine and Fidelity cut their marks on Algolia by 9% and 39% between July 2021 and June 2022. It also says, without a source, that Fidelity was down 43% (~$1.3B) by September 2022. These are holders' accounting marks, not transactions. (b) Secondary-platform marks. Forge and Notice.co (via TrueUp) publish indicative prices; both pages returned 403 and were not read, and such marks are excluded by rule anyway. (c) A $1.33M 'secondary' in May 2023 that appears only in CB Insights' aggregator listing (seen in a search snippet, not read). Sacra's $2.25B 'latest valuation' is simply the Series D.",
+  "unresolved": [
+    "Post-money valuations for the 2013 seed, the 2014 Storm-led extension, the 2015 Series A, the 2017 Series B and the 2019 Series C. None was ever published by the company, a filing or a named outlet, so the 2018-09 to 2019-12 window has no plotted point and the line starts at 2021-07-20.",
+    "Why the Series C Form D ($90,751,730 sold of a $91,210,814 offering) is about $19M short of the announced $110M. Direct secondary purchases are the likeliest explanation, given that $13.0M of proceeds was earmarked for repurchases from officers and directors, but no source confirms it.",
+    "Why the Series A Form D ($19,397,976) is about $1.1M above the announced $18.3M. A converted seed instrument or the 'Series A-1' that only Sacra mentions are both possible; neither is verified.",
+    "The 'Series A-1' itself: Sacra's 'a Series A and A-1 in 2015' is the only reference, with no date, amount or investors.",
+    "The 2013 seed's amount ($1.5M per Alven, EUR 1.2M per Unquote) and whether any one firm led it. Unquote names only the Alven deal partner.",
+    "The size, instrument and date of the Y Combinator W14, 500 Startups and TheFamily investments.",
+    "The exact Delaware incorporation date of Algolia, Inc. The Form D gives only the year 2014."
+  ],
+  "sources": [
+    {
+      "outlet": "INSEE SIRENE (recherche-entreprises.api.gouv.fr)",
+      "title": "ALGOLIA SAS, SIREN 788680858 — French government company register record (date_creation 2012-10-08)",
+      "url": "https://recherche-entreprises.api.gouv.fr/search?q=788680858",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Algolia, Inc., Form D filed 2015-05-20 (Series A; first sale 2015-05-06)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1642852/000164285215000001/xslFormDX01/primary_doc.xml",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Algolia, Inc., Form D filed 2017-06-09 (Series B; first sale 2017-05-26)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1642852/000164285217000001/xslFormDX01/primary_doc.xml",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Algolia, Inc., Form D filed 2019-10-16 (Series C; first sale 2019-08-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1642852/000164285219000001/xslFormDX01/primary_doc.xml",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Algolia, Inc., Form D filed 2021-01-26 ($324,169, business combination; first sale 2021-01-13)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1642852/000164285221000001/xslFormDX01/primary_doc.xml",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "Algolia, Inc., Form D filed 2021-08-03 (Series D; first sale 2021-07-20)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1642852/000164285221000002/xslFormDX01/primary_doc.xml",
+      "type": "filing"
+    },
+    {
+      "outlet": "Alven",
+      "title": "Algolia raises $1.5M from Alven, Index & Point Nine",
+      "url": "https://alven.co/news/algolia-raises-1-5m-from-alven-index-point-nine",
+      "type": "company"
+    },
+    {
+      "outlet": "Unquote",
+      "title": "Alven et al inject EUR 1.2m into Algolia (2013-10-02)",
+      "url": "https://www.unquote.com/france/official-record/90010/alven-et-al-inject-eur12m-into-algolia",
+      "type": "press"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Algolia Raises Another $1.2 Million For Its Real-Time Search API (2014-06-19)",
+      "url": "https://techcrunch.com/2014/06/19/algolia-raises-another-1-2-million-for-its-real-time-search-api/",
+      "type": "press"
+    },
+    {
+      "outlet": "Y Combinator",
+      "title": "Algolia — Y Combinator company profile (Winter 2014)",
+      "url": "https://www.ycombinator.com/companies/algolia",
+      "type": "company"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Algolia Grabs $18.3 Million From Accel For Its Search API On Steroids (2015-05-20)",
+      "url": "https://techcrunch.com/2015/05/20/algolia-grabs-18-3-million-from-accel-for-its-search-api-on-steroids/",
+      "type": "press"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Algolia raises $53 million for its search engine API (2017-06-08)",
+      "url": "https://techcrunch.com/2017/06/08/algolia-raises-53-million-for-its-search-engine-api/",
+      "type": "press"
+    },
+    {
+      "outlet": "VentureBeat",
+      "title": "Powering Twitch and Medium search, startup Algolia raises $53 million (2017-06-08)",
+      "url": "https://venturebeat.com/business/powering-twitch-and-medium-search-startup-algolia-raises-53-million",
+      "type": "press"
+    },
+    {
+      "outlet": "Algolia",
+      "title": "Algolia Raises $110 Million in Funding (2019-10-15)",
+      "url": "https://www.algolia.com/about/news/algolia-raises-110-million-in-funding/",
+      "type": "company"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Algolia finds $110M from Accel and Salesforce for its search-as-a-service, used by Slack, Twitch and 8K others (2019-10-15)",
+      "url": "https://techcrunch.com/2019/10/15/algolia-finds-110m-from-accel-and-salesforce-for-its-search-as-a-service-used-by-slack-twitch-and-8k-others",
+      "type": "press"
+    },
+    {
+      "outlet": "SiliconANGLE",
+      "title": "Enterprise search startup Algolia nabs $110M from Accel, Salesforce (2019-10-15)",
+      "url": "https://siliconangle.com/2019/10/15/enterprise-search-startup-algolia-nabs-110m-accel-salesforce/",
+      "type": "press"
+    },
+    {
+      "outlet": "tech.eu",
+      "title": "French search engine Algolia raises $110 million Series C, led by Accel (2019-10-15)",
+      "url": "https://tech.eu/2019/10/15/french-search-engine-algolia-raises-110-million-series-c-led-by-accel/",
+      "type": "press"
+    },
+    {
+      "outlet": "Maddyness",
+      "title": "Algolia lève 110 millions de dollars et vise de nouveaux marchés (2019-10-15)",
+      "url": "https://www.maddyness.com/2019/10/15/algolia-leve-110-millions-de-dollars-et-vise-de-nouveaux-marches/",
+      "type": "press"
+    },
+    {
+      "outlet": "Algolia",
+      "title": "Algolia Advances API-First Software Development; Valuation Soars to $2.25 Billion With $150 Million Series D Funding (2021-07-28)",
+      "url": "https://www.algolia.com/about/news/algolia-advances-api-first-software-development-valuation-soars-to-2-25-billion-with-150-million-series-d-funding",
+      "type": "company"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Search API startup Algolia raises $150 million at $2.25 billion valuation (2021-07-28)",
+      "url": "https://techcrunch.com/2021/07/28/search-api-startup-algolia-raises-150-million-at-2-25-billion-valuation/",
+      "type": "press"
+    },
+    {
+      "outlet": "Contrary Research",
+      "title": "Algolia business breakdown & founding story (2023-02-11) — Lone Pine / Fidelity markdowns",
+      "url": "https://research.contrary.com/report/algolia",
+      "type": "database"
+    },
+    {
+      "outlet": "Sacra",
+      "title": "Algolia company profile",
+      "url": "https://sacra.com/c/algolia/",
+      "type": "database"
+    },
+    {
+      "outlet": "multiples.vc",
+      "title": "Algolia Revenue, Valuation, Funding & Investors",
+      "url": "https://multiples.vc/private-comps/algolia",
+      "type": "database"
+    },
+    {
+      "outlet": "SiliconANGLE",
+      "title": "Algolia acquires MorphL to embed AI into its enterprise search tech (2021-01-26)",
+      "url": "https://siliconangle.com/2021/01/26/algolia-acquires-morphl-embed-ai-enterprise-search-tech/",
+      "type": "press"
+    },
+    {
+      "outlet": "Wikipedia",
+      "title": "Algolia",
+      "url": "https://en.wikipedia.org/wiki/Algolia",
+      "type": "reference"
+    },
+    {
+      "outlet": "SEC",
+      "title": "EDGAR filing index for Algolia, Inc. (CIK 0001642852) — Form D filings",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?company=algolia&type=D&dateb=&owner=include&count=40&action=getcompany",
+      "type": "filing"
+    }
+  ]
+}

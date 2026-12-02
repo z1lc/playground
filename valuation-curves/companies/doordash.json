@@ -1,0 +1,440 @@
+{
+  "slug": "doordash",
+  "name": "DoorDash",
+  "cohort": "marketplace",
+  "colorSlot": 5,
+  "dashSlot": 4,
+  "status": "public",
+  "founded": "2013-05-21",
+  "foundedPrecision": "day",
+  "foundedBasis": "incorporation",
+  "foundedNote": "DoorDash's restated certificate of incorporation (S-1 Exhibit 3.1) states that the corporation \"was originally incorporated pursuant to the General Corporation Law on May 21, 2013 under the name Palo Alto Delivery Inc.\"; the prospectus adds that it changed its name to DoorDash, Inc. in 2015. Founded by Tony Xu, Andy Fang, Stanley Tang and Evan Moore, who started the business as PaloAltoDelivery.com while at Stanford. Secondary accounts put the team's start in early 2013, a few months before the incorporation (recalled, not verified against a fetched source). There is no earlier partnership on record, so the incorporation is the earliest formal founding. DoorDash reincorporated from Delaware to Nevada by statutory conversion effective 2026-09-18 (8-K filed that day) - same entity and CIK; per the dataset rule the original 2013 Delaware incorporation is used.",
+  "public": {
+    "ticker": "DASH",
+    "cik": "0001792789",
+    "cmcSlug": "doordash",
+    "ipoDate": "2020-12-09",
+    "publicFrom": "2020-12-09",
+    "sharesTag": "auto",
+    "sharesNote": "DoorDash is a multi-class filer (Class A, B and C; C has never been issued) and tags both its cover-page count and its balance-sheet count with a share-class axis, so the SEC companyfacts API exposes neither dei:EntityCommonStockSharesOutstanding nor us-gaap:CommonStockSharesOutstanding. The cascade falls through to us-gaap:WeightedAverageNumberOfSharesOutstandingBasic, so every public point is soft. KNOWN PIPELINE ISSUE, not fixable from this shard: the weighted-average series jumps from 45,016,000 (Q3 2020, common only, before the preferred converted at the IPO) to 327,815,000 (Q1 2021). That ratio of 7.28 sits within SPLIT_TOL of 7, so detect_splits reads the IPO conversion as a 7:1 split. The listing-conversion filter does not drop it because it compares the jump's `basis`, which for a weighted-average row is the FILING date. The earliest filing carrying Q1 2021 under this tag is the Q1 2022 10-Q of 2022-05-06; the original Q1 2021 10-Q used WeightedAverageNumberOfShareOutstandingBasicAndDiluted instead. A phantom 7x factor therefore applies to every row printed before 2022-05-06, which inflates 2021-06-30, 2021-09-30 and 2021-12-31 sevenfold ($418B-$490B) and fails the 2021 cross-check by 594%. The 2020-12-31 point comes out near right ($44.98B vs companiesmarketcap $45.34B) only by accident: it is priced off the pre-IPO 45.0M common-only average times the phantom 7. Every point from 2022-03-31 onward has F=1 and agrees with both aggregators to within 1.2%.",
+    "regressions": [
+      {
+        "date": "2025-12-31",
+        "capUsd": 98348000000,
+        "tolPct": 1.5,
+        "note": "Hand-computed: 434,247,000 shares outstanding on the 2025-12-31 balance sheet (FY2025 10-K: 409,657,000 Class A + 24,590,000 Class B, none of Class C) times the $226.48 quarter-end close. The pipeline instead prices this quarter off the Q3 2025 weighted-average basic count of 428,911,000, because a weighted average may not look forward, and lands at ~$97.14B, 1.2% below. That gap is the weighted-average lag described in sharesNote; the tolerance covers it and is not slack. Aggregators bracket the hand figure: stockanalysis $97.61B, companiesmarketcap $100.83B. Deliveroo (closed 2025-10-02) was an all-cash offer at 180p per share, $3,724M of consideration, so it issued no DoorDash stock and does not move this count."
+      },
+      {
+        "date": "2026-09-30",
+        "capUsd": 80020000000,
+        "tolPct": 1.0,
+        "note": "Hand-computed: 435,960,000 shares outstanding on the 2026-09-30 balance sheet (Q3 2026 10-Q: 411,954,000 Class A + 24,006,000 Class B) times the $183.55 quarter-end close. The pipeline uses the same quarter's weighted-average basic count of 434,409,000 and lands at ~$79.74B, 0.35% below."
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "2013-09-30-seed",
+      "date": "2013-09-30",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "$2.4M seed round",
+      "charterSeries": null,
+      "institutional": true,
+      "lead": "Khosla Ventures (Keith Rabois) and Charles River Ventures (Saar Gur) (co-led)",
+      "amountRaisedUsd": 2400000,
+      "valuationUsd": null,
+      "note": "Y Combinator's announcement (2013-09-30) says the round was \"led by Khosla Ventures' Keith Rabois and Charles River Ventures' Saar Gur\", with SV Angel, Paul Buchheit, Andy Rachleff, Russell Siegelman and Pejman Mar Ventures participating, and that terms were not disclosed. This is the first round led by named venture firms, so it clears the floor. No post-money was ever published. DoorDash was in YC's Summer 2013 batch. That accelerator investment is below the floor, and YC-affiliated holders (Start Fund 2 LLC, Maverick YC, Ltd.) appear among the parties to the 2020 investors' rights agreement. No fetched source dates or sizes it, so it is noted here rather than recorded as its own event. Possible charter home: the S-1 lists a Series A-1 (13,330,000 shares at $0.15, a $2M liquidation preference, $7M carrying value) alongside Series A. That the seed money sits in A-1 is plausible, but the filing does not say so.",
+      "sourceRefs": [3, 0, 2],
+      "plot": false
+    },
+    {
+      "id": "2014-05-22-series-a",
+      "date": "2014-05-22",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "Series A",
+      "charterSeries": "A",
+      "institutional": true,
+      "lead": "Sequoia Capital",
+      "amountRaisedUsd": 17300000,
+      "valuationUsd": null,
+      "note": "TechCrunch: $17.3M Series A \"led by Sequoia\" with existing investors Khosla Ventures, Charles River Ventures, Pejman Mar Ventures and Ted Zagat; Alfred Lin joined the board, and the S-1 confirms he is the Series A designee. No valuation was disclosed. A $73.5M post-money circulates in a 2019 Vator retrospective, but that page returned 404 and no other source carries it, so it is not recorded. The S-1 shows the Series A at 27,159,000 shares at $0.73, about $20M of liquidation preference, more than the $17.3M announced. Whether the difference is a later closing or converted seed money is not stated.",
+      "sourceRefs": [4, 0],
+      "plot": false
+    },
+    {
+      "id": "2015-03-17-series-b",
+      "date": "2015-03-17",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "Series B",
+      "charterSeries": "B",
+      "nameConflict": "Fortune's 2015-03-17 exclusive said 'around $35 million'; the round was later reported as $40M; the S-1 records $45M of Series B liquidation preference (7,925,000 shares at $5.68).",
+      "institutional": true,
+      "lead": "Kleiner Perkins",
+      "amountRaisedUsd": 40000000,
+      "valuationUsd": 600000000,
+      "valuationBasis": "post",
+      "valuationConfidence": "soft",
+      "valuationMethod": "reported",
+      "note": "Single-outlet figure. Fortune broke the round on 2015-03-17 at 'nearly $600 million', noting that DoorDash and Kleiner Perkins both declined to comment. Its 2016-03-04 follow-up states that the $40M round set 'a \"post-money\" valuation of $600 million' and gives the Series B price from Delaware filings as $28.3915/share. That is $5.68 after the November 2020 five-for-one split, matching the S-1 to the cent. Arithmetic cross-check: $45M of Series B is 7.5% of $600M, and 7,925,000 Series B shares are ~7.5% of the ~105.7M post-split shares that $600M / $5.68 implies. John Doerr took the board seat, and the S-1 confirms him as the Series B designee.",
+      "sourceRefs": [5, 6, 0],
+      "plot": true
+    },
+    {
+      "id": "2016-03-22-series-c",
+      "date": "2016-03-22",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "Series C",
+      "charterSeries": "C",
+      "institutional": true,
+      "lead": "Sequoia Capital",
+      "amountRaisedUsd": 127000000,
+      "valuationUsd": 717000000,
+      "valuationBasis": "post",
+      "valuationConfidence": "soft",
+      "valuationMethod": "estimate",
+      "note": "ESTIMATE, not a disclosed figure; DoorDash never published a valuation for this round. The heuristic is Fortune's (2016-03-04): working from Delaware charter filings, it put the Series C price at $23.9389/share, 15.68% below Series B's $28.3915. Those are $4.79 and $5.68 after the 2020 five-for-one split, both matching the S-1. Fortune projected a $700M post-money on a $110M raise and $740M on the full $150M authorized. VentureBeat applied that to the $127M actually raised and got 'around $717M post-money'; VC News Daily says 'closer to $700 million'. Up in total value but down per share, so outlets disagree on the label: TechCrunch called it a flat round, VC News Daily a down round. The S-1 shows the price cut triggered Series B anti-dilution (B conversion price $5.48 against a $5.68 issue price). Per WSJ, as relayed by VC News Daily, Sequoia had sought to raise at a $1B valuation in October 2015. Participants: Kleiner Perkins, Khosla Ventures, Y Combinator Continuity Fund and the Wellcome Trust. The S-1 shows 26,839,000 Series C shares, $128M of liquidation preference.",
+      "sourceRefs": [6, 7, 8, 9, 0],
+      "plot": true
+    },
+    {
+      "id": "2017-09-convertible-notes",
+      "date": "2017-09-01",
+      "datePrecision": "month",
+      "kind": "convertible_note",
+      "roundName": "$60M convertible notes (2017)",
+      "institutional": true,
+      "lead": "Not named in the S-1 (two existing investors and one new investor)",
+      "amountRaisedUsd": 60000000,
+      "valuationUsd": null,
+      "note": "Per the S-1: Note Purchase Agreements in September and December 2017, $60M aggregate principal, 1.29% interest, convertible on a $50M+ equity financing. They converted in March-May 2018 into 11,752,210 Series D shares, 6,304,480 at $4.78778 (exactly the Series C price) and 5,447,730 at the $5.50688 Series D price. No valuation was stated. The conversion prices borrow other rounds' prices, so they imply none of their own; not plotted.",
+      "sourceRefs": [0],
+      "plot": false
+    },
+    {
+      "id": "2018-03-01-series-d",
+      "date": "2018-03-01",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "Series D",
+      "charterSeries": "D",
+      "institutional": true,
+      "lead": "SoftBank Vision Fund",
+      "amountRaisedUsd": 535000000,
+      "valuationUsd": 1400000000,
+      "valuationBasis": "post",
+      "valuationConfidence": "confirmed",
+      "valuationMethod": "reported",
+      "note": "TechCrunch: the round 'values the company at $1.4 billion (post-money)', per 'a source close to DoorDash'; DoorDash itself was 'not saying anything about valuation'. Crunchbase News carried the same $1.4B the same day, and CNBC repeated it in August 2018. Confirmed on multi-outlet agreement on a specific number, not company confirmation. Sequoia, GIC and the Wellcome Trust participated. Per the S-1, 86,255,750 shares sold at $5.50688 for $475,000,060 between March and May 2018, plus the $60M of 2017 notes converting, gives $535M, matching the announcement. SoftBank's Jeffrey Housenbold took the Series D board seat.",
+      "sourceRefs": [10, 11, 12, 0],
+      "plot": true
+    },
+    {
+      "id": "2018-08-16-series-e",
+      "date": "2018-08-16",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "Series E",
+      "charterSeries": "E",
+      "institutional": true,
+      "lead": "Coatue Management and DST Global (co-led)",
+      "amountRaisedUsd": 250000021,
+      "valuationUsd": 4000000000,
+      "valuationBasis": "unspecified",
+      "valuationConfidence": "confirmed",
+      "valuationMethod": "reported",
+      "note": "Company-stated: DoorDash's own release (PR Newswire, 2018-08-16) is headlined 'DoorDash Raises $250 Million from Coatue Management and DST Global at $4 Billion Valuation'. Neither it nor TechCrunch or CNBC says pre- or post-money. The amount is the S-1 figure: 18,055,210 shares at $13.84642 for $250,000,021.",
+      "sourceRefs": [13, 14, 12, 0],
+      "plot": true
+    },
+    {
+      "id": "2019-02-21-series-f",
+      "date": "2019-02-21",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "Series F",
+      "charterSeries": "F",
+      "institutional": true,
+      "lead": "Temasek and Dragoneer Investment Group (co-led)",
+      "amountRaisedUsd": 408731832,
+      "valuationUsd": 7100000000,
+      "valuationBasis": "post",
+      "valuationConfidence": "confirmed",
+      "valuationMethod": "reported",
+      "note": "Company-stated. TechCrunch says DoorDash 'now says the funding came at a $7.1 billion valuation', and Crunchbase News reports it as a post-money valuation announced by the company. Announced as $400M. The S-1 shows 18,185,985 shares at $22.4751 for $408,731,832 in two closings: 13,736,615 shares ($309M) in February 2019, and 4,449,370 shares ($100M) in May 2019 to an existing investor whose regulatory approvals ran late. That deferred sale at the February price was accounted for as a forward contract, and by May it was worth $68M because the Series G term sheet had priced the stock at ~$37.76. The WSJ had earlier reported DoorDash seeking $500M at $6B or more.",
+      "sourceRefs": [15, 16, 0],
+      "plot": true
+    },
+    {
+      "id": "2019-05-23-series-g",
+      "date": "2019-05-23",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "Series G",
+      "charterSeries": "G",
+      "institutional": true,
+      "lead": "Darsana Capital Partners",
+      "amountRaisedUsd": 603000000,
+      "valuationUsd": 12600000000,
+      "valuationBasis": "post",
+      "valuationConfidence": "confirmed",
+      "valuationMethod": "reported",
+      "note": "SiliconANGLE reports DoorDash 'today announced' the $600M at $12.6B; TechCrunch and Global Venturing carry the same figure, and Crunchbase News states it as '$12 billion before the investment and $12.6 billion after'. The lead is the one soft element: only Global Venturing names one (Darsana, 'according to Forbes'), and DoorDash's announcement coverage lists Darsana and Sands Capital simply as new investors. Coatue, Dragoneer, DST, Sequoia, SoftBank Vision Fund and Temasek also participated. The S-1 amount is $603M at $37.93942/share in two closings: 9,304,310 shares ($353M) in May 2019 and 6,589,450 shares ($250M) in July 2019. The Sixth Amended and Restated Investors' Rights Agreement is dated 2019-05-21.",
+      "sourceRefs": [17, 18, 19, 20, 0, 2],
+      "plot": true
+    },
+    {
+      "id": "2019-11-13-series-g-extension",
+      "date": "2019-11-13",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "Series G extension ($100M)",
+      "charterSeries": "G",
+      "nameConflict": "Crunchbase News noted the money could be labelled a Series H or an extension of Series G; the S-1 shows it was issued as Series G.",
+      "institutional": true,
+      "lead": "Funds and accounts advised by T. Rowe Price",
+      "amountRaisedUsd": 100000000,
+      "valuationUsd": null,
+      "note": "The S-1 confirms that in November 2019 DoorDash issued 2,635,780 more Series G shares at the same $37.93942 for $100M. Bloomberg, as relayed by Crunchbase News, attributed the money to T. Rowe Price and said it valued DoorDash at 'nearly $13 billion'. That is an imprecise figure at an unchanged per-share price, so it is recorded but not plotted rather than inventing a specific number for a near-duplicate vertex. Separately, on 2019-10-31 DoorDash issued another 2,635,780 Series G shares (valued at $100M) to Square as part of the Caviar purchase price, alongside $311M in cash. That is acquisition consideration, not a financing.",
+      "sourceRefs": [20, 0],
+      "plot": false
+    },
+    {
+      "id": "2020-02-convertible-notes",
+      "date": "2020-02-01",
+      "datePrecision": "month",
+      "kind": "convertible_note",
+      "roundName": "$340M convertible notes (2020)",
+      "institutional": true,
+      "lead": "Not named in the S-1",
+      "amountRaisedUsd": 340000000,
+      "valuationUsd": null,
+      "note": "Per the S-1: $340M principal issued in February 2020 ($333M net), 10% interest payable in kind, maturing March 2025. After a qualifying IPO with an implied market cap above $10B, they convert into Class A stock over 40 trading days at the daily VWAP, with cash in lieu at the company's option. That is a market-price conversion, not a stated price, so there is no valuation to plot.",
+      "sourceRefs": [0],
+      "plot": false
+    },
+    {
+      "id": "2020-06-17-series-h",
+      "date": "2020-06-17",
+      "datePrecision": "day",
+      "kind": "priced_round",
+      "roundName": "Series H",
+      "charterSeries": "H",
+      "institutional": true,
+      "lead": "Durable Capital Partners and Fidelity Management & Research (co-led)",
+      "amountRaisedUsd": 382003624,
+      "valuationUsd": 16000000000,
+      "valuationBasis": "post",
+      "valuationConfidence": "soft",
+      "valuationMethod": "reported",
+      "note": "Dated to the Series H Preferred Stock Purchase Agreement of 2020-06-17, which Exhibit 4.2 names; announced 2020-06-18. Axios reported a $16B post-money, and CNBC repeated it citing Axios. DoorDash told TechCrunch the valuation was 'slightly under the $16 billion mark'. The specific figure is single-sourced and the company puts the true number a little below it, so it is soft. Funds and accounts advised by T. Rowe Price participated. Announced as ~$400M; the S-1 records 8,321,395 shares at $45.9062 for $382,003,624.",
+      "sourceRefs": [21, 22, 2, 0],
+      "plot": true
+    },
+    {
+      "id": "2020-12-09-ipo",
+      "date": "2020-12-09",
+      "datePrecision": "day",
+      "kind": "ipo",
+      "roundName": "IPO (NYSE: DASH)",
+      "institutional": false,
+      "lead": null,
+      "amountRaisedUsd": 3366000000,
+      "valuationUsd": 32400965142,
+      "valuationBasis": "post",
+      "valuationConfidence": "confirmed",
+      "valuationMethod": "s1-cap-table",
+      "note": "THE FIGURE HERE IS THE OFFERING PRICE, NOT THE FIRST-DAY MARKET CAP. The 424B4 (dated 2020-12-08) prices 33,000,000 Class A shares at $102.00, $3.366B gross, and states 317,656,521 Class A and Class B shares outstanding after the offering (286,343,071 A + 31,313,450 B). 317,656,521 x $102.00 = $32.40B. Trading began on the NYSE on 2020-12-09 and closed at $189.51, about $60.2B on the same share count; Crunchbase News's 'more than $72 billion' is a fully diluted figure at the close. The pipeline picks up the market's view from the 2020-12-31 quote. DoorDash moved its listing to Nasdaq on 2023-09-27 under the same ticker.",
+      "sourceRefs": [0, 23, 27],
+      "plot": true
+    }
+  ],
+  "curatorNotes": "The private history rests mainly on the S-1/424B4, whose preferred-stock note gives the complete charter cap table. Post-split issue prices: A-1 $0.15 (13.33M shares), A $0.73 (27.16M), B $5.68 (7.93M), C $4.79 (26.84M), D $5.50688 (98.01M, including 11.75M from the 2017 notes), E $13.84642 (18.06M), F $22.4751 (18.19M), G $37.93942 (21.17M, including 2.64M issued to Square for Caviar) and H $45.9062 (8.32M). Its Note 11 and related-party section date and dollar every closing from Series D onward. Two independent checks tie the press record to the filing. Fortune's 2016 per-share prices from Delaware filings ($28.3915 for B, $23.9389 for C) are exactly 5x the S-1's post-split $5.68 and $4.79, consistent with the five-for-one forward split of 2020-11-09. And Fortune's $600M Series B post-money is consistent with the S-1's Series B share count. DoorDash never filed a Form D: its CIK's first filing is 2020-02-13, so seed through Series C carry press dates, not dates of first sale. Seven of ten priced rounds carry a valuation, which is high for the 2010s. Four are company-stated or multi-outlet (D, E, F, G). Two are single-outlet (B, H), and one, Series C, is an explicitly labelled estimate. Share-count history worth knowing: the 2022 Wolt acquisition was paid in stock and shows up as a ~21M jump in the weighted-average series between Q2 and Q3 2022. The 2025 Deliveroo acquisition was all cash (180p per share, $3,724M of consideration) and issued no DoorDash stock. The public series is affected by a pipeline defect described in public.sharesNote: the IPO preferred conversion is misread as a 7:1 split and inflates the three middle quarters of 2021 sevenfold. Every point from 2022-03-31 onward is unaffected and agrees with both aggregators.",
+  "unresolved": [
+    "PIPELINE: the public series fails the cross-check (594% in 2021) because detect_splits reads the IPO preferred-to-common conversion in the weighted-average share series (45.0M in Q3 2020 to 327.8M in Q1 2021, ratio 7.28) as a 7:1 split. The listing-conversion filter keys on the row's filing date (2022-05-06), not its period end. This needs a change in build_data.py, not in this shard. See public.sharesNote.",
+    "Dates of first sale for the seed, Series A, B and C. DoorDash filed no Form D, so these are press dates.",
+    "Whether Series A-1 (13,330,000 shares at $0.15, $2M liquidation preference, $7M carrying value) is the 2013 seed converted. Also why the S-1's Series A ($20M) and Series B ($45M) liquidation preferences exceed the announced $17.3M and $35M-$40M.",
+    "Post-money for the seed and Series A. None was reported in a loadable source; the $73.5M Series A figure in a Vator retrospective could not be loaded (HTTP 404).",
+    "Series G lead. Only Global Venturing, citing Forbes, names Darsana Capital Partners; DoorDash's own announcement coverage names no lead.",
+    "Holders of the 2017 ($60M) and 2020 ($340M) convertible notes; the S-1 does not name them."
+  ],
+  "sources": [
+    {
+      "outlet": "SEC",
+      "title": "DoorDash, Inc. Form 424B4 final IPO prospectus (dated 2020-12-08, filed 2020-12-09)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792789/000119312520313884/d752207d424b4.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "DoorDash, Inc. Form S-1 Exhibit 3.1 - Restated Certificate of Incorporation (filed 2020-11-13)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792789/000119312520292381/d752207dex31.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "DoorDash, Inc. Form S-1 Exhibit 4.2 - Seventh Amended and Restated Investors' Rights Agreement (2020-06-17)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792789/000119312520292381/d752207dex42.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "Y Combinator",
+      "title": "DoorDash (YC S13) raises $2.4M to improve food delivery - growing over 20% weekly",
+      "url": "https://www.ycombinator.com/blog/doordasy-yc-s13-raises-2-dollars-dot-4m-to-improve-food-delivery-growing-over-20-percent-weekly/",
+      "type": "company"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "DoorDash Raises $17.3 Million From Sequoia To Expand Its On-Demand Delivery Service",
+      "url": "https://techcrunch.com/2014/05/22/doordash-17-3m-sequoia/",
+      "type": "press"
+    },
+    {
+      "outlet": "Fortune",
+      "title": "Exclusive: DoorDash raises new VC from Kleiner Perkins",
+      "url": "https://fortune.com/2015/03/17/exclusive-doordash-raises-new-vc-from-kleiner-perkins/",
+      "type": "press"
+    },
+    {
+      "outlet": "Fortune",
+      "title": "Did DoorDash really have a down round?",
+      "url": "https://fortune.com/2016/03/04/did-doordash-really-have-a-down-round/",
+      "type": "press"
+    },
+    {
+      "outlet": "VentureBeat",
+      "title": "DoorDash gets $127M in quest to be best at food delivery and avoids getting crunched too badly",
+      "url": "https://venturebeat.com/2016/03/22/doordash-gets-127m-in-quest-to-be-best-at-food-delivery-and-avoids-getting-crunched-too-badly/",
+      "type": "press"
+    },
+    {
+      "outlet": "VC News Daily",
+      "title": "DoorDash venture capital funding ($127M, March 2016)",
+      "url": "https://vcnewsdaily.com/doordash/venture-capital-funding/ppshhdftby",
+      "type": "press"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "Why DoorDash has to strike a balance between profitability and growth",
+      "url": "https://techcrunch.com/2016/05/11/why-doordash-has-to-strike-a-balance-between-profitability-and-growth",
+      "type": "press"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "DoorDash raises $535M, now valued at $1.4B",
+      "url": "https://techcrunch.com/2018/03/01/doordash-series-d",
+      "type": "press"
+    },
+    {
+      "outlet": "Crunchbase News",
+      "title": "SoftBank leads $535M round in DoorDash",
+      "url": "https://news.crunchbase.com/startups/softbank-leads-535m-round-doordash/",
+      "type": "press"
+    },
+    {
+      "outlet": "CNBC",
+      "title": "Food delivery start-up DoorDash nearly triples its value in about 5 months to $4 billion",
+      "url": "https://www.cnbc.com/amp/2018/08/17/doordash-nearly-triples-its-value-in-about-5-months-to-4-billion-dollars.html",
+      "type": "press"
+    },
+    {
+      "outlet": "DoorDash (PR Newswire)",
+      "title": "DoorDash Raises $250 Million from Coatue Management and DST Global at $4 Billion Valuation",
+      "url": "https://www.prnewswire.com/news-releases/doordash-raises-250-million-from-coatue-management-and-dst-global-at-4-billion-valuation-300698555.html",
+      "type": "company"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "DoorDash raises another $250M, nearly triples valuation to $4B",
+      "url": "https://techcrunch.com/2018/08/16/doordash-4-billion",
+      "type": "press"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "DoorDash raises $400M round, now valued at $7.1B",
+      "url": "https://techcrunch.com/?p=1787109",
+      "type": "press"
+    },
+    {
+      "outlet": "Crunchbase News",
+      "title": "DoorDash is valued at over $7B after $400M Series F round",
+      "url": "https://news.crunchbase.com/venture/doordash-is-valued-at-over-7b-after-400m-series-f-round/",
+      "type": "press"
+    },
+    {
+      "outlet": "SiliconANGLE",
+      "title": "DoorDash pulls in $600M at $12.6B valuation to keep growth streak going",
+      "url": "https://siliconangle.com/2019/05/23/doordash-pulls-600m-12-6b-valuation-keep-growth-streak/",
+      "type": "press"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "DoorDash, now valued at $12.6B, shoots for the moon",
+      "url": "https://techcrunch.com/2019/05/23/doordash-now-valued-at-12-6b-shoots-for-the-moon/",
+      "type": "press"
+    },
+    {
+      "outlet": "Global Venturing",
+      "title": "DoorDash jumps to $600m series G round",
+      "url": "https://globalventuring.com/doordash-jumps-to-600m-series-g-round",
+      "type": "press"
+    },
+    {
+      "outlet": "Crunchbase News",
+      "title": "DoorDash said to seek $100M more at similar valuation to its $12.6B Series G",
+      "url": "https://news.crunchbase.com/venture/doordash-said-to-seek-100m-more-at-similar-valuation-to-its-12-6b-series-g/",
+      "type": "press"
+    },
+    {
+      "outlet": "TechCrunch",
+      "title": "After IPO delays, DoorDash confirms $400M raise",
+      "url": "https://techcrunch.com/2020/06/18/after-ipo-delays-doordash-confirms-400m-raise",
+      "type": "press"
+    },
+    {
+      "outlet": "CNBC",
+      "title": "DoorDash scores $16 billion valuation, now top of food delivery chain",
+      "url": "https://www.cnbc.com/2020/06/19/doordash-scores-16-billion-valuation-now-top-of-food-delivery-chain.html",
+      "type": "press"
+    },
+    {
+      "outlet": "Crunchbase News",
+      "title": "DoorDash stock pops on first day of trading",
+      "url": "https://news.crunchbase.com/venture/doordash-stock-pops-on-first-day-of-trading/",
+      "type": "press"
+    },
+    {
+      "outlet": "SEC",
+      "title": "DoorDash, Inc. Form 10-K, FY2025 (filed 2026-02-18)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000013/dash-20251231.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "DoorDash, Inc. Form 10-Q for the quarter ended 2026-09-30 (filed 2026-10-30)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000070/dash-20260930.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "DoorDash, Inc. Form 8-K - Nevada reincorporation effective 2026-09-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792789/000114036126037109/ef20081998_8k.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "DoorDash, Inc. Form 8-A - transfer of listing from NYSE to Nasdaq (filed 2023-09-26)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792789/000162828023033027/dash-form8xa092723.htm",
+      "type": "filing"
+    },
+    {
+      "outlet": "SEC",
+      "title": "DoorDash, Inc. Form 10-Q for the quarter ended 2025-09-30 (filed 2025-11-06)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278925000020/dash-20250930.htm",
+      "type": "filing"
+    }
+  ]
+}

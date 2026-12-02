@@ -15,3 +15,7 @@ __pycache__/
 
 # Ruff lint/format cache.
 .ruff_cache/
+
+# valuation-curves People tab: private career data and the local-only page built from it.
+valuation-curves/people.json
+valuation-curves/index.local.html

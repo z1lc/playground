@@ -379,6 +379,7 @@
     .nowrap { white-space: nowrap; }
     .badge-n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-fill); color: var(--on-accent); font-size: 12px; font-weight: 700; }
     .gfci-ask { color: var(--warn); font-weight: 600; }
+    .warn-txt { color: var(--warn); font-weight: 600; }
     .elec .notes { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
     .elec .notes li + li { margin-top: 6px; }
     .costs .num { width: 7.5em; }
@@ -417,7 +418,7 @@
         <svg class="icon" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" style="color:var(--accent)" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="22" height="20" rx="1.5"/><rect x="6.5" y="7.5" width="6" height="8"/><rect x="15.5" y="7.5" width="6" height="4"/><path d="M9 24v-3h10v3"/></svg>
         Garage Gym Layout
       </a>
-      <div class="facts"><span>28 × 22 ft · 616 sq ft</span><a href="../garage-floor/">Garage Floor Compare →</a></div>
+      <div class="facts"><span id="room-facts">25′ 9″ × 20′ · 515 sq ft</span><a href="../garage-floor/">Garage Floor Compare →</a></div>
     </div>
   </header>
 
@@ -425,7 +426,7 @@
     <div class="intro">
       <div class="eyebrow" id="intro-eyebrow">Layout</div>
       <h1 id="intro-title">What fits in the garage gym?</h1>
-      <p id="intro-text">Drag each piece around the 28′ × 22′ garage and turn it to try layouts. Dashed outlines show the open space each piece needs to be used safely. Red means two things collide; amber means a piece is short on room. Sizes come from the makers’ spec pages; select an item to see its sources.</p>
+      <p id="intro-text">Drag each piece around the <span class="room-size">25′ 9″ × 20′</span> garage and turn it to try layouts. Dashed outlines show the open space each piece needs to be used safely. Red means two things collide; amber means a piece is short on room. Sizes come from the makers’ spec pages; select an item to see its sources.</p>
     </div>
 
     <div class="tabs" id="tabs" role="tablist" aria-label="View">
@@ -448,12 +449,12 @@
             <span class="cur-ctl" id="cur-ctl" hidden><button type="button" class="btn sm" id="cur-turn">Turn</button><button type="button" class="btn sm" id="cur-flip">Flip</button></span>
           </div>
         </div>
-        <svg id="plan" viewBox="-30 -28 378 326" role="group" aria-label="Garage floor plan, 28 feet wide by 22 feet deep. The garage door is on the bottom wall, ending 2 feet from the right wall. The landing and steps up to the house door are on the left wall.">
+        <svg id="plan" viewBox="-30 -28 351 302" role="group" aria-label="Garage floor plan, 25 feet 9 inches wide by 20 feet deep. The garage door is on the bottom wall, ending 2 feet from the right wall. The landing and steps up to the house door are on the left wall.">
           <defs>
             <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-line" x1="0" y1="0" x2="0" y2="7" /></pattern>
             <pattern id="mat-dots" width="6" height="6" patternUnits="userSpaceOnUse"><rect class="mat-bg" width="6" height="6" /><circle class="mat-dot" cx="1.5" cy="1.5" r="0.65" /><circle class="mat-dot" cx="4.5" cy="4.5" r="0.65" /></pattern>
             <pattern id="cur-check" width="12" height="12" patternUnits="userSpaceOnUse"><rect class="cur-sq" width="6" height="6" /><rect class="cur-sq" x="6" y="6" width="6" height="6" /></pattern>
-            <clipPath id="room-clip"><rect x="0" y="0" width="336" height="264" /></clipPath>
+            <clipPath id="room-clip"><rect x="0" y="0" width="309" height="240" /></clipPath>
           </defs>
           <g id="plan-content"></g>
         </svg>
@@ -480,12 +481,6 @@
         <div id="saved" class="presets"></div>
         <p id="saved-status" class="preset-status" aria-live="polite"></p>
       </section>
-      <section class="card presets-card" aria-labelledby="presets-title">
-        <h2 id="presets-title">Starting layouts</h2>
-        <p class="hint">Different ways to arrange the must-haves, each fitting with everything’s clearance. Using one replaces the equipment and the mat edge; your garage measurements stay.</p>
-        <div id="presets" class="presets"></div>
-        <p id="preset-status" class="preset-status" aria-live="polite"></p>
-      </section>
       </div>
 
       <div class="side">
@@ -504,24 +499,24 @@
           <div class="settings">
             <h3 class="cat-group">Garage door</h3>
             <div class="size-row">
-              <label class="field">Width (ft)<input type="number" id="door-w" min="2" max="28" step="0.5" inputmode="decimal" /></label>
+              <label class="field">Width (ft)<input type="number" id="door-w" min="2" max="25.5" step="0.5" inputmode="decimal" /></label>
               <label class="field">From right wall (ft)<input type="number" id="door-r" min="0" max="26" step="0.5" inputmode="decimal" /></label>
             </div>
             <h3 class="cat-group">Landing and steps to the house</h3>
             <div class="size-row">
-              <label class="field">From door wall (in)<input type="number" id="land-from" min="0" max="252" step="1" inputmode="decimal" /></label>
-              <label class="field">Along wall (in)<input type="number" id="land-len" min="12" max="264" step="1" inputmode="decimal" /></label>
+              <label class="field">From door wall (in)<input type="number" id="land-from" min="0" max="228" step="1" inputmode="decimal" /></label>
+              <label class="field">Along wall (in)<input type="number" id="land-len" min="12" max="240" step="1" inputmode="decimal" /></label>
               <label class="field">Out from wall (in)<input type="number" id="land-depth" min="12" max="120" step="1" inputmode="decimal" /></label>
               <p class="size-hint">Measured: the landing starts 52″ (132 cm) from the garage door wall, and the door ends 2′ from the right wall. The door width and the landing’s size are estimates from a video; replace them with your measurements.</p>
             </div>
             <h3 class="cat-group">Electrical panel</h3>
             <div class="size-row">
-              <label class="field">Center from left wall (ft)<input type="number" id="panel-x" min="1" max="27" step="0.5" inputmode="decimal" /></label>
+              <label class="field">Right edge from right wall (ft)<input type="number" id="panel-x" min="0" max="24.5" step="0.5" inputmode="decimal" /></label>
               <p class="size-hint">On the back wall, estimated at the 20′ mark. Code (NEC 110.26) wants clear floor 30″ wide and 36″ deep in front of it; the 30″ only has to include the panel, so the plan slides it sideways around nearby equipment.</p>
             </div>
             <h3 class="cat-group">Gym mats</h3>
             <div class="size-row">
-              <label class="field">Mats start (ft from left wall)<input type="number" id="mat-x" min="0" max="28" step="0.5" inputmode="decimal" /></label>
+              <label class="field">Mats start (ft from left wall)<input type="number" id="mat-x" min="0" max="25.5" step="0.5" inputmode="decimal" /></label>
               <p class="size-hint" id="mat-area"></p>
             </div>
           </div>
@@ -538,15 +533,15 @@
     (function () {
       'use strict';
 
-      const ROOM = { w: 336, d: 264 }; // 28' wide × 22' deep
+      const ROOM = { w: 309, d: 240 }; // 25' 9" wide × 20' deep (measured)
       const SNAP = 3; // edges within this many inches snap together
       const EPS = 0.01;
       const ROTS = [0, 90, 180, 270];
       const STORE_KEY = 'garage-layout-v1';
-      // Bump when the garage's default door or landing changes. A saved layout from an older
-      // version keeps its equipment but takes the new garage defaults, so a stale saved
-      // door can't hide a corrected one.
-      const GARAGE_VERSION = 2;
+      // Bump when the garage's default door, landing or panel changes. A saved layout from an
+      // older version keeps its equipment but takes the new garage defaults, so a stale saved
+      // measurement can't hide a corrected one. (4: the panel was measured, 2026-11-24.)
+      const GARAGE_VERSION = 4;
       // Raised landing outside the house door, against the left wall, with steps running
       // down toward the back wall. `from` (measured, 132 cm) is the gap between the landing
       // and the garage door wall; `len` covers landing plus steps; `depth` is how far it
@@ -561,13 +556,18 @@
       // tracks about 7' up and reaches roughly 8.5' into the garage.
       const GARAGE = { reach: 102, headroom: 84 };
       // 18' door (estimated); its right edge is 2' from the right wall (measured).
-      const DEFAULT_DOOR = { x: 96, w: 216 };
+      const DEFAULT_DOOR = { x: 69, w: 216 };
       // Electrical panel on the back wall; `x` is its center in inches from the left wall
-      // (estimated at the 20' mark). Code (NEC 110.26) wants clear floor in front of it: 30"
+      // (measured: its right edge is 9' 6" from the right wall). Code (NEC 110.26) wants clear floor in front of it: 30"
       // wide, which only has to include the panel (not be centered on it), and 36" deep from
       // its face. Box size is a typical surface-mounted 200 A load center.
-      const DEFAULT_PANEL = { x: 240 };
+      const DEFAULT_PANEL = { x: 188 }; // 309 - 114 - 7.25, to the inch
       const PANEL = { w: 14.5, d: 4, spaceW: 30, spaceD: 36 };
+      // What's in the panel, from the user's photo (2026-11-16): a Square D QO load center with a
+      // 200 A main breaker and 30 spaces. Every space is taken but one (a filler plate), and one
+      // tandem (two circuits in one space) is already in. Its directory lists AC on 2-pole 40 A and
+      // 25 A breakers, a 40 A oven and a 30 A dryer, and nothing for a water heater or electric heat.
+      const PANEL_INFO = { make: 'Square D QO', mainAmps: 200, spaces: 30, open: 1 };
       const WALLS = { top: 'back wall', bottom: 'garage door wall', left: 'left wall', right: 'right wall' };
       // The wall a wall-mounted item hangs on, by its rotation (it always faces into the room).
       const WALL_OF = { 0: 'top', 90: 'right', 180: 'bottom', 270: 'left' };
@@ -591,21 +591,35 @@
       const TYPES = [
         {
           id: 'mikolo', group: 'strength', name: 'Mikolo Anubis 2.0 Ultimate', short: 'Mikolo trainer', abbr: 'Mikolo',
-          w: 79.2, d: 69.8, h: 91.6, clear: { left: 24, right: 24, bottom: 36 }, zoneName: 'workout space',
+          // `noFront`: the drawing already shows the front (safety arms), so no use-side edge.
+          w: 79.2, d: 69.8, h: 91.6, clear: { left: 24, right: 24, bottom: 36 }, zoneName: 'workout space', noFront: true,
           power: 'None: weight stacks, no motor.',
           needs: '36″ in front for cable work and the Smith bar, and 24″ each side to reach the pulleys, pins and plates (NSCA’s minimum between stations; 36″ is its ideal).',
-          note: 'Mikolo lists 79.2″ L × 69.8″ W × 91.6″ H but doesn’t say which side you train from; the long side is assumed. It also lists a 51.2″ × 43.3″ “compact configuration”, so the overall size likely includes the add-on arms. The drawing is schematic: two four-post towers with a weight stack each, Smith bar between them.',
+          note: 'Mikolo lists 79.2″ wide × 69.8″ deep × 91.6″ high with the add-ons (its comparison chart says 70.6″ deep). The frame itself is 51.2″ × 43.3″: six 3″ posts, front, middle and rear on each side. The Smith bar runs side to side about 9″ behind the front posts, on a guide rod in each side, and its sleeves set the full 79.2″ width. Each 175 lb stack rides between a middle and a rear post; the cable carriages run up the front posts, over pulleys at the top. The 24″ safety arms, on fold-down feet, stick out the front, and the pegboard spans the back. Positions inside the frame are read off Mikolo’s drawings and photos, so they’re good to a few inches; the leg hold-down and landmine aren’t drawn. Three 45 lb plates a side (17.7″ across, about 2″ thick each) are shown stored on the low crossbar at the back, in front of the pegboard; Mikolo doesn’t list plate horns for the Ultimate, so that assumes horns in the crossbar’s 1″ holes. Mikolo’s own space tips: 40″ on each side, and 5″ (18″ recommended) above it for pull-ups.',
           sources: [
             { label: 'Mikolo: ANUBIS 2.0 Ultimate spec', url: 'https://gym-mikolo.com/pages/anubis%e2%84%a2-2-0-ultimate-spec' },
+            { label: 'Mikolo: ANUBIS 2.0 Ultimate dimension drawing (51.2″ × 43.3″ frame, add-ons to 79.2″ × 69.8″)', url: 'https://cdn.shopify.com/s/files/1/0705/5432/1194/files/mikolo-smith-machine-anubis-2.0-ultimate-size_628bf828-18e7-448e-aa07-bf2bb167883f.jpg' },
+            { label: 'Mikolo: ANUBIS 2.0 Ultimate assembly manual (posts, stacks, Smith rods, safety arms)', url: 'https://cdn.shopify.com/s/files/1/0705/5432/1194/files/mikolo-smith-machine-anubis-2.0-ultimate-manual_compressed.pdf' },
             { label: 'NSCA safety checklist: 2′ between stations minimum, 3′ optimal', url: 'https://dxpprod.nsca.com/contentassets/2a0a87ccabbe4a149dd915168b20d603/nsca-safety-checklist.pdf' },
           ],
+          // Top view, back (pegboard) up. Frame 51.2″ × 43.3″ centered in the width; the safety
+          // arms reach the front of the footprint and the Smith bar's sleeves its sides.
           art: [
-            ['r', 3, 8, 18, 54, 'o s'], ['r', 58.2, 8, 18, 54, 'o s'],
-            ['r', 3, 8, 3, 3, 'k'], ['r', 18, 8, 3, 3, 'k'], ['r', 3, 59, 3, 3, 'k'], ['r', 18, 59, 3, 3, 'k'],
-            ['r', 58.2, 8, 3, 3, 'k'], ['r', 73.2, 8, 3, 3, 'k'], ['r', 58.2, 59, 3, 3, 'k'], ['r', 73.2, 59, 3, 3, 'k'],
-            ['r', 7, 25, 10, 20, 'm'], ['r', 62.2, 25, 10, 20, 'm'],
-            ['l', 21, 9.5, 58.2, 9.5, 'o'], ['l', 21, 60.5, 58.2, 60.5, 'o'],
-            ['l', 21, 35, 58.2, 35, 'b'], ['r', 21, 33, 4, 4, 'm'], ['r', 54.2, 33, 4, 4, 'm'],
+            ['r', 14, 0, 51.2, 43.3, 'o'],
+            ['r', 17, 0.8, 45.2, 2.2, 's'], ['l', 17, 41.8, 62.2, 41.8, 'b'],
+            ['r', 14.5, 5, 5, 15.5, 'm'], ['r', 59.7, 5, 5, 15.5, 'm'],
+            ['r', 14.75, 27.5, 1.5, 3, 'm'], ['r', 62.95, 27.5, 1.5, 3, 'm'],
+            ['l', 12.5, 34.6, 66.7, 34.6, 'b'], ['r', 0.5, 33.4, 12, 2.4, 'm', 1], ['r', 66.7, 33.4, 12, 2.4, 'm', 1],
+            ['c', 15.5, 34.6, 1, 'k'], ['c', 63.7, 34.6, 1, 'k'],
+            // Three 45 lb plates a side (17.7″ across, ~2″ thick) stored on horns in the rear storage
+            // crossbar, hanging face-forward in front of the pegboard; seen edge-on from above.
+            ['l', 28.85, 3, 28.85, 10, 'b'], ['l', 50.35, 3, 50.35, 10, 'b'],
+            ['r', 20, 3.5, 17.7, 2, 'o s', 0.6], ['r', 20, 5.5, 17.7, 2, 'o s', 0.6], ['r', 20, 7.5, 17.7, 2, 'o s', 0.6],
+            ['r', 41.5, 3.5, 17.7, 2, 'o s', 0.6], ['r', 41.5, 5.5, 17.7, 2, 'o s', 0.6], ['r', 41.5, 7.5, 17.7, 2, 'o s', 0.6],
+            ['r', 14, 0, 3, 3, 'k'], ['r', 62.2, 0, 3, 3, 'k'], ['r', 14, 24.5, 3, 3, 'k'], ['r', 62.2, 24.5, 3, 3, 'k'],
+            ['r', 14, 40.3, 3, 3, 'k'], ['r', 62.2, 40.3, 3, 3, 'k'],
+            ['r', 14, 43.3, 3, 26, 'o'], ['r', 62.2, 43.3, 3, 26, 'o'], ['r', 13.5, 64.8, 4, 4, 'k', 1], ['r', 61.7, 64.8, 4, 4, 'k', 1],
+            ['r', 17, 43.3, 1.5, 1.4, 'k'], ['r', 60.7, 43.3, 1.5, 1.4, 'k'], ['c', 20, 45.6, 1.8, 'o'], ['c', 59.2, 45.6, 1.8, 'o'],
           ],
         },
         {
@@ -627,6 +641,41 @@
           ],
         },
         {
+          // Fringe Sport's dimension drawing gives nearly every number used here. Frame 47.2″ ×
+          // 53.3″ centered in the width; the Smith bar's sleeves set the 83.9″ width, and the depth
+          // runs from the plates stored on the rear horns to the tips of the extension feet. `noFront`: the feet and lat arm already show the front.
+          id: 'greatdane', group: 'strength', name: 'Fringe Sport Great Dane', short: 'Great Dane', abbr: 'Dane',
+          w: 83.9, d: 83.4, h: 93.5, clear: { left: 24, right: 24, bottom: 36 }, zoneName: 'workout space', noFront: true,
+          power: 'None: weight stacks, no motor.',
+          needs: '36″ in front for cable work and the Smith bar, and 24″ each side to reach the pulleys, pins and plates (NSCA’s minimum between stations; 36″ is its ideal). You stand between the extension feet for cable work.',
+          note: 'Fringe lists 47.2″ wide (83.9″ with the Smith bar) × 77.5″ deep (a 53.3″ frame plus 22.9″ extension feet) × 93.5″ tall. It’s drawn 83.4″ deep: the extra 5.9″ is how far 45 lb plates on the rear horns hang behind the frame, so the plan keeps that gap from the wall. Six posts, three on each side. The two weight stacks ride between the rear and middle posts, with 45.7″ of travel. The Smith bar hangs 1.8″ in front of the middle posts on guide rods 3.5″ ahead of them; its 15.9″ loadable sleeves set the full width, and it drops to 10.8″ off the floor. The cable trolleys ride the front posts, 58.9″ apart at the pulleys. The built-in lat pulldown arm reaches 18.2″ forward at the top (pull point 90.2″ up), and the low-row station sits 8.5″ out from a front post, 14–19″ up. Which side the lat arm and low row are on is read off Fringe’s renderings. The El Toro plate horns go through the rear posts (assumed; Fringe’s drawing doesn’t say which posts), reaching 59.1″ outside to outside and 29.5″ inside, with 3.7″ of sleeve each, about one plate’s worth; one 45 lb plate (17.7″ across, about 2″ thick) is shown on each. The J-cups and needle spotter arms move, so they aren’t drawn.',
+          sources: [
+            { label: 'Fringe Sport: The Great Dane', url: 'https://www.fringesport.com/products/the-great-dane-smith-machine-squat-rack-functional-trainer' },
+            { label: 'Fringe Sport: Great Dane dimension drawing (every measurement)', url: 'https://cdn.shopify.com/s/files/1/0049/4272/files/Great_Dane_Front_side_2x_99b17c9a-d46e-4af1-b157-3933d206f98d.png' },
+            { label: 'Fringe Sport: what’s included with the Great Dane', url: 'https://cdn.shopify.com/s/files/1/0049/4272/files/Great_Dane_What_s_Included_final.png' },
+            { label: 'NSCA safety checklist: 2′ between stations minimum, 3′ optimal', url: 'https://dxpprod.nsca.com/contentassets/2a0a87ccabbe4a149dd915168b20d603/nsca-safety-checklist.pdf' },
+          ],
+          // Top view, back up. The first 5.9″ is where plates on the rear horns hang behind the frame;
+          // rear posts at y 7.35, middle at 40.1, front at 57.65 (front face 60.65).
+          art: [
+            ['r', 18.35, 7.35, 47.2, 53.3, 'o'],
+            ['r', 21.6, 18.1, 5, 11.2, 'm'], ['r', 57.3, 18.1, 5, 11.2, 'm'],
+            ['l', 15.9, 44.9, 68, 44.9, 'b'], ['r', 0.3, 43.7, 15.6, 2.4, 'm', 1], ['r', 68, 43.7, 15.6, 2.4, 'm', 1],
+            ['c', 19.85, 46.6, 1, 'k'], ['c', 64.05, 46.6, 1, 'k'],
+            ['l', 21.35, 59.15, 62.55, 59.15, 'b'],
+            // El Toro plate horns through the rear posts (5.95″ past the frame, 5.9″ inward), one
+            // 45 lb plate (17.7″ across, ~2″ thick) on each, seen edge-on against the horn's stop.
+            ['r', 12.4, 7.85, 5.95, 2, 'm', 1], ['r', 21.35, 7.85, 5.9, 2, 'm', 1], ['r', 65.55, 7.85, 5.95, 2, 'm', 1], ['r', 56.65, 7.85, 5.9, 2, 'm', 1],
+            ['r', 14.1, 0, 2, 17.7, 'o s', 0.6], ['r', 23.55, 0, 2, 17.7, 'o s', 0.6], ['r', 58.35, 0, 2, 17.7, 'o s', 0.6], ['r', 67.8, 0, 2, 17.7, 'o s', 0.6],
+            ['r', 18.35, 7.35, 3, 3, 'k'], ['r', 62.55, 7.35, 3, 3, 'k'], ['r', 18.35, 40.1, 3, 3, 'k'], ['r', 62.55, 40.1, 3, 3, 'k'],
+            ['r', 18.35, 57.65, 3, 3, 'k'], ['r', 62.55, 57.65, 3, 3, 'k'],
+            ['r', 16.2, 58.15, 2.15, 2, 'k'], ['c', 14.3, 59.15, 1.8, 'o'], ['r', 65.55, 58.15, 2.15, 2, 'k'], ['c', 69.6, 59.15, 1.8, 'o'],
+            ['r', 16.6, 60.65, 4.7, 22.6, 'o'], ['r', 62.6, 60.65, 4.7, 22.6, 'o'], ['r', 16.6, 80.3, 4.7, 3, 'k', 1], ['r', 62.6, 80.3, 4.7, 3, 'k', 1],
+            ['l', 19.85, 60.65, 19.85, 78.8, 'b'], ['c', 19.85, 78.8, 1.6, 'o'],
+            ['r', 63.95, 60.65, 2, 8.5, 'm'], ['c', 64.95, 67.6, 1.5, 'o'],
+          ],
+        },
+        {
           id: 'bench', group: 'strength', name: 'Adjustable bench', short: 'Bench', abbr: 'Bench',
           w: 26, d: 56, h: 18, clear: { top: 12, right: 24, bottom: 12, left: 24 }, zoneName: 'side clearance',
           art: [
@@ -637,6 +686,27 @@
           needs: '24″ each side for dumbbell presses and getting on, 12″ at each end.',
           note: 'A typical flat/incline/decline bench. Change the size below to match yours.',
           sources: [],
+        },
+        {
+          // Head end up, flat. The pads and feet are REP's numbers; the frame under the pads
+          // (center rail, angle ladder, rear post, rear foot) is placed from REP's photos.
+          id: 'ab5200', group: 'strength', name: 'REP AB-5200 2.0 adjustable bench', short: 'AB-5200', abbr: 'Bench',
+          w: 25.8, d: 57.6, h: 17.5, clear: { top: 12, right: 24, bottom: 12, left: 24 }, zoneName: 'side clearance', noFront: true,
+          art: [
+            ['r', 11.4, 9.6, 3, 37.4, 'o'],
+            ['r', 10.15, 9.6, 5.5, 12.4, 'o s'], ['l', 10.15, 13.4, 15.65, 13.4, 'o'], ['l', 10.15, 17.2, 15.65, 17.2, 'o'],
+            ['r', 0, 6.6, 25.8, 3, 'o s', 0.5], ['r', 0, 6.1, 2.4, 4, 'k', 0.5], ['r', 23.4, 6.1, 2.4, 4, 'k', 0.5],
+            ['r', 11.65, 6.85, 2.5, 2.5, 'k'],
+            ['r', 9.15, 47, 7.5, 9.3, 'o s', 0.5], ['r', 9.15, 56.3, 7.5, 1.3, 'o s', 0.65],
+            ['r', 6.9, 0, 12, 41.7, 'o m', 1.5],
+            ['p', [[6.9, 43.1], [18.9, 43.1], [17.35, 54.5], [8.45, 54.5]], 'o m'],
+          ],
+          power: 'None.',
+          needs: '24″ each side for dumbbell presses and getting on, 12″ at each end. Stood upright on its front foot for storage, it takes 3.1 sq ft.',
+          note: 'REP lists 57.6″ long × 25.8″ wide × 17.5″ to the top of the pad, 115 lb, 1,000 lb capacity. The 41.7″ back pad (12″ standard, 14″ wide option) and the 11.4″ seat, which narrows from 12″ to 8.9″ toward the front, sit 1.4″ apart. The rear foot spans the full 25.8″ on grooved rubber feet; the front foot is only 7.5″ wide, with the knurled carry handle across its front. The back pad sets at ten angles from flat to 85° and the seat at four (up to 30°); the adjustable post adds −4°, −6° and −8° decline. The center rail, angle ladder, rear post and rear foot under the pads are placed from REP’s photos, so they’re good to an inch or two. It doesn’t take REP’s leg roller or spotter platform.',
+          sources: [
+            { label: 'REP: AB-5200 2.0 Adjustable Bench (Dimensions tab)', url: 'https://repfitness.com/products/ab-5200-2-0' },
+          ],
         },
         {
           id: 'dumbbells', group: 'strength', name: 'REP × Pépin dumbbells on stand', short: 'Dumbbells', abbr: 'DBs',
@@ -731,6 +801,30 @@
           ],
         },
         {
+          // A specific 3-person cabin. `circuit`: its heater's fixed circuit (the generic sauna's
+          // follows the Electrician tab's choice). `feed`: the side its power comes in on, nearest
+          // the heater. Door, heater and bench positions are read off Almost Heaven's manual photo.
+          id: 'forestedge', group: 'recovery', name: 'Almost Heaven Forest Edge 3-person sauna', short: 'Forest Edge', abbr: 'Sauna',
+          w: 69.88, d: 47.13, h: 77.63, clear: { bottom: 24 }, zoneName: 'door swing', noFront: true, circuit: 'sauna:trad6', feed: 'right',
+          power: 'Its 6 kW Harvia heater needs its own 240 V, 30 A two-pole circuit, hardwired by a licensed electrician. The LED lights run off a plug-in power supply mounted low on the back wall, so it also needs an ordinary outlet behind it. Georgia’s garage GFCI rule likely calls for a 2-pole GFCI breaker; confirm with the inspector.',
+          needs: '24″ in front for the glass door to swing out. It has no floor of its own, so it needs a firm, level, water-resistant floor under it, like sealed concrete, and room at the back to reach the LED plug.',
+          note: 'Costco lists 69.88″ wide × 47.13″ deep × 77.63″ tall outside (65.25″ × 42.5″ × 76.13″ inside), 825 lb, Western red cedar, seating three. The 24½″ glass door sits just left of center on a long side, hinged on its left, with glass at the front-left corner and a window at the right. The upper bench runs along the back wall and a lower bench along the left side, and the heater sits behind a wooden guard in the front-right corner. The walls stand on rails and four floor risers on your floor.',
+          sources: [
+            { label: 'Costco: Almost Heaven Forest Edge 3-person indoor sauna (specs)', url: 'https://www.costco.com/p/-/almost-heaven-saunas-forest-edge-3-person-indoor-sauna/4000407134' },
+            { label: 'Almost Heaven: Forest Edge installation and owner’s manual', url: 'https://gdx-assets.costco.com/adobe/assets/urn:aaid:aem:ce9492c5-d4cb-47ec-aba4-4f0b6fca6319/original/as/4000407134-ForestEdgeSauna-EN.pdf' },
+            { label: 'Georgia 2026 NEC amendments (garage GFCI rules)', url: 'https://dca.georgia.gov/document/document/nec-2026-amendment-packet/download' },
+          ],
+          // Top view, back wall up, door along the bottom. Walls about 2.3″ thick.
+          art: [
+            ['r', 2.3, 2.3, 65.28, 42.53, 'o'],
+            ['r', 2.3, 2.3, 65.28, 20, 's'], ['l', 2.3, 7.3, 67.58, 7.3, 'o'], ['l', 2.3, 12.3, 67.58, 12.3, 'o'], ['l', 2.3, 17.3, 67.58, 17.3, 'o'],
+            ['r', 2.3, 22.3, 17, 18, 's'], ['l', 7.3, 22.3, 7.3, 40.3, 'o'], ['l', 12.3, 22.3, 12.3, 40.3, 'o'],
+            ['r', 53.5, 25, 14.08, 19.83, 'o'], ['r', 57.5, 28, 10, 15.5, 'k', 1],
+            ['r', 6.9, 44.83, 10.7, 2.3, 's'], ['r', 57.3, 44.83, 8.8, 2.3, 's'], ['r', 0, 34, 2.3, 10.83, 's'],
+            ['l', 25.2, 46, 49.7, 46, 'b'], ['r', 46.5, 44.2, 1.2, 1.2, 'k'],
+          ],
+        },
+        {
           id: 'plunge', group: 'recovery', name: 'Plunge All-In', short: 'Cold plunge', abbr: 'Plunge',
           w: 77, d: 31.5, h: 29, clear: { right: 16, bottom: 12 }, zoneName: 'fan and drain clearance',
           art: [['r', 3, 3, 56, 25.5, 'o s', 8], ['r', 62, 2.5, 12.5, 26.5, 'm', 2], ['c', 68.25, 15.75, 4.5, 'o']],
@@ -752,6 +846,16 @@
           needs: '24″ each side so you can reach your arms out (an adult’s arm span is about their height), and 12″ past each end for reaching overhead.',
           note: 'A 72″ × 24″ mat, the common size for adults up to about 6′; older standard mats are 68″ long, and wide mats run 26–30″. Set your mat’s size below.',
           sources: [{ label: 'Yoga Design Lab: standard yoga mat sizes', url: 'https://yogadesignlab.com/blogs/yoga-gear/what-is-standard-yoga-mat-size-a-guide-to-finding-your-fit' }],
+        },
+        {
+          // Plain square with the logo centered near one edge, as in Manduka's product photo.
+          id: 'prosquared', group: 'recovery', name: 'Manduka PRO Squared yoga mat', short: 'PRO Squared', abbr: 'Yoga',
+          w: 78, d: 78, h: null, clear: { top: 12, right: 12, bottom: 12, left: 12 }, zoneName: 'stretching space', noFront: true,
+          art: [['r', 0.5, 0.5, 77, 77, 'o s', 1], ['c', 39, 4.8, 1.2, 'k']],
+          power: 'None.',
+          needs: 'The mat itself is the practice space: most adults can lie across it with arms out. 12″ around the edge leaves room for a hand or foot past it.',
+          note: 'Manduka lists 78″ × 78″, 6 mm thick, 26 lb, in the same dense PVC as the regular PRO (made in Germany, OEKO-TEX certified, lifetime guarantee). Rolled for storage it’s a 78″-long roll; Manduka says to store it on its side, top facing out.',
+          sources: [{ label: 'Manduka: PRO Squared Yoga Mat 6mm (specs)', url: 'https://www.manduka.com/products/pro-squared-yoga-mat' }],
         },
         {
           id: 'tv', group: 'other', name: '50″ 4K TV, wall-mounted', short: 'TV', abbr: 'TV',
@@ -789,6 +893,7 @@
           // since they leave that way. `noFront`: either side works, so no use-side edge is drawn.
           id: 'ebikes', group: 'other', name: 'Two e-bikes (Specialized Turbo Vado 4.0 Step-Through)', short: 'E-bikes', abbr: 'Bikes',
           w: 84, d: 48, h: 44, clear: {}, zoneName: 'clearance', battery: true, rollsOut: true, noFront: true, outlet: 'e-bike chargers',
+          sizeHint: 'Width runs along the bikes, depth across both.',
           art: [
             ['r', 1, 11.8, 27.6, 2.4, 'm', 1.2], ['r', 48.4, 11.8, 27.6, 2.4, 'm', 1.2], ['l', 24, 13, 45, 13, 'b'], ['l', 45, 13, 63, 13, 'b'],
             ['r', 55, 10, 17, 6, 'o'], ['r', 49, 10.5, 10, 5, 'k', 2], ['l', 26.5, 0.5, 23.5, 13, 'b'], ['l', 23.5, 13, 26.5, 25.5, 'b'],
@@ -808,53 +913,13 @@
       const BY_ID = {};
       for (const t of TYPES) BY_ID[t.id] = t;
 
-      // Starting layouts. Each has one trainer, the bench, dumbbells, treadmill, stair climber,
-      // sauna and plunge, and fits the default garage with zero conflicts (asserted in the tests).
+      // A fresh plan: one trainer, the bench, dumbbells, treadmill, stair climber, sauna and
+      // plunge, fitting the default garage with zero conflicts (asserted in the tests).
       const P = (type, x, y, rot = 0) => ({ uid: `d-${type}`, type, x, y, rot });
-      const PRESETS = [
-        {
-          id: 'back-wall', name: 'Along the back wall', mat: 100,
-          blurb: 'Everything lines the back and right walls: cardio on the left, the trainer in the middle with the bench and dumbbells in front, sauna and plunge in the far corner. The garage-door half stays open.',
-          items: [
-            P('stair', 0, 0), P('treadmill', 62, 0), P('mikolo', 125, 0), P('sauna', 252, 0),
-            P('plunge', 304.5, 84, 90), P('bench', 152, 112), P('dumbbells', 100, 152, 270),
-          ],
-        },
-        {
-          id: 'wet-corner', name: 'Recovery by the house door', mat: 230,
-          blurb: 'Sauna and plunge flank the steps from the house, on sealed concrete that shrugs off water; the plunge sits beside the garage door so it can drain outside. Cardio takes the middle of the back wall, short of the electrical panel, and strength lines the right wall, the only strip on mats.',
-          items: [
-            P('sauna', 0, 0, 270), P('plunge', 16, 232.5, 180), P('stair', 84, 0), P('treadmill', 133, 0),
-            P('mikolo', 266.2, 24, 90), P('bench', 268, 127.2, 90), P('dumbbells', 313.7, 178, 90),
-          ],
-        },
-        {
-          id: 'open-floor', name: 'Open floor with the Rogue', mat: 100,
-          blurb: 'The narrower Rogue FM-6 leaves the middle open: room for a free-standing bag and a yoga mat on the gym mats. Uncheck either extra if you don’t want it.',
-          items: [
-            P('stair', 0, 0), P('treadmill', 62, 0), P('rogue', 125, 0), P('sauna', 252, 0),
-            P('plunge', 304.5, 84, 90), P('bench', 147, 116), P('dumbbells', 100, 152, 270),
-            P('bag-standing', 226, 126), P('yoga', 200, 215, 90),
-          ],
-        },
-        {
-          id: 'steps-nook', name: 'Recovery nook by the steps', mat: 230,
-          blurb: 'Plunge and sauna share the back-left corner beside the steps from the house, so a sauna-and-plunge session never crosses the gym. All the strength gear packs into one strip along the right wall, with the trainer facing into the room, so only that strip needs mats.',
-          items: [
-            P('plunge', 0, 16, 270), P('sauna', 43.5, 0), P('stair', 127.5, 0), P('treadmill', 175.7, 0),
-            P('mikolo', 266.2, 24, 90), P('bench', 268, 127.2, 90), P('dumbbells', 313.7, 178, 90),
-          ],
-        },
-        {
-          id: 'between-doors', name: 'Recovery between the doors', mat: 230,
-          blurb: 'The sauna opens right at the foot of the steps, and the plunge sits between the steps and the garage door, where it can drain outside and you can cool off by the open door. The same right-wall strength strip keeps the mats small.',
-          items: [
-            P('stair', 0, 0), P('sauna', 42, 78), P('plunge', 16, 232.5, 180), P('treadmill', 146, 0),
-            P('mikolo', 266.2, 24, 90), P('bench', 268, 127.2, 90), P('dumbbells', 313.7, 178, 90),
-          ],
-        },
+      const DEFAULT_ITEMS = [
+        P('stair', 0, 0), P('treadmill', 34, 0), P('mikolo', 97, 0), P('sauna', 225, 0),
+        P('plunge', 277.5, 84, 90), P('bench', 124, 112), P('dumbbells', 72, 152, 270),
       ];
-      const DEFAULT_ITEMS = PRESETS[0].items;
 
       const round1 = v => Math.round(v * 10) / 10;
       const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
@@ -1338,17 +1403,9 @@
         return ((ROOM.w - m) * ROOM.d - Math.max(0, box.w - m) * box.d) / 144;
       }
 
-      // Swap in a starting layout's equipment and mat edge; the garage measurements stay.
-      function applyPreset(state, id) {
-        return applyLayout(state, PRESETS.find(x => x.id === id));
-      }
-      // Swap in any layout's equipment and mat edge (a starting layout or a saved one).
+      // Swap in a saved layout's equipment and mat edge; the garage measurements stay.
       function applyLayout(state, layout) {
         return { ...state, items: layout.items.map(it => ({ ...it })), mat: normMat(layout.mat) };
-      }
-      // True when the plan is exactly that starting layout (same pieces, spots and mat edge).
-      function matchesPreset(state, id) {
-        return sameLayout(state, PRESETS.find(x => x.id === id));
       }
       // Same pieces in the same spots, turned the same way, same sizes, same mat edge.
       function sameLayout(state, layout) {
@@ -1411,7 +1468,8 @@
       const COSTS = {
         rate: [50, 150], serviceCall: [75, 200], panelHours: [1, 2], permit: [95, 250], permitMech: [95, 250],
         wire: { '12/2': [1.0, 1.38], '10/2': [2.74, 2.97], '8/2': [2.26, 3.66] }, // per foot, copper NM-B
-        breaker1: [6, 15], breaker2: [18, 41], gfci2: [85, 200], gfciRecept: [9, 28], recept620: [5, 14],
+        breaker1: [15, 19], breaker2: [31, 41], gfci2: [93, 200], gfciRecept: [9, 28], recept620: [5, 14], // Square D QO
+        tandem: [27, 36], tandemHours: [0.25, 0.5],
         box: [5, 20], disconnect: [40, 99], serviceRecept: [20, 45],
         unit: {
           pro: { '12k': [3200, 5500], '18k': [4000, 7000], '24k': [6000, 8000] },
@@ -1426,8 +1484,11 @@
         { label: 'Home Depot: 12/2 NM-B copper wire, about $1.00–$1.38 a foot', url: 'https://www.homedepot.com/p/Southwire-50-ft-12-2-Solid-Romex-SIMpull-CU-NM-B-W-G-Wire-28828222/202316374' },
         { label: 'Home Depot: 10/2 NM-B copper wire, about $2.74–$2.97 a foot', url: 'https://www.homedepot.com/p/Southwire-50-ft-10-2-Solid-Romex-Simpull-CU-NM-B-W-G-Wire-28829022/202316205' },
         { label: 'Home Depot: 8/2 NM-B copper wire, about $2.26–$3.66 a foot', url: 'https://www.homedepot.com/p/Southwire-50-ft-8-2-Stranded-Romex-SIMpull-CU-NM-B-W-G-Wire-28893622/205357742' },
-        { label: 'Home Depot: Square D 30 A 2-pole breaker, $18–$41', url: 'https://www.homedepot.com/p/Square-D-Homeline-30-Amp-2-Pole-Circuit-Breaker-HOM230CP-HOM230CP/202353325' },
-        { label: 'Home Depot: Square D 30 A 2-pole GFCI breaker, $93–$198', url: 'https://www.homedepot.com/p/Square-D-Homeline-30-Amp-2-Pole-GFCI-Circuit-Breaker-HOM230GFIC/204355352' },
+        { label: 'Home Depot: Square D QO 20 A breaker, $16.48 (True Value $17.99, Zoro $19.29)', url: 'https://www.homedepot.com/p/Square-D-QO-20-Amp-Single-Pole-Circuit-Breaker-QO120CP/100028706' },
+        { label: 'Home Depot: Square D QO 30 A 2-pole breaker, $40.87 ($30.78 each in a 3-pack)', url: 'https://homedepot.com/p/Square-D-QO-30-Amp-2-Pole-Circuit-Breaker-QO230CP-QO230CP/100022140' },
+        { label: 'Zoro: Square D QO 30 A 2-pole GFCI breaker, $169.99 (other sellers $93–$199)', url: 'https://zoro.com/square-d-miniature-circuit-breaker-qo-series-30a-2-pole-120240v-ac-a-curve-qo230gfi/i/G0248114' },
+        { label: 'Home Depot: Square D QO 15/15 A tandem breaker, $30.28 (others $27–$36)', url: 'https://www.homedepot.com/p/Square-D-QO-2-15-Amp-Single-Pole-Tandem-Circuit-Breaker-QOT1515CP/100076261' },
+        { label: 'Schneider Electric: which QO spaces take tandem breakers', url: 'https://www.se.com/ca/en/faqs/FA130326' },
         { label: 'Home Depot: 20 A GFCI receptacles', url: 'https://www.homedepot.com/b/Electrical-Wiring-Devices-Light-Controls-Electrical-Outlets-Receptacles/20-amp/GFCI/N-5yc1vZc33aZ1z17lfhZ1z17vh7' },
         { label: 'Zoro: Leviton NEMA 6-20 receptacle', url: 'https://zoro.com/leviton-receptacle-20-a-amps-250vac-single-outlet-6-20r-white-5821-w/i/G304256056' },
         { label: 'GotDuctless: mini-split disconnect and whip kit', url: 'https://gotductless.com/products/electric-non-fused-60a-disconnect-box-and-6-1-2-whip-kit' },
@@ -1529,7 +1590,7 @@
           return { x: round1(at.x), y: round1(at.y), wall, outside: { x: round1(at.x + n[0] * out), y: round1(at.y + n[1] * out) } };
         }
         const plunge = it.type === 'plunge';
-        const from = sidePoint(it, plunge ? 'right' : 'top'), f = footprint(it);
+        const from = sidePoint(it, plunge ? 'right' : typeOf(it).feed || 'top'), f = footprint(it);
         let best = null, bestD = Infinity;
         for (const p of wallPoints(o)) {
           if (plunge && distToRect(p, f) < 72) continue;
@@ -1553,22 +1614,23 @@
       function circuits(state) {
         const o = normOpts(state), elec = normElec(state.elec), items = state.items || [];
         const rows = [];
-        const keyFor = { sauna: `sauna:${elec.sauna}`, minisplit: `minisplit:${elec.split}`, plunge: 'plunge', treadmill: 'treadmill' };
-        for (const type of ['sauna', 'minisplit', 'plunge', 'treadmill']) {
+        const keyFor = { sauna: `sauna:${elec.sauna}`, forestedge: BY_ID.forestedge.circuit, minisplit: `minisplit:${elec.split}`, plunge: 'plunge', treadmill: 'treadmill' };
+        for (const type of ['sauna', 'forestedge', 'minisplit', 'plunge', 'treadmill']) {
           const it = items.find(i => i.type === type);
           if (!it) continue;
           const point = connectionPoint(it, o);
           rows.push({ n: rows.length + 1, uid: it.uid, type, key: keyFor[type], ...CIRCUIT_SPECS[keyFor[type]], point, run: runLength(point, o.panel) });
         }
         const shared = items.filter(i => SHARED_OUTLET.includes(i.type)).map(i => typeOf(i).outlet || typeOf(i).short);
-        return { rows, shared, spaces: rows.reduce((s, r) => s + r.poles, 0) };
+        const spaces = rows.reduce((s, r) => s + r.poles, 0);
+        return { rows, shared, spaces, open: PANEL_INFO.open, short: Math.max(0, spaces - PANEL_INFO.open) };
       }
-      // Low–high cost lines in three groups: the electrician's fixed part (once per visit), the
-      // incremental part of each circuit (labor + wire for its run + parts), and the mini-split
-      // itself. Circuit lines round to $5. Contingencies (panel upgrade, subpanel) are listed but
-      // not added in.
+      // Low–high cost lines in four groups: the electrician's fixed part (once per visit), making
+      // room in the panel when the new circuits need more spaces than it has open, the incremental
+      // part of each circuit (labor + wire for its run + parts), and the mini-split itself. Lines
+      // round to $5. A new panel is listed as a contingency but not added in.
       function costEstimate(state) {
-        const { rows } = circuits(state), elec = normElec(state.elec), R = COSTS.rate;
+        const { rows, spaces, open, short } = circuits(state), elec = normElec(state.elec), R = COSTS.rate;
         const r5 = v => Math.round(v / 5) * 5;
         const lines = [];
         if (rows.length) {
@@ -1576,6 +1638,14 @@
           lines.push({ group: 'fixed', label: 'Service call and setup', detail: 'Trip charge and getting started', low: COSTS.serviceCall[0], high: COSTS.serviceCall[1] });
           lines.push({ group: 'fixed', label: 'Panel work and load calculation', detail: `${h[0]}–${h[1]} h at $${R[0]}–$${R[1]}/h`, low: h[0] * R[0], high: h[1] * R[1] });
           lines.push({ group: 'fixed', label: 'Electrical permit', detail: 'One per job, whatever the number of circuits', low: COSTS.permit[0], high: COSTS.permit[1] });
+        }
+        if (short) {
+          const t = COSTS.tandem, th = COSTS.tandemHours;
+          lines.push({
+            group: 'room', label: `Free up ${short} breaker ${short === 1 ? 'space' : 'spaces'}`,
+            detail: `${spaces} needed, ${open} open. Low: ${short} tandem ${short === 1 ? 'breaker' : 'breakers'}, if the panel’s label allows them; high: a small subpanel if not`,
+            low: r5(short * (t[0] + th[0] * R[0])), high: COSTS.subpanel[1],
+          });
         }
         for (const r of rows) {
           const w = COSTS.wire[r.cable];
@@ -1603,13 +1673,13 @@
         return {
           lines,
           fixed: sum(['fixed']),
+          room: sum(['room']),
           incremental: sum(['circuit']),
-          electric: sum(['fixed', 'circuit']),
+          electric: sum(['fixed', 'room', 'circuit']),
           hvac: sum(['hvac']),
           total: sum(null),
           contingencies: [
-            { label: 'Panel upgrade to 200 A, if the load calculation or open spaces fall short', low: COSTS.panelUpgrade[0], high: COSTS.panelUpgrade[1] },
-            { label: 'Subpanel in the garage instead of separate runs to the main panel', low: COSTS.subpanel[0], high: COSTS.subpanel[1] },
+            { label: 'A new 40-space panel on the same 200 A service, if this one can’t take more tandems and a subpanel won’t do', low: COSTS.panelUpgrade[0], high: COSTS.panelUpgrade[1] },
           ],
         };
       }
@@ -1623,6 +1693,7 @@
         mikolo: { low: 3000, high: 3500, note: '$2,999.99 for the machine, $3,499.99 with the upgraded 235 lb stacks (Black Friday pricing); free delivery.', url: 'https://gym-mikolo.com/products/anubis%E2%84%A2-2-0-ultimate-smith-machine-functional-trainer-with-dual-weight-stacks?variant=50872900223274' },
         rogue: { low: 5247, high: 5815, note: 'Weight-stack versions on sale, about $255 off, by height, color and stack; free freight, ships in 4–6 weeks.', url: 'https://www.roguefitness.com/rogue-fm-6-functional-trainer' },
         bench: { low: 350, high: 645, note: 'Model not picked: REP AB-3000 2.0 $349.99 up to a Rogue Adjustable Bench 3.0 at $535–$645.', url: 'https://repfitness.com/products/ab-3000-fid-adjustable-bench' },
+        ab5200: { low: 500, high: 560, note: '$539.99 as REP’s builder starts it (standard pad, adjustable post for decline); $499.99 with the fixed post, $559.99 with the wide pad. Clear coat adds $90. 10% off with code REP10 at the moment.', url: 'https://repfitness.com/products/ab-5200-2-0' },
         dumbbells: { low: 1800, high: 1800, note: '125 lb pair $1,499.99 plus the matching REP stand $299.99; free shipping.', url: 'https://repfitness.com/products/rep-x-pepin-fast-series-adjustable-dumbbell?variant=43428954964126' },
         treadmill: { low: 2500, high: 2700, note: 'Costco $2,499.99 (doorstep delivery, no setup), or NordicTrack $2,699.99 on sale (normally $3,699.99; assembly extra).', url: 'https://www.costco.com/p/-/nordictrack-x16-treadmill/4000359878' },
         stair: { low: 3690, high: 4100, note: '$4,099.99, or $3,689.99 with the Black Friday code FEDLC; free shipping; pre-orders ship late November.', url: 'https://www.fedfitness.com/products/stair-climber-machine-ultra' },
@@ -1637,6 +1708,9 @@
         },
         plunge: { low: 6990, high: 7490, note: 'Black Friday: $6,990 cold-only, $7,490 with heating; includes a cover and a maintenance kit; free in-home delivery in core zones.', url: 'https://plunge.com/products/plunge-all-in' },
         yoga: { low: 118, high: 156, note: 'Lululemon The Mat 5mm $118 to a Manduka PRO at $125–$156.', url: 'https://www.manduka.com/products/manduka-pro-yoga-mat' },
+        prosquared: { low: 350, high: 350, note: '$350 at Manduka, in Black or Black Sage.', url: 'https://www.manduka.com/products/pro-squared-yoga-mat' },
+        greatdane: { low: 3499, high: 3499, note: '$3,499 with the Smith bar, lat pulldown arm, low-row station, J-cups, needle spotter arms, El Toro plate horns, extension feet and 120 lb of extra stack weight included.', url: 'https://www.fringesport.com/products/the-great-dane-smith-machine-squat-rack-functional-trainer' },
+        forestedge: { low: 5000, high: 5000, note: '$4,999.99 at Costco (online only), curbside delivery included; about 3–4 weeks to arrive.', url: 'https://www.costco.com/p/-/almost-heaven-saunas-forest-edge-3-person-indoor-sauna/4000407134' },
         tv: { low: 250, high: 330, note: 'Samsung U7900F $249.99 on sale (normally $329.99); TCL Q5 and Q6 $280–$300 at Best Buy.', url: 'https://www.samsung.com/us/tvs/uhd-4k-tv/50-inch-class-crystal-uhd-u7900f-4k-smart-tv-sku-un50u7900ffxza/' },
         ebikes: { low: 5600, high: 8200, note: 'Two at $2,799.99 each on sale (normally $4,099.99), before any tariff surcharge Specialized adds in the cart on some items.', url: 'https://www.specialized.com/us/en/turbo-vado-40-step-through/p/4277442?color=5440990-4277442' },
       };
@@ -1682,7 +1756,7 @@
         const est = costEstimate(state);
         const n = est.lines.filter(l => l.group === 'circuit').length;
         const install = [];
-        if (n) install.push({ type: 'electrician', label: 'Electrician', low: est.electric[0], high: est.electric[1], note: `From the Electrician tab: the fixed part plus ${n} new ${n === 1 ? 'circuit' : 'circuits'}` });
+        if (n) install.push({ type: 'electrician', label: 'Electrician', low: est.electric[0], high: est.electric[1], note: `From the Electrician tab: the fixed part${est.room[1] ? ', freeing breaker spaces' : ''} plus ${n} new ${n === 1 ? 'circuit' : 'circuits'}` });
         for (const l of est.lines.filter(x => x.group === 'hvac')) install.push({ type: 'hvac', label: `Mini-split: ${l.label}`, low: l.low, high: l.high, note: l.detail });
         if (install.length) groups.push({ id: 'install', name: 'Electrical and climate', lines: install, subtotal: sumLines(install) });
         const floor = groups.find(g => g.id === 'floor');
@@ -1737,7 +1811,7 @@
           clearance: raw.clearance !== false,
           door: normDoor(current ? raw.door : DEFAULT_DOOR),
           landing: normLanding(current ? raw.landing : DEFAULT_LANDING),
-          panel: normPanel(raw.panel),
+          panel: normPanel(current ? raw.panel : DEFAULT_PANEL),
           mat: normMat(raw.mat),
           elec: normElec(raw.elec),
           tab: TABS.includes(raw.tab) ? raw.tab : 'layout',
@@ -1770,9 +1844,9 @@
       }
 
       globalThis.GarageLayout = {
-        ROOM, SNAP, ROTS, STORE_KEY, GARAGE_VERSION, GARAGE, DEFAULT_DOOR, DEFAULT_LANDING, DEFAULT_PANEL, PANEL, normPanel, panelRects, airflowZone, STEP_CLEAR, WALLS, WALL_OF, BEHIND, GROUPS, TYPES,
+        ROOM, SNAP, ROTS, STORE_KEY, GARAGE_VERSION, GARAGE, DEFAULT_DOOR, DEFAULT_LANDING, DEFAULT_PANEL, PANEL, PANEL_INFO, normPanel, panelRects, airflowZone, STEP_CLEAR, WALLS, WALL_OF, BEHIND, GROUPS, TYPES,
         DEFAULT_ITEMS, EXIT_CLEAR, typeOf, fmtLen, fmtIn, listJoin, size, footprint, rotateSides, useSide, zoneOf, overlaps, clampItem,
-        PRESETS, applyPreset, matchesPreset, applyLayout, sameLayout, cleanItems, SAVED_KEY, cleanName, uniqueName,
+        applyLayout, sameLayout, cleanItems, SAVED_KEY, cleanName, uniqueName,
         snapshot, serializeSaved, parseSaved, DEFAULT_MAT, normMat, snapMat, matArea, isWall, onWall, hits, normDoor, normLanding, landingRects, overheadZone, CURRENT_GARAGE, DEFAULT_OVERLAY, normOverlay, overlayBox, turnOverlay, overlayPoints, rotateItem, snapAxis, moveItem, names, analyze, placeNew, coverage,
         defaultState, serialize, parse,
         TABS, PRICES, MOUNT_PRICE, MAT_PRICE, priceOf, costSummary, COSTS, COST_SOURCES, ELEC_DEFAULT, ELEC_CHOICES, normElec, CIRCUIT_SPECS, SHARED_OUTLET, sidePoint, connectionPoint, runLength, circuits, costEstimate,
@@ -1788,6 +1862,21 @@
       const W = G.ROOM.w, D = G.ROOM.d;
       const planSvg = $('plan');
       const content = $('plan-content');
+      // Everything on the page that states or draws the room size comes from ROOM.
+      const ROOM_TXT = `${G.fmtLen(W)} × ${G.fmtLen(D)}`, ROOM_SQFT = Math.round((W * D) / 144);
+      const spoken = len => G.fmtLen(len).replace(/′ ?/, ' feet ').replace('″', ' inches').trim();
+      $('room-facts').textContent = `${ROOM_TXT} · ${ROOM_SQFT} sq ft`;
+      for (const el of document.querySelectorAll('.room-size')) el.textContent = ROOM_TXT;
+      planSvg.setAttribute('viewBox', `-30 -28 ${W + 42} ${D + 62}`);
+      planSvg.setAttribute('aria-label', planSvg.getAttribute('aria-label').replace(/^Garage floor plan, [^.]*\./, `Garage floor plan, ${spoken(W)} wide by ${spoken(D)} deep.`));
+      const clipRect = planSvg.querySelector('#room-clip rect');
+      clipRect.setAttribute('width', W);
+      clipRect.setAttribute('height', D);
+      $('door-w').max = Math.floor(W / 6) / 2;
+      $('mat-x').max = Math.floor(W / 6) / 2;
+      $('panel-x').max = Math.floor((W - G.PANEL.w) / 6) / 2;
+      $('land-from').max = D - 12;
+      $('land-len').max = D;
 
       let state = load();
       let selected = null;
@@ -1796,7 +1885,7 @@
       let seq = 0;
       let frame = 0;
       let saved = loadSaved();
-      let undoFn = null; // undoes the latest layout action (load, switch, save over, delete)
+      let undoFn = null; // undoes the latest layout action (load, save over, delete)
       let quiet = false;
       let matDrag = null;
       let curDrag = null; // true while the page itself moves focus, so focusin doesn't re-select
@@ -1848,6 +1937,7 @@
           .map(([kind, ...v]) => {
             if (kind === 'r') return `<rect class="${v[4]}" x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}"${v[5] ? ` rx="${v[5]}"` : ''}/>`;
             if (kind === 'l') return `<line class="${v[4]}" x1="${v[0]}" y1="${v[1]}" x2="${v[2]}" y2="${v[3]}"/>`;
+            if (kind === 'p') return `<polygon class="${v[1]}" points="${v[0].map(pt => pt.join(',')).join(' ')}"/>`;
             return `<circle class="${v[3]}" cx="${v[0]}" cy="${v[1]}" r="${v[2]}"/>`;
           })
           .join('');
@@ -1889,10 +1979,16 @@
         // Foot labels along the top and left
         const axFs = u(11);
         const step = ppu * 24 >= 30 ? 2 : 4;
-        for (let ft = 0; ft <= 28; ft += step) out.push(`<text class="ax" x="${ft * 12}" y="${n1(-5 - axFs * 0.3)}" font-size="${axFs}" text-anchor="middle">${ft}′</text>`);
-        if (28 % step) out.push(`<text class="ax" x="${W}" y="${n1(-5 - axFs * 0.3)}" font-size="${axFs}" text-anchor="middle">28′</text>`);
-        for (let ft = step; ft <= 22; ft += step) out.push(`<text class="ax" x="${n1(-6 - axFs * 0.2)}" y="${n1(ft * 12 + axFs * 0.35)}" font-size="${axFs}" text-anchor="end">${ft}′</text>`);
-        if (22 % step) out.push(`<text class="ax" x="${n1(-6 - axFs * 0.2)}" y="${n1(D + axFs * 0.35)}" font-size="${axFs}" text-anchor="end">22′</text>`);
+        // Every `step` feet, then the wall's own length at the end, dropping the last regular
+        // label when it would crowd that one.
+        const ticks = len => {
+          const out = [];
+          for (let ft = 0; ft * 12 <= len; ft += step) if (ft * 12 === len || len - ft * 12 >= u(34)) out.push([ft * 12, `${ft}′`]);
+          if (out[out.length - 1][0] !== len) out.push([len, G.fmtLen(len)]);
+          return out;
+        };
+        for (const [x, t] of ticks(W)) out.push(`<text class="ax" x="${x}" y="${n1(-5 - axFs * 0.3)}" font-size="${axFs}" text-anchor="middle">${t}</text>`);
+        for (const [y, t] of ticks(D).slice(1)) out.push(`<text class="ax" x="${n1(-6 - axFs * 0.2)}" y="${n1(y + axFs * 0.35)}" font-size="${axFs}" text-anchor="end">${t}</text>`);
 
         // Garage door overhead zone
         const oz = G.overheadZone(door);
@@ -1919,7 +2015,8 @@
         const ps = pr.space, panelCx = n1(ps.x + ps.w / 2);
         out.push(`<rect class="doorzone${res.panel ? ' bad' : ''}" x="${n1(ps.x)}" y="0" width="${ps.w}" height="${ps.d}"/>`);
         out.push(`<rect class="panel" x="${n1(pr.box.x)}" y="0" width="${pr.box.w}" height="${pr.box.d}"/>`);
-        if (ps.w >= lFs * 6) out.push(`<text class="door-t" font-size="${lFs}" text-anchor="middle"><tspan x="${panelCx}" y="${n1(pr.box.d + (ps.d - pr.box.d) / 2 - lFs * 0.2)}">Panel</tspan><tspan x="${panelCx}" dy="${n1(lFs * 1.1)}">keep clear</tspan></text>`);
+        const pcy = pr.box.d + (ps.d - pr.box.d) / 2 - lFs * 0.75;
+        if (ps.w >= lFs * 3.2) out.push(`<text class="door-t" font-size="${lFs}" text-anchor="middle">${['Panel', 'keep', 'clear'].map((w, k) => `<tspan x="${panelCx}" ${k ? `dy="${n1(lFs * 1.1)}"` : `y="${n1(pcy)}"`}>${w}</tspan>`).join('')}</text>`);
 
         // Clearance zones, clipped to the room
         if (state.clearance) {
@@ -2052,7 +2149,7 @@
         // Mat edge handle, above the back wall so equipment never covers it
         const ph = u(18), pw = u(74), pfs = u(11.5);
         const py = Math.max(-27.5, -5 - axFs * 1.2 - ph - u(3));
-        const pcx = Math.min(Math.max(mx, -30 + pw / 2), 348 - pw / 2);
+        const pcx = Math.min(Math.max(mx, -30 + pw / 2), W + 12 - pw / 2);
         const mText = mx >= W ? 'No mats' : mx <= 0 ? 'Mats cover the whole floor' : `Mats start ${G.fmtLen(mx)} from the left wall`;
         out.push(`<g class="mat-handle" data-mat="1" tabindex="0" role="slider" aria-label="Gym mat edge. Left of it is sealed concrete, right of it is gym mats." aria-valuemin="0" aria-valuemax="${W}" aria-valuenow="${Math.round(mx)}" aria-valuetext="${mText}">`);
         out.push(`<line class="mat-tick" x1="${mx}" y1="${n1(py + ph)}" x2="${mx}" y2="0"/>`);
@@ -2116,10 +2213,10 @@
           <div class="size-row"${t.wallMount ? ' hidden' : ''}>
             ${t.round
               ? `<label class="field">Diameter (in)<input type="number" id="sel-dia" min="6" max="120" step="0.5" inputmode="decimal" value="${n1(s.w)}"/></label>`
-              : `<label class="field">Width (in)<input type="number" id="sel-w" min="6" max="336" step="0.5" inputmode="decimal" value="${n1(s.w)}"/></label>
-            <label class="field">Depth (in)<input type="number" id="sel-d" min="6" max="336" step="0.5" inputmode="decimal" value="${n1(s.d)}"/></label>`}
+              : `<label class="field">Width (in)<input type="number" id="sel-w" min="6" max="${W}" step="0.5" inputmode="decimal" value="${n1(s.w)}"/></label>
+            <label class="field">Depth (in)<input type="number" id="sel-d" min="6" max="${W}" step="0.5" inputmode="decimal" value="${n1(s.d)}"/></label>`}
             ${custom ? '<button type="button" class="linkbtn" id="sel-size-reset">Reset size</button>' : ''}
-            ${t.round ? '' : `<p class="size-hint">${t.noFront ? 'Width runs along the bikes, depth across both.' : 'Before turning: depth runs from the wall side to the side you use it from.'}</p>`}
+            ${t.round ? '' : `<p class="size-hint">${t.sizeHint || 'Before turning: depth runs from the wall side to the side you use it from.'}</p>`}
           </div>
           <p class="note">${esc(t.note)}</p>
           ${srcs}`;
@@ -2129,7 +2226,7 @@
       function renderIssues(res) {
         const sq = G.coverage(state.items);
         const pct = Math.round((sq / ((W * D) / 144)) * 100);
-        const summary = `<p class="foot">Equipment covers ${Math.round(sq)} sq ft (${pct}%) of the 616 sq ft floor.${state.clearance ? '' : ' Clearance zones are off, so only collisions are checked.'}</p>`;
+        const summary = `<p class="foot">Equipment covers ${Math.round(sq)} sq ft (${pct}%) of the ${ROOM_SQFT} sq ft floor.${state.clearance ? '' : ' Clearance zones are off, so only collisions are checked.'}</p>`;
         if (!state.items.length) {
           $('issues').innerHTML = '<p class="hint">The garage is empty. Check equipment below to place it.</p>';
           return;
@@ -2181,24 +2278,6 @@
         parts.push(`<line class="mp-gap" x1="${door.x}" y1="${D + 3}" x2="${door.x + door.w}" y2="${D + 3}"/>`);
         parts.push(`<line class="mp-door" x1="${door.x}" y1="${D + 3}" x2="${door.x + door.w}" y2="${D + 3}"/>`);
         return `<svg class="mini" viewBox="-8 -8 ${W + 16} ${D + 16}" aria-hidden="true">${parts.join('')}</svg>`;
-      }
-
-      function renderPresets() {
-        const focusId = $('presets').contains(document.activeElement) ? document.activeElement.dataset.preset : null;
-        $('presets').innerHTML = G.PRESETS.map(p => {
-          const on = G.matchesPreset(state, p.id);
-          return `<article class="preset${on ? ' current' : ''}">
-            ${miniPlan(p)}
-            <h3>${esc(p.name)}${on ? '<span class="tag">Current</span>' : ''}</h3>
-            <p>${esc(p.blurb)}</p>
-            <div class="preset-stat">Gym mats: about ${Math.round(G.matArea(p.mat, state.landing))} sq ft</div>
-            <button type="button" class="btn${on ? '' : ' primary'}" data-preset="${p.id}"${on ? ' disabled' : ''}>${on ? 'In use' : 'Use this layout'}</button>
-          </article>`;
-        }).join('');
-        if (focusId) {
-          const b = $('presets').querySelector(`[data-preset="${focusId}"]`);
-          if (b && !b.disabled) b.focus({ preventScroll: true });
-        }
       }
 
       function loadSaved() {
@@ -2255,14 +2334,14 @@
           'land-from': state.landing.from,
           'land-len': state.landing.len,
           'land-depth': state.landing.depth,
-          'panel-x': n1(state.panel.x / 12),
+          'panel-x': n1((W - state.panel.x - G.PANEL.w / 2) / 12), // measured from the right wall to its right edge
           'mat-x': n1(state.mat / 12),
         };
         for (const id in vals) if (document.activeElement !== $(id)) $(id).value = vals[id];
         const area = Math.round(G.matArea(state.mat, state.landing));
         $('mat-area').innerHTML = state.mat >= W
           ? 'No mats: the whole floor is sealed concrete.'
-          : `Mats cover ${G.fmtLen(W - state.mat)} × 22′, about ${area} sq ft; the rest is sealed concrete. <a href="../garage-floor/">Compare mats</a>`;
+          : `Mats cover ${G.fmtLen(W - state.mat)} × ${G.fmtLen(D)}, about ${area} sq ft; the rest is sealed concrete. <a href="../garage-floor/">Compare mats</a>`;
       }
 
       // ---- Tabs and the electrician view -----------------------------------
@@ -2338,7 +2417,7 @@
           marks.push(`<circle class="e-mark" cx="${n1(m.x)}" cy="${n1(m.y)}" r="10"/><text class="e-mark-t" x="${n1(m.x)}" y="${n1(m.y + 4)}" text-anchor="middle">${r.n}</text>`);
         }
         const label = c.rows.map(r => `${r.n}: ${G.typeOf({ type: r.type }).short}, ${whereText(r.point)}`).join('; ');
-        return `<svg class="eplan" viewBox="-44 -52 424 354" role="img" aria-label="Electrical plan. Panel on the back wall, ${G.fmtLen(state.panel.x)} from the left wall.${label ? ` New circuits: ${esc(label)}.` : ''}">${p.join('')}${marks.join('')}</svg>`;
+        return `<svg class="eplan" viewBox="-44 -52 ${W + 88} ${D + 90}" role="img" aria-label="Electrical plan. Panel on the back wall, its right edge ${G.fmtLen(W - state.panel.x - G.PANEL.w / 2)} from the right wall.${label ? ` New circuits: ${esc(label)}.` : ''}">${p.join('')}${marks.join('')}</svg>`;
       }
 
       function renderElectric() {
@@ -2358,6 +2437,7 @@
         const lower1 = s => s.charAt(0).toLowerCase() + s.slice(1);
         const forText = r => {
           if (r.type === 'sauna') return `Sauna (${esc(lower1(G.ELEC_CHOICES.sauna[elec.sauna]))})`;
+          if (r.type === 'forestedge') return 'Forest Edge sauna (6 kW Harvia heater)';
           if (r.type === 'minisplit') return `Mini-split (${esc(G.ELEC_CHOICES.split[elec.split])})`;
           return esc(G.typeOf({ type: r.type }).short);
         };
@@ -2367,10 +2447,11 @@
             .join('')}</tbody></table></div>`
           : '<p class="hint">Nothing on the plan needs a new circuit.</p>';
         const sharedNote = c.shared.length ? `<p class="hint">${esc(G.listJoin(c.shared).replace(/^./, ch => ch.toUpperCase()))} ${c.shared.length > 1 || c.shared[0].endsWith('s') ? 'plug' : 'plugs'} into the existing garage outlets (GFCI). The trainer, bench and dumbbells need no power.</p>` : '';
-        const sauna = row('sauna'), split = row('minisplit');
+        const sauna = c.rows.find(r => r.key.startsWith('sauna:')), split = row('minisplit');
         const notes = [
           `<li><b>Panel:</b> keep 30″ wide × 36″ deep clear in front of it, and nothing foreign (pipes, the mini-split, a TV) on the wall above it (NEC 110.26).</li>`,
           `<li><b>GFCI</b> on every garage receptacle, 120 V and 240 V (NEC 210.8(A)(2)).</li>`,
+          `<li><b>Breakers:</b> the panel is ${G.PANEL_INFO.make}, so new breakers must be QO; Homeline and other brands don’t fit. Tandem breakers (QOT) go only in spaces the panel’s label allows, and come without GFCI, so a GFCI breaker (the sauna’s, say) needs full spaces.</li>`,
           sauna && sauna.gfci === 'ask' ? `<li><b>Sauna heater:</b> wire sized for 125% of the heater’s current (NEC 424.4(B)); a lockable breaker or a disconnect within sight (424.19). Georgia’s 210.8(F) puts GFCI on hardwired outlets up to 50 A in an at-grade garage, so a 2-pole GFCI breaker is likely required, yet Finnleo, Harvia, HUUM and Saunum warn one can nuisance-trip their heaters. Get the inspector’s answer before buying the sauna, and favor a heater whose maker allows GFCI.</li>` : '',
           sauna && sauna.gfci === 'yes' ? `<li><b>Infrared sauna:</b> its 6-20 receptacle needs GFCI in the garage (a 2-pole GFCI breaker); check that the model’s manual allows it (some say not to).</li>` : '',
           split ? `<li><b>Mini-split:</b> breaker from the nameplate MOCP and wire from its MCA (NEC 440); a disconnect within sight of the outdoor unit (440.14); a 120 V GFCI service receptacle within 25′ of it (210.63). Its own circuit needs no GFCI: Georgia’s 2026 amendment exempts listed HVAC (210.8(F) Ex. 2).</li>` : '',
@@ -2379,11 +2460,12 @@
           `<li><b>Code in force:</b> the 2023 NEC with Georgia’s 2026 amendments. New circuits need a permit, which the electrician usually pulls.</li>`,
         ].join('');
         const questions = [
-          `<li>What’s the service size (the main breaker’s rating), and are there ${c.spaces} open breaker spaces? Is a load calculation needed?</li>`,
+          `<li>Does a load calculation leave room on the ${G.PANEL_INFO.mainAmps} A service? The panel directory shows AC on 2-pole 40 A and 25 A breakers, a 40 A oven and a 30 A dryer, and no water heater or electric heat (likely gas).</li>`,
+          c.short ? `<li>The new circuits need ${c.spaces} breaker spaces and the panel has ${c.open} open. Does its label allow more tandems, and in which spaces (one is already in)? Or a subpanel?</li>` : '',
+          '<li>Which breaker feeds the garage’s existing outlets, and what else is on it? The directory lists only the garage door opener and the garage and basement lights.</li>',
           sauna && sauna.gfci === 'ask' ? '<li>Will the inspector require a GFCI breaker on the hardwired sauna heater (Georgia’s 210.8(F) reads that way)?</li><li>NM cable or wire in conduit? That decides 30 A on 10 AWG or 40 A on 8 AWG for the sauna.</li><li>Does the sauna controller need a neutral for 120 V lights?</li>' : '',
           '<li>How will the runs go: through the attic, or along the walls in conduit?</li>',
           split ? '<li>Where will the outdoor unit and its disconnect sit, and is there an outdoor GFCI outlet within 25′ already?</li>' : '',
-          '<li>If the panel is short on spaces: tandem breakers, a subpanel or an upgrade?</li>',
         ].join('');
         const costRows = [];
         const costLine = l => `<tr><td>${esc(l.label)}${l.detail ? `<span class="cost-detail">${esc(l.detail)}</span>` : ''}</td><td class="num">${money(l.low)}</td><td class="num">${money(l.high)}</td></tr>`;
@@ -2393,6 +2475,7 @@
         if (ofGroup('fixed').length) {
           const n = ofGroup('circuit').length;
           costRows.push(costHead('Electrician: fixed, paid once per visit'), ...ofGroup('fixed').map(costLine), costSub('Fixed part', est.fixed));
+          if (ofGroup('room').length) costRows.push(costHead('Electrician: making room in the full panel'), ...ofGroup('room').map(costLine));
           costRows.push(costHead('Electrician: per circuit, each one adds'), ...ofGroup('circuit').map(costLine), costSub(`${n} ${n === 1 ? 'circuit' : 'circuits'}`, est.incremental));
           costRows.push(costSub('Electrician total', est.electric, 'sub strong'));
         }
@@ -2405,13 +2488,13 @@
             <div class="elec-top">
               <div class="elec-figs">
                 <div class="elec-fig"><div class="k">New circuits</div><div class="v">${c.rows.length}</div></div>
-                <div class="elec-fig"><div class="k">Breaker spaces</div><div class="v">${c.spaces}</div></div>
+                <div class="elec-fig"><div class="k">Breaker spaces (${c.open} open)</div><div class="v">${c.spaces}</div></div>
                 <div class="elec-fig"><div class="k">Rough cost</div><div class="v">${est.total[1] ? moneyRange(est.total) : '—'}</div></div>
               </div>
               <button type="button" class="btn no-print" id="elec-print">Print this page</button>
             </div>
             ${choices ? `<div class="elec-choices no-print">${choices}</div>` : ''}
-            <p class="hint">Main panel: on the back wall, ${G.fmtLen(state.panel.x)} from the left wall (set on the Layout tab).</p>
+            <p class="hint">Main panel: ${G.PANEL_INFO.make}, ${G.PANEL_INFO.mainAmps} A main breaker, ${G.PANEL_INFO.spaces} spaces with ${G.PANEL_INFO.open} open (read off a photo of it). It’s on the back wall, its right edge ${G.fmtLen(W - state.panel.x - G.PANEL.w / 2)} from the right wall (set on the Layout tab).${c.short ? ` <b class="warn-txt">The new circuits need ${c.spaces} spaces, so ${c.short} have to be freed up first;</b> the estimate includes that.` : ''}</p>
           </section>
           <div class="elec-grid">
             <section class="card" aria-labelledby="eplan-title">
@@ -2493,7 +2576,6 @@
         renderIssues(res);
         renderCatalog();
         renderSaved();
-        renderPresets();
         renderSettings();
         renderElectric();
         renderCosts();
@@ -2831,7 +2913,7 @@
       for (const id of ['land-from', 'land-len', 'land-depth']) $(id).addEventListener('change', setLanding);
       $('panel-x').addEventListener('change', e => {
         const v = parseFloat(e.target.value);
-        if (Number.isFinite(v)) state.panel = G.normPanel({ x: v * 12 });
+        if (Number.isFinite(v)) state.panel = G.normPanel({ x: W - v * 12 - G.PANEL.w / 2 });
         commit();
       });
       $('mat-x').addEventListener('change', e => {
@@ -2840,7 +2922,7 @@
         commit();
       });
       // One status line per card; only the latest action can be undone.
-      const STATUS = ['preset-status', 'saved-status'];
+      const STATUS = ['saved-status'];
       function setStatus(id, msg, fn) {
         undoFn = fn || null;
         for (const s of STATUS) $(s).textContent = '';
@@ -2868,13 +2950,6 @@
           commit();
         });
       }
-
-      $('presets').addEventListener('click', e => {
-        const b = e.target.closest('[data-preset]');
-        if (!b || b.disabled) return;
-        const p = G.PRESETS.find(x => x.id === b.dataset.preset);
-        switchTo(p, 'preset-status', `Switched to “${p.name}”.`);
-      });
 
       $('save-form').addEventListener('submit', e => {
         e.preventDefault();

@@ -17,7 +17,7 @@ describe('catalog', () => {
   it('has every requested piece of equipment, both trainer options, with unique ids', () => {
     const ids = G.TYPES.map(t => t.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toEqual(['mikolo', 'rogue', 'bench', 'dumbbells', 'treadmill', 'stair', 'bag-hanging', 'bag-standing', 'sauna', 'plunge', 'yoga', 'tv', 'minisplit', 'ebikes']);
+    expect(ids).toEqual(['mikolo', 'rogue', 'greatdane', 'bench', 'ab5200', 'dumbbells', 'treadmill', 'stair', 'bag-hanging', 'bag-standing', 'sauna', 'forestedge', 'plunge', 'yoga', 'prosquared', 'tv', 'minisplit', 'ebikes']);
   });
 
   it('gives each type positive dimensions, a known group and https sources', () => {
@@ -36,8 +36,9 @@ describe('catalog', () => {
     for (const t of G.TYPES) {
       expect(t.art && t.art.length, t.id).toBeGreaterThan(0);
       for (const [kind, ...v] of t.art) {
+        const xs = kind === 'p' ? v[0].map(pt => pt[0]) : null, ys = kind === 'p' ? v[0].map(pt => pt[1]) : null;
         const [x0, y0, x1, y1] =
-          kind === 'r' ? [v[0], v[1], v[0] + v[2], v[1] + v[3]] : kind === 'l' ? [Math.min(v[0], v[2]), Math.min(v[1], v[3]), Math.max(v[0], v[2]), Math.max(v[1], v[3])] : [v[0] - v[2], v[1] - v[2], v[0] + v[2], v[1] + v[2]];
+          kind === 'r' ? [v[0], v[1], v[0] + v[2], v[1] + v[3]] : kind === 'l' ? [Math.min(v[0], v[2]), Math.min(v[1], v[3]), Math.max(v[0], v[2]), Math.max(v[1], v[3])] : kind === 'p' ? [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] : [v[0] - v[2], v[1] - v[2], v[0] + v[2], v[1] + v[2]];
         expect(x0 >= 0 && y0 >= 0 && x1 <= t.w + 1e-9 && y1 <= t.d + 1e-9, `${t.id} ${kind} ${v.join(',')}`).toBe(true);
       }
     }
@@ -115,8 +116,8 @@ describe('geometry', () => {
   });
 
   it('clamps items inside the walls', () => {
-    expect(plain(G.clampItem(item('bench', -20, 400)))).toMatchObject({ x: 0, y: 264 - 56 });
-    expect(plain(G.clampItem(item('sauna', 999, 0, 90)))).toMatchObject({ x: 336 - 60 });
+    expect(plain(G.clampItem(item('bench', -20, 400)))).toMatchObject({ x: 0, y: G.ROOM.d - 56 });
+    expect(plain(G.clampItem(item('sauna', 999, 0, 90)))).toMatchObject({ x: G.ROOM.w - 60 });
   });
 });
 
@@ -161,7 +162,7 @@ describe('punching bags', () => {
   });
 
   it('can be added to the default layout without conflicts', () => {
-    for (const type of ['bag-hanging', 'bag-standing', 'yoga']) {
+    for (const type of ['bag-hanging', 'bag-standing', 'yoga', 'prosquared']) {
       const add = G.placeNew(type, G.DEFAULT_ITEMS, {}, 'new');
       expect(G.analyze(G.DEFAULT_ITEMS.concat([add]), {}).issues, type).toHaveLength(0);
     }
@@ -177,8 +178,8 @@ describe('moveItem', () => {
   it('snaps to a wall within 3 inches', () => {
     const m = G.moveItem(item('bench', 0, 0), 2, 100, [], { clearance: false });
     expect(m.x).toBe(0);
-    const r = G.moveItem(item('bench', 0, 0), 336 - 26 - 2.6, 100, [], { clearance: false });
-    expect(r.x).toBe(336 - 26);
+    const r = G.moveItem(item('bench', 0, 0), G.ROOM.w - 26 - 2.6, 100, [], { clearance: false });
+    expect(r.x).toBe(G.ROOM.w - 26);
   });
 
   it('snaps flush against another item and to the edge of its clearance zone', () => {
@@ -191,14 +192,14 @@ describe('moveItem', () => {
   });
 
   it('snaps its own clearance zone to a wall', () => {
-    // Treadmill step-off space is 24" behind; at y = 168 it ends 2.1" short of the garage door wall.
-    const m = G.moveItem(item('treadmill', 0, 0), 150, 168, [], { clearance: true });
-    expect(m.y + 69.9 + 24).toBeCloseTo(264, 5);
+    // Treadmill step-off space is 24" behind; at y = 144 it ends 2.1" short of the garage door wall.
+    const m = G.moveItem(item('treadmill', 0, 0), 150, 144, [], { clearance: true });
+    expect(m.y + 69.9 + 24).toBeCloseTo(G.ROOM.d, 5);
   });
 
   it('never leaves the room', () => {
     const m = G.moveItem(item('sauna', 0, 0), 500, -50, [], {});
-    expect(plain(m)).toMatchObject({ x: 336 - 84, y: 0 });
+    expect(plain(m)).toMatchObject({ x: G.ROOM.w - 84, y: 0 });
   });
 });
 
@@ -242,26 +243,26 @@ describe('analyze', () => {
   });
 
   it('flags anything on the landing and steps, or at the foot of the steps', () => {
-    // Default landing: 42" out from the left wall, y 140–212; clear floor at its foot, y 104–140.
-    expect(plain(G.landingRects())).toEqual({ box: { x: 0, y: 140, w: 42, d: 72 }, foot: { x: 0, y: 104, w: 42, d: 36 }, run: 30 });
-    const on = G.analyze([item('dumbbells', 10, 180)], { clearance: false });
+    // Default landing: 42" out from the left wall, y 116–188; clear floor at its foot, y 80–116.
+    expect(plain(G.landingRects())).toEqual({ box: { x: 0, y: 116, w: 42, d: 72 }, foot: { x: 0, y: 80, w: 42, d: 36 }, run: 30 });
+    const on = G.analyze([item('dumbbells', 10, 150)], { clearance: false });
     expect(on.issues.map(i => i.text)).toEqual(['Dumbbells is on the landing and steps.']);
-    const foot = G.analyze([item('dumbbells', 10, 110)], { clearance: false });
+    const foot = G.analyze([item('dumbbells', 10, 85)], { clearance: false });
     expect(foot.issues.map(i => i.text)).toEqual(['Dumbbells blocks the bottom of the steps.']);
-    expect(G.analyze([item('dumbbells', 42, 180)], { clearance: false }).issues).toHaveLength(0);
+    expect(G.analyze([item('dumbbells', 42, 150)], { clearance: false }).issues).toHaveLength(0);
   });
 
   it('warns when a clearance zone runs into the landing', () => {
     // Turned so the belt runs toward the left wall: its step-off space reaches the landing.
-    const res = G.analyze([item('treadmill', 60, 150, 90)], {});
-    expect(plain(res.issues)).toEqual([{ level: 'warn', uid: 'treadmill-60-150-90', text: 'Treadmill’s step-off space runs into the landing and steps.' }]);
-    expect(res.zone['treadmill-60-150-90']).toBe('warn');
+    const res = G.analyze([item('treadmill', 60, 130, 90)], {});
+    expect(plain(res.issues)).toEqual([{ level: 'warn', uid: 'treadmill-60-130-90', text: 'Treadmill’s step-off space runs into the landing and steps.' }]);
+    expect(res.zone['treadmill-60-130-90']).toBe('warn');
   });
 
   it('moves the landing with its settings', () => {
     const l = { from: 0, len: 48, depth: 30 };
-    expect(plain(G.landingRects(l).box)).toEqual({ x: 0, y: 216, w: 30, d: 48 });
-    expect(G.analyze([item('dumbbells', 10, 180)], { clearance: false, landing: l }).issues.map(i => i.text)).toEqual([
+    expect(plain(G.landingRects(l).box)).toEqual({ x: 0, y: 192, w: 30, d: 48 });
+    expect(G.analyze([item('dumbbells', 10, 160)], { clearance: false, landing: l }).issues.map(i => i.text)).toEqual([
       'Dumbbells blocks the bottom of the steps.',
     ]);
     // A landing pushed against the back wall leaves no foot zone rather than one outside the room.
@@ -275,7 +276,7 @@ describe('analyze', () => {
   });
 
   it('warns when a clearance zone runs past a wall, naming the wall and distance', () => {
-    const res = G.analyze([item('treadmill', 100, 180)], {});
+    const res = G.analyze([item('treadmill', 100, 156)], {});
     expect(levels(res)).toEqual(['warn']);
     expect(res.issues[0].text).toBe('Treadmill’s step-off space runs 10″ past the garage door wall.');
     const corner = G.analyze([item('bench', 0, 0)], {});
@@ -284,10 +285,10 @@ describe('analyze', () => {
 
   it('warns about tall items under the open garage door only', () => {
     const door = { x: 72, w: 192 };
-    const tall = G.analyze([item('mikolo', 120, 190)], { clearance: false, door });
-    expect(plain(tall.issues)).toEqual([{ level: 'warn', uid: 'mikolo-120-190-0', text: 'Mikolo trainer (7′ 8″ tall) is under the open garage door, which hangs about 7′ up.' }]);
-    expect(G.analyze([item('treadmill', 120, 190)], { clearance: false, door }).issues).toHaveLength(0);
-    expect(G.analyze([item('mikolo', 50, 190)], { clearance: false, door: { x: 200, w: 120 } }).issues).toHaveLength(0);
+    const tall = G.analyze([item('mikolo', 120, 160)], { clearance: false, door });
+    expect(plain(tall.issues)).toEqual([{ level: 'warn', uid: 'mikolo-120-160-0', text: 'Mikolo trainer (7′ 8″ tall) is under the open garage door, which hangs about 7′ up.' }]);
+    expect(G.analyze([item('treadmill', 120, 160)], { clearance: false, door }).issues).toHaveLength(0);
+    expect(G.analyze([item('mikolo', 50, 160)], { clearance: false, door: { x: 180, w: 120 } }).issues).toHaveLength(0);
   });
 
   it('lists bad issues before warnings', () => {
@@ -300,9 +301,10 @@ describe('analyze', () => {
 describe('electrical panel', () => {
   const panelIssues = (items, panel) => plain(G.analyze(items, { panel }).issues).filter(i => /electrical panel/.test(i.text));
 
-  it('defaults to the 20-foot mark on the back wall and stays on it', () => {
-    expect(plain(G.defaultState().panel)).toEqual({ x: 240 });
-    expect(plain(G.normPanel(undefined))).toEqual({ x: 240 });
+  it('defaults to its measured spot, right edge 9′ 6″ from the right wall, and stays on the wall', () => {
+    expect(plain(G.defaultState().panel)).toEqual({ x: 188 });
+    expect(plain(G.normPanel(undefined))).toEqual({ x: 188 });
+    expect(G.fmtLen(G.ROOM.w - G.DEFAULT_PANEL.x - G.PANEL.w / 2)).toBe('9′ 6″');
     expect(plain(G.normPanel({ x: 100.4 }))).toEqual({ x: 100 });
     expect(G.normPanel({ x: -50 }).x).toBe(8);
     expect(G.normPanel({ x: 9999 }).x).toBe(G.ROOM.w - 8);
@@ -340,9 +342,15 @@ describe('electrical panel', () => {
     expect(panelIssues([item('bench', 220, 40)], { x: 240 })).toEqual([]);
   });
 
+  it('replaces a panel spot saved by an older version with the measured one, and keeps a current one', () => {
+    const saved = gv => JSON.stringify({ v: 1, gv, items: [], panel: { x: 240 } });
+    expect(plain(G.parse(saved(G.GARAGE_VERSION - 1)).panel)).toEqual(plain(G.DEFAULT_PANEL));
+    expect(plain(G.parse(saved(G.GARAGE_VERSION)).panel)).toEqual({ x: 240 });
+  });
+
   it('uses the default spot for layouts saved before the panel existed', () => {
     const old = JSON.stringify({ v: 1, gv: G.GARAGE_VERSION, items: [], clearance: true, door: G.DEFAULT_DOOR, landing: G.DEFAULT_LANDING, mat: 100 });
-    expect(plain(G.parse(old).panel)).toEqual({ x: 240 });
+    expect(plain(G.parse(old).panel)).toEqual(plain(G.DEFAULT_PANEL));
   });
 });
 
@@ -359,6 +367,7 @@ describe('electrician view', () => {
       [1, 'sauna', 240, 30, 2], [2, 'plunge', 120, 20, 1], [3, 'treadmill', 120, 20, 1],
     ]);
     expect(c.spaces).toBe(4);
+    expect([c.open, c.short]).toEqual([1, 3]); // the panel's one open space (from the photo)
     expect(plain(c.shared)).toEqual(['Stair climber']);
     expect(G.circuits({ ...base(), items: [item('bench', 100, 100)] }).rows).toEqual([]);
   });
@@ -380,19 +389,21 @@ describe('electrician view', () => {
 
   it('puts the treadmill outlet at its console and the mini-split power at its outdoor unit', () => {
     const c = G.circuits(withSplit());
-    expect(plain(c.rows.find(r => r.type === 'treadmill').point)).toEqual({ x: 81, y: 0, wall: 'top' });
-    expect(plain(c.rows.find(r => r.type === 'minisplit').point)).toEqual({ x: 84, y: 0, wall: 'top', outside: { x: 84, y: -30 } });
+    // Treadmill at x 34: console center 53″, nearest 3″ step on the back wall. Mini-split at x 57: center 77″.
+    expect(plain(c.rows.find(r => r.type === 'treadmill').point)).toEqual({ x: 54, y: 0, wall: 'top' });
+    expect(plain(c.rows.find(r => r.type === 'minisplit').point)).toEqual({ x: 77, y: 0, wall: 'top', outside: { x: 77, y: -30 } });
   });
 
   it('keeps the plunge outlet on a wall at least 6 feet from the tub, never in the door opening', () => {
     const s = base();
-    for (const p of G.PRESETS) {
-      const pt = G.circuits({ ...s, items: p.items }).rows.find(r => r.type === 'plunge').point;
-      const f = G.footprint(p.items.find(i => i.type === 'plunge'));
+    // The default spot on the right wall, tucked in the back-left corner, and in front of the garage door.
+    for (const plunge of [item('plunge', 277.5, 84, 90), item('plunge', 0, 16, 270), item('plunge', 100, 208.5, 180)]) {
+      const pt = G.circuits({ ...s, items: [plunge] }).rows[0].point;
+      const f = G.footprint(plunge);
       const d = Math.hypot(Math.max(f.x - pt.x, 0, pt.x - f.x - f.w), Math.max(f.y - pt.y, 0, pt.y - f.y - f.d));
-      expect(d, p.id).toBeGreaterThanOrEqual(72);
-      expect(pt.x === 0 || pt.x === G.ROOM.w || pt.y === 0 || pt.y === G.ROOM.d, p.id).toBe(true);
-      expect(pt.y === G.ROOM.d && pt.x > s.door.x && pt.x < s.door.x + s.door.w, p.id).toBe(false);
+      expect(d, plunge.uid).toBeGreaterThanOrEqual(72);
+      expect(pt.x === 0 || pt.x === G.ROOM.w || pt.y === 0 || pt.y === G.ROOM.d, plunge.uid).toBe(true);
+      expect(pt.y === G.ROOM.d && pt.x > s.door.x && pt.x < s.door.x + s.door.w, plunge.uid).toBe(false);
     }
   });
 
@@ -409,16 +420,27 @@ describe('electrician view', () => {
       ['Service call and setup', 75, 200], ['Panel work and load calculation', 50, 300], ['Electrical permit', 95, 250],
     ]);
     expect(plain(est.fixed)).toEqual([220, 750]);
-    // Sauna: 3–4 h at $50–$150, 20 ft of 10/2 at $2.74–$2.97, GFCI breaker $85–$200 plus box $5–$20.
+    // The panel has 1 open space and the default plan needs 4 (sauna 2, plunge 1, treadmill 1):
+    // 3 QO tandems at $27 plus 15 min at $50 each (low), up to a $1,700 subpanel (high).
+    expect(of('room').map(l => [l.label, l.low, l.high])).toEqual([['Free up 3 breaker spaces', 120, 1700]]);
+    // Sauna: 3–4 h at $50–$150, 20 ft of 10/2 at $2.74–$2.97, QO GFCI breaker $93–$200 plus box $5–$20.
     expect(of('circuit')[0]).toMatchObject({
-      n: 1, label: 'Circuit 1: Sauna (240 V, 30 A)', low: 295, high: 880,
+      n: 1, label: 'Circuit 1: Sauna (240 V, 30 A)', low: 305, high: 880,
       detail: '3–4 h labor · ~20 ft of 10/2 · 2-pole GFCI breaker (likely required), box, connector and breaker lock',
     });
     const sum = (ls, k) => ls.reduce((s, l) => s + l[k], 0);
     expect(plain(est.incremental)).toEqual([sum(of('circuit'), 'low'), sum(of('circuit'), 'high')]);
-    expect(plain(est.electric)).toEqual([est.fixed[0] + est.incremental[0], est.fixed[1] + est.incremental[1]]);
+    expect(plain(est.electric)).toEqual([est.fixed[0] + est.room[0] + est.incremental[0], est.fixed[1] + est.room[1] + est.incremental[1]]);
     expect(plain(est.total)).toEqual([sum(est.lines, 'low'), sum(est.lines, 'high')]);
     expect(plain(est.hvac)).toEqual([0, 0]);
+  });
+
+  it('frees no spaces when the new circuits fit the panel’s one open space', () => {
+    const one = { ...base(), items: [item('treadmill', 100, 0)] };
+    expect(G.circuits(one)).toMatchObject({ spaces: 1, open: 1, short: 0 });
+    const est = G.costEstimate(one);
+    expect(est.lines.filter(l => l.group === 'room')).toEqual([]);
+    expect(plain(est.room)).toEqual([0, 0]);
   });
 
   it('adds only incremental cost for another circuit, and prices the mini-split by install', () => {
@@ -428,8 +450,9 @@ describe('electrician view', () => {
     expect(pro.incremental[0]).toBeGreaterThan(est.incremental[0]);
     expect(pro.lines.filter(l => l.group === 'hvac').map(l => l.label)).toEqual(['18,000 BTU unit, installed by an HVAC pro', 'Mechanical permit']);
     expect(pro.hvac[0]).toBeGreaterThan(diy.hvac[0]);
-    expect(G.costEstimate(withSplit({ sauna: 'ir' })).lines[3].detail).toMatch(/2-pole GFCI breaker, 6-20 receptacle/);
-    expect(est.contingencies.length).toBe(2);
+    expect(G.costEstimate(withSplit({ sauna: 'ir' })).lines.find(l => l.group === 'circuit').detail).toMatch(/2-pole GFCI breaker, 6-20 receptacle/);
+    expect(pro.room[0]).toBeGreaterThan(est.room[0]); // two more spaces to free for the mini-split
+    expect(est.contingencies.map(l => l.label)).toEqual(['A new 40-space panel on the same 200 A service, if this one can’t take more tandems and a subpanel won’t do']);
     expect(plain(G.costEstimate({ ...base(), items: [] }).total)).toEqual([0, 0]);
   });
 });
@@ -489,7 +512,7 @@ describe('costs tab', () => {
 
   it('lists pieces left off the plan for comparison, the mini-split at its chosen size', () => {
     const off = G.costSummary(base()).notOnPlan;
-    expect(off.map(l => l.type)).toEqual(['rogue', 'bag-hanging', 'bag-standing', 'yoga', 'tv', 'minisplit', 'ebikes']);
+    expect(off.map(l => l.type)).toEqual(['rogue', 'greatdane', 'ab5200', 'bag-hanging', 'bag-standing', 'forestedge', 'yoga', 'prosquared', 'tv', 'minisplit', 'ebikes']);
     expect(off.find(l => l.type === 'minisplit')).toMatchObject({ low: G.COSTS.unit.pro['18k'][0], high: G.COSTS.unit.pro['18k'][1] });
   });
 
@@ -509,9 +532,10 @@ describe('placeNew', () => {
 
   it('falls back to the center when nothing fits', () => {
     const saunas = [];
-    for (let y = 0; y + 60 <= 264; y += 60) for (let x = 0; x + 84 <= 336; x += 84) saunas.push(item('sauna', x, y));
+    // Rows of saunas fill the floor; the strip left on the right is too narrow for one turned sideways.
+    for (let y = 0; y + 60 <= G.ROOM.d; y += 60) for (let x = 0; x + 84 <= G.ROOM.w; x += 84) saunas.push(item('sauna', x, y));
     const add = G.placeNew('sauna', saunas, { clearance: false }, 'new');
-    expect(plain(add)).toMatchObject({ x: (336 - 84) / 2, y: (264 - 60) / 2, rot: 0 });
+    expect(plain(add)).toMatchObject({ x: (G.ROOM.w - 84) / 2, y: (G.ROOM.d - 60) / 2, rot: 0 });
   });
 });
 
@@ -556,10 +580,10 @@ describe('storage', () => {
     const s = plain(G.parse(raw));
     expect(s.items.map(i => i.type)).toEqual(['bench', 'sauna']);
     expect(s.items[1].uid).not.toBe('a');
-    expect(s.items[1].x).toBe(336 - 84);
+    expect(s.items[1].x).toBe(G.ROOM.w - 84);
     expect(s.items[1].w).toBeUndefined();
-    expect(s.door).toEqual({ x: 0, w: 336 });
-    expect(s.landing).toEqual({ from: 52, len: 212, depth: 12 });
+    expect(s.door).toEqual({ x: 0, w: G.ROOM.w });
+    expect(s.landing).toEqual({ from: 52, len: G.ROOM.d - 52, depth: 12 });
     expect(s.clearance).toBe(true);
   });
 
@@ -589,53 +613,13 @@ describe('storage', () => {
   });
 });
 
-describe('starting layouts', () => {
-  const must = ['bench', 'dumbbells', 'treadmill', 'stair', 'sauna', 'plunge'];
-
-  it('each has one trainer and every must-have, at most one of each, inside the room', () => {
-    for (const p of G.PRESETS) {
-      const types = p.items.map(i => i.type);
-      expect(new Set(types).size, p.id).toBe(types.length);
-      for (const m of must) expect(types, `${p.id} ${m}`).toContain(m);
-      expect(types.filter(x => x === 'mikolo' || x === 'rogue'), p.id).toHaveLength(1);
-      for (const it of p.items) expect(plain(G.clampItem(it)), `${p.id} ${it.type}`).toEqual(plain(it));
-      expect(G.normMat(p.mat), p.id).toBe(p.mat);
-    }
-  });
-
-  it('each fits the default garage with no issues at all', () => {
-    for (const p of G.PRESETS) expect(plain(G.analyze(p.items, {}).issues), p.id).toEqual([]);
-  });
-
-  it('starts from the first one', () => {
-    expect(plain(G.DEFAULT_ITEMS)).toEqual(plain(G.PRESETS[0].items));
-    expect(G.DEFAULT_MAT).toBe(G.PRESETS[0].mat);
-    expect(G.matchesPreset(G.defaultState(), G.PRESETS[0].id)).toBe(true);
-  });
-
-  it('swaps equipment and mat edge but keeps the garage', () => {
-    const before = { ...G.defaultState(), door: { x: 50, w: 200 }, landing: { from: 40, len: 60, depth: 40 }, clearance: false };
-    const after = G.applyPreset(before, 'wet-corner');
-    expect(plain(after.door)).toEqual({ x: 50, w: 200 });
-    expect(plain(after.landing)).toEqual({ from: 40, len: 60, depth: 40 });
-    expect(after.clearance).toBe(false);
-    expect(after.mat).toBe(230);
-    expect(G.matchesPreset(after, 'wet-corner')).toBe(true);
-    expect(G.matchesPreset(after, 'back-wall')).toBe(false);
-    // A copy: editing the plan doesn't change the preset.
-    after.items[0].x += 10;
-    expect(G.matchesPreset(after, 'wet-corner')).toBe(false);
-    expect(G.matchesPreset(G.applyPreset(before, 'wet-corner'), 'wet-corner')).toBe(true);
-  });
-});
-
 describe('wall-mounted TV', () => {
   const tv = (x, y, rot = 0) => ({ uid: 'tv', type: 'tv', x, y, rot });
 
   it('snaps to the nearest wall and faces into the room', () => {
     expect(plain(G.onWall(tv(0, 0), 100, 5))).toMatchObject({ x: 78, y: 0, rot: 0 });
-    expect(plain(G.onWall(tv(0, 0), 330, 120))).toMatchObject({ x: 333, y: 98, rot: 90 });
-    expect(plain(G.onWall(tv(0, 0), 150, 260))).toMatchObject({ x: 128, y: 261, rot: 180 });
+    expect(plain(G.onWall(tv(0, 0), 300, 120))).toMatchObject({ x: G.ROOM.w - 3, y: 98, rot: 90 });
+    expect(plain(G.onWall(tv(0, 0), 150, 236))).toMatchObject({ x: 128, y: G.ROOM.d - 3, rot: 180 });
     expect(plain(G.onWall(tv(0, 0), 2, 50))).toMatchObject({ x: 0, y: 28, rot: 270 });
   });
 
@@ -651,14 +635,14 @@ describe('wall-mounted TV', () => {
   });
 
   it('cannot hang over the garage door opening', () => {
-    const res = G.analyze([tv(150, 261, 180)], {});
+    const res = G.analyze([tv(150, G.ROOM.d - 3, 180)], {});
     expect(res.issues.map(i => i.text)).toEqual(['TV can’t hang over the garage door opening.']);
-    expect(G.analyze([tv(20, 261, 180)], {}).issues).toHaveLength(0);
+    expect(G.analyze([tv(20, G.ROOM.d - 3, 180)], {}).issues).toHaveLength(0); // the 69″ of wall left of the door
   });
 
   it('goes on the wall in front of the treadmill when added', () => {
     expect(plain(G.placeNew('tv', [item('treadmill', 62, 0)], {}, 'tv'))).toMatchObject({ x: 59, y: 0, rot: 0 });
-    expect(plain(G.placeNew('tv', [], {}, 'tv'))).toMatchObject({ x: 146, y: 0, rot: 0 });
+    expect(plain(G.placeNew('tv', [], {}, 'tv'))).toMatchObject({ x: 133, y: 0, rot: 0 }); // centered on the back wall
   });
 
   it('is put back on a wall when loaded from storage', () => {
@@ -667,53 +651,51 @@ describe('wall-mounted TV', () => {
   });
 
   it('cannot hang above the electrical panel', () => {
-    expect(plain(G.analyze([tv(220, 0)], {}).issues)).toEqual([
+    expect(plain(G.analyze([tv(170, 0)], {}).issues)).toEqual([
       { level: 'bad', uid: 'tv', text: 'TV can’t hang above the electrical panel; code keeps that wall clear.' },
     ]);
-    expect(G.analyze([tv(220, 0)], { panel: { x: 100 } }).issues).toHaveLength(0);
+    expect(G.analyze([tv(170, 0)], { panel: { x: 100 } }).issues).toHaveLength(0);
   });
 });
 
 describe('mini-split', () => {
   const split = (x, y, rot) => ({ uid: 'ms', type: 'minisplit', x, y, rot });
 
-  it('goes on the back wall when added, clear of the panel and tall gear in every starting layout', () => {
-    for (const p of G.PRESETS) {
-      const ms = G.placeNew('minisplit', p.items, {}, 'ms');
-      expect(plain(ms), p.id).toEqual(split(64, 0, 0));
-      expect(plain(G.analyze(p.items.concat([ms]), {}).issues), p.id).toEqual([]);
-    }
+  it('goes on the back wall when added, clear of the panel and tall gear', () => {
+    const ms = G.placeNew('minisplit', G.DEFAULT_ITEMS, {}, 'ms');
+    expect(plain(ms)).toEqual(split(57, 0, 0)); // centered a quarter of the way along
+    expect(plain(G.analyze(G.DEFAULT_ITEMS.concat([ms]), {}).issues)).toEqual([]);
   });
 
   it('keeps 4 feet of air in front of it, on whichever wall it hangs', () => {
-    expect(plain(G.airflowZone(split(326, 112, 90)))).toEqual({ x: 278, y: 112, w: 48, d: 40 });
+    expect(plain(G.airflowZone(split(299, 112, 90)))).toEqual({ x: 251, y: 112, w: 48, d: 40 });
     expect(plain(G.airflowZone(split(50, 0, 0)))).toEqual({ x: 50, y: 10, w: 40, d: 48 });
     expect(G.airflowZone(item('tv', 50, 0))).toBeNull();
   });
 
   it('warns on the side walls, which back onto the house and another building', () => {
-    expect(plain(G.analyze([split(326, 112, 90)], {}).issues)).toEqual([
+    expect(plain(G.analyze([split(299, 112, 90)], {}).issues)).toEqual([
       { level: 'warn', uid: 'ms', text: 'Mini-split is on the right wall, which backs onto another building, so its refrigerant lines and drain can’t go straight outside. Put it on the back wall.' },
     ]);
     expect(plain(G.analyze([split(0, 112, 270)], {}).issues)[0].text).toMatch(/left wall, which backs onto the house/);
-    expect(G.analyze([split(20, 254, 180)], {}).issues).toHaveLength(0); // beside the garage door is fine
+    expect(G.analyze([split(20, G.ROOM.d - 10, 180)], {}).issues).toHaveLength(0); // beside the garage door is fine
     expect(G.analyze([item('tv', 0, 100, 270)], {}).issues).toHaveLength(0); // the TV can go anywhere
   });
 
   it('warns when something tall stands in its airflow, but not short gear', () => {
-    const ms = split(150, 0, 0);
-    const trainer = item('mikolo', 125, 0);
+    const ms = split(100, 0, 0);
+    const trainer = item('mikolo', 85, 0);
     const res = G.analyze([trainer, ms], {});
     expect(plain(res.issues)).toEqual([
       { level: 'warn', uid: trainer.uid, text: 'Mikolo trainer (7′ 8″ tall) stands right in front of the Mini-split and would block its airflow.' },
     ]);
     expect(res.item.ms).toBe('warn');
     expect(res.zone.ms).toBe('warn');
-    expect(G.analyze([item('plunge', 140, 20), ms], {}).issues).toHaveLength(0);
+    expect(G.analyze([item('plunge', 80, 20), ms], {}).issues).toHaveLength(0);
   });
 
   it('cannot hang above the panel and warns when it shares wall with the TV', () => {
-    const texts = plain(G.analyze([split(225, 0, 0), item('tv', 200, 0)], {}).issues).map(i => i.text);
+    const texts = plain(G.analyze([split(170, 0, 0), item('tv', 150, 0)], {}).issues).map(i => i.text);
     expect(texts).toEqual([
       'Mini-split can’t hang above the electrical panel; code keeps that wall clear.',
       'TV can’t hang above the electrical panel; code keeps that wall clear.',
@@ -732,12 +714,10 @@ describe('e-bikes', () => {
     expect(G.analyze([bikes(100, 100), item('treadmill', 184, 100)], {}).issues).toHaveLength(0); // flush against the treadmill's side
   });
 
-  it('park by the garage door, clear of the steps, in every starting layout', () => {
-    for (const p of G.PRESETS) {
-      const b = G.placeNew('ebikes', p.items, {}, 'eb');
-      expect(b.y + G.footprint(b).d, p.id).toBe(G.ROOM.d);
-      expect(plain(G.analyze(p.items.concat([b]), {}).issues), p.id).toEqual([]);
-    }
+  it('park by the garage door, clear of the steps', () => {
+    const b = G.placeNew('ebikes', G.DEFAULT_ITEMS, {}, 'eb');
+    expect(b.y + G.footprint(b).d).toBe(G.ROOM.d);
+    expect(plain(G.analyze(G.DEFAULT_ITEMS.concat([b]), {}).issues)).toEqual([]);
   });
 
   it('warns when they park by the steps to the house door', () => {
@@ -760,6 +740,65 @@ describe('e-bikes', () => {
   });
 });
 
+describe('Forest Edge sauna', () => {
+  const withForest = (elec = {}) => {
+    const s = G.defaultState();
+    return { ...s, items: s.items.map(i => (i.type === 'sauna' ? { ...i, uid: 'fe', type: 'forestedge' } : i)), elec: { ...G.ELEC_DEFAULT, ...elec } };
+  };
+
+  it('fits where the default sauna stands', () => {
+    expect(plain(G.analyze(withForest().items, {}).issues)).toEqual([]);
+  });
+
+  it('gets its own 6 kW heater circuit whatever the generic sauna choice is, fed on the heater side', () => {
+    for (const sauna of ['trad6', 'trad8', 'ir']) {
+      const row = G.circuits(withForest({ sauna })).rows[0];
+      expect(row, sauna).toMatchObject({ n: 1, type: 'forestedge', key: 'sauna:trad6', volts: 240, amps: 30, poles: 2, gfci: 'ask' });
+      expect(row.point.wall, sauna).toBe('right');
+    }
+    expect(G.costEstimate(withForest()).lines.find(l => l.group === 'circuit').label).toBe('Circuit 1: Forest Edge (240 V, 30 A)');
+  });
+
+  it('is priced at Costco’s list price', () => {
+    const line = G.costSummary(withForest()).groups.find(g => g.id === 'recovery').lines.find(l => l.type === 'forestedge');
+    expect(line).toMatchObject({ low: 5000, high: 5000 });
+  });
+});
+
+describe('REP AB-5200 2.0 bench', () => {
+  const withRep = () => G.DEFAULT_ITEMS.map(i => (i.type === 'bench' ? { ...i, uid: 'rep', type: 'ab5200' } : i));
+
+  it('uses REP’s footprint, with the pads drawn to REP’s lengths', () => {
+    const t = G.TYPES.find(x => x.id === 'ab5200');
+    expect([t.w, t.d, t.h]).toEqual([25.8, 57.6, 17.5]);
+    const back = t.art.find(a => a[0] === 'r' && a[3] === 12 && a[4] === 41.7);
+    const seat = t.art.find(a => a[0] === 'p')[1];
+    expect(back).toBeTruthy();
+    expect(seat[2][1] - seat[0][1]).toBeCloseTo(11.4, 9); // seat length
+    expect(seat[0][1] - (back[2] + back[4])).toBeCloseTo(1.4, 9); // gap between the pads
+    expect([seat[1][0] - seat[0][0], seat[2][0] - seat[3][0]].map(n => +n.toFixed(2))).toEqual([12, 8.9]); // tapers toward the front
+  });
+
+  it('fits where the default bench stands and needs no circuit', () => {
+    expect(plain(G.analyze(withRep(), {}).issues)).toEqual([]);
+    expect(G.circuits({ ...G.defaultState(), items: withRep() }).rows.map(r => r.type)).not.toContain('ab5200');
+  });
+
+  it('is priced from REP’s builder', () => {
+    const line = G.costSummary({ ...G.defaultState(), items: withRep() }).groups.find(g => g.id === 'strength').lines.find(l => l.type === 'ab5200');
+    expect(line).toMatchObject({ low: 500, high: 560 });
+  });
+});
+
+describe('Manduka PRO Squared mat', () => {
+  it('is Manduka’s 78″ square with 12″ around it, priced at list', () => {
+    const t = G.TYPES.find(x => x.id === 'prosquared');
+    expect([t.w, t.d, t.group]).toEqual([78, 78, 'recovery']);
+    expect(plain(t.clear)).toEqual({ top: 12, right: 12, bottom: 12, left: 12 });
+    expect(G.PRICES.prosquared).toMatchObject({ low: 350, high: 350 });
+  });
+});
+
 describe('current garage overlay', () => {
   const area = pts => Math.abs(pts.reduce((s, [x, y], k) => {
     const [nx, ny] = pts[(k + 1) % pts.length];
@@ -774,15 +813,15 @@ describe('current garage overlay', () => {
   });
 
   it('turns about its center and flips, keeping the same shape', () => {
-    const turned = G.turnOverlay({ on: true, x: 100, y: 20 });
-    expect(plain(turned)).toEqual({ on: true, x: 60, y: 60, rot: 90, flip: false });
-    expect(plain(G.overlayBox(turned))).toEqual({ x: 60, y: 60, w: 221, d: 141 });
+    const turned = G.turnOverlay({ on: true, x: 100, y: 10 });
+    expect(plain(turned)).toEqual({ on: true, x: 60, y: 50, rot: 90, flip: false });
+    expect(plain(G.overlayBox(turned))).toEqual({ x: 60, y: 50, w: 221, d: 141 });
     expect(plain(G.overlayPoints({ on: true, flip: true }))).toEqual([[141, 0], [0, 0], [0, 110.5], [24, 110.5], [24, 221], [141, 221]]);
     for (const rot of G.ROTS) for (const flip of [false, true]) expect(area(plain(G.overlayPoints({ on: true, rot, flip }))), `${rot} ${flip}`).toBe(117 * 221 + 24 * 110.5);
   });
 
   it('stays inside the room and survives storage', () => {
-    expect(plain(G.normOverlay({ on: true, x: 999, y: -5, rot: 45 }))).toEqual({ on: true, x: 195, y: 0, rot: 0, flip: false });
+    expect(plain(G.normOverlay({ on: true, x: 999, y: 999, rot: 45 }))).toEqual({ on: true, x: G.ROOM.w - 141, y: G.ROOM.d - 221, rot: 0, flip: false });
     expect(plain(G.normOverlay(null))).toEqual(plain(G.DEFAULT_OVERLAY));
     const overlay = { on: true, x: 40, y: 12, rot: 270, flip: true };
     expect(plain(G.parse(G.serialize({ ...G.defaultState(), overlay })).overlay)).toEqual(overlay);
@@ -805,7 +844,7 @@ describe('saved layouts', () => {
   });
 
   it('round-trips through storage and matches the plan it came from', () => {
-    const state = G.applyPreset(G.defaultState(), 'steps-nook');
+    const state = { ...G.defaultState(), items: [item('sauna', 0, 0, 270), item('stair', 84, 0)], mat: 203 };
     const list = [G.snapshot(state, 'Nook', [], now)];
     const back = G.parseSaved(G.serializeSaved(list));
     expect(plain(back)).toEqual(plain(list));
@@ -839,7 +878,7 @@ describe('saved layouts', () => {
     expect(out[0].name).toHaveLength(60);
     expect(out[0].items.map(i => i.type)).toEqual(['bench', 'tv']);
     expect(out[0].items[1]).toMatchObject({ y: 0, rot: 0 }); // back on a wall
-    expect(out[0].mat).toBe(336);
+    expect(out[0].mat).toBe(G.ROOM.w);
     expect(out[1]).toMatchObject({ name: 'Layout 3', savedAt: null });
     expect(out[1].id).not.toBe('a');
   });
@@ -849,7 +888,7 @@ describe('gym mats', () => {
   it('start 100" from the left wall by default and stay inside the room', () => {
     expect(G.defaultState().mat).toBe(G.DEFAULT_MAT);
     expect(G.normMat(-5)).toBe(0);
-    expect(G.normMat(400)).toBe(336);
+    expect(G.normMat(400)).toBe(G.ROOM.w);
     expect(G.normMat('x')).toBe(G.DEFAULT_MAT);
     expect(plain(G.parse(JSON.stringify({ v: 1, items: [] }))).mat).toBe(G.DEFAULT_MAT);
   });
@@ -864,10 +903,11 @@ describe('gym mats', () => {
   });
 
   it('measures mat area without the landing', () => {
-    expect(G.matArea(336)).toBe(0);
-    expect(G.matArea(100)).toBeCloseTo((236 * 264) / 144, 6);
+    const { w, d } = G.ROOM;
+    expect(G.matArea(w)).toBe(0);
+    expect(G.matArea(100)).toBeCloseTo(((w - 100) * d) / 144, 6);
     // Mats from the left wall: the 42" × 72" landing isn't matted.
-    expect(G.matArea(0)).toBeCloseTo((336 * 264 - 42 * 72) / 144, 6);
+    expect(G.matArea(0)).toBeCloseTo((w * d - 42 * 72) / 144, 6);
   });
 });
 

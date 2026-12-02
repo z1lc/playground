@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#171B21" media="(prefers-color-scheme: dark)" />
+  <title>Gym Mat Air Compare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light dark;
+      --ground:      #F3F5F7;
+      --surface:     #FFFFFF;
+      --surface-2:   #F7F9FB;
+      --ink:         #12161C;
+      --ink-2:       #3A424D;
+      --muted:       #4A5361;
+      --line:        #DDE2E8;
+      --line-2:      #E6EAEF;
+      --grid:        #EDF0F3;
+      --chip:        #F3F5F7;
+      --link:        #0B5CAD;
+      --link-hover:  #083F78;
+      --cap:         #12161C;   /* the $3,000 budget line */
+      --callout-line:#C9D3DE;
+      --buy-bg:      #12161C;
+      --buy-ink:     #FFFFFF;
+      --buy-hover:   #0B4A8F;
+      /* Air-proof tiers. Each also has its own marker shape and a text label, so colour is never the only cue. */
+      --t1:          #0B5CAD;  --t1-ink: #0B4A8F;  --t1-tint: #E3EEFA;  --on-t1: #FFFFFF;
+      --t2:          #4F86C6;  --t2-ink: #1F4E86;  --t2-tint: #DCE8F6;
+      --t3:          #B45309;  --t3-ink: #8A3F06;  --t3-tint: #FBF0E4;
+      --t4:          #6B7280;  --t4-ink: #3A424D;  --t4-tint: #F0F2F4;
+      --t5:          #B42318;  --t5-ink: #8F1C13;  --t5-tint: #FBEAE8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground:      #0F1216;
+        --surface:     #171B21;
+        --surface-2:   #1D2229;
+        --ink:         #E8ECF1;
+        --ink-2:       #C3CAD3;
+        --muted:       #A0A9B4;
+        --line:        #2E353F;
+        --line-2:      #262C35;
+        --grid:        #222830;
+        --chip:        #222830;
+        --link:        #8FC0F5;
+        --link-hover:  #B8D7FA;
+        --cap:         #E8ECF1;
+        --callout-line:#3A434F;
+        --buy-bg:      #E8ECF1;
+        --buy-ink:     #0F1216;
+        --buy-hover:   #B8D7FA;
+        --t1:          #2F6FBF;  --t1-ink: #A6CBF5;  --t1-tint: #16304F;  --on-t1: #FFFFFF;
+        --t2:          #7FA6D6;  --t2-ink: #B4CDEB;  --t2-tint: #1C2C40;
+        --t3:          #E0893A;  --t3-ink: #F2B37C;  --t3-tint: #3A2513;
+        --t4:          #8D96A3;  --t4-ink: #C3CAD3;  --t4-tint: #232930;
+        --t5:          #E5604F;  --t5-ink: #F4A094;  --t5-tint: #3A1C19;
+      }
+    }
+    html, body { overflow-x: clip; }
+    body {
+      margin: 0; background: var(--ground); color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { margin: 0; }
+    h1, h2, .display { font-family: 'Space Grotesk', Inter, system-ui, sans-serif; }
+    a { color: var(--link); }
+    a:hover { color: var(--link-hover); }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    @media (max-width: 600px) { .wrap { padding: 0 16px; } }
+    .ext-ic { flex: none; width: 13px; height: 13px; }
+
+    /* ---- Header ------------------------------------------------------------ */
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-top: 14px; padding-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 700 19px 'Space Grotesk', sans-serif; }
+    .brand:hover { color: var(--ink); }
+    .brand svg { color: var(--t1); }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--ink-2); }
+    .facts > * { padding: 5px 10px; border-radius: 999px; background: var(--chip); color: var(--ink-2); text-decoration: none; }
+    .facts a:hover { color: var(--ink); text-decoration: underline; }
+
+    main.wrap { display: flex; flex-direction: column; gap: 24px; padding-top: 24px; padding-bottom: 72px; }
+    .hero { display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
+    .hero h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; letter-spacing: -0.01em; }
+    .hero p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+
+    /* ---- Explainer cards --------------------------------------------------- */
+    .explain { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .explain > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+    .explain h2 { margin-bottom: 6px; font: 700 13px Inter, sans-serif; letter-spacing: 0.05em; text-transform: uppercase; color: var(--t1-ink); }
+    .explain h2.warn { color: var(--t3-ink); }
+    .explain h2.plain { color: var(--ink-2); }
+    .explain p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+
+    /* ---- Markers (chart dots, legend keys, chips) --------------------------- */
+    .mk { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 Inter, sans-serif; }
+    .mk-fill   { background: var(--t1); color: var(--on-t1); }
+    .mk-tint   { background: var(--t2-tint); border: 2.5px solid var(--t2); color: var(--t2-ink); }
+    .mk-dash   { background: var(--surface); border: 2.5px dashed var(--t3); color: var(--t3-ink); }
+    .mk-ring   { background: var(--surface); border: 2px solid var(--t4); color: var(--t4-ink); }
+    .mk-square { border-radius: 7px; background: var(--t5-tint); border: 2.5px solid var(--t5); color: var(--t5-ink); }
+    .key { flex: none; display: inline-block; width: 14px; height: 14px; border-radius: 50%; }
+    .key-fill   { background: var(--t1); }
+    .key-tint   { background: var(--t2-tint); border: 2.5px solid var(--t2); }
+    .key-dash   { border: 2.5px dashed var(--t3); }
+    .key-ring   { border: 2px solid var(--t4); }
+    .key-square { border-radius: 4px; background: var(--t5-tint); border: 2.5px solid var(--t5); }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; font-size: 14px; color: var(--ink-2); }
+    .legend > span { display: inline-flex; align-items: center; gap: 8px; }
+    .legend .mk { width: 22px; height: 22px; font-size: 10.5px; }
+
+    /* ---- Chart -------------------------------------------------------------- */
+    .chart-box { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 28px 18px 20px; }
+    .chart-hint { display: none; margin: -14px 0 0; font-size: 13px; color: var(--muted); }
+    @media (max-width: 1040px) { .chart-hint { display: block; } }
+    .chart { min-width: 1000px; display: grid; grid-template-columns: 210px minmax(0, 1fr); }
+    .cap-label { position: relative; height: 30px; }
+    .cap-label span { position: absolute; right: 6px; top: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+    .row-label { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px 0 0; border-top: 1px solid var(--line-2); }
+    .row-label:last-child { border-bottom: 1px solid var(--line-2); }
+    .row-label .key { margin-top: 3px; }
+    .rl-name { font: 600 15px/1.3 'Space Grotesk', sans-serif; }
+    .rl-sub { margin-top: 2px; font-size: 12.5px; color: var(--muted); }
+    .plot { position: relative; border-right: 2px dashed var(--cap); }
+    .band { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line-2); background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px); background-size: 16.6667% 100%; }
+    .band.last { border-bottom: 1px solid var(--line-2); }
+    .callout { position: absolute; z-index: 1; padding: 12px 16px; background: var(--surface-2); border: 1px solid var(--callout-line); border-radius: 10px; }
+    .callout strong { display: block; font: 600 15px/1.35 'Space Grotesk', sans-serif; }
+    .callout p { margin: 5px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+    .pt {
+      position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 6px; min-height: 44px;
+      background: transparent; border: 0; border-radius: 10px; cursor: pointer; white-space: nowrap; text-align: left; color: var(--ink);
+    }
+    .pt.in { transform: translate(-23px, -23px); }
+    .pt.out { right: 4px; transform: translateY(-23px); }
+    .pt:hover .pt-name { text-decoration: underline; text-underline-offset: 3px; }
+    .pt .ring { display: inline-flex; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); }
+    .pt .ring.sq { border-radius: 9px; }
+    .pt.is-sel { z-index: 3; }
+    .pt.is-sel .ring { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--ink); }
+    .pt-name { font-size: 13px; font-weight: 600; }
+    .pt.is-sel .pt-name { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .pt-price { font-size: 13px; color: var(--muted); }
+    .axis { position: relative; height: 34px; font-size: 12.5px; color: var(--muted); }
+    .axis span { position: absolute; top: 10px; transform: translateX(-50%); }
+    .axis span:first-child { transform: none; }
+    .axis-title { font-size: 12.5px; color: var(--muted); text-align: center; }
+
+    /* ---- Selected card ------------------------------------------------------ */
+    .sel { background: var(--surface); border: 2px solid var(--ink); border-radius: 16px; padding: 24px 26px; display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 16px; }
+    @media (max-width: 600px) { .sel { padding: 20px 18px; } }
+    .sel-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px 28px; }
+    .sel-id { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t1-ink); }
+    .sel h2 { font-size: 26px; line-height: 1.2; }
+    .sel h2:focus { outline: none; }
+    .sel-meta { margin: 0; font-size: 15px; color: var(--ink-2); }
+    .chip { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; margin-top: 4px; padding: 6px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600; }
+    .chip .key { width: 10px; height: 10px; }
+    .chip-1 { background: var(--t1-tint); color: var(--t1-ink); }
+    .chip-2 { background: var(--t2-tint); color: var(--t2-ink); }
+    .chip-3 { background: var(--t3-tint); color: var(--t3-ink); }
+    .chip-4 { background: var(--t4-tint); color: var(--t4-ink); }
+    .chip-5 { background: var(--t5-tint); color: var(--t5-ink); }
+    .sel-buy { flex: 0 1 370px; min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 10px; text-align: right; }
+    .sel-total { font: 700 40px/1 'Space Grotesk', sans-serif; }
+    .sel-ship { font-size: 13.5px; color: var(--muted); }
+    .buy {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px;
+      border-radius: 10px; background: var(--buy-bg); color: var(--buy-ink); font-size: 15.5px; font-weight: 700; text-decoration: none;
+    }
+    .buy:hover { background: var(--buy-hover); color: var(--buy-ink); }
+    /* Buy button + every-option dropdown: opens on hover or keyboard focus; on touch, the first tap opens it. */
+    .buy-wrap { position: relative; display: flex; flex-direction: column; align-items: stretch; }
+    .buy-pop { display: none; position: absolute; z-index: 10; top: 100%; right: 0; width: max(100%, 420px); max-width: calc(100vw - 32px); padding-top: 6px; text-align: left; }
+    .buy-wrap:hover .buy-pop, .buy-wrap.open .buy-pop, .buy-wrap:has(:focus-visible) .buy-pop { display: block; }
+    .buy-wrap.shut .buy-pop { display: none; }
+    @media (max-width: 600px) { .buy-pop { left: 0; right: auto; width: 100%; } }
+    .buy-panel { max-height: min(75vh, 640px); overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.18); }
+    .buy-head { padding: 10px 14px 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .opt { border-top: 1px solid var(--line-2); }
+    .opt-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: baseline; min-height: 44px; padding: 10px 14px; color: var(--ink); text-decoration: none; }
+    .opt-link:hover { background: var(--surface-2); color: var(--ink); }
+    .opt-link:hover .opt-seller { text-decoration: underline; text-underline-offset: 3px; }
+    .opt-seller { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--link); }
+    .opt-variant { grid-column: 1; font-size: 13.5px; color: var(--ink-2); }
+    .opt-price { grid-column: 2; grid-row: 1; text-align: right; font-weight: 700; white-space: nowrap; }
+    .opt-ship { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); }
+    .opt-tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: var(--t1-tint); color: var(--t1-ink); font-size: 11px; font-weight: 700; vertical-align: 1px; }
+    .opt-more { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 13.5px; font-weight: 600; text-underline-offset: 3px; }
+    .opt-more { margin: -6px 0 6px 14px; }
+    .more-n { margin-left: 6px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+    .share { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--muted); }
+    .share-track { height: 8px; border-radius: 4px; background: var(--line-2); overflow: hidden; }
+    .share-track i { display: block; height: 8px; }
+    .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+    .steps li { flex: 1 1 250px; min-width: 0; display: flex; gap: 11px; padding: 14px 15px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line-2); }
+    .steps svg { flex: none; }
+    .step-label { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .step-text { margin-top: 3px; font-size: 14px; line-height: 1.45; }
+    .step-link { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; margin-top: 4px; font-size: 13.5px; font-weight: 600; text-underline-offset: 3px; }
+    .ask { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+    .ask strong { color: var(--ink); }
+    .note { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--chip); font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+
+    /* ---- Table -------------------------------------------------------------- */
+    .tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; min-width: 780px; border-collapse: collapse; font-size: 14px; }
+    thead tr { background: var(--surface-2); color: var(--ink-2); text-align: left; }
+    th, td { padding: 4px 16px; vertical-align: middle; }
+    thead th { padding: 12px 16px; font-weight: 600; }
+    tbody tr { border-top: 1px solid var(--line-2); }
+    tbody tr.is-sel { background: var(--t1-tint); }
+    tbody th { text-align: left; font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .name-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+    .name-btn:hover { text-decoration-color: currentColor; }
+    .ext { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; white-space: nowrap; text-underline-offset: 3px; }
+    .proof-cell { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); }
+    .foot { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 10h13a3 3 0 1 0-3-3"/><path d="M3 15h19a3 3 0 1 1-3 3"/><path d="M3 20h9"/></svg>
+        Gym Mat Air Compare
+      </a>
+      <div class="facts">
+        <span>250 sq ft</span>
+        <a href="../garage-floor/">Over Lithi-Tek 9500</a>
+        <span>Budget up to $3,000 with shipping</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>What does more money buy in air proof?</h1>
+      <p>Twelve gym mats that fit the budget, plus one benchmark. A certificate only counts if it covers the mat in your cart, so select any mat to trace its proof from the listing to the certificate, then follow the link to buy it.</p>
+    </section>
+
+    <section class="explain" aria-label="What FloorScore proves">
+      <div><h2>It proves</h2><p>A lab sealed a sample in a 73 °F chamber and the VOCs it gave off on day 14 passed California’s classroom limits.</p></div>
+      <div><h2>The band</h2><p>Each certificate reports total VOCs as ≤ 0.5 mg/m³ (lowest) or 0.5–5.0 mg/m³ (middle). Look for the lowest.</p></div>
+      <div><h2 class="warn">It doesn’t prove</h2><p>How it does on a 95 °F garage day, rubber dust, skin contact, or what a crawling child gets in their mouth.</p></div>
+      <div><h2 class="plain">Check it yourself</h2><p>Search the registration number in <a href="https://www.scsglobalservices.com/certified-green-products-guide" target="_blank" rel="noopener">SCS’s Certified Green Products Guide</a>. A logo on a listing isn’t proof.</p></div>
+    </section>
+
+    <section class="legend" id="legend" aria-label="Legend"></section>
+
+    <section class="chart-box" aria-label="Chart of mats by delivered cost and air proof. Select a mat to see its proof chain and where to buy it.">
+      <div class="chart" id="chart"></div>
+    </section>
+    <p class="chart-hint">Scroll the chart sideways to see the whole budget.</p>
+
+    <section class="sel" id="sel" aria-live="polite" aria-label="Selected mat"></section>
+
+    <section aria-labelledby="table-title" style="display: flex; flex-direction: column; gap: 10px">
+      <h2 id="table-title" style="font-size: 19px; font-weight: 600">Every mat, with where to buy it</h2>
+      <div class="tbl-wrap"><table id="table"></table></div>
+      <p class="foot" id="foot"></p>
+    </section>
+  </main>
+
+  <script id="mat-core">
+    // Pure data + helpers. No DOM access here, so gym-mat-air.test.js can
+    // evaluate this block in a bare `node:vm` context.
+    (function () {
+      'use strict';
+
+      const AREA = 250;        // sq ft of mats
+      const BUDGET = 3000;     // dollars, shipping included
+      const CHECKED = 'Dec 2, 2026';
+      const PLOT_MIN = 790;    // chart min width 1,000 px minus the 210 px row-label column
+      const CALLOUT_LEFT = 60; // % across the plot where the note in the "Unconfirmed" row starts
+      const DOT = 34;          // marker diameter, px
+      const PAD = 6;           // button padding around the marker, px
+      const GAP = 8;           // gap between marker, name and price, px
+      const CHAR_W = 7.2;      // rough width of one 13 px label character, px
+
+      const TIERS = [
+        { id: 1, label: 'Verified, lowest band', sub: 'TVOC ≤ 0.5 mg/m³', marker: 'fill', height: 256 },
+        { id: 2, label: 'Verified, middle band', sub: 'TVOC 0.5–5.0 mg/m³', marker: 'tint', height: 80 },
+        { id: 3, label: 'Unconfirmed', sub: 'Self-declared, or the listing doesn’t match', marker: 'dash', height: 128 },
+        { id: 4, label: 'No air test', sub: 'Nothing published', marker: 'ring', height: 128 },
+        { id: 5, label: 'Claim not found', sub: 'Not in the certifier’s database', marker: 'square', height: 80 },
+      ];
+      const STEP_LABELS = ['The listing', 'The product line', 'The certificate'];
+      const STATUSES = ['ok', 'warn', 'bad', 'none'];
+
+      const SCS = pid => 'https://www.scsglobalservices.com/certified-green-products-guide?pd_pid=' + pid;
+      const HD = path => 'https://www.homedepot.com/p/' + path;
+      const onScs = pid => ({ label: 'Verify on SCS', url: SCS(pid) });
+      const SURVIVOR_STEPS = [
+        { status: 'ok', text: 'Names the brand and the “Isometric” line.' },
+        { status: 'ok', text: 'SCS lists “Isometric” by U.S. Rubber Recycling.' },
+        { status: 'ok', text: 'SCS-FS-20033 · TVOC ≤ 0.5 mg/m³ · valid May 2026 to Apr 2027.', link: onScs(112137) },
+      ];
+      const rubberKingCert = pid => ({ status: 'ok', text: 'SCS-FS-07409 · valid to Jan 2027. TVOC ≤ 0.5 mg/m³ on the last public PDF (2023).', link: onScs(pid) });
+      const NOTHING = [
+        { status: 'none', text: 'No certified line to check.' },
+        { status: 'none', text: 'No emissions test published.' },
+      ];
+
+      // `lane` is the marker's centre, in px down from the top of its tier's row.
+      // `buy` lists every seller and colour found. Each option's `lines` are what you'd actually buy:
+      // n units at `each` dollars, covering `sqft` each. The cheapest option is the default everywhere.
+      // Prices checked Dec 2, 2026 (see RESEARCH.md for every source).
+      const HD_FREE = 'Free delivery · 90-day returns';
+      const HD_STORE = 'Free ship to store ($55 to deliver)';
+      const PS_TILE = 'https://practicesports.com/product/isometric-sportfloor-rubber-tile?variation=32476';
+      const PS_ROLL = 'https://practicesports.com/product/isometric-sportfloor-4-wide-rubber-flooring-roll?variation=61818';
+      const survTiles = (variant, each, path) => ({ seller: 'Home Depot', variant, qty: '11 packs of 6 (264 sq ft)', lines: [{ n: 11, each, sqft: 24 }], extra: null, ship: HD_FREE, url: HD(path) });
+      const survRolls = (variant, big, small, bigPath, smallPath) => ({
+        seller: 'Home Depot', variant, qty: 'a 200 and a 60 sq ft roll', lines: [{ n: 1, each: big, sqft: 200 }, { n: 1, each: small, sqft: 60 }],
+        extra: null, ship: HD_STORE, url: HD(bigPath), more: [{ label: '60 sq ft roll', url: HD(smallPath) }],
+      });
+      const rkPro = (variant, path) => ({ seller: 'Home Depot', variant, qty: '7 boxes of 10 (280 sq ft)', lines: [{ n: 7, each: 139.99, sqft: 40 }], extra: null, ship: 'Free delivery', url: HD(path) });
+      const MATS = [
+        {
+          id: 'surv-tiles', tier: 1, lane: 32, short: 'Survivor tiles', name: 'Survivor SportFloor Eco-Lock Isometric tiles',
+          mm: 8, format: '2 × 2 ft interlocking tiles',
+          buy: [
+            survTiles('Black', 60.63, 'Survivor-SportFloor-Eco-Lock-isometric-Black-24-in-x-24-in-x-0-3-in-Rubber-Gym-Weight-Room-Flooring-Tiles-25-7-sq-ft-6-Pack-01040805000/314975532'),
+            survTiles('Blue fleck', 69.08, 'Survivor-SportFloor-Eco-Lock-Isometric-Blue-24-in-x-24-in-x-0-3-in-Rubber-Gym-Weight-Room-Flooring-Tiles-25-7-sq-ft-6-Pack-01040805109/314975537'),
+            survTiles('Grey fleck', 70.36, 'Survivor-SportFloor-Eco-Lock-Isometric-Grey-24-in-x-24-in-x-0-3-in-Rubber-Gym-Weight-Room-Flooring-Tiles-25-7-sq-ft-6-Pack-01040805082/314975531'),
+            survTiles('Orange fleck', 82.02, 'Survivor-SportFloor-Eco-Lock-Isometric-Orange-24-in-x-24-in-x-0-3-in-Rubber-Gym-Weight-Room-Flooring-Tiles-25-7-sq-ft-6-Pack-01040805104/314975567'),
+            survTiles('Red fleck', 87.31, 'Survivor-SportFloor-Eco-Lock-Isometric-Red-24-in-x-24-in-x-0-3-in-Rubber-Gym-Weight-Room-Flooring-Tiles-25-7-sq-ft-6-Pack-01040805096/314975568'),
+            { seller: 'Practice Sports', variant: 'Blue, gray, red or white fleck', qty: '63 tiles (252 sq ft); 60-tile minimum', lines: [{ n: 63, each: 17.40, sqft: 4 }], extra: 'shipping', ship: 'Flat-rate shipping, shown at checkout', url: PS_TILE },
+          ],
+          steps: SURVIVOR_STEPS,
+          note: 'Recycled tire rubber with a 10% fleck of coloured EPDM. Home Depot’s black is a sale price (regularly $2.66/sq ft). Practice Sports also quotes 15 custom fleck colours.',
+        },
+        {
+          id: 'surv-rolls', tier: 1, lane: 80, short: 'Survivor rolls', name: 'Survivor SportFloor Isometric rolls',
+          mm: 8, format: '4 ft wide rolls',
+          buy: [
+            survRolls('Black', 488.07, 193.07,
+              'Survivor-SportFloor-Isometric-Black-48-in-x-600-in-x-0-3-in-Rubber-Gym-Weight-Room-Flooring-Rolls-200-sq-ft-01010805000/315010154',
+              'Survivor-SportFloor-Isometric-Black-48-in-x-180-in-x-0-3-in-Rubber-Gym-Weight-Room-Flooring-Rolls-60-sq-ft-01050805000/315287005'),
+            survRolls('Grey fleck', 534.88, 149.14,
+              'Survivor-SportFloor-Isometric-Grey-48-in-W-x-600-in-L-x-0-3-in-T-Rubber-Gym-Weight-Room-Flooring-Rolls-200-sq-ft-01010805082/315010157',
+              'Survivor-SportFloor-Isometric-Grey-48-in-x-180-in-x-0-3-in-Rubber-Gym-Weight-Room-Flooring-Rolls-60-sq-ft-01050805082/315287006'),
+            survRolls('Red fleck', 583.17, 188.75,
+              'Survivor-SportFloor-Isometric-Red-48-in-W-x-600-in-L-x-0-3-in-T-Rubber-Gym-Weight-Room-Flooring-Rolls-200-sq-ft-01010805096/315010158',
+              'Survivor-SportFloor-Isometric-Red-48-in-x-180-in-x-0-3-in-Rubber-Gym-Weight-Room-Flooring-Rolls-60-sq-ft-01050805096/315287004'),
+            survRolls('Blue fleck', 607.96, 189.90,
+              'Survivor-SportFloor-Isometric-Blue-48-in-W-x-600-in-L-x-0-3-in-T-Rubber-Gym-Weight-Room-Flooring-Rolls-200-sq-ft-01010805109/315010156',
+              'Survivor-SportFloor-Isometric-Blue-48-in-x-180-in-x-0-3-in-Rubber-Gym-Weight-Room-Flooring-Rolls-60-sq-ft-01050805109/315287003'),
+            { seller: 'Practice Sports', variant: '9.5 mm, in red, white, blue or grey fleck', qty: '4 × 63 ft, cut to length (252 sq ft)', lines: [{ n: 63, each: 14.64, sqft: 4 }], extra: 'freight', ship: 'Freight, quoted after you order', url: PS_ROLL },
+          ],
+          steps: SURVIVOR_STEPS,
+          note: 'Same rubber as the tiles in 4 ft rolls: fewer seams, but heavy to move and fiddly to cut around the trainer’s feet. Practice Sports doesn’t sell an 8 mm roll.',
+        },
+        {
+          id: 'rk-chal', tier: 1, lane: 128, short: 'Rubber King Challenger', name: 'Rubber King Challenger Series tiles',
+          mm: 6, format: '19 × 19 in interlocking tiles',
+          buy: [{ seller: 'Costco', variant: 'Black', qty: '10 packs of 10 (251 sq ft)', lines: [{ n: 10, each: 69.99, sqft: 25.07 }], extra: null, ship: 'Shipping included · Costco membership needed', url: 'https://www.costco.com/p/-/4201026861' }],
+          steps: [
+            { status: 'ok', text: 'Names “Challenger Series” and FloorScore.' },
+            { status: 'ok', text: 'SCS lists Challenger Series by Rubber King.' },
+            rubberKingCert(60489),
+          ],
+          note: '100% recycled rubber. At 6 mm it’s thinner than the Survivor tiles, so it’s less forgiving of dropped weights.',
+        },
+        {
+          id: 'rk-pro', tier: 1, lane: 176, short: 'Rubber King Pro', name: 'Rubber King Pro Series tiles',
+          mm: 6, format: '2 × 2 ft interlocking tiles',
+          buy: [
+            rkPro('Black', 'RUBBER-KING-Pro-Series-Black-01-6-mm-24-in-W-x-24-in-L-Interlocking-Rubber-Tile-Box-of-10-40-sq-ft-REVN1024X2406014B/313502622'),
+            rkPro('Grey fleck', 'RUBBER-KING-Pro-Series-Grey-DDG-6-mm-24-in-W-x-24-in-L-Interlocking-Rubber-Tile-Box-of-10-40-sq-ft-REVN1024X2406DDG4B/313502629'),
+            rkPro('Grey and beige fleck', 'RUBBER-KING-Pro-Series-Grey-Beige-DDC-6-mm-24-in-W-x-24-in-L-Interlocking-Rubber-Tile-Box-of-10-40-sq-ft-REVN1024X2406DDC4B/313502626'),
+            rkPro('Grey and blue fleck', 'RUBBER-KING-Pro-Series-Grey-Blue-DDE-6-mm-24-in-W-x-24-in-L-Interlocking-Rubber-Tile-Box-of-10-40-sq-ft-REVN1024X2406DDE4B/313502625'),
+          ],
+          steps: [
+            { status: 'ok', text: 'Names Rubber King “Pro Series”.' },
+            { status: 'ok', text: 'SCS lists PRO SERIES FLOORING by Rubber King.' },
+            rubberKingCert(60495),
+          ],
+          note: 'Recycled rubber; the colours are EPDM flecks.',
+        },
+        {
+          id: 'rk-mat', tier: 1, lane: 224, short: 'Rubber King mats', name: 'Rubber King Fitness Mats, 4 × 6 ft',
+          mm: 7, format: 'loose 4 × 6 ft mats',
+          buy: [{ seller: 'Home Depot', variant: 'Black', qty: '11 mats (264 sq ft)', lines: [{ n: 11, each: 112.99, sqft: 24 }], extra: null, ship: 'Free delivery', url: HD('RUBBER-KING-4-ft-x-6-ft-x-0-275-in-Black-Rubber-Fitness-Utility-Mat-24-sq-ft-RE59VN4X607010FMRBI/320875679') }],
+          steps: [
+            { status: 'ok', text: 'Names a Rubber King “Fitness Utility Mat”.' },
+            { status: 'ok', text: 'SCS lists both Fitness Mats and Utility Mats by Rubber King.' },
+            rubberKingCert(60490),
+          ],
+          note: 'Recycled rubber. Loose mats don’t interlock, so seams can creep under a cable machine.',
+        },
+        {
+          id: 'ecore', tier: 2, lane: 40, short: 'Ecore Basic Fit', name: 'Ecore Basic Fit roll',
+          mm: 8, format: '4 ft wide roll, cut to length',
+          buy: [
+            { seller: 'Greatmats', variant: 'Black, sold as “Eureka”', qty: '4 × 63 ft (252 sq ft)', lines: [{ n: 63, each: 10.16, sqft: 4 }], extra: 'freight', ship: 'Freight, quoted at checkout · 2–3 week lead time', url: 'https://www.greatmats.com/rolled-rubber/rolled-rubber-flooring-8mm-black-everlast.php' },
+            { seller: 'Blue Sky Fit Supply', variant: 'Black, or a 10% blue, gray or red fleck', qty: '4 × 63 ft (252 sq ft)', lines: [{ n: 63, each: 11, sqft: 4 }], extra: 'freight', ship: 'Freight, quoted after you order', url: 'https://www.blueskyfitsupply.com/products/ecore-basic-fit-rubber-roll-8mm-flooring' },
+          ],
+          steps: [
+            { status: 'ok', text: 'Greatmats sells it as “Eureka” and links Ecore’s certificate; Blue Sky names Basic Fit.' },
+            { status: 'ok', text: 'Ecore’s certificate names its Fit Collection, Basic Fit included.' },
+            { status: 'warn', text: 'SCS-FS-01793 · TVOC 0.5–5.0 mg/m³, the middle band · valid to Sep 2027.', link: { label: 'Open the certificate', url: 'https://www.ecoreathletic.com/rubber-floorscore-3' } },
+          ],
+          note: 'Recycled truck tires.',
+        },
+        {
+          id: 'aktivlok', tier: 3, lane: 36, short: 'Regupol aktivlok', name: 'Regupol aktivlok tiles', verdict: 'Unconfirmed: self-declared',
+          mm: 9.5, format: '2 × 2 ft interlocking tiles',
+          buy: [{ seller: 'Rogue Fitness', variant: 'Black', qty: '63 tiles (252 sq ft)', lines: [{ n: 63, each: 11.37, sqft: 4 }], extra: 'shipping', ship: 'Shipping at checkout · ships in 5–7 days', url: 'https://www.roguefitness.com/regupol-aktivlok-interlocking-tiles' }],
+          steps: [
+            { status: 'ok', text: 'Names Regupol aktivlok.' },
+            { status: 'warn', text: 'No third-party certificate. Regupol posts its own CDPH declaration on ClearChem.', link: { label: 'See the declaration', url: 'https://clearchem.berkeleyanalytical.com/clearchem-declared/regupol-america-llc' } },
+            { status: 'warn', text: 'Declares TVOC ≤ 0.5 mg/m³, from a test of a sibling product, not aktivlok.' },
+          ],
+          ask: 'ask Regupol for the lab report on aktivlok itself.',
+          note: 'Recycled rubber. Regupol’s install guide assumes an indoor room at 68 °F.',
+        },
+        {
+          id: 'tsc', tier: 3, lane: 88, short: 'Tractor Supply roll', name: 'U.S. Rubber gym flooring rolls', verdict: 'Unconfirmed: the listing doesn’t name the line',
+          mm: 8, format: '4 ft wide rolls',
+          buy: [{ seller: 'Tractor Supply', variant: 'Black', qty: 'a 200 and a 60 sq ft roll, both on one page', lines: [{ n: 1, each: 647.99, sqft: 200 }, { n: 1, each: 211.99, sqft: 60 }], extra: null, ship: 'Free store pickup; delivery costs extra', url: 'https://www.tractorsupply.com/tsc/product/us-rubber-recycling-rubber-gym-weight-room-flooring-rolls-black-48-in-x-600-in-x-8-mm-(200-sq-ft)' }],
+          steps: [
+            { status: 'warn', text: 'Names only “US Rubber Recycling”, with no product line.' },
+            { status: 'warn', text: 'The maker certifies six named lines. Which one this roll is isn’t stated.' },
+            { status: 'ok', text: 'SCS-FS-20033 is lowest band, if this roll is one of those lines.', link: onScs(102309) },
+          ],
+          ask: 'ask U.S. Rubber which line Tractor Supply item 2563891 is, or buy the Home Depot rolls, which name it.',
+          note: 'Recycled rubber.',
+        },
+        {
+          id: 'eva', tier: 4, lane: 36, short: 'EVA foam tiles', name: 'TrafficMaster EVA foam tiles',
+          mm: 12.7, format: '2 × 2 ft foam tiles',
+          buy: [{ seller: 'Home Depot', variant: 'Gray', qty: '11 cases of 6 (264 sq ft)', lines: [{ n: 11, each: 24.98, sqft: 24 }], extra: null, ship: 'Free delivery', url: HD('TrafficMaster-Gray-24-in-W-x-24-in-L-x-0-5-in-Thick-Foam-Interlocking-Exercise-Gym-Flooring-Tiles-6-Tiles-Case-24-sq-ft-24228DPHD/312491726') }],
+          steps: [{ status: 'none', text: 'Home Depot’s house brand. No certificate named.' }].concat(NOTHING),
+          note: 'EVA foam: tire-free, but it dents under the trainer and treadmill feet.',
+        },
+        {
+          id: 'grind', tier: 4, lane: 36, short: 'Nike Grind tiles', name: 'TrafficMaster rubber tiles with Nike Grind',
+          mm: 7, format: '18 × 18 in interlocking tiles',
+          buy: [{ seller: 'Home Depot', variant: 'Mixed colours', qty: '18 packs of 6 (258 sq ft)', lines: [{ n: 18, each: 59.98, sqft: 14.32 }], extra: null, ship: 'Free delivery', url: HD('TrafficMaster-18-in-x-18-in-Rubber-Gym-Exercise-Flooring-Tiles-with-Nike-Grind-14-32-sq-ft-6-Pack-Colors-will-Vary-58807/312936582') }],
+          steps: [
+            { status: 'none', text: 'Home Depot’s house brand; the maker isn’t named.' },
+            { status: 'none', text: 'No certified line to check.' },
+            { status: 'none', text: 'No emissions test. The install sheet says to air the tiles out 24–48 h for rubber odor.' },
+          ],
+          note: 'Post-industrial recycled rubber; the binder isn’t named. Home Depot showed only 12 packs available to deliver on Dec 2.',
+        },
+        {
+          id: 'evolution', tier: 4, lane: 88, short: 'Evolution, no tires', name: 'Evolution rubber tiles',
+          mm: 15.9, format: '3 × 3 ft interlocking tiles',
+          buy: [{ seller: 'Flooring Inc', variant: 'Black', qty: '28 tiles (252 sq ft)', lines: [{ n: 28, each: 26.66, sqft: 9 }], extra: 'freight', ship: 'Freight, quoted at checkout', url: 'https://www.flooringinc.com/shop/5-8-evolution-rubber-tiles-3772.html' }],
+          steps: [
+            { status: 'none', text: 'Says virgin natural rubber with no recycled content. No maker named.' },
+            { status: 'none', text: 'No certification claimed.' },
+            { status: 'none', text: 'No emissions test and no odor statement.' },
+          ],
+          ask: 'ask Flooring Inc whether any emissions test exists for these tiles.',
+          note: 'Natural rubber latex: skip it if anyone in the family has a latex allergy. Borders and corners cost extra.',
+        },
+        {
+          id: 'fitlock', tier: 5, lane: 40, short: 'Fit-Lock', name: 'Fit-Lock interlocking tiles',
+          mm: 9.5, format: '2 × 2 ft interlocking tiles',
+          buy: [
+            { seller: 'American Floor Mats', variant: 'Black', qty: '63 tiles (252 sq ft)', lines: [{ n: 63, each: 9.95, sqft: 4 }], extra: null, ship: 'Free shipping', url: 'https://www.americanfloormats.com/fit-lock-rubber-tiles/' },
+            { seller: 'American Floor Mats', variant: '10% blue, grey, red or tan fleck', qty: '63 tiles (252 sq ft)', lines: [{ n: 63, each: 10.95, sqft: 4 }], extra: null, ship: 'Free shipping', url: 'https://www.americanfloormats.com/fit-lock-rubber-tiles/' },
+          ],
+          steps: [
+            { status: 'warn', text: 'Calls the tiles “FloorScore certified”.' },
+            { status: 'bad', text: 'SCS has no Fit-Lock or American Floor Mats listing. The seller’s FAQ says it has a Berkeley Analytical VOC test instead.' },
+            { status: 'bad', text: 'That test isn’t public: it’s not on Berkeley’s ClearChem list, and the seller sends it on request.' },
+          ],
+          ask: 'ask American Floor Mats for the Berkeley Analytical report, and check that it names Fit-Lock and gives a TVOC result.',
+          note: 'Recycled rubber.',
+        },
+        {
+          id: 'triumph', tier: 1, lane: 80, right: true, approx: true, short: 'Triumph, tire-free', name: 'Johnsonite Triumph sports tile', verdict: 'Verified, lowest band · over budget',
+          mm: 9.5, format: '2 × 2 ft interlocking tiles',
+          buy: [{ seller: 'Carpet Floor and More', variant: '23 colours', qty: '63 tiles (252 sq ft)', lines: [{ n: 63, each: 106, sqft: 4 }], extra: 'freight', ship: 'Freight, quoted by phone', url: 'https://www.carpetfloorandmore.com/tarkett-johnsonite-triumph-sport-rubber-flooring.html' }],
+          steps: [
+            { status: 'ok', text: 'Names Johnsonite Triumph.' },
+            { status: 'ok', text: 'SCS lists Triumph by Tarkett.' },
+            { status: 'ok', text: 'SCS-FS-01422 · TVOC ≤ 0.5 mg/m³ · valid to Jun 2027. Tarkett also publishes a verified full ingredient list.', link: onScs(32982) },
+          ],
+          note: 'No tires, per Tarkett’s ingredient list. About $20.50/sq ft plus $6 for interlocking edges, and Tarkett’s spec wants 65–85 °F, which a garage isn’t.',
+        },
+      ];
+
+      // ---- Derived values ---------------------------------------------------
+      const money = n => '$' + Math.round(n).toLocaleString('en-US');
+      const tierOf = m => TIERS.find(t => t.id === m.tier);
+      function optTotal(o) { return o.lines.reduce((a, l) => a + l.n * l.each, 0); }
+      function optSqft(o) { return o.lines.reduce((a, l) => a + l.n * l.sqft, 0); }
+      // Every way to buy a mat, cheapest first; the cheapest is the default.
+      function options(m) { return m.buy.slice().sort((a, b) => optTotal(a) - optTotal(b)); }
+      function best(m) { return options(m)[0]; }
+      function matTotal(m) { return optTotal(best(m)); }
+      function fmtMm(n) { return Number.isInteger(n) ? String(n) : n.toFixed(1); }
+      function verdictOf(m) { return m.verdict || tierOf(m).label; }
+      function optText(o, approx) {
+        const t = optTotal(o);
+        return (approx ? '~' + money(Math.round(t / 100) * 100) : money(t)) + (o.extra ? ' + ' + o.extra : '');
+      }
+      function totalText(m) { return optText(best(m), m.approx); }
+      function chartPrice(m) { return m.right ? totalText(m).replace(/ \+ \w+$/, '') + ' →' : totalText(m); }
+      function xPct(m) { return (matTotal(m) / BUDGET) * 100; }
+      function shareText(m) {
+        const t = matTotal(m);
+        if (t > BUDGET) return 'About ' + (t / BUDGET).toFixed(1) + '× your ' + money(BUDGET) + ' budget';
+        const extra = best(m).extra;
+        return Math.round((t / BUDGET) * 100) + '% of your ' + money(BUDGET) + ' budget' + (extra ? ', before ' + extra : '');
+      }
+      function tierTop(id) {
+        let top = 0;
+        for (const t of TIERS) { if (t.id === id) return top; top += t.height; }
+        return top;
+      }
+      const plotHeight = () => TIERS.reduce((a, t) => a + t.height, 0);
+      // Horizontal extent of a mat's button (marker + name + price) at the chart's minimum width.
+      function labelSpan(m, plotW) {
+        const w = plotW || PLOT_MIN;
+        const width = 2 * PAD + DOT + 2 * GAP + (m.short.length + chartPrice(m).length) * CHAR_W;
+        if (m.right) return { left: w - 4 - width, right: w - 4 };
+        const left = (xPct(m) / 100) * w - (PAD + DOT / 2);
+        return { left, right: left + width };
+      }
+      // The in-chart note: the most a verified mat costs, and the benchmark's price.
+      function calloutFacts(mats) {
+        const verified = mats.filter(m => m.tier <= 2 && !m.right).map(matTotal);
+        const bench = mats.find(m => m.right);
+        return { verifiedMax: Math.ceil(Math.max(...verified) / 100) * 100, bench: bench ? chartPrice(bench).replace(' →', '') : null };
+      }
+
+      // ---- Persisted UI state -----------------------------------------------
+      function defaultState() { return { sel: 'surv-tiles' }; }
+      function loadState(raw) {
+        const s = defaultState();
+        let o = null;
+        try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
+        if (o && typeof o === 'object' && MATS.some(m => m.id === o.sel)) s.sel = o.sel;
+        return s;
+      }
+
+      // ---- Consistency check ------------------------------------------------
+      function selfCheck(mats) {
+        const problems = [];
+        const ids = new Set();
+        const https = u => typeof u === 'string' && /^https:\/\//.test(u);
+        const placed = []; // mats whose prices are sound enough to place on the chart
+        mats.forEach(m => {
+          const at = '[' + m.id + '] ';
+          if (ids.has(m.id)) problems.push(at + 'duplicate id');
+          ids.add(m.id);
+          const tier = tierOf(m);
+          if (!tier) { problems.push(at + 'bad tier'); return; }
+          if (!m.name || !m.short || !m.format || !m.note) problems.push(at + 'missing text');
+          if (!(m.mm > 0)) problems.push(at + 'bad thickness');
+          if (!(m.buy && m.buy.length)) { problems.push(at + 'no way to buy'); return; }
+          let linesOk = true;
+          m.buy.forEach((o, k) => {
+            const ot = at + 'option ' + (k + 1) + ' ';
+            if (!o.seller || !o.variant || !o.qty || !o.ship) problems.push(ot + 'missing text');
+            if (!https(o.url) || (o.more || []).some(x => !(x.label && https(x.url)))) problems.push(ot + 'bad buy link');
+            if ([o.url].concat((o.more || []).map(x => x.url)).some(u => /\/collections\/|distributor|dealer/i.test(u))) problems.push(ot + 'buy link is not a product page');
+            if (![null, 'freight', 'shipping'].includes(o.extra)) problems.push(ot + 'bad extra');
+            if (!(o.lines && o.lines.length && o.lines.every(l => Number.isInteger(l.n) && l.n > 0 && l.each > 0 && l.sqft > 0))) { problems.push(ot + 'bad lines'); linesOk = false; return; }
+            const sqft = optSqft(o);
+            if (sqft < AREA) problems.push(ot + 'covers only ' + sqft + ' sq ft');
+            if (sqft - Math.min(...o.lines.map(l => l.sqft)) >= AREA) problems.push(ot + 'buys more units than needed');
+          });
+          if (!(m.steps && m.steps.length === 3)) problems.push(at + 'needs 3 proof steps');
+          (m.steps || []).forEach((s, i) => {
+            if (!STATUSES.includes(s.status) || !s.text) problems.push(at + 'bad step ' + (i + 1));
+            if (s.link && !(s.link.label && https(s.link.url))) problems.push(at + 'bad step link ' + (i + 1));
+          });
+          if (!linesOk) return;
+          placed.push(m);
+          if (m.right ? matTotal(m) <= BUDGET : matTotal(m) > BUDGET) problems.push(at + (m.right ? 'benchmark is within budget' : 'over budget'));
+          if (!(m.lane - (PAD + DOT / 2) >= 0 && m.lane + (PAD + DOT / 2) <= tier.height)) problems.push(at + 'lane outside its row');
+          const span = labelSpan(m);
+          if (m.tier === 3 && span.right > (CALLOUT_LEFT / 100) * PLOT_MIN) problems.push(at + 'label runs into the chart note');
+        });
+        // No two labels in one lane may overlap at the chart's minimum width.
+        const lanes = {};
+        placed.forEach(m => { (lanes[m.tier + ':' + m.lane] = lanes[m.tier + ':' + m.lane] || []).push(m); });
+        Object.values(lanes).forEach(list => {
+          const spans = list.map(m => ({ m, s: labelSpan(m) })).sort((a, b) => a.s.left - b.s.left);
+          for (let i = 1; i < spans.length; i++) {
+            if (spans[i].s.left < spans[i - 1].s.right + 4) problems.push('[' + spans[i - 1].m.id + '] label overlaps ' + spans[i].m.id);
+          }
+        });
+        return problems;
+      }
+
+      globalThis.MatAir = {
+        AREA, BUDGET, CHECKED, PLOT_MIN, CALLOUT_LEFT, DOT, PAD, TIERS, STEP_LABELS, STATUSES, MATS,
+        money, optTotal, optSqft, options, best, optText, matTotal, fmtMm, verdictOf, totalText, chartPrice, xPct, shareText, tierTop, plotHeight, labelSpan, calloutFacts,
+        defaultState, loadState, selfCheck,
+      };
+    })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+      const M = globalThis.MatAir;
+      M.selfCheck(M.MATS).forEach(p => console.warn('[gym-mat-air] ' + p));
+
+      const LS_KEY = 'gymMatAir.state.v1';
+      let saved = null;
+      try { saved = localStorage.getItem(LS_KEY); } catch (e) { /* storage unavailable */ }
+      const state = M.loadState(saved);
+      function persist() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ } }
+
+      const $ = id => document.getElementById(id);
+      const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const byId = Object.fromEntries(M.MATS.map(m => [m.id, m]));
+      const tierOf = m => M.TIERS.find(t => t.id === m.tier);
+      const EXT = '<svg class="ext-ic" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h4v4"/><path d="M12 2L6.5 7.5"/><path d="M10.5 8.5V12h-8.5V3.5H6"/></svg>';
+      const STATUS_ICON = {
+        ok: '<svg width="22" height="22" viewBox="0 0 22 22" role="img" aria-label="Confirmed"><circle cx="11" cy="11" r="11" style="fill:var(--t1)"/><path d="M6.5 11.3l3 2.9 6-6.2" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        warn: '<svg width="22" height="22" viewBox="0 0 22 22" role="img" aria-label="Not confirmed"><path d="M11 1.5l10 18H1z" style="fill:var(--t3)"/><rect x="10" y="7.5" width="2" height="6.5" rx="1" fill="#FFFFFF"/><rect x="10" y="15.4" width="2" height="2" rx="1" fill="#FFFFFF"/></svg>',
+        bad: '<svg width="22" height="22" viewBox="0 0 22 22" role="img" aria-label="Failed"><circle cx="11" cy="11" r="11" style="fill:var(--t5)"/><path d="M7.2 7.2l7.6 7.6M14.8 7.2l-7.6 7.6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>',
+        none: '<svg width="22" height="22" viewBox="0 0 22 22" role="img" aria-label="Nothing to check"><circle cx="11" cy="11" r="10" fill="none" style="stroke:var(--t4)" stroke-width="2"/><path d="M7 11h8" style="stroke:var(--t4)" stroke-width="2.2" stroke-linecap="round"/></svg>',
+      };
+      const newTab = ' (opens in a new tab)';
+      const key = t => `<span class="key key-${t.marker}" aria-hidden="true"></span>`;
+
+      // ---- Legend + chart -------------------------------------------------
+      $('legend').innerHTML = `<span><span class="mk mk-fill" aria-hidden="true">8</span>Number = thickness in mm</span>` +
+        M.TIERS.map(t => `<span>${key(t)}${esc(t.label)}</span>`).join('');
+
+      function pointHtml(m) {
+        const t = tierOf(m);
+        const pos = m.right ? `top:${M.tierTop(m.tier) + m.lane}px` : `top:${M.tierTop(m.tier) + m.lane}px;left:${M.xPct(m).toFixed(2)}%`;
+        const on = m.id === state.sel;
+        return `<button type="button" class="pt ${m.right ? 'out' : 'in'}${on ? ' is-sel' : ''}" style="${pos}" data-sel="${m.id}" aria-pressed="${on}"
+          aria-label="${esc(m.name)}, ${M.fmtMm(m.mm)} mm, ${esc(M.totalText(m))}, ${esc(M.verdictOf(m))}">
+          <span class="ring${t.marker === 'square' ? ' sq' : ''}"><span class="mk mk-${t.marker}" aria-hidden="true">${M.fmtMm(m.mm)}</span></span>
+          <span class="pt-name">${esc(m.short)}</span><span class="pt-price">${esc(M.chartPrice(m))}</span></button>`;
+      }
+      function renderChart() {
+        const labels = M.TIERS.map(t => `<div class="row-label" style="height:${t.height}px">${key(t)}<div><div class="rl-name">${esc(t.label)}</div><div class="rl-sub">${esc(t.sub)}</div></div></div>`).join('');
+        const bands = M.TIERS.map((t, i) => `<div class="band${i === M.TIERS.length - 1 ? ' last' : ''}" style="top:${M.tierTop(t.id)}px;height:${t.height}px"></div>`).join('');
+        const f = M.calloutFacts(M.MATS);
+        const callout = `<div class="callout" style="left:${M.CALLOUT_LEFT}%;width:${96 - M.CALLOUT_LEFT}%;top:${M.tierTop(3) + 10}px">
+          <strong>Every verified mat costs under ${M.money(f.verifiedMax)} delivered.</strong>
+          <p>More budget can’t buy a better certificate. Only Triumph, at ${esc(f.bench)}, adds tire-free.</p></div>`;
+        const ticks = [];
+        for (let v = 0; v <= M.BUDGET; v += 500) ticks.push(`<span style="left:${(v / M.BUDGET) * 100}%">${M.money(v)}</span>`);
+        $('chart').innerHTML = `<div></div><div class="cap-label"><span>${M.money(M.BUDGET)} cap</span></div>
+          <div>${labels}</div>
+          <div class="plot" style="height:${M.plotHeight()}px">${bands}${callout}${M.MATS.map(pointHtml).join('')}</div>
+          <div></div><div class="axis">${ticks.join('')}</div>
+          <div></div><div class="axis-title">Total for ${M.AREA} sq ft, delivered, before tax</div>`;
+      }
+
+      // ---- Selected card --------------------------------------------------
+      const extraLinks = (o, cls, name) => (o.more || []).map(x => `<a class="${cls}" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="Also buy the ${esc(x.label)} at ${esc(o.seller)}: ${esc(name)}${newTab}">+ ${esc(x.label)}${EXT}</a>`).join('');
+      function optionHtml(m, o, i, many) {
+        const price = M.optText(o, m.approx);
+        return `<div class="opt">
+          <a class="opt-link" href="${esc(o.url)}" target="_blank" rel="noopener" aria-label="${esc(o.seller)}, ${esc(o.variant)}, ${esc(price)}: ${esc(m.name)}${newTab}">
+            <span class="opt-seller">${esc(o.seller)}${EXT}</span>
+            <span class="opt-price">${esc(price)}${i === 0 && many ? '<span class="opt-tag">Cheapest</span>' : ''}</span>
+            <span class="opt-variant">${esc(o.variant)}</span>
+            <span class="opt-ship">${esc(o.qty)} · ${esc(o.ship)}</span>
+          </a>${o.more ? `<div>${extraLinks(o, 'opt-more', m.name)}</div>` : ''}</div>`;
+      }
+      function renderSelected() {
+        const m = byId[state.sel];
+        const t = tierOf(m);
+        const over = M.matTotal(m) > M.BUDGET;
+        const pct = Math.min(100, (M.matTotal(m) / M.BUDGET) * 100).toFixed(1);
+        const opts = M.options(m);
+        const top = opts[0];
+        const many = opts.length > 1;
+        const buyText = `Buy at ${top.seller}`;
+        const steps = m.steps.map((s, i) => `<li>${STATUS_ICON[s.status]}<div>
+            <div class="step-label">${i + 1} · ${esc(M.STEP_LABELS[i])}</div>
+            <div class="step-text">${esc(s.text)}</div>
+            ${s.link ? `<a class="step-link" href="${esc(s.link.url)}" target="_blank" rel="noopener" aria-label="${esc(s.link.label)}${newTab}">${esc(s.link.label)}${EXT}</a>` : ''}
+          </div></li>`).join('');
+        $('sel').innerHTML = `
+          <div class="sel-top">
+            <div class="sel-id">
+              <div class="eyebrow">Selected on the chart</div>
+              <h2 id="sel-title" tabindex="-1">${esc(m.name)}</h2>
+              <p class="sel-meta">${esc(top.seller)} · ${M.fmtMm(m.mm)} mm · ${esc(m.format)} · ${esc(top.qty)}</p>
+              <span class="chip chip-${t.id}">${key(t)}${esc(M.verdictOf(m))}</span>
+            </div>
+            <div class="sel-buy">
+              <div><div class="sel-total">${esc(M.totalText(m))}</div><div class="sel-ship">${esc(top.ship)}</div></div>
+              <div class="buy-wrap" id="buy-wrap">
+                <a class="buy" href="${esc(top.url)}" target="_blank" rel="noopener" aria-label="${esc(buyText)}, ${esc(top.variant)}${many ? ', the cheapest option' : ''}: ${esc(m.name)}${newTab}">${esc(buyText)}${EXT}</a>
+                ${many || top.more ? `<div class="buy-pop" id="buy-pop"><div class="buy-panel" role="group" aria-label="Every seller and colour for ${esc(m.name)}">
+                  <div class="buy-head">Every way to buy it, cheapest first</div>
+                  ${opts.map((o, i) => optionHtml(m, o, i, many)).join('')}
+                </div></div>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="share"><span>${esc(M.shareText(m))}</span><div class="share-track" role="img" aria-label="${esc(M.shareText(m))}"><i style="width:${pct}%;background:${over ? 'var(--t4)' : `var(--t${t.id})`}"></i></div></div>
+          <ol class="steps" aria-label="Proof chain">${steps}</ol>
+          ${m.ask ? `<p class="ask"><strong>To close the gap:</strong> ${esc(m.ask)}</p>` : ''}
+          <p class="note">${esc(m.note)}</p>`;
+      }
+
+      // ---- Table ----------------------------------------------------------
+      const tableOrder = M.MATS.slice().sort((a, b) => (a.right ? 1 : 0) - (b.right ? 1 : 0) || a.tier - b.tier || M.matTotal(a) - M.matTotal(b));
+      function renderTable() {
+        const rows = tableOrder.map(m => {
+          const t = tierOf(m);
+          const opts = M.options(m);
+          const b = opts[0];
+          return `<tr class="${m.id === state.sel ? 'is-sel' : ''}">
+            <th scope="row"><button type="button" class="name-btn" data-sel="${m.id}" data-jump="1">${esc(m.name)}</button></th>
+            <td><a class="ext" href="${esc(b.url)}" target="_blank" rel="noopener" aria-label="${esc(b.seller)}, ${esc(b.variant)}: ${esc(m.name)}${newTab}">${esc(b.seller)}${EXT}</a>${opts.length > 1 ? `<span class="more-n">+${opts.length - 1} more</span>` : ''}</td>
+            <td class="num">${M.fmtMm(m.mm)} mm</td>
+            <td><span class="proof-cell">${key(t)}${esc(M.verdictOf(m))}</span></td>
+            <td class="num">${esc(M.totalText(m))}</td></tr>`;
+        }).join('');
+        $('table').innerHTML = `<thead><tr><th scope="col">Mat (select to see its proof)</th><th scope="col">Buy from</th><th scope="col" class="num">Thickness</th><th scope="col">Air proof</th><th scope="col" class="num">Delivered, ${M.AREA} sq ft</th></tr></thead><tbody>${rows}</tbody>`;
+      }
+      $('foot').textContent = `Prices checked ${M.CHECKED}, before sales tax, for whole packs or rolls. Seller links open the product page in a new tab; hover the Buy button for every seller and colour. Rubber King’s band comes from its last public certificate (2023); its registration is current to Jan 31, 2027.`;
+
+      // ---- Selection ------------------------------------------------------
+      function select(id, jump) {
+        if (!byId[id]) return;
+        state.sel = id;
+        persist();
+        document.querySelectorAll('.pt').forEach(b => {
+          const on = b.dataset.sel === id;
+          b.classList.toggle('is-sel', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        renderSelected();
+        renderTable();
+        if (jump) {
+          $('sel').scrollIntoView({ block: 'start', behavior: 'smooth' });
+          $('sel-title').focus({ preventScroll: true });
+        }
+      }
+      // The seller list opens on hover or keyboard focus (CSS). Touch screens have no hover,
+      // so there the first tap on Buy opens the list instead of leaving the page.
+      let lastPointer = 'mouse';
+      document.addEventListener('pointerdown', e => { lastPointer = e.pointerType; }, true);
+      const menuOpen = () => $('buy-wrap') && $('buy-wrap').classList.contains('open');
+      function setMenu(open) { if ($('buy-wrap')) $('buy-wrap').classList.toggle('open', open); }
+      document.addEventListener('click', e => {
+        if (e.target.closest('#buy-wrap .buy') && lastPointer === 'touch' && $('buy-pop') && !menuOpen()) {
+          e.preventDefault();
+          setMenu(true);
+          return;
+        }
+        if (!e.target.closest('#buy-wrap')) setMenu(false);
+        const b = e.target.closest('[data-sel]');
+        if (b) select(b.dataset.sel, b.dataset.jump === '1');
+      });
+      document.addEventListener('keydown', e => {
+        const wrap = $('buy-wrap');
+        if (e.key !== 'Escape' || !wrap || !wrap.contains(document.activeElement) && !menuOpen()) return;
+        setMenu(false);
+        wrap.classList.add('shut');
+        wrap.querySelector('.buy').focus();
+      });
+      document.addEventListener('focusout', e => {
+        const wrap = $('buy-wrap');
+        if (wrap && !wrap.contains(e.relatedTarget)) wrap.classList.remove('shut');
+      });
+      document.addEventListener('mouseover', e => {
+        const wrap = $('buy-wrap');
+        if (wrap && wrap.classList.contains('shut') && !wrap.contains(document.activeElement) && wrap.contains(e.target)) wrap.classList.remove('shut');
+      });
+
+      renderChart();
+      renderSelected();
+      renderTable();
+    })();
+  </script>
+</body>
+</html>

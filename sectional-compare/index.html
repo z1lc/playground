@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>U-Sectional Compare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ground: #EEF1F0;
+      --surface: #FFFFFF;
+      --ink: #1D2321;
+      --ink-2: #4A5351;
+      --muted: #66706D;
+      --line: #D3D9D7;
+      --line-2: #E6EAE9;
+      --grid: #E3E8E6;
+      --fs: #4E6D37;        /* The Futon Shop: moss */
+      --fs-tint: #EDF2E8;
+      --md: #33528A;        /* Medley: indigo */
+      --md-tint: #E9EEF7;
+      --cmp: #5A636D;       /* Room & Board, Crate & Barrel: slate, de-emphasized */
+      --cmp-tint: #EEF0F3;
+      --target: #8F5B0C;    /* ochre, the 150″ reference line */
+      --focus: #33528A;
+      --good-bg: #E2F0D8;   /* table cells marked ✓ */
+      --part-bg: #FBEFC9;   /* ◐ */
+      --unknown-bg: #E9ECEC; /* ? */
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #141816;
+        --surface: #1C211F;
+        --ink: #E5EAE8;
+        --ink-2: #B3BCB9;
+        --muted: #8F9A97;
+        --line: #343C39;
+        --line-2: #282F2C;
+        --grid: #252C29;
+        --fs: #A3C186;
+        --fs-tint: #222A1D;
+        --md: #A5BBE6;
+        --md-tint: #1D2433;
+        --cmp: #AEB6BF;
+        --cmp-tint: #24282C;
+        --target: #E3AE52;
+        --focus: #A5BBE6;
+        --good-bg: #1F3020;
+        --part-bg: #362E17;
+        --unknown-bg: #292E30;
+      }
+    }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--ground);
+      color: var(--ink);
+      font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; }
+
+    header { max-width: 760px; }
+    .back { font-size: 0.875rem; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--ink); }
+    h1 {
+      font-size: clamp(2rem, 4.6vw, 3.25rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin: 14px 0 16px;
+    }
+    .lede { font-size: 1.125rem; color: var(--ink-2); max-width: 64ch; }
+
+
+    h2 {
+      font-size: 1.375rem;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+      margin: 56px 0 6px;
+    }
+    .section-note { color: var(--muted); font-size: 0.925rem; max-width: 72ch; }
+
+    /* Floor plans: the one bold element. All drawn on one inch-based scale. */
+    .plans {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
+      gap: 14px;
+    }
+    .plan {
+      appearance: none;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .plan:hover { border-color: var(--muted); }
+    .plan[aria-pressed="true"] { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+    .plan.hot { border-color: var(--brand); }
+    .plan svg { display: block; width: 100%; height: auto; }
+    .plan .name { font-weight: 700; font-size: 0.975rem; margin-top: 8px; line-height: 1.25; }
+    .plan .maker { font-size: 0.8rem; color: var(--brand); font-weight: 600; }
+    .plan .meta { font-size: 0.85rem; color: var(--ink-2); margin-top: 2px; }
+    .plan .from { font-size: 0.85rem; margin-top: 6px; }
+    .plan .from b { font-size: 1rem; }
+    .fs { --brand: var(--fs); --tint: var(--fs-tint); }
+    .md { --brand: var(--md); --tint: var(--md-tint); }
+    .cmp { --brand: var(--cmp); --tint: var(--cmp-tint); }
+
+    svg .gridline { stroke: var(--grid); stroke-width: 0.5; }
+    svg .piece { fill: var(--tint); stroke: var(--brand); stroke-width: 1.1; }
+    svg .seam { stroke: var(--brand); stroke-width: 0.6; opacity: 0.55; }
+    svg .target { stroke: var(--target); stroke-width: 0.9; stroke-dasharray: 3 2.5; }
+    svg .dim { fill: var(--ink-2); font-size: 7.5px; font-weight: 600; }
+    svg .dim-line { stroke: var(--muted); stroke-width: 0.5; }
+
+    /* Controls */
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      align-items: center;
+      font-size: 0.925rem;
+    }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+    .seg button {
+      appearance: none; font: inherit; color: var(--ink-2); background: transparent;
+      border: 0; padding: 6px 12px; cursor: pointer;
+    }
+    .seg button + button { border-left: 1px solid var(--line); }
+    .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+    .ctl-label { color: var(--muted); margin-right: 8px; }
+    .clear {
+      appearance: none; font: inherit; font-size: 0.875rem; color: var(--md);
+      background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 0;
+    }
+
+    /* Options list */
+    .list {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: minmax(170px, 1.15fr) minmax(200px, 1.5fr) minmax(150px, 1fr) 150px 120px;
+      gap: 16px;
+      padding: 16px 18px;
+      border-top: 1px solid var(--line-2);
+      align-items: start;
+    }
+    .row:first-child { border-top: 0; }
+    .row.head {
+      font-size: 0.8rem; color: var(--muted); font-weight: 600;
+      padding-top: 12px; padding-bottom: 10px; background: var(--ground);
+    }
+    .row:not(.head) { border-left: 3px solid transparent; }
+    .row:not(.head):hover, .row.hot { border-left-color: var(--brand); background: var(--tint); }
+    .cell-title { font-weight: 700; line-height: 1.3; }
+    .cell-sub { font-size: 0.85rem; color: var(--ink-2); margin-top: 2px; }
+    .maker-tag { font-size: 0.8rem; font-weight: 600; color: var(--brand); }
+    .cert {
+      display: inline-block; font-size: 0.75rem; font-weight: 600;
+      padding: 1px 7px; border-radius: 999px; margin-top: 6px;
+      border: 1px solid var(--line); color: var(--ink-2);
+    }
+    .cert.gots { border-color: var(--fs); color: var(--fs); }
+    .price { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+    .breakdown { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .links { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+    .links a { color: var(--brand); font-weight: 600; text-underline-offset: 3px; }
+    .empty { padding: 28px 20px; color: var(--ink-2); }
+
+    /* Materials comparison */
+    .dims-wrap {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    .dims { width: 100%; border-collapse: collapse; font-size: 0.925rem; min-width: 860px; }
+    .dims th, .dims td { padding: 10px 12px; text-align: right; border-top: 1px solid var(--line-2); white-space: nowrap; }
+    .dims thead th { border-top: 0; font-size: 0.8rem; font-weight: 600; color: var(--muted); white-space: normal; vertical-align: bottom; line-height: 1.25; }
+    .dims th:first-child, .dims td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+    .dims td:first-child { font-weight: 700; }
+    .dims td:first-child small { display: block; font-weight: 600; font-size: 0.75rem; color: var(--brand); }
+    .dims td.na { color: var(--muted); }
+    .dims tr.hot td { background: var(--tint); }
+    .materials {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 150px repeat(var(--cols, 4), minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.925rem;
+    }
+    .materials > div { padding: 12px 16px; border-top: 1px solid var(--line-2); }
+    .materials > .mh { border-top: 0; font-weight: 700; }
+    .materials > .mh { color: var(--brand); }
+    .materials > .ml { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+    .materials > .mc::before { content: attr(data-m); display: none; font-size: 0.8rem; font-weight: 600; color: var(--brand); }
+    .materials > .mc { display: flex; gap: 8px; align-items: baseline; }
+    .mark { flex: none; width: 1.2em; text-align: center; font-weight: 800; font-size: 1.3em; line-height: 1; }
+    .mark.good { color: var(--ink); }
+    .mark.part { color: var(--target); }
+    .mark.unknown { color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 0.875rem; color: var(--ink-2); }
+    .legend span { display: inline-flex; gap: 6px; align-items: baseline; }
+    .materials a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; white-space: nowrap; }
+    .materials a:hover { text-decoration-color: currentColor; }
+    .stars { position: relative; display: inline-block; margin-right: 6px; line-height: 1; white-space: nowrap; }
+    .materials > .mc.m-good, .legend .m-good { background: var(--good-bg); }
+    .materials > .mc.m-part, .legend .m-part { background: var(--part-bg); }
+    .materials > .mc.m-unknown, .legend .m-unknown { background: var(--unknown-bg); }
+    .legend .m-good, .legend .m-part, .legend .m-unknown { padding: 3px 10px 3px 6px; border-radius: 999px; }
+    .stars::before { content: '★★★★★'; color: var(--line); }
+    .stars::after { content: '★★★★★'; position: absolute; inset: 0 auto 0 0; width: calc(var(--r) / 5 * 100%); overflow: hidden; color: var(--target); }
+    .reviews { display: block; margin-top: 2px; color: var(--muted); font-size: 0.85rem; }
+
+    footer { margin-top: 48px; font-size: 0.85rem; color: var(--muted); max-width: 80ch; }
+    footer p + p { margin-top: 8px; }
+
+    @media (max-width: 900px) {
+      .row.head { display: none; }
+      .row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 16px;
+      }
+      .materials { grid-template-columns: minmax(0, 1fr); }
+      .materials > .mh { display: none; }
+      .materials > .ml { padding-bottom: 0; background: var(--ground); padding-top: 10px; }
+      .materials > .mc { border-top: 0; padding-top: 6px; display: grid; grid-template-columns: 9em 1.6em minmax(0, 1fr); }
+      .materials > .mc::before { display: block; }
+      .materials.nomarks > .mc { grid-template-columns: 9em minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="back" href="../">Playground</a>
+      <h1>U sectionals near 150&Prime;, in natural fabric</h1>
+      <p class="lede">A chaise on one end and a row of seats down the other, from two makers that build with latex and wool and add no flame retardants. The closest matches from Room &amp; Board and Crate &amp; Barrel are included for comparison. Every price below came from the maker&rsquo;s own configurator on November 29, 2026.</p>
+    </header>
+
+    <section>
+      <h2>What&rsquo;s inside</h2>
+      <p class="section-note">From each maker&rsquo;s product pages, swatch details and FAQ, plus each company&rsquo;s Trustpilot score. Sabai&rsquo;s <a href="https://sabai.design/products/the-eclipse-sofa-in-hemp" target="_blank" rel="noopener">Eclipse sleeper sofa in hemp</a> is a 70&Prime; sofa, not a sectional, so it&rsquo;s here only to compare materials. Hover over a cell for the details.</p>
+      <div class="legend" aria-hidden="true">
+        <span class="m-good"><b class="mark good">✓</b> Natural, or nothing added</span>
+        <span class="m-part"><b class="mark part">◐</b> Partly natural, or something added</span>
+        <span class="m-unknown"><b class="mark unknown">?</b> Not stated</span>
+      </div>
+      <div class="materials" id="materials"></div>
+    </section>
+
+    <section>
+      <h2>Compared with an organic mattress</h2>
+      <p class="section-note">Naturepedic&rsquo;s Serenade mattress isn&rsquo;t a sofa, but it&rsquo;s one of the most thoroughly certified organic products you can buy, so it shows how far each sofa maker&rsquo;s certifications go. Hover over a cell for the details.</p>
+      <div class="legend" aria-hidden="true">
+        <span class="m-good"><b class="mark good">✓</b> Certified organic, or fully listed</span>
+        <span class="m-part"><b class="mark part">◐</b> Tested but not organic, or partly certified</span>
+        <span class="m-unknown"><b class="mark unknown">?</b> None found</span>
+      </div>
+      <div class="materials" id="benchmark"></div>
+    </section>
+
+    <section>
+      <h2>Floor plans at one scale</h2>
+      <p class="section-note">Each square is one foot. The dashed line marks 150&Prime;. Pick a plan to show only its options. Where a maker doesn&rsquo;t publish a chaise dimension, the plan estimates it and says so under the drawing.</p>
+      <div class="plans" id="plans"></div>
+    </section>
+
+    <section>
+      <h2>Fabric, fill and price</h2>
+      <div class="controls">
+        <div><span class="ctl-label">Maker</span><span class="seg" id="maker-seg"></span></div>
+        <div><span class="ctl-label">Sort by</span><span class="seg" id="sort-seg"></span></div>
+        <button class="clear" id="clear-plan" hidden>Show all plans</button>
+      </div>
+      <div class="list" id="list" role="table" aria-label="Sectional options"></div>
+    </section>
+
+    <section>
+      <h2>Dimensions</h2>
+      <p class="section-note">In inches, with heights measured from the floor. A dash means the maker doesn&rsquo;t publish it. The Futon Shop gives only one height, 28&Prime;, so its seat and arm heights (marked ~) are measured from two product photos scaled to that height. Its arm is on the corner chairs, so the chaise end of the U has one and the open end of the return doesn&rsquo;t.</p>
+      <div class="dims-wrap"><table class="dims" id="dims"></table></div>
+    </section>
+
+    <section>
+      <h2>Medley&rsquo;s three U sectionals</h2>
+      <p class="section-note">All three use the same fill (organic latex wrapped in wool, with wool-filled back pillows), frame and fabric list, have a 65&Prime; chaise, are made in North Carolina and ship in 6&ndash;8 weeks. These are the differences. Hover over a cell for the details.</p>
+      <div class="materials" id="medley"></div>
+    </section>
+
+    <footer>
+      <p>Prices are what each site offered on November 29, 2026. The Futon Shop labels its 5-piece set &ldquo;30% off&rdquo;, but archived pages show the same price since at least July 2024, so treat it as the regular price. The Futon Shop totals add the 5-piece set to a separately priced armless loveseat, so you&rsquo;ll see two items at checkout; order them together so the fabric comes from one dye lot.</p>
+      <p>Futon Shop prices include its organic fill upgrade (GOLS organic latex and GOTS organic wool, +$400 per item). Your filters and sort order are saved in this browser.</p>
+      <p>Trustpilot scores were read on November 29, 2026. They rate each company overall, from whoever chose to leave a review, so they say more about delivery and service than about the sofa itself.</p>
+    </footer>
+  </div>
+
+  <script>
+    const FS_SET = 'https://www.thefutonshop.com/quick-ship-5-piece-modular';
+    const FS_LOVESEAT = 'https://www.thefutonshop.com/armless-loveseat-modular-custom';
+    const ORGANIC_UPGRADE = 400; // per item, never discounted
+
+    // Futon Shop piece prices by fabric tier: [sale, list]
+    const FS_PRICES = {
+      twill: { set: [8460.17, 12085.95], loveseat: [3149.96, 3499.95] },
+      slub:  { set: [9188.17, 13125.95], loveseat: [3329.96, 3699.95] },
+    };
+
+    const FABRICS = {
+      twill: { name: 'Organic cotton twill, 10 oz', fiber: '100% organic cotton', cert: 'GOTS', note: '6 colors, machine-washable covers' },
+      slub: { name: 'Flint organic slub cotton', fiber: '100% organic cotton', cert: 'GOTS', note: 'Same price: linen blends, hemp-cotton, 100% cotton. Check wool pricing in the configurator' },
+      madrone: { name: 'Madrone linen', fiber: '100% Belgian linen', cert: 'OEKO-TEX', note: '25,000 double rubs, washable covers' },
+      juneberry: { name: 'Juneberry cotton-linen', fiber: '63% cotton, 37% linen', cert: 'OEKO-TEX', note: '100,000 double rubs, the most durable of the three' },
+      stonecrop: { name: 'Stonecrop heavy linen', fiber: '100% Belgian linen, heavy weight', cert: 'OEKO-TEX', note: '22,000 double rubs, latex + wool pieces only' },
+      auckland: { name: 'Auckland natural', fiber: '50% cotton, 30% acrylic, 15% polypropylene, 5% linen', cert: 'OEKO-TEX', note: 'No stain-repellent finish. The most natural of Room & Board’s 36 fabrics; none are 100% natural fiber' },
+      solana: { name: 'Solana cotton canvas', fiber: '100% cotton', cert: 'OEKO-TEX', note: 'Has a stain-resistant finish, which Crate & Barrel says is made without PFAS. Its only 100% natural fabric for this sofa' },
+    };
+
+    // Footprints in inches, drawn with the chaise on the left. Pieces are [x, y, w, h].
+    const LAYOUTS = [
+      {
+        id: 'fs158', maker: 'fs', name: 'Modular U, 158″', width: 158, chaise: 64, ret: 94,
+        detail: '5-piece set plus 1 armless loveseat', lead: 'Ships in 4–8 weeks', fabrics: ['twill', 'slub'],
+        pieces: [[0, 0, 34, 34], [34, 0, 60, 34], [94, 0, 30, 34], [124, 0, 34, 34], [0, 34, 30, 30], [124, 34, 34, 60]],
+        seams: [[64, 0, 64, 34], [124, 64, 158, 64]],
+        links: [['5-piece set', FS_SET], ['Armless loveseat', FS_LOVESEAT]],
+      },
+      {
+        id: 'fs128', maker: 'fs', name: 'Modular U, 128″', width: 128, chaise: 64, ret: 64,
+        detail: '5-piece set on its own, with a short return', lead: 'Ships in 4–8 weeks', fabrics: ['twill', 'slub'],
+        pieces: [[0, 0, 34, 34], [34, 0, 60, 34], [94, 0, 34, 34], [0, 34, 30, 30], [94, 34, 34, 30]],
+        seams: [[64, 0, 64, 34]],
+        links: [['5-piece set', FS_SET]],
+      },
+      {
+        id: 'rio', maker: 'md', name: 'Rio U, 158″', width: 158, chaise: 65, ret: 100,
+        detail: '23″ seat depth, 37″ deep frame', lead: 'Ships in 6–8 weeks', fabrics: ['madrone', 'juneberry', 'stonecrop'],
+        outline: { depth: 37, chaiseWidth: 37, returnWidth: 37 }, // 30″ chaise cushion + 7″ arm, per Medley's tearsheet
+        links: [['Rio U', 'https://medleyhome.com/products/rio-u-sectional-in-latex-wool']],
+      },
+      {
+        id: 'riogrand', maker: 'md', name: 'Rio Grand U, 144″', width: 144, chaise: 65, ret: 108,
+        detail: '25″ seat depth, 40″ deep frame', lead: 'Ships in 7–9 weeks', fabrics: ['madrone', 'juneberry', 'stonecrop'],
+        outline: { depth: 40, chaiseWidth: 44, returnWidth: 40 },
+        links: [['Rio Grand U', 'https://medleyhome.com/products/rio-grand-u-sectional-in-latex-wool']],
+      },
+      {
+        id: 'blumen', maker: 'md', name: 'Blumen U, 142″', width: 142, chaise: 65, ret: 112, estNote: 'chaise width estimated',
+        detail: '24″ seat depth, 40″ deep frame. A 146″ extra-deep version also exists', lead: 'Ships in 7–9 weeks', fabrics: ['madrone', 'juneberry', 'stonecrop'],
+        outline: { depth: 40, chaiseWidth: 42, returnWidth: 40 },
+        links: [['Blumen U', 'https://medleyhome.com/products/blumen-u-sectional-in-latex-wool']],
+      },
+      {
+        id: 'linger', maker: 'rb', name: 'Linger 149×103″', width: 149, chaise: 66, ret: 103, estNote: 'chaise size estimated',
+        detail: 'Four-piece sectional with left-arm chaise. 23″ seat depth, 37″ deep frame', lead: 'Made in North Carolina', fabrics: ['auckland'],
+        outline: { depth: 37, chaiseWidth: 40, returnWidth: 37 },
+        links: [['Linger sectionals', 'https://www.roomandboard.com/catalog/living/sectionals-by-shape/linger-sectionals']],
+      },
+      {
+        id: 'lounge', maker: 'cb', name: 'Lounge 151×120″', width: 151, chaise: 64, ret: 120, estNote: 'chaise size estimated',
+        detail: 'Four-piece L-shaped with left-arm chaise. 24″ seat depth, 41″ deep frame', lead: 'Delivery scheduled by mid-January', fabrics: ['solana'],
+        outline: { depth: 41, chaiseWidth: 41, returnWidth: 41 },
+        links: [['Lounge 4-piece', 'https://www.crateandbarrel.com/lounge-4-piece-l-shaped-sectional-sofa-with-chaise-lounge/s632351']],
+      },
+    ];
+
+    // Fixed configurator prices: [sale, list]
+    const FIXED_PRICES = {
+      rio:      { madrone: [11511, 12790], juneberry: [12195, 13550], stonecrop: [13563, 15070] },
+      riogrand: { madrone: [12596, 13995], juneberry: [13316, 14795], stonecrop: [14756, 16395] },
+      blumen:   { madrone: [13271, 14745], juneberry: [13955, 15505], stonecrop: [15323, 17025] },
+      linger:   { auckland: [10500, 10500] },
+      lounge:   { solana: [11368, 11368] },
+    };
+
+    const MAKERS = { fs: 'The Futon Shop', md: 'Medley', rb: 'Room & Board', cb: 'Crate & Barrel' };
+    const GROUP = { fs: 'fs', md: 'md', rb: 'cmp', cb: 'cmp' }; // CSS class and maker filter
+    const FILL = {
+      md: 'GOLS organic latex, OEKO-TEX wool',
+      rb: 'Coil springs and CertiPUR-US foam wrapped in fiber, feather and down',
+      cb: 'Plant-based polyfoam wrapped in fiber and feather-down',
+    };
+    const layoutById = Object.fromEntries(LAYOUTS.map(l => [l.id, l]));
+
+    // Every option: a layout and a fabric.
+    const OPTIONS = [];
+    for (const l of LAYOUTS) {
+      for (const f of l.fabrics) OPTIONS.push({ id: `${l.id}-${f}`, layout: l.id, fabric: f });
+    }
+
+    function priceOf(opt) {
+      const l = layoutById[opt.layout];
+      if (l.maker !== 'fs') {
+        const [sale, list] = FIXED_PRICES[l.id][opt.fabric];
+        return { sale, list, parts: null, fill: FILL[l.maker] };
+      }
+      const tier = FS_PRICES[opt.fabric];
+      const add = ORGANIC_UPGRADE;
+      const parts = [['Set', tier.set[0] + add]];
+      let sale = tier.set[0] + add, list = tier.set[1] + add;
+      if (l.id === 'fs158') {
+        parts.push(['loveseat', tier.loveseat[0] + add]);
+        sale += tier.loveseat[0] + add;
+        list += tier.loveseat[1] + add;
+      }
+      return { sale, list, parts: parts.length > 1 ? parts : null, fill: 'GOLS organic latex, GOTS organic wool' };
+    }
+
+    // ---- State, saved to localStorage ----
+    const KEY = 'sectional-compare:v1';
+    const defaults = { maker: 'all', sort: 'price', plan: null };
+    let state = { ...defaults };
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      for (const k of Object.keys(defaults)) if (k in saved) state[k] = saved[k];
+    } catch (e) { /* keep defaults */ }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ } };
+
+    const money = n => '$' + Math.round(n).toLocaleString('en-US');
+
+    // ---- Floor plan drawing ----
+    const VB_W = 176, VB_H = 148, OX = 10, OY = 14; // inches; shared by every plan so they stay at one scale
+
+    function planSvg(l) {
+      const ns = [];
+      for (let x = 0; x <= VB_W; x += 12) ns.push(`<line class="gridline" x1="${OX + x}" y1="0" x2="${OX + x}" y2="${VB_H}"/>`);
+      for (let y = 0; y <= VB_H; y += 12) ns.push(`<line class="gridline" x1="0" y1="${OY + y}" x2="${VB_W + OX}" y2="${OY + y}"/>`);
+      let body = '';
+      if (l.pieces) {
+        body += l.pieces.map(([x, y, w, h]) => `<rect class="piece" x="${OX + x}" y="${OY + y}" width="${w}" height="${h}" rx="2"/>`).join('');
+        body += (l.seams || []).map(([x1, y1, x2, y2]) => `<line class="seam" x1="${OX + x1}" y1="${OY + y1}" x2="${OX + x2}" y2="${OY + y2}"/>`).join('');
+      } else {
+        const { depth: D, chaiseWidth: cw, returnWidth: rw } = l.outline;
+        const W = l.width, C = l.chaise, R = l.ret;
+        const pts = [[0, 0], [W, 0], [W, R], [W - rw, R], [W - rw, D], [cw, D], [cw, C], [0, C]]
+          .map(([x, y]) => `${OX + x},${OY + y}`).join(' ');
+        body += `<polygon class="piece" points="${pts}" stroke-linejoin="round"/>`;
+        body += `<line class="seam" x1="${OX + cw}" y1="${OY}" x2="${OX + cw}" y2="${OY + D}"/>`;
+        body += `<line class="seam" x1="${OX + W - rw}" y1="${OY}" x2="${OX + W - rw}" y2="${OY + D}"/>`;
+      }
+      const t = OX + 150;
+      const target = `<line class="target" x1="${t}" y1="${OY - 6}" x2="${t}" y2="${VB_H}"/>`;
+      const W = l.width;
+      const dims = `
+        <line class="dim-line" x1="${OX}" y1="${OY - 5}" x2="${OX + W}" y2="${OY - 5}"/>
+        <text class="dim" x="${OX + W / 2}" y="${OY - 7.5}" text-anchor="middle">${W}″</text>
+        <text class="dim" x="${OX + 4}" y="${OY + l.chaise + 9}">${l.chaise}″</text>
+        <text class="dim" x="${OX + W - 2}" y="${OY + l.ret + 9}" text-anchor="end">${l.ret}″</text>`;
+      const label = `${l.name} by ${MAKERS[l.maker]}: ${W} inches wide, ${l.chaise} inch chaise, ${l.ret} inch return`;
+      return `<svg viewBox="0 0 ${VB_W + OX + 2} ${VB_H}" role="img" aria-label="${label}">${ns.join('')}${target}${body}${dims}</svg>`;
+    }
+
+    function renderPlans() {
+      const el = document.getElementById('plans');
+      el.innerHTML = LAYOUTS.map(l => {
+        const prices = OPTIONS.filter(o => o.layout === l.id).map(o => priceOf(o).sale);
+        return `<button class="plan ${GROUP[l.maker]}" data-plan="${l.id}" aria-pressed="${state.plan === l.id}">
+          ${planSvg(l)}
+          <div class="maker">${MAKERS[l.maker]}${GROUP[l.maker] === 'cmp' ? ' (comparison)' : ''}</div>
+          <div class="name">${l.name}</div>
+          <div class="meta">${l.chaise}″ chaise, ${l.ret}″ return${l.estNote ? ', ' + l.estNote : ''}</div>
+          <div class="from">from <b>${money(Math.min(...prices))}</b></div>
+        </button>`;
+      }).join('');
+      el.querySelectorAll('.plan').forEach(b => {
+        b.addEventListener('click', () => {
+          state.plan = state.plan === b.dataset.plan ? null : b.dataset.plan;
+          save(); render();
+        });
+        b.addEventListener('mouseenter', () => hot(b.dataset.plan, true));
+        b.addEventListener('mouseleave', () => hot(b.dataset.plan, false));
+      });
+    }
+
+    function hot(planId, on) {
+      document.querySelectorAll(`[data-layout="${planId}"], .plan[data-plan="${planId}"]`).forEach(e => e.classList.toggle('hot', on));
+    }
+
+    // ---- Controls ----
+    function seg(id, options, key) {
+      const el = document.getElementById(id);
+      el.innerHTML = options.map(([v, label]) => `<button data-v="${v}" aria-pressed="${state[key] === v}">${label}</button>`).join('');
+      el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { state[key] = b.dataset.v; save(); render(); }));
+    }
+
+    function renderList() {
+      let rows = OPTIONS
+        .filter(o => state.maker === 'all' || GROUP[layoutById[o.layout].maker] === state.maker)
+        .filter(o => !state.plan || o.layout === state.plan)
+        .map(o => ({ ...o, p: priceOf(o), l: layoutById[o.layout], f: FABRICS[o.fabric] }));
+      rows.sort(state.sort === 'width'
+        ? (a, b) => Math.abs(a.l.width - 150) - Math.abs(b.l.width - 150) || a.p.sale - b.p.sale
+        : (a, b) => a.p.sale - b.p.sale);
+
+      const head = `<div class="row head" role="row">
+        <div role="columnheader">Layout</div><div role="columnheader">Fabric</div><div role="columnheader">Fill</div>
+        <div role="columnheader">Price</div><div role="columnheader">Buy</div></div>`;
+
+      const body = rows.map(r => {
+        const breakdown = r.p.parts ? `<div class="breakdown">${r.p.parts.map(([n, v]) => `${n} ${money(v)}`).join(' + ')}</div>` : '';
+        return `<div class="row ${GROUP[r.l.maker]}" role="row" data-layout="${r.l.id}">
+          <div role="cell">
+            <div class="maker-tag">${MAKERS[r.l.maker]}${GROUP[r.l.maker] === 'cmp' ? ' (comparison)' : ''}</div>
+            <div class="cell-title">${r.l.name}</div>
+            <div class="cell-sub">${r.l.detail}. ${r.l.lead}.</div>
+          </div>
+          <div role="cell">
+            <div class="cell-title">${r.f.name}</div>
+            <div class="cell-sub">${r.f.fiber}. ${r.f.note}.</div>
+            <span class="cert ${r.f.cert === 'GOTS' ? 'gots' : ''}">${r.f.cert === 'GOTS' ? 'GOTS organic' : 'OEKO-TEX 100'}</span>
+          </div>
+          <div role="cell" class="cell-sub">${r.p.fill}</div>
+          <div role="cell">
+            <div class="price">${money(r.p.sale)}</div>
+            ${breakdown}
+          </div>
+          <div role="cell" class="links">${r.l.links.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`).join('')}</div>
+        </div>`;
+      }).join('');
+
+      const list = document.getElementById('list');
+      list.innerHTML = head + (body || '<div class="empty">No options match these filters.</div>');
+      list.querySelectorAll('.row[data-layout]').forEach(r => {
+        r.addEventListener('mouseenter', () => hot(r.dataset.layout, true));
+        r.addEventListener('mouseleave', () => hot(r.dataset.layout, false));
+      });
+    }
+
+    // ---- Dimensions (inches). Strings so ranges and estimates read naturally; null = not published. ----
+    const DIMS = {
+      // Futon Shop publishes only the 28″ overall height; seat and arm heights are measured from two product photos.
+      fs158:    { depth: '34', seatDepth: null, seatHeight: '~15', arm: '~24', back: null, top: '28' },
+      fs128:    { depth: '34', seatDepth: null, seatHeight: '~15', arm: '~24', back: null, top: '28' },
+      rio:      { depth: '37', seatDepth: '23', seatHeight: '19', arm: '24', back: '29', top: '33' },
+      riogrand: { depth: '40', seatDepth: '25', seatHeight: '19', arm: '25', back: '29', top: '33' },
+      blumen:   { depth: '40 or 44', seatDepth: '24 or 28', seatHeight: '18–19', arm: '21', back: '28', top: '33' },
+      linger:   { depth: '37', seatDepth: '23', seatHeight: '17', arm: '22', back: '28', top: '32' },
+      lounge:   { depth: '41', seatDepth: '24', seatHeight: '18', arm: '25', back: '25', top: '37' },
+    };
+    const DIM_COLS = [
+      ['depth', 'Depth'], ['seatDepth', 'Seat depth'], ['seatHeight', 'Seat height'], ['arm', 'Arm height'],
+      ['back', 'Back height'], ['top', 'Height with back cushions'],
+    ];
+
+    function renderDims() {
+      const head = `<thead><tr><th>Layout</th>${DIM_COLS.map(([, label]) => `<th>${label}</th>`).join('')}</tr></thead>`;
+      const rows = LAYOUTS.map(l => {
+        const d = DIMS[l.id];
+        const cells = DIM_COLS.map(([k]) => {
+          const v = d[k];
+          if (v == null) return '<td class="na">—</td>';
+          return `<td>${v}″</td>`;
+        }).join('');
+        return `<tr class="${GROUP[l.maker]}" data-layout="${l.id}"><td><small>${MAKERS[l.maker]}</small>${l.name}</td>${cells}</tr>`;
+      }).join('');
+      document.getElementById('dims').innerHTML = head + `<tbody>${rows}</tbody>`;
+      document.querySelectorAll('#dims tr[data-layout]').forEach(r => {
+        r.addEventListener('mouseenter', () => hot(r.dataset.layout, true));
+        r.addEventListener('mouseleave', () => hot(r.dataset.layout, false));
+      });
+    }
+
+    // ---- What's inside ----
+    function trustpilot(score, count, domain) {
+      return `<a href="https://www.trustpilot.com/review/${domain}" target="_blank" rel="noopener">`
+        + `<span class="stars" style="--r:${score}" aria-hidden="true"></span>${score} of 5</a>`
+        + `<span class="reviews">${count.toLocaleString('en-US')} reviews</span>`;
+    }
+    // Each cell: [mark, short text, detail shown on hover]. Marks: good, part, unknown.
+    const MATERIALS = [
+      ['Fabric', {
+        fs: ['good', 'GOTS organic cotton', 'Organic cotton twill or Flint organic slub cotton, both GOTS certified'],
+        md: ['good', 'Linen or cotton-linen', 'Madrone or Stonecrop 100% Belgian linen, or Juneberry 63% cotton / 37% linen. OEKO-TEX Standard 100, not organic.'],
+        rb: ['part', '50% cotton blend', 'Auckland: 50% cotton, 30% acrylic, 15% polypropylene, 5% linen. None of Room & Board’s 36 fabrics are 100% natural fiber.'],
+        cb: ['good', '100% cotton', 'Solana cotton canvas, OEKO-TEX Standard 100. Crate & Barrel’s only 100% natural fabric for this sofa.'],
+        sb: ['good', 'Organic hemp and cotton', '55% organic hemp, 45% organic cotton, OEKO-TEX Standard 100. The organic content is verified to the Organic Content Standard, which covers the fiber but, unlike GOTS, not how it’s processed.'] }],
+      ['Stain finish', {
+        fs: ['unknown', 'None listed', 'No stain treatment mentioned on the product pages. Worth confirming in writing.'],
+        md: ['good', 'None', 'Listed under “natural fabrics without resistance”'],
+        rb: ['good', 'None', 'Auckland has no stain-repellent finish, and company policy bans added finishes and PFAS on upholstery fabric'],
+        cb: ['part', 'PFAS-free finish', 'Solana is stain-resistant. Crate & Barrel says its Easy Clean fabrics are made without PFAS.'],
+        sb: ['good', 'None', 'Sabai says the hemp blend has no chemical treatments and no PFAS'] }],
+      ['Cushions', {
+        fs: ['good', 'Organic latex and wool', 'GOLS organic latex wrapped in GOTS organic wool, via the organic fill upgrade included in every price here'],
+        md: ['good', 'Organic latex and wool', 'GOLS organic latex wrapped in OEKO-TEX wool, with wool-filled backs and wool frame padding'],
+        rb: ['part', 'Coils, foam and down', 'Encased coils in CertiPUR-US polyurethane foam, wrapped in fiber, feather and down'],
+        cb: ['part', 'Foam and feather-down', 'Plant-based polyfoam (still polyurethane) wrapped in fiber and feather-down'],
+        sb: ['part', 'Foam and coconut fiber', 'CertiPUR-US polyurethane foam (made without added flame retardants or formaldehyde) and coconut fiber bonded with natural latex. Sabai says its seat cushions and back pillows also use recycled polyester fiber.'] }],
+      ['Flame retardants', {
+        fs: ['good', 'None, wool barrier', 'Uses an organic wool layer as the fire barrier instead of chemical flame retardants'],
+        md: ['good', 'None, in writing', 'States it adds none, and uses no materials containing them, in fabric, filling or any other part'],
+        rb: ['good', 'None, in writing', 'Written policy bans added chemical flame retardants. Auckland passes CA TB 117-2013.'],
+        cb: ['unknown', 'No current statement', 'No current written policy found. Reported in 2015 to have mostly eliminated them.'],
+        sb: ['good', 'None, in writing', 'States the fabric and the foam have no added flame retardants'] }],
+      ['Frame', {
+        fs: ['part', 'Solid wood, legs not chemical-free', 'Solid, sustainably sourced wood. One listing notes the legs aren’t chemical-free and may stain.'],
+        md: ['good', 'Solid wood, formaldehyde-free ply', 'Solid wood plus formaldehyde-free PureBond plywood, with jute suspension. Lifetime frame warranty.'],
+        rb: ['unknown', 'Not listed', 'Made in North Carolina. Frame materials aren’t listed on the product page.'],
+        cb: ['good', 'FSC-certified wood', 'Benchmade frame of kiln-dried, FSC-certified hardwood. Crate & Barrel doesn’t mention plywood, but doesn’t rule it out either.'],
+        sb: ['part', 'FSC plywood, low formaldehyde', 'FSC-certified plywood that meets CARB Phase 2 formaldehyde limits, the legal limit for composite wood sold in the US. Low-emitting, but not formaldehyde-free like Medley’s plywood. Legs are FSC-certified maple.'] }],
+      // Durability isn't a health question, so published numbers get no mark.
+      ['Rub count', {
+        fs: ['unknown', 'Not published', 'The Futon Shop doesn’t list abrasion ratings for these fabrics on the product pages'],
+        md: [null, '22,000–100,000', 'Double rubs: Stonecrop 22,000, Madrone 25,000, Juneberry 100,000'],
+        rb: [null, '45,000', 'Auckland: 45,000 Wyzenbeek double rubs'],
+        cb: ['unknown', 'Not published', 'Crate & Barrel tags Solana “Highly Durable”, which it describes as contract-grade, but doesn’t give a rub count'],
+        sb: ['unknown', 'Not published', 'Sabai says the Eclipse passes ANSI/BIFMA X5.4 contract-grade durability tests, but gives no rub count for the hemp blend'] }],
+      // Trustpilot rates the whole company, not these sofas, so it gets no mark either.
+      ['Trustpilot', {
+        fs: [null, trustpilot(1.5, 1095, 'www.thefutonshop.com'), 'Most reviews from the past year are 1 star, about slow customer service, custom orders treated as final sale, and refunds. Most reviews are about futons and mattresses, not sofas.'],
+        md: [null, trustpilot(4.5, 187, 'medleyhome.com'), 'Only 18 reviews are from the past year. Recent complaints are mostly about delivery delays.'],
+        rb: [null, trustpilot(2.3, 55, 'roomandboard.com'), 'Complaints include peeling finishes, cushions leaking feathers, and customer service'],
+        cb: [null, trustpilot(1.1, 507, 'www.crateandbarrel.com'), 'Reviews cover everything Crate & Barrel sells, not just sofas'],
+        sb: [null, trustpilot('3.0', 4, 'sabai.design'), 'Only 4 reviews, too few to mean much. Sabai’s own site shows 4.4 from 19 reviews for this sofa.'] }],
+    ];
+    const MARK = { good: ['✓', 'Natural, or nothing added'], part: ['◐', 'Partly natural, or something added'], unknown: ['?', 'Not stated'] };
+    const esc = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+    // ---- Compared with an organic mattress ----
+    // Same cell shape as MATERIALS, but marks mean: good = certified organic or fully listed,
+    // part = tested but not organic, or only partly certified; unknown = none found.
+    const BENCH_MARK = { good: ['✓', 'Certified organic, or fully listed'], part: ['◐', 'Tested but not organic, or partly certified'], unknown: ['?', 'None found'] };
+    const BENCH_COLS = [['md', 'Medley', 'md'], ['sb', 'Sabai Eclipse sofa', 'cmp'], ['fs', 'The Futon Shop', 'fs'], ['np', 'Naturepedic Serenade', 'cmp']];
+    const BENCHMARK = [
+      ['Whole product certified', {
+        fs: ['part', 'GOTS-certified factory', 'The Futon Shop’s San Francisco factory is now GOTS certified (IDFL license 32860), for “the products and processes covered by our certification”. The sofa page certifies only the fabric, so ask whether this sofa is covered.'],
+        md: ['unknown', 'None found', 'Medley certifies the materials (latex, wool, fabric, wood), not the finished sofa'],
+        sb: ['unknown', 'None found', 'Sabai certifies the materials (OEKO-TEX fabric and coconut fiber, CertiPUR-US foam, FSC wood), not the finished sofa'],
+        np: ['good', 'GOTS organic, and more', 'The finished mattress is GOTS certified organic, MADE SAFE certified, EWG Verified, Greenguard Gold and UL Formaldehyde Free. Its Ohio factory is GOTS certified and audited every year.'] }],
+      ['Fabric', {
+        fs: ['good', 'GOTS organic cotton', 'Organic cotton twill or Flint organic slub cotton'],
+        md: ['part', 'Linen, OEKO-TEX tested', 'Madrone or Stonecrop Belgian linen, or Juneberry cotton-linen. OEKO-TEX Standard 100 tests for harmful substances but isn’t organic. Medley sells one organic cotton velvet, Canopy, but doesn’t offer it on these sectionals.'],
+        sb: ['part', 'Organic, OCS not GOTS', '55% organic hemp, 45% organic cotton, OEKO-TEX Standard 100. The Organic Content Standard verifies the organic fiber but, unlike GOTS, not how it’s processed.'],
+        np: ['good', 'GOTS organic cotton', 'Organic cotton cover and fill'] }],
+      ['Wool', {
+        fs: ['good', 'GOTS organic', 'Part of the organic fill upgrade, included in every price here'],
+        md: ['part', 'OEKO-TEX, not organic', 'Wraps the seat cushions and frame, and adds fluff to the back pillows'],
+        sb: ['unknown', 'No wool', 'No wool is listed, and Sabai doesn’t say what serves as the fire barrier'],
+        np: ['good', 'GOTS organic', 'Organic wool batting'] }],
+      ['Latex', {
+        fs: ['good', 'GOLS organic', 'Seat cushions wrapped in organic wool, via the organic fill upgrade'],
+        md: ['good', 'GOLS organic', 'Seat cushions wrapped in wool'],
+        sb: ['unknown', 'Foam instead', 'The cushions are CertiPUR-US polyurethane foam. Latex appears only as the binder in the coconut fiber, and Sabai doesn’t say whether that latex is organic.'],
+        np: ['good', 'GOLS organic', 'A 2″ comfort layer over glue-free encased steel coils'] }],
+      ['Flame retardants', {
+        fs: ['good', 'None', 'The wool layer is the fire barrier'],
+        md: ['good', 'None, in writing', 'States it adds none, and uses no materials containing them'],
+        sb: ['good', 'None, in writing', 'States the fabric and the foam have no added flame retardants'],
+        np: ['good', 'None', 'Meets flammability standards without added chemicals or barrier fabrics'] }],
+      ['Materials listed', {
+        fs: ['part', 'Main layers only', 'Organic cotton ticking and batting, wool, latex, coconut coir and certified sustainable wood. Thread, zippers and legs aren’t itemized, and one listing says the legs aren’t chemical-free.'],
+        md: ['part', 'Main layers only', 'FSC solid wood, formaldehyde-free PureBond plywood, jute and cotton webbing. Thread, zippers and linings aren’t itemized.'],
+        sb: ['part', 'Main layers only', 'Fabric, foam, coconut fiber, FSC plywood and maple legs. Sabai’s materials page adds that its seat cushions and back pillows use recycled and gel polyester fiber.'],
+        np: ['good', 'Everything, synthetics too', 'Includes the polypropylene coil wraps and interlinings, plant-based PLA batting, polyester thread, brass zipper and steel coils'] }],
+    ];
+
+    // ---- Medley's three U sectionals ----
+    // From Medley's product pages and dimension PDFs. No marks: these are differences, not health ratings.
+    const MEDLEY_COLS = [['rio', 'Rio U', 'md'], ['riogrand', 'Rio Grand U', 'md'], ['blumen', 'Blumen U', 'md']];
+    const priceRange = id => {
+      const sale = Object.values(FIXED_PRICES[id]).map(([s]) => s);
+      return `${money(Math.min(...sale))}–${money(Math.max(...sale))}`;
+    };
+    const MEDLEY_PRICE_NOTE = 'In Madrone, Juneberry or Stonecrop, with latex and wool fill';
+    const MEDLEY = [
+      ['Feel', {
+        rio: [null, 'Most upright, shallowest seat', 'Medley describes a moderately deep frame that works for sitting up or lying down'],
+        riogrand: [null, 'The Rio, scaled up', 'Same design and description as the Rio, with deeper seats, a longer return and wider cushions'],
+        blumen: [null, 'Lowest arms and back, for lounging', 'Medley: “deeper seat and lower frame” for lounging. The standard 24″ seat is 1″ shallower than the Rio Grand’s; the extra-deep version’s 28″ seat is the deepest of the three.'] }],
+      ['Price', {
+        rio: [null, priceRange('rio'), MEDLEY_PRICE_NOTE],
+        riogrand: [null, priceRange('riogrand'), MEDLEY_PRICE_NOTE],
+        blumen: [null, priceRange('blumen'), MEDLEY_PRICE_NOTE] }],
+      ['Widths offered', {
+        rio: [null, '130″ or 158″', 'Prices and plans here are for 158″'],
+        riogrand: [null, '144″ or 174″', 'Prices and plans here are for 144″'],
+        blumen: [null, '142″ or 172″', 'The extra-deep version is 146″ or 176″. Prices and plans here are for 142″ standard depth.'] }],
+      ['Return', {
+        rio: [null, '100″', 'Length of the side opposite the chaise'],
+        riogrand: [null, '108″', 'Length of the side opposite the chaise'],
+        blumen: [null, '112″, or 116″ extra deep', 'Length of the side opposite the chaise'] }],
+      ['Depth', {
+        rio: [null, '37″', ''],
+        riogrand: [null, '40″', ''],
+        blumen: [null, '40″, or 44″ extra deep', ''] }],
+      ['Seat depth', {
+        rio: [null, '23″', ''],
+        riogrand: [null, '25″', ''],
+        blumen: [null, '24″, or 28″ extra deep', ''] }],
+      ['Seat height', {
+        rio: [null, '19″', ''],
+        riogrand: [null, '19″', ''],
+        blumen: [null, '18–19″', 'The dimension drawing says 18″ and the product page says 19″'] }],
+      ['Arms', {
+        rio: [null, '7″ wide, 24″ high', ''],
+        riogrand: [null, '8″ wide, 25″ high', ''],
+        blumen: [null, '12″ wide, 21″ high, piped', 'Wider, lower arms with piping along them'] }],
+      ['Back', {
+        rio: [null, 'Frame 29″, pillows to 33″', 'Back pillows are 19″ tall and stand about 4″ above the frame'],
+        riogrand: [null, 'Frame 29″, pillows to 33″', 'Back pillows are 19″ tall and stand about 4″ above the frame'],
+        blumen: [null, 'Frame 28″, pillows to 33″', 'Back pillows stand about 5″ above the frame'] }],
+      ['Seat cushions', {
+        rio: [null, '28″ wide', 'The chaise cushion is 30″ wide. From Medley’s configuration drawings.'],
+        riogrand: [null, '30″ wide', 'The chaise cushion is 36″ wide. From Medley’s configuration drawings.'],
+        blumen: [null, '30″ wide', 'From Medley’s configuration drawings'] }],
+      ['Legs', {
+        rio: [null, 'Cafe or white oak, 1.5″', ''],
+        riogrand: [null, 'Cafe, white oak or maple, 1.5″', ''],
+        blumen: [null, '1″, no choice of finish', 'The configurator has no leg option for the Blumen'] }],
+    ];
+
+    // cols: [key, header, CSS group]; rows: [label, {key: [mark, short html, detail]}]; marks: null for no mark column
+    function renderGrid(id, cols, rows, marks) {
+      const cells = ['<div class="mh"></div>', ...cols.map(([, name, group]) => `<div class="mh ${group}">${name}</div>`)];
+      for (const [label, vals] of rows) {
+        cells.push(`<div class="ml">${label}</div>`);
+        for (const [key, name, group] of cols) {
+          const [mark, short, detail] = vals[key];
+          const markHtml = !marks ? '' : mark ? `<b class="mark ${mark}" aria-label="${marks[mark][1]}">${marks[mark][0]}</b>` : '<b class="mark" aria-hidden="true"></b>';
+          cells.push(`<div class="mc ${group}${marks && mark ? ' m-' + mark : ''}" data-m="${name}" title="${esc(detail)}">${markHtml}<span>${short}</span></div>`);
+        }
+      }
+      const el = document.getElementById(id);
+      el.style.setProperty('--cols', cols.length);
+      el.classList.toggle('nomarks', !marks);
+      el.innerHTML = cells.join('');
+    }
+
+    function render() {
+      seg('maker-seg', [['all', 'All'], ['fs', 'The Futon Shop'], ['md', 'Medley'], ['cmp', 'Comparisons']], 'maker');
+      seg('sort-seg', [['price', 'Price'], ['width', 'Closest to 150″']], 'sort');
+      document.getElementById('clear-plan').hidden = !state.plan;
+      renderPlans();
+      renderList();
+    }
+
+    document.getElementById('clear-plan').addEventListener('click', () => { state.plan = null; save(); render(); });
+    renderDims();
+    // Sabai isn't a sectional, so it appears only here, for its materials.
+    const MATERIAL_COLS = ['md', 'sb', 'fs', 'rb', 'cb'].map(m => m === 'sb' ? [m, 'Sabai Eclipse sofa', 'cmp'] : [m, MAKERS[m], GROUP[m]]);
+    renderGrid('materials', MATERIAL_COLS, MATERIALS, MARK);
+    renderGrid('benchmark', BENCH_COLS, BENCHMARK, BENCH_MARK);
+    renderGrid('medley', MEDLEY_COLS, MEDLEY, null);
+    render();
+  </script>
+</body>
+</html>

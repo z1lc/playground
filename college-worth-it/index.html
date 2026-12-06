@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="only light" />
+  <title>Was Your College Worth It?</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { color-scheme: only light; }
+    body {
+      background: #ecebe7;
+      color: #111;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      padding: 32px 16px 64px;
+    }
+    .page { max-width: 1100px; margin: 0 auto; }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 30px rgba(0, 0, 0, .06);
+    }
+    .card + .card { margin-top: 24px; }
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+    h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .sub { font-size: 14px; color: #444; margin-top: 6px; }
+    .src { font-size: 12px; color: #888; margin-top: 3px; }
+    .head-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
+    .link-btn { font: 600 13px/1 inherit; color: #111; padding: 8px 12px; border: 1px solid #cfcfcf; border-radius: 8px; background: #fff; cursor: pointer; }
+    .link-btn:hover { border-color: #999; }
+    .link-btn.done { color: #2f8a4a; border-color: #2f8a4a; }
+    .credit { font-size: 12px; font-weight: 600; color: #555; white-space: nowrap; }
+    .scroll { overflow-x: auto; }
+
+    /* School picker */
+    .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .picker { position: relative; }
+    .picker-btn {
+      font: 600 13px/1 inherit;
+      color: #111;
+      padding: 9px 12px;
+      border: 1px solid #cfcfcf;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .picker-btn:hover { border-color: #999; }
+    .picker-panel {
+      position: absolute;
+      z-index: 20;
+      top: calc(100% + 6px);
+      left: 0;
+      width: min(400px, 86vw);
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .15);
+      padding: 10px;
+    }
+    .picker-panel input[type=search] { width: 100%; font-size: 14px; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; }
+    .picker-actions { display: flex; gap: 8px; margin: 8px 0 4px; }
+    .picker-actions button { font-size: 12px; padding: 5px 9px; border: 1px solid #ddd; background: #f6f6f4; border-radius: 6px; cursor: pointer; }
+    .picker-actions button:hover { border-color: #aaa; }
+    .picker-list { list-style: none; max-height: 380px; overflow-y: auto; }
+    .picker-list .sec { font-size: 10.5px; font-weight: 800; color: #888; letter-spacing: .06em; text-transform: uppercase; padding: 10px 4px 4px; }
+    .picker-list label { display: flex; align-items: center; gap: 8px; padding: 5px 4px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .picker-list label:hover { background: #f3f3f0; }
+    .plogo, .tlogo { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+    .plogo { width: 30px; height: 18px; }
+    .tlogo { width: 44px; height: 20px; margin-right: 8px; vertical-align: middle; }
+    .plogo img, .tlogo img { max-width: 100%; max-height: 100%; }
+    .src a { color: inherit; }
+    .picker-list .st { margin-left: auto; padding-left: 8px; color: #999; font-size: 11px; white-space: nowrap; }
+    .picker-list .more { color: #999; font-size: 12px; padding: 8px 4px; }
+    .hint { font-size: 12px; color: #888; }
+
+    /* Chart */
+    .chart { position: relative; min-width: 640px; }
+    .chart svg { position: absolute; inset: 0; display: block; }
+    .chart.empty { height: 200px !important; }
+    .chart.empty > * { display: none; }
+    .empty-msg { display: none; }
+    .chart.empty > .empty-msg { display: flex; height: 100%; align-items: center; justify-content: center; color: #888; font-size: 14px; }
+    .lbl { position: absolute; white-space: nowrap; font-size: 13px; font-weight: 600; color: #222; line-height: 1; }
+    .quad { font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .tick { position: absolute; font-size: 11px; color: #8a8a8a; white-space: nowrap; line-height: 1; }
+
+    /* School marks: a Commons logo where there is one, else a hand-made wordmark (type and colors) or a plain label */
+    .badge {
+      position: absolute;
+      white-space: nowrap;
+      line-height: 1;
+      padding: 2px 3px;
+      border-radius: 4px;
+      cursor: default;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .badge:hover, .badge:focus-visible { outline: 2px solid rgba(0, 0, 0, .35); outline-offset: 2px; z-index: 5; }
+    .badge:focus { outline-offset: 2px; }
+    .logo { padding: 1px; line-height: 0; }
+    .logo img { display: block; }
+    .generic { font: 700 11.5px/1.1 -apple-system, Helvetica, sans-serif; color: #333; background: rgba(255, 255, 255, .85); border: 1px solid #c8c8c8; padding: 3px 6px; }
+    .auburn { font: 800 15px/1 Georgia, serif; color: #0c2340; letter-spacing: .05em; border-bottom: 3px solid #e87722; border-radius: 0; }
+    .gt { font: 900 28px/1 Georgia, serif; color: #b3a369; letter-spacing: -.06em; text-shadow: 1px 1px 0 #003057; }
+    .gsu { font: 800 11px/1 -apple-system, Helvetica, sans-serif; color: #fff; background: #0039a6; padding: 4px 6px; letter-spacing: .08em; }
+    .uw, .bama { display: flex; flex-direction: column; align-items: center; }
+    .uw { color: #4b2e83; }
+    .uw .big { font: 900 30px/0.9 Georgia, serif; text-shadow: 1.5px 1.5px 0 #b7a57a; }
+    .bama { color: #9e1b32; }
+    .bama .big { font: italic 900 28px/0.9 Georgia, serif; }
+    .uw .cap, .bama .cap { font: 800 7px/1 -apple-system, Helvetica, sans-serif; letter-spacing: .14em; margin-top: 2px; }
+    .rutgers { font: 900 17px/1 Georgia, serif; color: #cc0033; letter-spacing: .02em; }
+    .sbu { font: 800 13px/1 -apple-system, Helvetica, sans-serif; color: #990000; letter-spacing: .04em; border-left: 4px solid #990000; padding-left: 5px; border-radius: 0; }
+    .cal { font: italic 700 30px/1 'Snell Roundhand', 'Brush Script MT', 'Segoe Script', cursive; color: #003262; text-shadow: 1px 1px 0 #fdb515; padding: 0 6px; }
+    .sfsu { font: 900 14px/1 -apple-system, Helvetica, sans-serif; color: #463077; letter-spacing: .03em; border-bottom: 3px solid #c99700; border-radius: 0; }
+    .stanford { font: 700 21px/1 Georgia, serif; color: #8c1515; letter-spacing: -.01em; }
+    .scu { font: 700 13px/1 Georgia, serif; color: #862633; letter-spacing: .1em; }
+    .columbia { font: 700 14px/1 Georgia, serif; color: #1d4f91; letter-spacing: .14em; border-top: 3px solid #9bcbeb; padding-top: 3px; border-radius: 0; }
+    .nyu { font: 800 15px/1 -apple-system, Helvetica, sans-serif; color: #fff; background: #57068c; padding: 4px 7px; letter-spacing: .04em; }
+    .fordham { font: 800 15px/1 Georgia, serif; color: #860038; letter-spacing: .08em; }
+    .emory { font: 900 16px/1 -apple-system, Helvetica, sans-serif; color: #012169; letter-spacing: .08em; border-bottom: 3px solid #f2a900; border-radius: 0; }
+    .seattleu { font: 900 14px/1 -apple-system, Helvetica, sans-serif; color: #aa0000; letter-spacing: .03em; }
+    .hmc { font: 800 12px/1 -apple-system, Helvetica, sans-serif; color: #f6b21b; background: #111; padding: 4px 6px; letter-spacing: .08em; }
+    .penn { font: 900 17px/1 Georgia, serif; color: #011f5b; letter-spacing: .1em; border-bottom: 3px solid #990000; border-radius: 0; }
+    .uah { font: 900 17px/1 -apple-system, Helvetica, sans-serif; color: #0062b1; letter-spacing: .06em; }
+    .pitt { font: italic 900 25px/1 Georgia, serif; color: #003594; text-shadow: 1.5px 1.5px 0 #ffb81c; padding: 0 5px; }
+    .mit { font: 900 20px/1 -apple-system, Helvetica, sans-serif; color: #a31f34; letter-spacing: .02em; border-right: 5px solid #8a8b8c; padding-right: 5px; border-radius: 0; }
+    .princeton { font: 800 14px/1 Georgia, serif; color: #121212; letter-spacing: .1em; border-bottom: 3px solid #e77500; border-radius: 0; }
+    .lehigh { font: 800 15px/1 Georgia, serif; color: #653819; letter-spacing: .08em; }
+    .baruch { font: italic 700 19px/1 Georgia, serif; color: #0b3d91; }
+    .hunter { font: 900 14px/1 -apple-system, Helvetica, sans-serif; color: #1a1a1a; letter-spacing: .05em; border-bottom: 3px solid #5f259f; border-radius: 0; }
+    .harvard { font: 800 15px/1 Georgia, serif; color: #a51c30; letter-spacing: .1em; }
+    .yale { font: 700 24px/1 Georgia, serif; color: #00356b; }
+    .duke { font: 900 19px/1 Georgia, serif; color: #00539b; letter-spacing: .04em; }
+    .jhu { font: 700 12px/1 Georgia, serif; color: #002d72; letter-spacing: .08em; border-bottom: 2px solid #68ace5; border-radius: 0; }
+    .nu { font: 700 16px/1 -apple-system, Helvetica, sans-serif; color: #4e2a84; letter-spacing: -.01em; }
+    .uchicago { font: 700 14px/1 Georgia, serif; color: #800000; letter-spacing: .12em; }
+
+    .tip {
+      position: absolute;
+      z-index: 10;
+      width: 270px;
+      background: #111;
+      color: #f2f2f2;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      pointer-events: none;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+    }
+    .tip b { font-size: 14px; display: block; margin-bottom: 2px; }
+    .tip .meta { color: #aaa; margin-bottom: 8px; }
+    .tip .row { display: flex; justify-content: space-between; gap: 12px; }
+    .tip .row span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .tip .q { margin-top: 8px; font-weight: 800; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
+    .tip .front { margin-top: 4px; color: #7bd38f; font-weight: 600; }
+
+    /* Table */
+    h2 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+    .note { font-size: 13px; color: #555; line-height: 1.5; margin: 6px 0 16px; max-width: 760px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+    th { text-align: left; font-size: 11px; font-weight: 700; color: #777; text-transform: uppercase; letter-spacing: .05em; padding: 8px 10px; border-bottom: 1px solid #ddd; }
+    td { padding: 9px 10px; border-bottom: 1px solid #eee; }
+    th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td.type { color: #777; }
+    .chip { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .fr { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700; color: #2f8a4a; border: 1px solid #2f8a4a; border-radius: 3px; padding: 1px 4px; vertical-align: 1px; }
+
+    @media (max-width: 600px) {
+      body { padding: 16px 8px 40px; }
+      .card { padding: 20px 14px; border-radius: 14px; }
+      h1 { font-size: 26px; }
+      header { flex-direction: column; gap: 4px; }
+      .head-right { flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <header>
+        <div>
+          <h1>Was your college worth it?</h1>
+          <p class="sub">Yearly cost for a family making $110k+ vs. median salary 10 years after enrolling.</p>
+          <p class="src" id="src">Source: U.S. Dept. of Education College Scorecard.</p>
+        </div>
+        <div class="head-right">
+          <button type="button" class="link-btn" id="copyLink" title="Copy a link to this chart with the schools shown now">Copy link</button>
+          <div class="credit">After @forumdotmarket&rsquo;s chart</div>
+        </div>
+      </header>
+      <div class="toolbar">
+        <div class="picker" id="picker">
+          <button type="button" class="picker-btn" id="pickerBtn" aria-expanded="false" aria-controls="pickerPanel">Schools &#9662;</button>
+          <div class="picker-panel" id="pickerPanel" hidden>
+            <input type="search" id="pickerSearch" placeholder="Search by name or state (e.g. GA)" autocomplete="off" />
+            <div class="picker-actions">
+              <button type="button" id="pickerReset">Reset to default</button>
+              <button type="button" id="pickerClear">Clear all</button>
+            </div>
+            <ul class="picker-list" id="pickerList"></ul>
+          </div>
+        </div>
+        <span class="hint">Default: the efficient frontier plus the U.S. News 2027 top 10 national universities.</span>
+      </div>
+      <div class="scroll">
+        <div class="chart" id="chart">
+          <svg id="svg" aria-hidden="true"></svg>
+          <div class="tip" id="tip" hidden></div>
+          <div class="empty-msg">No schools picked. Use the Schools menu to add some.</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>The numbers</h2>
+      <p class="note">
+        <strong>Cost per year</strong> is the average net price (cost of attendance minus grants and scholarships) paid
+        by students from families earning over $110k who received federal aid; public schools are at in-state rates.
+        Families in that bracket who get no aid at all pay closer to the sticker price.
+        <strong>Salary</strong> is the median earnings, 10 years after they first enrolled, of students who received
+        federal aid. The chart&rsquo;s axes cross at the average of every four-year school in the data, weighted by
+        undergraduate enrollment, so the quadrants compare each school with what the typical U.S. undergrad&rsquo;s
+        college costs and pays, and the dashed <strong>efficient frontier</strong> links the
+        shown schools that no other shown school beats on both cost and salary. Hover or tap a school on the chart for its numbers. Caltech (tied #5) is missing:
+        the federal data has no $110k+ price for it.
+      </p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>School</th>
+              <th>Type</th>
+              <th class="num">Cost/yr ($110k+)</th>
+              <th class="num">Sticker/yr</th>
+              <th class="num">Median salary, 10 yrs</th>
+              <th>Quadrant</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    // Display name, wordmark and color for schools with a hand-made wordmark, keyed by IPEDS unit ID (the id in
+    // data.js). Every other school gets a plain label with a shortened name.
+    const STYLE = {
+      100858: { short: 'Auburn', cls: 'auburn', color: '#0c2340', html: 'AUBURN' },
+      139755: { short: 'Georgia Tech', cls: 'gt', color: '#b3a369', html: 'GT' },
+      139940: { short: 'Georgia State', cls: 'gsu', color: '#0039a6', html: 'GEORGIA STATE' },
+      236948: { short: 'University of Washington', cls: 'uw', color: '#4b2e83', html: '<span class="big">W</span><span class="cap">WASHINGTON</span>' },
+      186380: { short: 'Rutgers', cls: 'rutgers', color: '#cc0033', html: 'RUTGERS' },
+      196097: { short: 'Stony Brook', cls: 'sbu', color: '#990000', html: 'STONY BROOK' },
+      110635: { short: 'UC Berkeley', cls: 'cal', color: '#003262', html: 'Cal' },
+      122597: { short: 'SF State', cls: 'sfsu', color: '#463077', html: 'SF STATE' },
+      243744: { short: 'Stanford', cls: 'stanford', color: '#8c1515', html: 'Stanford' },
+      122931: { short: 'Santa Clara', cls: 'scu', color: '#862633', html: 'SANTA CLARA' },
+      190150: { short: 'Columbia', cls: 'columbia', color: '#1d4f91', html: 'COLUMBIA' },
+      193900: { short: 'NYU', cls: 'nyu', color: '#57068c', html: 'NYU' },
+      191241: { short: 'Fordham', cls: 'fordham', color: '#860038', html: 'FORDHAM' },
+      139658: { short: 'Emory', cls: 'emory', color: '#012169', html: 'EMORY' },
+      236595: { short: 'Seattle U', cls: 'seattleu', color: '#aa0000', html: 'SEATTLE U' },
+      215293: { short: 'Pitt', cls: 'pitt', color: '#003594', html: 'Pitt' },
+      115409: { short: 'Harvey Mudd', cls: 'hmc', color: '#111', html: 'HARVEY MUDD' },
+      215062: { short: 'Penn', cls: 'penn', color: '#011f5b', html: 'PENN' },
+      100706: { short: 'UAH', cls: 'uah', color: '#0062b1', html: 'UAH' },
+      100751: { short: 'Alabama', cls: 'bama', color: '#9e1b32', html: '<span class="big">A</span><span class="cap">ALABAMA</span>' },
+      166683: { short: 'MIT', cls: 'mit', color: '#a31f34', html: 'MIT' },
+      186131: { short: 'Princeton', cls: 'princeton', color: '#e77500', html: 'PRINCETON' },
+      213543: { short: 'Lehigh', cls: 'lehigh', color: '#653819', html: 'LEHIGH' },
+      190512: { short: 'Baruch (CUNY)', cls: 'baruch', color: '#0b3d91', html: 'Baruch' },
+      190594: { short: 'Hunter (CUNY)', cls: 'hunter', color: '#5f259f', html: 'HUNTER' },
+      166027: { short: 'Harvard', cls: 'harvard', color: '#a51c30', html: 'HARVARD' },
+      130794: { short: 'Yale', cls: 'yale', color: '#00356b', html: 'Yale' },
+      198419: { short: 'Duke', cls: 'duke', color: '#00539b', html: 'DUKE' },
+      162928: { short: 'Johns Hopkins', cls: 'jhu', color: '#002d72', html: 'JOHNS HOPKINS' },
+      147767: { short: 'Northwestern', cls: 'nu', color: '#4e2a84', html: 'Northwestern' },
+      144050: { short: 'UChicago', cls: 'uchicago', color: '#800000', html: 'UCHICAGO' },
+    };
+
+    // Shown until the visitor changes the selection:
+    // - the efficient frontier of well-known schools: nonprofit, 4,000+ undergrads (Hunter, Baruch, Georgia Tech,
+    //   Lehigh, Princeton, MIT), plus Harvey Mudd, which tops every school on salary;
+    // - the U.S. News 2027 top 10 national universities (11 with the tie at #9). Caltech (#5) has no $110k+ price
+    //   in the Scorecard data, so it is not in data.js and is skipped.
+    const FRONTIER_IDS = [190594, 190512, 139755, 213543, 186131, 166683, 115409];
+    const TOP10_IDS = [166683, 186131, 166027, 130794, 110404, 243744, 215062, 198419, 162928, 147767, 144050];
+    const STORE_KEY = 'college-worth-it:selected';
+    const LOGO_BOX = [120, 34];  // the most room a logo gets on the chart, in px (width, height)
+
+    const QUADS = {
+      goated: { label: 'Financially goated', color: '#2f8a4a' },
+      loans: { label: 'Worth the loans', color: '#2a6fb0' },
+      cheap: { label: 'At least it was cheap', color: '#6b6b6b' },
+      vibes: { label: 'Paying for the vibes', color: '#d0453f' },
+    };
+
+    const $ = id => document.getElementById(id);
+    const chart = $('chart'), svg = $('svg'), tip = $('tip');
+
+    const money = n => n == null ? '—' : '$' + Math.round(n).toLocaleString('en-US');
+    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    // Average of f over schools, each counted in proportion to its undergraduate enrollment.
+    const enrollmentAvg = (list, f) =>
+      list.reduce((sum, s) => sum + f(s) * s.undergrads, 0) / list.reduce((sum, s) => sum + s.undergrads, 0);
+    const el = (cls, html) => {
+      const d = document.createElement('div');
+      d.className = cls;
+      d.innerHTML = html;
+      chart.appendChild(d);
+      return d;
+    };
+    // Chart logo, sized from its stored pixel size so the label layout knows its box before the image loads.
+    const logoImg = (s, alt) => {
+      const [w, h] = s.logo, k = Math.min(LOGO_BOX[0] / w, LOGO_BOX[1] / h);
+      return `<img src="logos/${s.id}.webp" width="${Math.round(w * k)}" height="${Math.round(h * k)}" alt="${esc(alt)}" draggable="false">`;
+    };
+    // Small logo for the checklist and the table (empty when the school has none).
+    const logoThumb = s => s.logo ? `<img src="logos/${s.id}.webp" alt="" loading="lazy">` : '';
+    const kind = s =>({ public: 'Public', private: 'Private', 'for-profit': 'For-profit' })[s.ownership];
+    // Scorecard names, tidied for display ("University of Michigan-Ann Arbor" stays, "-Main Campus" goes).
+    const cleanName = n => n.replace(/-Main Campus$/, '').replace(' in the City of New York', '').replace(/^The /, '');
+    // Shorter still, for chart labels and the table.
+    const shortName = n => cleanName(n)
+      .replace(/^University of California-/, 'UC ')
+      .replace(/ University-/, '-')
+      .replace(/ University$/, '')
+      .replace(/^University of /, 'U. of ');
+
+    let all, byId, selected, schools = [], midX, midY, xDom, yDom, labels, frontier = [];
+
+    if (window.COLLEGE_DATA) init(window.COLLEGE_DATA);
+    else chart.textContent = 'Could not load data.js.';
+
+    function init(data) {
+      // A school's mark on the chart: its Wikimedia Commons logo if it has one, else its hand-made wordmark, else its
+      // name on a plain label.
+      all = data.schools.map(s => {
+        const st = STYLE[s.id], short = st?.short || shortName(s.name);
+        const look = s.logo ? { cls: 'logo', html: logoImg(s, short) }
+          : st ? { cls: st.cls, html: st.html }
+          : { cls: 'generic', html: esc(short) };
+        return { ...s, short, color: st?.color || '#555', ...look };
+      });
+      byId = new Map(all.map(s => [s.id, s]));
+      selected = new Set(loadSelection());
+      // The axes cross at the enrollment-weighted average of every school in the data: what the typical undergrad's
+      // school costs and pays. A school's quadrant compares it with that and doesn't change with what else is shown.
+      midX = enrollmentAvg(all, s => s.cost_110k);
+      midY = enrollmentAvg(all, s => s.earnings_10yr);
+
+      const release = new Date(data.release + 'T00:00').toLocaleString('en-US', { month: 'short', year: 'numeric' });
+      $('src').dataset.release = release;
+      $('pickerSearch').placeholder = `Search ${all.length.toLocaleString('en-US')} schools by name or state (e.g. GA)`;
+
+      labels = {
+        goated: el('lbl quad', QUADS.goated.label),
+        loans: el('lbl quad', QUADS.loans.label),
+        cheap: el('lbl quad', QUADS.cheap.label),
+        vibes: el('lbl quad', QUADS.vibes.label),
+        left: el('lbl', '&larr; Cheap'),
+        right: el('lbl', 'Expensive &rarr;'),
+        up: el('lbl', '&uarr; Grads earn more'),
+        down: el('lbl', '&darr; Grads earn less'),
+      };
+      for (const q of Object.keys(QUADS)) labels[q].style.color = QUADS[q].color;
+      chart.appendChild(tip);
+      document.addEventListener('click', hideTip);
+
+      setupPicker();
+      $('copyLink').addEventListener('click', copyLink);
+      render();
+      let raf;
+      window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); });
+    }
+
+    function defaultIds() {
+      return [...new Set([...FRONTIER_IDS, ...TOP10_IDS])].filter(id => byId.has(id));
+    }
+
+    // A shared link (?schools=id,id,...) wins; otherwise the visitor's saved selection; otherwise the default.
+    function loadSelection() {
+      const param = new URLSearchParams(location.search).get('schools');
+      if (param !== null) {
+        const ids = param.split(',').map(Number).filter(id => byId.has(id));
+        localStorage.setItem(STORE_KEY, JSON.stringify(ids));
+        return ids;
+      }
+      try {
+        const ids = JSON.parse(localStorage.getItem(STORE_KEY));
+        if (Array.isArray(ids)) return ids.filter(id => byId.has(id));
+      } catch { /* fall through to the default */ }
+      return defaultIds();
+    }
+
+    // This page's address with the current selection, so it can be shared or bookmarked.
+    function selectionUrl() {
+      const url = new URL(location.href);
+      url.search = '?schools=' + [...selected].sort((a, b) => a - b).join(',');
+      url.hash = '';
+      return url.href;
+    }
+
+    // Save to localStorage and keep the address bar in step, so a refresh or a copied address shows the same schools.
+    function saveSelection() {
+      localStorage.setItem(STORE_KEY, JSON.stringify([...selected]));
+      history.replaceState(null, '', selectionUrl());
+    }
+
+    async function copyLink() {
+      const btn = $('copyLink'), url = selectionUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        // No async clipboard (e.g. a page opened from disk): copy through a temporary text box instead.
+        const box = Object.assign(document.createElement('textarea'), { value: url });
+        document.body.appendChild(box);
+        box.select();
+        document.execCommand('copy');
+        box.remove();
+      }
+      btn.textContent = 'Link copied';
+      btn.classList.add('done');
+      clearTimeout(copyLink.timer);
+      copyLink.timer = setTimeout(() => { btn.textContent = 'Copy link'; btn.classList.remove('done'); }, 2000);
+    }
+
+    function badgeFor(s) {
+      if (s.node) return s.node;
+      const b = document.createElement('div');
+      b.className = 'badge ' + s.cls;
+      b.innerHTML = s.html;
+      b.tabIndex = 0;
+      b.setAttribute('role', 'button');
+      b.setAttribute('aria-label', `${s.name}: ${money(s.cost_110k)} a year, ${money(s.earnings_10yr)} median salary`);
+      b.addEventListener('mouseenter', () => showTip(s));
+      b.addEventListener('mouseleave', hideTip);
+      b.addEventListener('focus', () => showTip(s));
+      b.addEventListener('blur', hideTip);
+      b.addEventListener('click', e => { e.stopPropagation(); showTip(s); });
+      return (s.node = b);
+    }
+
+    // Recompute everything that depends on which schools are shown, then redraw.
+    function render() {
+      schools = all.filter(s => selected.has(s.id));
+      for (const s of all) if (s.node && !selected.has(s.id)) s.node.remove();
+      for (const s of schools) if (!s.node || !s.node.isConnected) chart.insertBefore(badgeFor(s), tip);
+
+      $('pickerBtn').innerHTML = `Schools: ${schools.length} shown &#9662;`;
+      chart.classList.toggle('empty', !schools.length);
+      $('src').innerHTML = `Source: U.S. Dept. of Education College Scorecard, ${$('src').dataset.release}. ` +
+        `Axes cross at the enrollment-weighted average of all ${all.length.toLocaleString('en-US')} four-year schools ` +
+        `(${money(midX)}/yr, ${money(midY)} salary). ` +
+        'Dashed line: efficient frontier (no other school shown is both cheaper and better paid). ' +
+        'Logos: <a href="logo-credits.html">Wikimedia Commons</a>.';
+
+      if (schools.length) {
+        for (const s of schools) {
+          const cheap = s.cost_110k < midX, rich = s.earnings_10yr >= midY;
+          s.quad = rich ? (cheap ? 'goated' : 'loans') : (cheap ? 'cheap' : 'vibes');
+          s.frontier = false;
+        }
+        // Efficient frontier: going from cheapest up, keep each school that out-earns every cheaper one.
+        let best = -Infinity;
+        frontier = [];
+        for (const s of [...schools].sort((a, b) => a.cost_110k - b.cost_110k || b.earnings_10yr - a.earnings_10yr)) {
+          if (s.earnings_10yr > best) { frontier.push(s); s.frontier = true; best = s.earnings_10yr; }
+        }
+        // Pad the range of the shown schools and the crosshair, with a minimum span so one or two schools still get a
+        // sensible chart.
+        const domain = (vals, minSpan, f) => {
+          let lo = Math.min(...vals), hi = Math.max(...vals);
+          if (hi - lo < minSpan) { const mid = (lo + hi) / 2; lo = mid - minSpan / 2; hi = mid + minSpan / 2; }
+          return [lo - (hi - lo) * f, hi + (hi - lo) * f];
+        };
+        xDom = domain([midX, ...schools.map(s => s.cost_110k)], 20000, 0.13);
+        yDom = domain([midY, ...schools.map(s => s.earnings_10yr)], 30000, 0.14);
+      }
+      renderTable();
+      layout();
+    }
+
+    function layout() {
+      if (!schools.length) return;
+      const W = chart.clientWidth;
+      const H = Math.round(Math.min(Math.max(W * 0.78, 560), 860));
+      chart.style.height = H + 'px';
+      const X = v => (v - xDom[0]) / (xDom[1] - xDom[0]) * W;
+      const Y = v => H - (v - yDom[0]) / (yDom[1] - yDom[0]) * H;
+      const cx = X(midX), cy = Y(midY);
+
+      // Place a label by its left/top and return its box.
+      const put = (node, left, top) => {
+        node.style.left = left + 'px';
+        node.style.top = top + 'px';
+        return { x: left, y: top, w: node.offsetWidth, h: node.offsetHeight };
+      };
+      const m = 14;
+      const wh = n => [n.offsetWidth, n.offsetHeight];
+      const L = labels;
+      const boxes = {
+        goated: put(L.goated, m, m),
+        loans: put(L.loans, W - m - L.loans.offsetWidth, m),
+        cheap: put(L.cheap, m, H - m - L.cheap.offsetHeight),
+        vibes: put(L.vibes, W - m - L.vibes.offsetWidth, H - m - L.vibes.offsetHeight),
+        left: put(L.left, 8, cy - wh(L.left)[1] / 2),
+        right: put(L.right, W - 8 - wh(L.right)[0], cy - wh(L.right)[1] / 2),
+        up: put(L.up, cx - wh(L.up)[0] / 2, 10),
+        down: put(L.down, cx - wh(L.down)[0] / 2, H - 10 - wh(L.down)[1]),
+      };
+
+      // Background, crosshair axes and ticks
+      const b = boxes;
+      let s = `<defs>
+        <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#c9ead3"/><stop offset="1" stop-color="#c9ead3" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="gRed" x1="1" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#f8d3d0"/><stop offset="1" stop-color="#f8d3d0" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="${cx}" height="${cy}" fill="url(#gGreen)"/>
+      <rect x="${cx}" y="${cy}" width="${W - cx}" height="${H - cy}" fill="url(#gRed)"/>
+      <g stroke="#2a2a2a" stroke-width="1.25">
+        <line x1="${b.left.x + b.left.w + 6}" y1="${cy}" x2="${b.right.x - 6}" y2="${cy}"/>
+        <line x1="${cx}" y1="${b.up.y + b.up.h + 6}" x2="${cx}" y2="${b.down.y - 6}"/>
+      </g>`;
+
+      chart.querySelectorAll('.tick').forEach(t => t.remove());
+      const ticks = [];
+      for (let v = Math.max(0, Math.ceil(xDom[0] / 10000) * 10000); v < xDom[1]; v += 10000) {
+        const x = X(v);
+        if (Math.abs(x - cx) < 34 || x < b.left.x + b.left.w + 30 || x > b.right.x - 30) continue;
+        ticks.push({ x, y: cy, text: `$${v / 1000}k/yr`, axis: 'x' });
+      }
+      for (let v = Math.max(0, Math.ceil(yDom[0] / 20000) * 20000); v < yDom[1]; v += 20000) {
+        const y = Y(v);
+        if (Math.abs(y - cy) < 24 || y < b.up.y + b.up.h + 20 || y > b.down.y - 20) continue;
+        ticks.push({ x: cx, y, text: `$${v / 1000}k`, axis: 'y' });
+      }
+      for (const t of ticks) {
+        const n = document.createElement('div');
+        n.className = 'tick';
+        n.textContent = t.text;
+        t.node = n;
+        chart.insertBefore(n, chart.querySelector('.badge'));
+        if (t.axis === 'x') {
+          s += `<line x1="${t.x}" y1="${cy - 3}" x2="${t.x}" y2="${cy + 3}" stroke="#2a2a2a"/>`;
+          t.box = put(n, t.x - n.offsetWidth / 2, cy + 7);
+        } else {
+          s += `<line x1="${cx - 3}" y1="${t.y}" x2="${cx + 3}" y2="${t.y}" stroke="#2a2a2a"/>`;
+          t.box = put(n, cx + 7, t.y - n.offsetHeight / 2);
+        }
+      }
+
+      // Wordmarks start centered on their data point, then get nudged apart so none overlap.
+      const nodes = schools.map(sc => {
+        const w = sc.node.offsetWidth, h = sc.node.offsetHeight;
+        const ax = X(sc.cost_110k), ay = Y(sc.earnings_10yr);
+        return { sc, w, h, ax, ay, x: ax, y: ay };
+      });
+      const obstacles = Object.values(boxes).map(o => ({ x: o.x + o.w / 2, y: o.y + o.h / 2, w: o.w, h: o.h }));
+      relax(nodes, obstacles, W, H);
+
+      // Drop tick labels that a wordmark covers.
+      const hit = (r, n) => r.x < n.x + n.w / 2 && r.x + r.w > n.x - n.w / 2 && r.y < n.y + n.h / 2 && r.y + r.h > n.y - n.h / 2;
+      for (const t of ticks) if (nodes.some(n => hit(t.box, n))) t.node.remove();
+
+      for (const n of nodes) {
+        n.sc.node.style.left = (n.x - n.w / 2) + 'px';
+        n.sc.node.style.top = (n.y - n.h / 2) + 'px';
+        n.sc.box = n;
+        // Leader from the true point to the nearest edge of the wordmark, if it got pushed off its point
+        const ex = Math.max(n.x - n.w / 2, Math.min(n.ax, n.x + n.w / 2));
+        const ey = Math.max(n.y - n.h / 2, Math.min(n.ay, n.y + n.h / 2));
+        if (Math.hypot(n.ax - ex, n.ay - ey) > 6) {
+          s += `<line x1="${n.ax}" y1="${n.ay}" x2="${ex}" y2="${ey}" stroke="${n.sc.color}" stroke-opacity=".55"/>`;
+          s += `<circle cx="${n.ax}" cy="${n.ay}" r="3" fill="${n.sc.color}"/>`;
+        }
+      }
+
+      // Frontier line from point to point, cut back at each wordmark's edge so it doesn't run through the text.
+      // exitT: how far (0..1) along the segment from (px,py) we stay inside wordmark n; 0 if the point is outside it.
+      const exitT = (px, py, dx, dy, n) => {
+        const hw = n.w / 2 + 3, hh = n.h / 2 + 3;
+        if (Math.abs(px - n.x) > hw || Math.abs(py - n.y) > hh) return 0;
+        let t = 1;
+        if (dx) t = Math.min(t, ((dx > 0 ? n.x + hw : n.x - hw) - px) / dx);
+        if (dy) t = Math.min(t, ((dy > 0 ? n.y + hh : n.y - hh) - py) / dy);
+        return t;
+      };
+      for (let i = 1; i < frontier.length; i++) {
+        const p = frontier[i - 1], q = frontier[i];
+        const x1 = X(p.cost_110k), y1 = Y(p.earnings_10yr), dx = X(q.cost_110k) - x1, dy = Y(q.earnings_10yr) - y1;
+        const t0 = exitT(x1, y1, dx, dy, p.box), t1 = 1 - exitT(x1 + dx, y1 + dy, -dx, -dy, q.box);
+        if (t1 - t0 > 0.02) {
+          s += `<line x1="${x1 + dx * t0}" y1="${y1 + dy * t0}" x2="${x1 + dx * t1}" y2="${y1 + dy * t1}" ` +
+            'stroke="#2f8a4a" stroke-width="1.75" stroke-dasharray="6 5" stroke-opacity=".75"/>';
+        }
+      }
+
+      svg.setAttribute('width', W);
+      svg.setAttribute('height', H);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.innerHTML = s;
+      hideTip();
+    }
+
+    // Push overlapping boxes apart along the axis of least overlap; a weak spring keeps each near its point.
+    function relax(nodes, obstacles, W, H) {
+      const gap = 4;
+      const sep = (a, b, moveB) => {
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const ox = (a.w + b.w) / 2 + gap - Math.abs(dx);
+        const oy = (a.h + b.h) / 2 + gap - Math.abs(dy);
+        if (ox <= 0 || oy <= 0) return;
+        const share = moveB ? 0.5 : 1;
+        if (ox < oy) {
+          const d = ox * share * (dx >= 0 ? 1 : -1);
+          a.x -= d;
+          if (moveB) b.x += d;
+        } else {
+          const d = oy * share * (dy >= 0 ? 1 : -1);
+          a.y -= d;
+          if (moveB) b.y += d;
+        }
+      };
+      for (let it = 0; it < 400; it++) {
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) sep(nodes[i], nodes[j], true);
+          for (const o of obstacles) sep(nodes[i], o, false);
+        }
+        for (const n of nodes) {
+          if (it < 250) {
+            n.x += (n.ax - n.x) * 0.03;
+            n.y += (n.ay - n.y) * 0.03;
+          }
+          n.x = Math.max(n.w / 2 + 4, Math.min(W - n.w / 2 - 4, n.x));
+          n.y = Math.max(n.h / 2 + 4, Math.min(H - n.h / 2 - 4, n.y));
+        }
+      }
+    }
+
+    function showTip(s) {
+      const q = QUADS[s.quad];
+      tip.innerHTML = `
+        <b>${esc(cleanName(s.name))}</b>
+        <div class="meta">${esc(s.city)}, ${s.state} · ${kind(s)} · ${s.undergrads.toLocaleString('en-US')} undergrads</div>
+        <div class="row"><span>Cost/yr, family making $110k+</span><span>${money(s.cost_110k)}</span></div>
+        <div class="row"><span>Sticker price/yr</span><span>${money(s.sticker)}</span></div>
+        <div class="row"><span>Median salary 10 yrs after enrolling</span><span>${money(s.earnings_10yr)}</span></div>
+        <div class="q" style="color:${q.color === '#6b6b6b' ? '#bbb' : q.color}">${q.label}</div>
+        ${s.frontier ? '<div class="front">On the efficient frontier</div>' : ''}`;
+      tip.hidden = false;
+      const W = chart.clientWidth, H = chart.clientHeight;
+      const { x, y, w } = s.box;
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let left = x + w / 2 + 12;
+      if (left + tw > W - 4) left = x - w / 2 - 12 - tw;
+      tip.style.left = Math.max(4, left) + 'px';
+      tip.style.top = Math.max(4, Math.min(H - th - 4, y - th / 2)) + 'px';
+    }
+
+    function hideTip() { tip.hidden = true; }
+
+    function renderTable() {
+      const rows = [...schools].sort((a, b) => b.earnings_10yr - a.earnings_10yr);
+      $('tbody').innerHTML = rows.map(s => `
+        <tr>
+          <td><span class="tlogo">${logoThumb(s)}</span><strong>${esc(s.short)}</strong>${s.frontier ? '<span class="fr">frontier</span>' : ''}</td>
+          <td class="type">${kind(s)}</td>
+          <td class="num">${money(s.cost_110k)}</td>
+          <td class="num">${money(s.sticker)}</td>
+          <td class="num">${money(s.earnings_10yr)}</td>
+          <td><span class="chip" style="color:${QUADS[s.quad].color}">${QUADS[s.quad].label}</span></td>
+        </tr>`).join('');
+    }
+
+    // Drop-down checklist: shown schools first, then search matches (or the largest schools when the box is empty).
+    function setupPicker() {
+      const btn = $('pickerBtn'), panel = $('pickerPanel'), search = $('pickerSearch'), list = $('pickerList');
+      const open = show => {
+        panel.hidden = !show;
+        btn.setAttribute('aria-expanded', String(show));
+        if (show) { renderPicker(); search.focus(); }
+      };
+      btn.addEventListener('click', e => { e.stopPropagation(); open(panel.hidden); });
+      panel.addEventListener('click', e => e.stopPropagation());
+      document.addEventListener('click', () => open(false));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); } });
+      search.addEventListener('input', renderPicker);
+      // Toggling a box updates the chart but leaves the list where it is, so it doesn't jump under the cursor.
+      list.addEventListener('change', e => {
+        const id = Number(e.target.dataset.id);
+        if (e.target.checked) selected.add(id); else selected.delete(id);
+        saveSelection();
+        render();
+      });
+      $('pickerReset').addEventListener('click', () => { selected = new Set(defaultIds()); saveSelection(); render(); renderPicker(); });
+      $('pickerClear').addEventListener('click', () => { selected = new Set(); saveSelection(); render(); renderPicker(); });
+    }
+
+    function renderPicker() {
+      const q = $('pickerSearch').value.trim().toLowerCase();
+      const match = s => !q || s.name.toLowerCase().includes(q) || s.short.toLowerCase().includes(q) || s.state.toLowerCase() === q;
+      const row = s => `<li><label><input type="checkbox" data-id="${s.id}"${selected.has(s.id) ? ' checked' : ''}>
+        <span class="plogo">${logoThumb(s)}</span><span>${esc(cleanName(s.name))}</span><span class="st">${esc(s.city)}, ${s.state}</span></label></li>`;
+      const shown = all.filter(s => selected.has(s.id) && match(s)).sort((a, b) => a.short.localeCompare(b.short));
+      const rest = all.filter(s => !selected.has(s.id) && match(s)).sort((a, b) => b.undergrads - a.undergrads);
+      const LIMIT = 100;
+      let html = '';
+      if (shown.length) html += `<li class="sec">Shown (${shown.length})</li>` + shown.map(row).join('');
+      if (rest.length) html += `<li class="sec">${q ? 'Matches' : 'Add a school (largest first)'}</li>` + rest.slice(0, LIMIT).map(row).join('');
+      if (rest.length > LIMIT) html += `<li class="more">${(rest.length - LIMIT).toLocaleString('en-US')} more: type to narrow the list</li>`;
+      if (!html) html = '<li class="more">No schools match.</li>';
+      $('pickerList').innerHTML = html;
+    }
+  </script>
+</body>
+</html>

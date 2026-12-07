@@ -17,7 +17,7 @@ describe('catalog', () => {
   it('has every requested piece of equipment, both trainer options, with unique ids', () => {
     const ids = G.TYPES.map(t => t.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toEqual(['mikolo', 'rogue', 'greatdane', 'bench', 'ab5200', 'dumbbells', 'treadmill', 'stair', 'bag-hanging', 'bag-standing', 'sauna', 'forestedge', 'plunge', 'yoga', 'prosquared', 'tv', 'minisplit', 'ebikes']);
+    expect(ids).toEqual(['c20', 'ares', 'greatdane', 'bench', 'ab5200', 'dumbbells', 'treadmill', 'stair', 'bag-hanging', 'bag-standing', 'sauna', 'forestedge', 'plunge', 'yoga', 'prosquared', 'tv', 'minisplit', 'ebikes']);
   });
 
   it('gives each type positive dimensions, a known group and https sources', () => {
@@ -41,11 +41,14 @@ describe('catalog', () => {
           kind === 'r' ? [v[0], v[1], v[0] + v[2], v[1] + v[3]] : kind === 'l' ? [Math.min(v[0], v[2]), Math.min(v[1], v[3]), Math.max(v[0], v[2]), Math.max(v[1], v[3])] : kind === 'p' ? [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] : [v[0] - v[2], v[1] - v[2], v[0] + v[2], v[1] + v[2]];
         expect(x0 >= 0 && y0 >= 0 && x1 <= t.w + 1e-9 && y1 <= t.d + 1e-9, `${t.id} ${kind} ${v.join(',')}`).toBe(true);
       }
+      for (const [x, y, txt] of (t.labels || []).concat(t.labelAt ? [[...t.labelAt, 'name']] : [])) {
+        expect(x >= 0 && y >= 0 && x <= t.w && y <= t.d, `${t.id} label ${txt}`).toBe(true);
+      }
     }
   });
 
-  it('gives both trainers 24" each side and 36" in front', () => {
-    for (const id of ['mikolo', 'rogue']) {
+  it('gives every trainer 24" each side and 36" in front', () => {
+    for (const id of ['c20', 'ares', 'greatdane']) {
       expect(plain(G.TYPES.find(t => t.id === id).clear), id).toEqual({ left: 24, right: 24, bottom: 36 });
     }
   });
@@ -56,7 +59,12 @@ describe('catalog', () => {
     expect([t.treadmill.w, t.treadmill.d]).toEqual([38.1, 69.9]);
     expect(plain(t.treadmill.clear)).toEqual({ bottom: 24 }); // like the stair climber, by choice
     expect([t.plunge.w, t.plunge.d]).toEqual([77, 31.5]);
-    expect([t.mikolo.w, t.mikolo.d, t.mikolo.h]).toEqual([79.2, 69.8, 91.6]);
+    // C20: 77″ across the pulley arms and Smith bar, a 66″ base that also holds the plates
+    // stored on the rear horns, 92″ tall with the arms up.
+    expect([t.c20.w, t.c20.d, t.c20.h]).toEqual([77, 66, 92]);
+    // Ares: rack depth plus 45 lb plates (17.7″ across) hanging off horns on the rear uprights.
+    expect([t.ares.w, t.ares.d, t.ares.h]).toEqual([74, 64.45, 93.9]);
+    expect(t.ares.d).toBeCloseTo(58 + 0.6 + (8.85 - 3), 9); // REP's 58″ rack; plate axis 3″ in from the base's back edge
   });
 });
 
@@ -208,8 +216,8 @@ describe('analyze', () => {
     expect(plain(G.analyze(G.DEFAULT_ITEMS, {}).issues)).toEqual([]);
   });
 
-  it('places one of each piece, with the Mikolo as the trainer, all inside the room', () => {
-    expect(G.DEFAULT_ITEMS.map(i => i.type).sort()).toEqual(['bench', 'dumbbells', 'mikolo', 'plunge', 'sauna', 'stair', 'treadmill']);
+  it('places one of each piece, with the C20 as the trainer, all inside the room', () => {
+    expect(G.DEFAULT_ITEMS.map(i => i.type).sort()).toEqual(['bench', 'c20', 'dumbbells', 'plunge', 'sauna', 'stair', 'treadmill']);
     for (const it of G.DEFAULT_ITEMS) expect(plain(G.clampItem(it)), it.uid).toEqual(plain(it));
   });
 
@@ -285,10 +293,10 @@ describe('analyze', () => {
 
   it('warns about tall items under the open garage door only', () => {
     const door = { x: 72, w: 192 };
-    const tall = G.analyze([item('mikolo', 120, 160)], { clearance: false, door });
-    expect(plain(tall.issues)).toEqual([{ level: 'warn', uid: 'mikolo-120-160-0', text: 'Mikolo trainer (7′ 8″ tall) is under the open garage door, which hangs about 7′ up.' }]);
+    const tall = G.analyze([item('c20', 120, 160)], { clearance: false, door });
+    expect(plain(tall.issues)).toEqual([{ level: 'warn', uid: 'c20-120-160-0', text: 'Force USA C20 (7′ 8″ tall) is under the open garage door, which hangs about 7′ up.' }]);
     expect(G.analyze([item('treadmill', 120, 160)], { clearance: false, door }).issues).toHaveLength(0);
-    expect(G.analyze([item('mikolo', 50, 160)], { clearance: false, door: { x: 180, w: 120 } }).issues).toHaveLength(0);
+    expect(G.analyze([item('c20', 50, 160)], { clearance: false, door: { x: 180, w: 120 } }).issues).toHaveLength(0);
   });
 
   it('lists bad issues before warnings', () => {
@@ -481,7 +489,7 @@ describe('costs tab', () => {
     const s = base();
     const sum = G.costSummary(s);
     expect(sum.groups.map(g => g.id)).toEqual(['strength', 'cardio', 'recovery', 'floor', 'install']);
-    expect(sum.groups.flatMap(g => g.lines.map(l => l.type))).toEqual(['mikolo', 'bench', 'dumbbells', 'treadmill', 'stair', 'sauna', 'plunge', 'mats', 'electrician']);
+    expect(sum.groups.flatMap(g => g.lines.map(l => l.type))).toEqual(['c20', 'bench', 'dumbbells', 'treadmill', 'stair', 'sauna', 'plunge', 'mats', 'electrician']);
     for (const g of sum.groups) expect(plain(g.subtotal), g.id).toEqual(total(g.lines));
     const all = sum.groups.flatMap(g => g.lines);
     expect(plain(sum.total)).toEqual(total(all));
@@ -512,7 +520,7 @@ describe('costs tab', () => {
 
   it('lists pieces left off the plan for comparison, the mini-split at its chosen size', () => {
     const off = G.costSummary(base()).notOnPlan;
-    expect(off.map(l => l.type)).toEqual(['rogue', 'greatdane', 'ab5200', 'bag-hanging', 'bag-standing', 'forestedge', 'yoga', 'prosquared', 'tv', 'minisplit', 'ebikes']);
+    expect(off.map(l => l.type)).toEqual(['ares', 'greatdane', 'ab5200', 'bag-hanging', 'bag-standing', 'forestedge', 'yoga', 'prosquared', 'tv', 'minisplit', 'ebikes']);
     expect(off.find(l => l.type === 'minisplit')).toMatchObject({ low: G.COSTS.unit.pro['18k'][0], high: G.COSTS.unit.pro['18k'][1] });
   });
 
@@ -525,7 +533,7 @@ describe('costs tab', () => {
 describe('placeNew', () => {
   it('adds a second trainer to the default layout without collisions', () => {
     // With 24" side space it no longer fits cleanly; the best spot is only short on room.
-    const add = G.placeNew('rogue', G.DEFAULT_ITEMS, {}, 'new');
+    const add = G.placeNew('ares', G.DEFAULT_ITEMS, {}, 'new');
     const res = G.analyze(G.DEFAULT_ITEMS.concat([add]), {});
     expect(res.issues.filter(i => i.level === 'bad')).toHaveLength(0);
   });
@@ -684,10 +692,10 @@ describe('mini-split', () => {
 
   it('warns when something tall stands in its airflow, but not short gear', () => {
     const ms = split(100, 0, 0);
-    const trainer = item('mikolo', 85, 0);
+    const trainer = item('c20', 85, 0);
     const res = G.analyze([trainer, ms], {});
     expect(plain(res.issues)).toEqual([
-      { level: 'warn', uid: trainer.uid, text: 'Mikolo trainer (7′ 8″ tall) stands right in front of the Mini-split and would block its airflow.' },
+      { level: 'warn', uid: trainer.uid, text: 'Force USA C20 (7′ 8″ tall) stands right in front of the Mini-split and would block its airflow.' },
     ]);
     expect(res.item.ms).toBe('warn');
     expect(res.zone.ms).toBe('warn');
@@ -796,6 +804,33 @@ describe('Manduka PRO Squared mat', () => {
     expect([t.w, t.d, t.group]).toEqual([78, 78, 'recovery']);
     expect(plain(t.clear)).toEqual({ top: 12, right: 12, bottom: 12, left: 12 });
     expect(G.PRICES.prosquared).toMatchObject({ low: 350, high: 350 });
+  });
+});
+
+describe('trainers', () => {
+  it('name the weight stacks, the Smith bar and where the rack ends right on each drawing', () => {
+    for (const id of ['c20', 'ares', 'greatdane']) {
+      const t = G.TYPES.find(x => x.id === id);
+      const y = re => t.labels.filter(l => re.test(l[2])).map(l => l[1]);
+      const [end, stacks, smith] = [y(/^Rack ends$/), y(/^(Weight stacks|Stack)$/), y(/^Smith bar$/)];
+      expect([end.length, smith.length, stacks.length > 0], id).toEqual([1, 1, true]);
+      expect(t.labelAt, id).toHaveLength(2);
+      // back to front: the end of the frame, then the stacks, then the Smith bar
+      expect(stacks.every(s => end[0] < s && s < smith[0]), id).toBe(true);
+    }
+  });
+
+  it('gives a saved Mikolo or Rogue the C20 in the same spot', () => {
+    for (const old of ['mikolo', 'rogue']) {
+      const s = G.parse(JSON.stringify({ v: 1, gv: G.GARAGE_VERSION, items: [{ uid: 'm', type: old, x: 97, y: 0, rot: 0, w: 70 }] }));
+      expect(plain(s.items), old).toEqual([{ uid: 'm', type: 'c20', x: 97, y: 0, rot: 0 }]);
+    }
+  });
+
+  it('prices the C20 at Force USA and the Ares build from REP’s builder', () => {
+    expect(G.PRICES.c20).toMatchObject({ low: 6499, high: 6499 });
+    expect(G.PRICES.ares).toMatchObject({ low: 5970, high: 5970 });
+    expect(2999.99 + 1599.92 + 999.99 + 369.99).toBeCloseTo(5969.89, 2); // Ares, rack, Smith, horns
   });
 });
 

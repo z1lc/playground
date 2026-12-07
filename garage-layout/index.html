@@ -263,6 +263,7 @@
     #plan .art .m { fill: currentColor; fill-opacity: 0.3; }
     #plan .art .k { fill: currentColor; }
     #plan .lbl .sub { font-weight: 500; fill: var(--ink-2); }
+    #plan .lbl.part { font-weight: 600; fill: var(--ink-2); }
     #plan .lbl-out { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-linejoin: round; pointer-events: none; }
     #plan .dim { stroke: var(--accent); stroke-width: 1.25px; vector-effect: non-scaling-stroke; pointer-events: none; }
     #plan .dim-t { fill: var(--accent-ink); font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-linejoin: round; pointer-events: none; font-variant-numeric: tabular-nums; }
@@ -590,54 +591,75 @@
       // space each side needs, in that same frame; it turns with the item.
       const TYPES = [
         {
-          id: 'mikolo', group: 'strength', name: 'Mikolo Anubis 2.0 Ultimate', short: 'Mikolo trainer', abbr: 'Mikolo',
-          // `noFront`: the drawing already shows the front (safety arms), so no use-side edge.
-          w: 79.2, d: 69.8, h: 91.6, clear: { left: 24, right: 24, bottom: 36 }, zoneName: 'workout space', noFront: true,
-          power: 'None: weight stacks, no motor.',
-          needs: '36″ in front for cable work and the Smith bar, and 24″ each side to reach the pulleys, pins and plates (NSCA’s minimum between stations; 36″ is its ideal).',
-          note: 'Mikolo lists 79.2″ wide × 69.8″ deep × 91.6″ high with the add-ons (its comparison chart says 70.6″ deep). The frame itself is 51.2″ × 43.3″: six 3″ posts, front, middle and rear on each side. The Smith bar runs side to side about 9″ behind the front posts, on a guide rod in each side, and its sleeves set the full 79.2″ width. Each 175 lb stack rides between a middle and a rear post; the cable carriages run up the front posts, over pulleys at the top. The 24″ safety arms, on fold-down feet, stick out the front, and the pegboard spans the back. Positions inside the frame are read off Mikolo’s drawings and photos, so they’re good to a few inches; the leg hold-down and landmine aren’t drawn. Three 45 lb plates a side (17.7″ across, about 2″ thick each) are shown stored on the low crossbar at the back, in front of the pegboard; Mikolo doesn’t list plate horns for the Ultimate, so that assumes horns in the crossbar’s 1″ holes. Mikolo’s own space tips: 40″ on each side, and 5″ (18″ recommended) above it for pull-ups.',
-          sources: [
-            { label: 'Mikolo: ANUBIS 2.0 Ultimate spec', url: 'https://gym-mikolo.com/pages/anubis%e2%84%a2-2-0-ultimate-spec' },
-            { label: 'Mikolo: ANUBIS 2.0 Ultimate dimension drawing (51.2″ × 43.3″ frame, add-ons to 79.2″ × 69.8″)', url: 'https://cdn.shopify.com/s/files/1/0705/5432/1194/files/mikolo-smith-machine-anubis-2.0-ultimate-size_628bf828-18e7-448e-aa07-bf2bb167883f.jpg' },
-            { label: 'Mikolo: ANUBIS 2.0 Ultimate assembly manual (posts, stacks, Smith rods, safety arms)', url: 'https://cdn.shopify.com/s/files/1/0705/5432/1194/files/mikolo-smith-machine-anubis-2.0-ultimate-manual_compressed.pdf' },
-            { label: 'NSCA safety checklist: 2′ between stations minimum, 3′ optimal', url: 'https://dxpprod.nsca.com/contentassets/2a0a87ccabbe4a149dd915168b20d603/nsca-safety-checklist.pdf' },
-          ],
-          // Top view, back (pegboard) up. Frame 51.2″ × 43.3″ centered in the width; the safety
-          // arms reach the front of the footprint and the Smith bar's sleeves its sides.
+          // Top view, back up, from Force USA's spec sheet (49″ frame, 77″ across the pulley arms
+          // and Smith bar, 66″ base) and the manual's assembly drawings. Along the 66″ base rails:
+          // rear uprights centered 9.5″ from the back, middle uprights 26.5″, the Smith's guide
+          // rods 40″ and the front uprights 56″; the rails then splay out to the front feet. The
+          // rear section is about 3″ narrower each side than the 49″ front. Plates on the rear
+          // horns stay inside the base. `labels` name the parts on the drawing (true = vertical).
+          id: 'c20', group: 'strength', name: 'Force USA C20 All-In-One Trainer', short: 'Force USA C20', abbr: 'C20',
+          w: 77, d: 66, h: 92, clear: { left: 24, right: 24, bottom: 36 }, zoneName: 'workout space', noFront: true,
           art: [
-            ['r', 14, 0, 51.2, 43.3, 'o'],
-            ['r', 17, 0.8, 45.2, 2.2, 's'], ['l', 17, 41.8, 62.2, 41.8, 'b'],
-            ['r', 14.5, 5, 5, 15.5, 'm'], ['r', 59.7, 5, 5, 15.5, 'm'],
-            ['r', 14.75, 27.5, 1.5, 3, 'm'], ['r', 62.95, 27.5, 1.5, 3, 'm'],
-            ['l', 12.5, 34.6, 66.7, 34.6, 'b'], ['r', 0.5, 33.4, 12, 2.4, 'm', 1], ['r', 66.7, 33.4, 12, 2.4, 'm', 1],
-            ['c', 15.5, 34.6, 1, 'k'], ['c', 63.7, 34.6, 1, 'k'],
-            // Three 45 lb plates a side (17.7″ across, ~2″ thick) stored on horns in the rear storage
-            // crossbar, hanging face-forward in front of the pegboard; seen edge-on from above.
-            ['l', 28.85, 3, 28.85, 10, 'b'], ['l', 50.35, 3, 50.35, 10, 'b'],
-            ['r', 20, 3.5, 17.7, 2, 'o s', 0.6], ['r', 20, 5.5, 17.7, 2, 'o s', 0.6], ['r', 20, 7.5, 17.7, 2, 'o s', 0.6],
-            ['r', 41.5, 3.5, 17.7, 2, 'o s', 0.6], ['r', 41.5, 5.5, 17.7, 2, 'o s', 0.6], ['r', 41.5, 7.5, 17.7, 2, 'o s', 0.6],
-            ['r', 14, 0, 3, 3, 'k'], ['r', 62.2, 0, 3, 3, 'k'], ['r', 14, 24.5, 3, 3, 'k'], ['r', 62.2, 24.5, 3, 3, 'k'],
-            ['r', 14, 40.3, 3, 3, 'k'], ['r', 62.2, 40.3, 3, 3, 'k'],
-            ['r', 14, 43.3, 3, 26, 'o'], ['r', 62.2, 43.3, 3, 26, 'o'], ['r', 13.5, 64.8, 4, 4, 'k', 1], ['r', 61.7, 64.8, 4, 4, 'k', 1],
-            ['r', 17, 43.3, 1.5, 1.4, 'k'], ['r', 60.7, 43.3, 1.5, 1.4, 'k'], ['c', 20, 45.6, 1.8, 'o'], ['c', 59.2, 45.6, 1.8, 'o'],
+            ['r', 17, 0, 3, 27, 'o s'], ['p', [[17, 26.5], [20, 26.5], [16, 66], [13, 66]], 'o s'],
+            ['r', 57, 0, 3, 27, 'o s'], ['p', [[57, 26.5], [60, 26.5], [64, 66], [61, 66]], 'o s'],
+            ['r', 20, 0, 37, 2.5, 'o s'],
+            ['r', 20, 8.8, 37, 1.4, 'o s'], ['r', 30, 14, 17, 8, 'o s', 1],
+            ['r', 16, 12.5, 5, 11.5, 'm'], ['r', 56, 12.5, 5, 11.5, 'm'],
+            ['l', 12.8, 40, 64.2, 40, 'b'], ['r', 0.3, 38.8, 12.5, 2.4, 'm', 1], ['r', 64.2, 38.8, 12.5, 2.4, 'm', 1],
+            ['r', 15.85, 38.75, 2.5, 2.5, 'k'], ['r', 58.65, 38.75, 2.5, 2.5, 'k'],
+            ['l', 14, 56, 4.5, 59, 'b'], ['c', 3.5, 59.3, 1.6, 'o'], ['l', 63, 56, 72.5, 59, 'b'], ['c', 73.5, 59.3, 1.6, 'o'],
+            // Plate horns off the outer faces of the rear uprights, two 45 lb plates (17.7″ across,
+            // ~2″ thick) shown on each side, seen edge-on.
+            ['r', 9.5, 8.5, 7.5, 2, 'm', 1], ['r', 60, 8.5, 7.5, 2, 'm', 1],
+            ['r', 12.5, 0.65, 2, 17.7, 'o s', 0.6], ['r', 10.5, 0.65, 2, 17.7, 'o s', 0.6], ['r', 62.5, 0.65, 2, 17.7, 'o s', 0.6], ['r', 64.5, 0.65, 2, 17.7, 'o s', 0.6],
+            ['r', 17, 8, 3, 3, 'k'], ['r', 57, 8, 3, 3, 'k'], ['r', 17, 25, 3, 3, 'k'], ['r', 57, 25, 3, 3, 'k'],
+            ['r', 14, 54.5, 3, 3, 'k'], ['r', 60, 54.5, 3, 3, 'k'],
+          ],
+          labels: [[38.5, 1.25, 'Rack ends'], [18.5, 18.25, 'Stack', true], [58.5, 18.25, 'Stack', true], [38.5, 37.4, 'Smith bar']],
+          labelAt: [38.5, 48.5],
+          power: 'None: weight stacks, no motor.',
+          needs: '36″ in front for cable work and the Smith bar, and 24″ each side to reach the pulley arms, pins and plates (NSCA’s minimum between stations; 36″ is its ideal). Force USA says to allow at least 97″ of ceiling for full pull-ups.',
+          note: 'Force USA’s spec sheet gives a 49″-wide frame, 88″ tall, on a 66″ base; 77″ is the widest the pulley arms swing and the Smith bar reaches (92″ tall with the arms up). Along each base rail, from the manual’s drawings: rear uprights about 9.5″ from the back, middle uprights about 26.5″, the Smith’s guide rods about 40″, and the front uprights about 56″, with the feet splaying out ahead of them. The rear section is a few inches narrower than the front. The two 200 lb stacks (250 or 300 lb as upgrades) stand on the sides, each between a middle and a rear upright, long front to back. The center stays open all the way back to the pegboard, with the low-row footplate on the floor in front of it. The single-track Smith (35 lb bar) runs on one guide column each side. The pulley arms sit on top of the front uprights. The 8 plate horns go on the outer faces of the rear uprights, and plates on them stay inside the base, so the drawing is the full 66″ deep. Positions are read off the drawings, so they’re good to an inch or two.',
+          sources: [
+            { label: 'Force USA: C20 All-In-One Trainer (specs)', url: 'https://www.forceusa.com/products/c20' },
+            { label: 'Force USA: C20 spec sheet (49″ frame, 77″ max pulley arm and Smith bar width, 66″ deep)', url: 'https://cdn.shopify.com/s/files/1/1963/1339/files/C20-SpecSheet-2_1.webp' },
+            { label: 'Force USA: C20 owner’s manual (assembly drawings)', url: 'https://force-manuals.nmg.io/F-C20+MANUAL_2025.08.25-compressed.pdf' },
           ],
         },
         {
-          id: 'rogue', group: 'strength', name: 'Rogue FM-6 Functional Trainer', short: 'Rogue FM-6', abbr: 'FM-6',
-          w: 55.1, d: 76.8, h: 91.5, clear: { left: 24, right: 24, bottom: 36 }, zoneName: 'workout space',
-          power: 'None: weight stacks, no motor.',
-          needs: '36″ in front for cable work, and 24″ each side to reach the pulleys and pins (NSCA’s minimum between stations; 36″ is its ideal). With weight-storage horns, keep the 24″ beyond the horns.',
-          note: 'Weight-stack version with the 24″ rack depth and 90″ uprights. The 30″ and 43″ depths add 6″ and 19″; weight storage widens it to 75⅝″. Rogue says it must be bolted to the floor. The drawing is schematic: six uprights, the rack bay in front and the two stacks in the rear bay.',
-          sources: [
-            { label: 'Rogue: FM-6 Functional Trainer (Gear Specs)', url: 'https://www.roguefitness.com/rogue-fm-6-functional-trainer' },
-            { label: 'NSCA safety checklist: 2′ between stations minimum, 3′ optimal', url: 'https://dxpprod.nsca.com/contentassets/2a0a87ccabbe4a149dd915168b20d603/nsca-safety-checklist.pdf' },
-          ],
+          // Top view, back up, from REP's PR-5000 details sheet (6-post 30″ + 16″ is 58″ deep,
+          // 50.8″ wide), its Smith configuration guide (the side view of this exact build) and the
+          // Ares 2.0 assembly manual. The first 5.85″ is where plates on 12″ horns off the rear
+          // uprights hang behind the base. Uprights 47″ outside (x 13.5–60.5); rear uprights at
+          // y 7.35, middle at 26.35 (16″ rear bay), front at 59.35 (30″ front bay); base ends at
+          // 63.85 and the Ares adds 0.6″. The Smith rail sits where REP's guide draws it, about 25″
+          // back from the front of the base.
+          id: 'ares', group: 'strength', name: 'REP PR-5000 6-post + Ares 2.0 + Smith', short: 'REP Ares 2.0', abbr: 'Ares',
+          w: 74, d: 64.45, h: 93.9, clear: { left: 24, right: 24, bottom: 36 }, zoneName: 'workout space', noFront: true,
           art: [
-            ['l', 3.5, 4.5, 3.5, 72.3, 'o'], ['l', 51.6, 4.5, 51.6, 72.3, 'o'],
-            ['l', 3.5, 4.5, 51.6, 4.5, 'o'], ['l', 3.5, 47.5, 51.6, 47.5, 'o'], ['l', 3.5, 72.3, 51.6, 72.3, 'b'],
-            ['r', 2, 3, 3, 3, 'k'], ['r', 50.1, 3, 3, 3, 'k'], ['r', 2, 46, 3, 3, 'k'],
-            ['r', 50.1, 46, 3, 3, 'k'], ['r', 2, 70.8, 3, 3, 'k'], ['r', 50.1, 70.8, 3, 3, 'k'],
-            ['r', 7, 14, 11, 22, 'm'], ['r', 37.1, 14, 11, 22, 'm'],
+            ['r', 11.6, 5.85, 50.8, 58, 'o'],
+            ['r', 24, 11.5, 26, 13.5, 'o s', 1], ['r', 25, 12.5, 5.5, 11.5, 'm'], ['r', 43.5, 12.5, 5.5, 11.5, 'm'],
+            ['r', 16.7, 36, 2.2, 5.75, 'o s'], ['r', 55.1, 36, 2.2, 5.75, 'o s'],
+            ['l', 11.7, 40.3, 62.3, 40.3, 'b'], ['r', 0.3, 39.1, 11.4, 2.4, 'm', 1], ['r', 62.3, 39.1, 11.4, 2.4, 'm', 1],
+            ['r', 8.2, 59.85, 3.4, 2, 'k'], ['c', 8.2, 60.85, 1.6, 'o'], ['r', 62.4, 59.85, 3.4, 2, 'k'], ['c', 65.8, 60.85, 1.6, 'o'],
+            // 12″ weight horns off the outer faces of the rear uprights, two 45 lb plates shown on each.
+            ['r', 1.5, 7.85, 12, 2, 'm', 1], ['r', 60.5, 7.85, 12, 2, 'm', 1],
+            ['r', 11.4, 0, 2, 17.7, 'o s', 0.6], ['r', 9.3, 0, 2, 17.7, 'o s', 0.6], ['r', 60.6, 0, 2, 17.7, 'o s', 0.6], ['r', 62.7, 0, 2, 17.7, 'o s', 0.6],
+            ['r', 13.5, 7.35, 3, 3, 'k'], ['r', 57.5, 7.35, 3, 3, 'k'], ['r', 13.5, 26.35, 3, 3, 'k'], ['r', 57.5, 26.35, 3, 3, 'k'],
+            ['r', 13.5, 59.35, 3, 3, 'k'], ['r', 57.5, 59.35, 3, 3, 'k'],
+          ],
+          labels: [[37, 5.85, 'Rack ends'], [37, 18.25, 'Weight stacks'], [37, 37.6, 'Smith bar']],
+          labelAt: [37, 50],
+          power: 'None: weight stacks, no motor.',
+          needs: '36″ in front for cable work and the Smith bar, and 24″ each side to reach the trolleys, pins and plates (NSCA’s minimum between stations; 36″ is its ideal). With 93″ uprights, leave room overhead for pull-ups.',
+          note: 'Built from REP parts: a PR-5000 6-post rack with 93″ uprights (30″ front bay, 16″ rear bay), the Ares 2.0 cable attachment, REP’s Smith machine attachment and a set of weight horns. REP’s PR-5000 sheet gives this rack as 58″ deep and 50.8″ wide (58″ with the Ares); the Ares 2.0 page says it adds 0.6″ of depth on a 6-post, and the Smith is 74″ across its bar sleeves. It’s drawn 64.45″ deep: 58″ plus 0.6″ for the Ares, plus 5.85″ for 45 lb plates (17.7″ across) on 12″ horns off the rear uprights, hanging behind the base. The two 260 lb stacks (310 lb as an upgrade) stand side by side in the rear bay, each narrow and long front to back, boxed in by one shroud (REP’s assembly manual). The Smith’s rail goes on the front bay’s side crossmembers, anywhere along them; it’s drawn where REP’s Smith configuration guide shows it for this build, about 10″ in front of the middle uprights. Safeties then can’t go inside the rack, and spotter arms can’t mount outside it. The Ares trolleys ride the front uprights, offset outward. Positions come from REP’s drawings, so they’re good to about an inch.',
+          sources: [
+            { label: 'REP: PR-5000 details sheet (6-post 30″ + 16″ = 58″ deep; 50.8″ wide, 58″ with the Ares)', url: 'https://repcustomerfiles.blob.core.windows.net/publicfiles/SellSheet/PR-5000.pdf' },
+            { label: 'REP: Smith machine configuration guide (p. 19: 6-post, 30″ front, PR-5000 with Ares 2.0)', url: 'https://newrepcustomerfiles.blob.core.windows.net/publicfiles/Product/Assembly%20Instructions/Smith%20Machine%20Configuration%20Guide%20(with%20summit).pdf' },
+            { label: 'REP: Ares 2.0 assembly instructions (Rev K)', url: 'https://newrepcustomerfiles.blob.core.windows.net/publicfiles/Product/Assembly%20Instructions/Ares%202.0%20Assembly%20Instructions%20(Rev%20K).pdf' },
+            { label: 'REP: Ares 2.0 Cable Machine Attachment, 6-post series (tech specs)', url: 'https://repfitness.com/products/ares-2-0-cable-attachment-6-post-series' },
+            { label: 'REP: Smith Machine Rack Attachment (74″ installed width)', url: 'https://repfitness.com/products/smith-machine-rack-attachment' },
+            { label: 'REP: Weight Storage Horn Sets (6″ and 12″ horns)', url: 'https://repfitness.com/products/weight-storage-horn-sets' },
           ],
         },
         {
@@ -674,6 +696,8 @@
             ['l', 19.85, 60.65, 19.85, 78.8, 'b'], ['c', 19.85, 78.8, 1.6, 'o'],
             ['r', 63.95, 60.65, 2, 8.5, 'm'], ['c', 64.95, 67.6, 1.5, 'o'],
           ],
+          labels: [[41.95, 7.35, 'Rack ends'], [41.95, 23.7, 'Weight stacks'], [41.95, 42.2, 'Smith bar']],
+          labelAt: [41.95, 71],
         },
         {
           id: 'bench', group: 'strength', name: 'Adjustable bench', short: 'Bench', abbr: 'Bench',
@@ -917,7 +941,7 @@
       // plunge, fitting the default garage with zero conflicts (asserted in the tests).
       const P = (type, x, y, rot = 0) => ({ uid: `d-${type}`, type, x, y, rot });
       const DEFAULT_ITEMS = [
-        P('stair', 0, 0), P('treadmill', 34, 0), P('mikolo', 97, 0), P('sauna', 225, 0),
+        P('stair', 0, 0), P('treadmill', 34, 0), P('c20', 97, 0), P('sauna', 225, 0),
         P('plunge', 277.5, 84, 90), P('bench', 124, 112), P('dumbbells', 72, 152, 270),
       ];
 
@@ -1690,8 +1714,8 @@
       // model; a range means the model isn't picked or the price depends on options. Several
       // makers were running Black Friday prices with no end date posted.
       const PRICES = {
-        mikolo: { low: 3000, high: 3500, note: '$2,999.99 for the machine, $3,499.99 with the upgraded 235 lb stacks (Black Friday pricing); free delivery.', url: 'https://gym-mikolo.com/products/anubis%E2%84%A2-2-0-ultimate-smith-machine-functional-trainer-with-dual-weight-stacks?variant=50872900223274' },
-        rogue: { low: 5247, high: 5815, note: 'Weight-stack versions on sale, about $255 off, by height, color and stack; free freight, ships in 4–6 weeks.', url: 'https://www.roguefitness.com/rogue-fm-6-functional-trainer' },
+        c20: { low: 6499, high: 6499, note: '$6,499 at Force USA, with 200 lb stacks, 8 plate horns and 22 attachments; 250 or 300 lb stacks cost extra.', url: 'https://www.forceusa.com/products/c20' },
+        ares: { low: 5970, high: 5970, note: '$5,969.89 in REP’s Ares 2.0 builder: the Ares 2.0 $2,999.99, the PR-5000 6-post rack (93″, 30″ + 16″, with pull-up bar, J-cups and logo crossmember) $1,599.92, the Smith attachment $999.99 (pre-order, shipping late December) and weight horns $369.99.', url: 'https://repfitness.com/products/ares-2-0-builder' },
         bench: { low: 350, high: 645, note: 'Model not picked: REP AB-3000 2.0 $349.99 up to a Rogue Adjustable Bench 3.0 at $535–$645.', url: 'https://repfitness.com/products/ab-3000-fid-adjustable-bench' },
         ab5200: { low: 500, high: 560, note: '$539.99 as REP’s builder starts it (standard pad, adjustable post for decline); $499.99 with the fixed post, $559.99 with the wide pad. Clear coat adds $90. 10% off with code REP10 at the moment.', url: 'https://repfitness.com/products/ab-5200-2-0' },
         dumbbells: { low: 1800, high: 1800, note: '125 lb pair $1,499.99 plus the matching REP stand $299.99; free shipping.', url: 'https://repfitness.com/products/rep-x-pepin-fast-series-adjustable-dumbbell?variant=43428954964126' },
@@ -1821,9 +1845,12 @@
 
       // Validated equipment: known types, one of each, finite positions, inside the room; wall
       // items go back on a wall. Bad entries are dropped one by one.
+      // Trainers taken off the list: a saved plan gets the C20 in the same spot instead.
+      const RETIRED = { mikolo: 'c20', rogue: 'c20' };
       function cleanItems(rawItems) {
         const items = [], used = new Set(), types = new Set();
-        rawItems.forEach((it, k) => {
+        rawItems.forEach((raw, k) => {
+          const it = raw && typeof raw === 'object' && RETIRED[raw.type] ? { uid: raw.uid, type: RETIRED[raw.type], x: raw.x, y: raw.y, rot: raw.rot } : raw;
           if (!it || typeof it !== 'object' || !BY_ID[it.type] || types.has(it.type)) return;
           if (!Number.isFinite(it.x) || !Number.isFinite(it.y) || !ROTS.includes(it.rot)) return;
           let uid = typeof it.uid === 'string' && it.uid && it.uid.length <= 40 ? it.uid : `r${k}`;
@@ -1941,6 +1968,13 @@
             return `<circle class="${v[3]}" cx="${v[0]}" cy="${v[1]}" r="${v[2]}"/>`;
           })
           .join('');
+      }
+
+      // A point in a type's own drawing, turned and scaled the way the art is, in plan units.
+      function artPt(it, t, f, x, y) {
+        const sz = G.size(it), a = (it.rot * Math.PI) / 180, c = Math.round(Math.cos(a)), s = Math.round(Math.sin(a));
+        const dx = ((x - t.w / 2) * sz.w) / t.w, dy = ((y - t.d / 2) * sz.d) / t.d;
+        return [n1(f.x + f.w / 2 + dx * c - dy * s), n1(f.y + f.d / 2 + dx * s + dy * c)];
       }
 
       // Direction each rotation's use side faces (for the TV: into the room).
@@ -2093,6 +2127,17 @@
               const sz = G.size(it);
               g.push(`<g class="art" transform="translate(${cx} ${cy}) rotate(${it.rot}) scale(${sz.w / t.w} ${sz.d / t.d}) translate(${-t.w / 2} ${-t.d / 2})">${ART[t.id]}</g>`);
             }
+            // Parts named right on the drawing (stacks, Smith bar, end of the rack), upright, at
+            // 7–9.5 px depending on how big the piece is on screen; left off below about 95 px.
+            const partPx = Math.min(f.w, f.d) * ppu;
+            if (t.labels && partPx >= 95) {
+              const fsP = u(Math.max(7, Math.min(9.5, partPx / 16))), turned = it.rot % 180 !== 0;
+              for (const [x, y, txt, vert] of t.labels) {
+                const [px, py] = artPt(it, t, f, x, y);
+                const rotP = turned !== !!vert ? ` transform="rotate(-90 ${px} ${py})"` : '';
+                g.push(`<text class="lbl part" x="${px}" y="${n1(py + fsP * 0.35)}" font-size="${fsP}" stroke-width="${u(3)}" text-anchor="middle"${rotP}>${esc(txt)}</text>`);
+              }
+            }
             if (t.wallMount) g.push(`<rect class="hit" x="${n1(f.x - u(8))}" y="${n1(f.y - u(8))}" width="${n1(f.w + u(16))}" height="${n1(f.d + u(16))}"/>`);
             else if (!t.noFront) g.push(`<line class="front" x1="${n1(fx1)}" y1="${n1(fy1)}" x2="${n1(fx2)}" y2="${n1(fy2)}"/>`);
           }
@@ -2109,11 +2154,15 @@
             const ly = below ? f.y + f.d + fs * 1.05 : f.y - fs * 0.45;
             g.push(`<text class="lbl-out" x="${cx}" y="${n1(ly)}" font-size="${fs}" stroke-width="${u(3.5)}" text-anchor="middle">${esc(nm[it.uid])}</text>`);
           } else {
-            const rotA = lab.vertical ? ` transform="rotate(-90 ${cx} ${cy})"` : '';
+            // Pieces with named parts put their name on open floor inside the frame (`labelAt`).
+            // Turned, it turns with the drawing so it runs alongside the part labels, not across them.
+            const at = t.labelAt && !t.round;
+            const [lx, ly] = at ? artPt(it, t, f, ...t.labelAt) : [cx, cy];
+            const rotA = (at ? it.rot % 180 !== 0 : lab.vertical) ? ` transform="rotate(-90 ${lx} ${ly})"` : '';
             if (lab.dims) {
-              g.push(`<text class="lbl" font-size="${fs}" stroke-width="${u(4)}" text-anchor="middle"${rotA}><tspan x="${cx}" y="${n1(cy - fs * 0.15)}">${esc(lab.txt)}</tspan><tspan class="sub" x="${cx}" y="${n1(cy + fs * 0.95)}" font-size="${fsSub}">${lab.dims}</tspan></text>`);
+              g.push(`<text class="lbl" font-size="${fs}" stroke-width="${u(4)}" text-anchor="middle"${rotA}><tspan x="${lx}" y="${n1(ly - fs * 0.15)}">${esc(lab.txt)}</tspan><tspan class="sub" x="${lx}" y="${n1(ly + fs * 0.95)}" font-size="${fsSub}">${lab.dims}</tspan></text>`);
             } else {
-              g.push(`<text class="lbl" x="${cx}" y="${n1(cy + fs * 0.35)}" font-size="${fs}" stroke-width="${u(4)}" text-anchor="middle"${rotA}>${esc(lab.txt)}</text>`);
+              g.push(`<text class="lbl" x="${lx}" y="${n1(ly + fs * 0.35)}" font-size="${fs}" stroke-width="${u(4)}" text-anchor="middle"${rotA}>${esc(lab.txt)}</text>`);
             }
           }
           g.push('</g>');

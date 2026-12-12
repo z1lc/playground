@@ -1,0 +1,407 @@
+rank,ipeds_id,usnews_name
+1,166683,Massachusetts Institute of Technology
+2,186131,Princeton University
+3,166027,Harvard University
+4,130794,Yale University
+5,243744,Stanford University
+7,215062,University of Pennsylvania
+8,198419,Duke University
+9,162928,Johns Hopkins University
+9,147767,Northwestern University
+9,144050,University of Chicago
+12,190150,Columbia University
+12,182670,Dartmouth College
+14,211440,Carnegie Mellon University
+14,190415,Cornell University
+16,217156,Brown University
+16,227757,Rice University
+16,221999,Vanderbilt University
+16,179867,Washington University in St. Louis
+20,110635,"University of California, Berkeley"
+20,110662,"University of California, Los Angeles"
+20,152080,University of Notre Dame
+23,139658,Emory University
+23,131496,Georgetown University
+25,170976,University of Michigan–Ann Arbor
+26,234076,University of Virginia
+27,199120,University of North Carolina–Chapel Hill
+27,123961,University of Southern California
+29,139755,Georgia Institute of Technology
+29,110680,University of California San Diego
+31,164924,Boston College
+31,193900,New York University
+31,168148,Tufts University
+34,164988,Boston University
+34,110644,"University of California, Davis"
+34,110653,"University of California, Irvine"
+34,134130,University of Florida
+34,145637,University of Illinois Urbana-Champaign
+34,228778,University of Texas–Austin
+34,240444,University of Wisconsin–Madison
+34,199847,Wake Forest University
+42,167358,Northeastern University
+42,216597,Villanova University
+44,201645,Case Western Reserve University
+44,213543,Lehigh University
+44,204796,The Ohio State University
+44,186380,Rutgers University–New Brunswick
+44,110705,"University of California, Santa Barbara"
+49,163286,"University of Maryland, College Park"
+49,195030,University of Rochester
+49,236948,University of Washington
+52,139959,University of Georgia
+52,233921,Virginia Tech
+52,231624,William & Mary (W&M)
+55,214777,Pennsylvania State University
+55,243780,Purdue University West Lafayette
+55,122931,Santa Clara University
+55,135726,University of Miami
+59,165015,Brandeis University
+59,134097,Florida State University
+59,131469,George Washington University (GW)
+59,186867,Stevens Institute of Technology
+59,196097,Stony Brook University (SBU)
+59,228723,Texas A&M University (TAMU)
+59,160755,Tulane University
+59,166629,University of Massachusetts Amherst
+59,174066,University of Minnesota
+59,215293,University of Pittsburgh
+69,171100,Michigan State University
+69,194824,Rensselaer Polytechnic Institute (RPI)
+69,445188,"University of California, Merced"
+72,196413,Syracuse University (SU)
+73,196079,Binghamton University
+73,131520,Howard University
+73,151351,Indiana University Bloomington (IU)
+73,199193,North Carolina State University (NCSU)
+73,186399,Rutgers University–Newark
+73,129020,University of Connecticut (UConn)
+73,168421,Worcester Polytechnic Institute (WPI)
+80,217882,Clemson University
+80,126775,Colorado School of Mines
+80,212054,Drexel University
+80,121150,Pepperdine University
+80,110671,"University of California, Riverside"
+85,191241,Fordham University
+85,185828,New Jersey Institute of Technology (NJIT)
+85,228246,Southern Methodist University (SMU)
+85,196088,"University at Buffalo, State University of New York"
+85,130943,University of Delaware (UD)
+90,223232,Baylor University
+90,235316,Gonzaga University (GU)
+90,239105,Marquette University
+90,228875,Texas Christian University (TCU)
+90,197708,Yeshiva University
+95,131159,American University
+95,195003,Rochester Institute of Technology (RIT)
+95,186371,Rutgers University–Camden
+95,145600,University of Illinois Chicago (UIC)
+95,178396,University of Missouri (MU)
+100,100858,Auburn University
+100,111948,Chapman University
+100,181002,Creighton University
+100,198516,Elon University
+100,133951,Florida International University (FIU)
+100,179159,Saint Louis University (SLU)
+100,153658,University of Iowa
+100,122436,University of San Diego
+100,137351,University of South Florida
+109,129242,Fairfield University
+109,117946,Loyola Marymount University
+109,216339,Temple University
+109,110714,"University of California, Santa Cruz"
+109,126614,University of Colorado Boulder
+109,183044,University of New Hampshire (UNH)
+109,221759,University of Tennessee at Knoxville
+116,230038,Brigham Young University (BYU)
+116,153603,Iowa State University
+116,207500,University of Oklahoma
+116,209551,University of Oregon
+116,122612,University of San Francisco
+121,104151,Arizona State University (ASU)
+121,232186,George Mason University
+121,145725,Illinois Institute of Technology
+121,146719,Loyola University Chicago (LUC)
+121,196060,"University at Albany, State University of New York"
+121,104179,University of Arizona
+121,132903,University of Central Florida (UCF)
+121,202480,University of Dayton
+121,127060,University of Denver
+121,218663,University of South Carolina
+121,228787,The University of Texas at Dallas
+121,120883,University of the Pacific
+133,165334,Clark University
+133,204024,Miami University
+133,216366,Thomas Jefferson University
+133,231174,University of Vermont (UVM)
+137,110583,"California State University, Long Beach (CSULB)"
+137,190044,Clarkson University
+137,232423,James Madison University (JMU)
+137,215770,Saint Joseph's University
+137,122409,San Diego State University (SDSU)
+137,122755,San Jose State University (SJSU)
+137,195809,St. John's University
+137,100663,University of Alabama at Birmingham (UAB)
+137,225511,University of Houston
+137,163268,"University of Maryland, Baltimore County (UMBC)"
+137,215929,University of Scranton
+148,110592,California State University Los Angeles (CSULA)
+148,131283,Catholic University of America (CUA)
+148,140447,Mercer University
+148,155317,University of Kansas (KU)
+148,157085,University of Kentucky
+148,166513,University of Massachusetts Lowell
+148,217484,University of Rhode Island (URI)
+148,207971,University of Tulsa (TU)
+156,110565,"California State University, Fullerton"
+156,190567,City College of New York (CCNY)
+156,212106,Duquesne University
+156,133650,Florida Agricultural and Mechanical University (FAMU)
+156,155399,Kansas State University
+156,185590,Montclair State University
+156,209542,Oregon State University (OSU)
+156,130226,Quinnipiac University
+156,186584,Seton Hall University
+156,100751,University of Alabama
+156,209825,University of Portland (UP)
+156,174914,University of St. Thomas - Minnesota
+156,234030,Virginia Commonwealth University (VCU)
+169,143358,Bradley University
+169,150163,Butler University
+169,126818,Colorado State University
+169,144740,DePaul University
+169,171128,Michigan Technological University
+169,185572,Monmouth University
+169,167783,Simmons University
+169,196592,Touro University
+169,181464,University of Nebraska–Lincoln
+169,199139,University of North Carolina at Charlotte
+179,190594,Hunter College
+179,131450,Gallaudet University
+179,236595,Seattle University
+179,201885,University of Cincinnati
+179,157289,University of Louisville
+179,176017,University of Mississippi
+179,230764,University of Utah
+186,110413,California Lutheran University
+186,229115,Texas Tech University
+186,169716,University of Detroit Mercy
+186,141574,University of Hawaiʻi at Mānoa (UH)
+186,172644,Wayne State University
+191,188429,Adelphi University
+191,153269,Drake University
+191,133669,Florida Atlantic University (FAU)
+191,139940,Georgia State University
+191,191649,Hofstra University
+191,178411,Missouri University of Science and Technology
+191,207388,Oklahoma State University
+191,184782,Rowan University
+191,102049,Samford University
+191,106397,University of Arkansas at Fayetteville
+191,236939,Washington State University
+202,198464,East Carolina University (ECU)
+202,159391,Louisiana State University (LSU)
+202,204857,Ohio University
+202,130253,Sacred Heart University (SHU)
+202,166638,University of Massachusetts Boston
+202,227863,University of St. Thomas - Texas
+208,219709,Belmont University
+208,110556,"California State University, Fresno"
+208,110617,"California State University, Sacramento"
+208,176080,Mississippi State University
+208,204635,Ohio Northern University (ONU)
+208,142285,University of Idaho
+208,199148,University of North Carolina at Greensboro (UNCG)
+208,227216,University of North Texas (UNT)
+208,210401,Willamette University
+208,206622,Xavier University
+219,212601,Gannon University
+219,145813,Illinois State University
+219,151111,Indiana University Indianapolis
+219,194091,New York Institute of Technology (NYIT)
+219,199102,North Carolina Agricultural and Technical State University
+219,215655,Robert Morris University (RMU)
+219,182290,"University of Nevada, Reno (UNR)"
+219,199218,University of North Carolina Wilmington (UNCW)
+227,150136,Ball State University
+227,193654,New School
+227,195128,Russell Sage College
+227,122597,San Francisco State University (SFSU)
+227,171137,University of Michigan–Dearborn
+227,200280,University of North Dakota (UND)
+227,229027,The University of Texas at San Antonio (UTSA)
+227,216764,West Chester University (WCUPA)
+227,238032,West Virginia University (WVU)
+236,211556,Chatham University
+236,133881,Florida Institute of Technology
+236,203517,Kent State University
+236,200332,North Dakota State University (NDSU)
+236,209612,Pacific University
+236,209807,Portland State University
+236,216038,Slippery Rock University (SRU)
+236,137546,Stetson University
+236,126562,University of Colorado Denver
+236,182281,"University of Nevada, Las Vegas (UNLV)"
+236,187985,University of New Mexico (UNM)
+236,136172,University of North Florida (UNF)
+236,228769,The University of Texas at Arlington
+250,190716,D'Youville University
+250,213367,La Salle University
+250,219976,Lipscomb University
+250,188030,New Mexico State University (NMSU)
+250,136215,Nova Southeastern University (NSU)
+250,152099,Oakland City University (OCU)
+250,194310,Pace University
+250,219356,South Dakota State University
+250,167987,University of Massachusetts Dartmouth
+250,178402,University of Missouri–Kansas City (UMKC)
+250,227368,The University of Texas Rio Grande Valley (UTRGV)
+250,240727,University of Wyoming (UW)
+262,168740,Andrews University
+262,143118,Aurora University (AU)
+262,169248,Central Michigan University
+262,210739,DeSales University
+262,208822,George Fox University (GFU)
+262,236577,Seattle Pacific University (SPU)
+262,168005,Suffolk University
+262,100706,University of Alabama in Huntsville
+262,161253,University of Maine
+262,161457,University of New England (UNE)
+262,219471,University of South Dakota
+262,228796,The University of Texas at El Paso (UTEP)
+262,168254,Western New England University
+276,201441,Bowling Green State University (BGSU)
+276,110361,California Baptist University (CBU)
+276,107044,Harding University Main Campus
+276,151786,Marian University - Indiana
+276,232706,Marymount University
+276,105330,Northern Arizona University (NAU)
+276,127918,Regis University
+276,178420,University of Missouri–St. Louis (UMSL)
+276,129941,University of New Haven
+276,148584,University of St. Francis
+276,172699,Western Michigan University
+276,216852,Widener University
+288,211088,Arcadia University
+288,110097,Biola University
+288,233541,Shenandoah University
+288,149222,Southern Illinois University Carbondale (SIU)
+288,228459,Texas State University
+288,129525,University of Hartford
+288,151263,University of Indianapolis
+288,220862,University of Memphis
+288,240453,University of Wisconsin–Milwaukee
+288,230728,Utah State University (USU)
+288,156125,Wichita State University
+299,109785,Azusa Pacific University
+299,142115,Boise State University (BSU)
+299,238616,Concordia University Wisconsin (CUW)
+299,174817,Saint Mary's University of Minnesota
+299,130493,Southern Connecticut State University
+299,221847,Tennessee Technological University
+299,181394,University of Nebraska at Omaha
+299,206084,University of Toledo
+299,197045,Utica University
+308,222178,Abilene Christian University (ACU)
+308,178059,Maryville University
+308,180461,Montana State University
+308,199157,North Carolina Central University
+308,147703,Northern Illinois University (NIU)
+308,171571,Oakland University (OU)
+308,176372,University of Southern Mississippi
+308,225627,University of the Incarnate Word (UIW)
+308,216931,Wilkes University
+317,482149,Augusta University
+317,232025,Emory and Henry College
+317,169910,Ferris State University
+317,213020,Indiana University of Pennsylvania (IUP)
+317,185262,Kean University
+317,237525,Marshall University
+317,163453,Morgan State University
+317,227526,Prairie View A&M University (PVAMU)
+317,200217,University of Mary
+317,160904,Xavier University of Louisiana (XULA)
+328,220075,East Tennessee State University (ETSU)
+328,139931,Georgia Southern University
+328,232982,Old Dominion University (ODU)
+332,138947,Clark Atlanta University (CAU)
+332,134945,Jacksonville University (JU)
+332,193016,Mercy University
+332,215442,Point Park University
+332,228705,Texas A&M University – Kingsville (TAMUK)
+332,229179,Texas Woman's University (TWU)
+332,161873,University of Baltimore
+332,202763,University of Findlay
+332,232609,University of Lynchburg
+332,102094,University of South Alabama (USA)
+342,198136,Campbell University
+342,202134,Cleveland State University
+342,112075,Concordia University Irvine
+342,190725,Daemen University
+342,486840,Kennesaw State University
+342,220631,Lincoln Memorial University
+342,179566,Missouri State University
+342,200800,University of Akron
+342,127741,University of Northern Colorado
+342,228802,The University of Texas at Tyler
+353,106458,Arkansas State University
+353,101480,Jacksonville State University
+353,498571,Pennsylvania Western University
+353,183080,Plymouth State University
+353,149231,Southern Illinois University Edwardsville (SIUE)
+353,221892,Trevecca Nazarene University (TNU)
+353,225414,University of Houston - Clear Lake (UHCL)
+353,160658,University of Louisiana at Lafayette
+353,171146,University of Michigan–Flint
+353,243221,University of Puerto Rico at Río Piedras
+353,141334,University of West Georgia
+353,206695,Youngstown State University
+365,235097,Eastern Washington University (EWU)
+365,198561,Gardner–Webb University
+365,151324,Indiana State University
+365,175856,Jackson State University (JSU)
+365,232557,Liberty University
+365,157447,Northern Kentucky University
+365,102368,Troy University
+365,106704,University of Central Arkansas (UCA)
+365,159993,University of Louisiana at Monroe
+365,180489,University of Montana (UM)
+365,176479,William Carey University
+376,132471,Barry University
+376,175421,Belhaven University
+376,221838,Tennessee State University
+376,128744,University of Bridgeport
+382-422,222831,Angelo State University
+382-422,144005,Chicago State University (CSU)
+382-422,126827,Colorado Technical University
+382-422,139366,Columbus State University
+382-422,144351,Concordia University Chicago
+382-422,224226,Dallas Baptist University
+382-422,224554,East Texas A&M University
+382-422,145336,Governors State University (GSU)
+382-422,225399,Houston Christian University (HBU)
+382-422,142276,Idaho State University
+382-422,226091,Lamar University
+382-422,140252,Life University
+382-422,147536,National Louis University (NLU)
+382-422,207263,Northeastern State University
+382-422,136330,Palm Beach Atlantic University
+382-422,241410,Pontifical Catholic University of Puerto Rico
+382-422,130183,Post University
+382-422,231651,Regent University
+382-422,148487,Roosevelt University
+382-422,137032,Saint Leo University
+382-422,137564,Southeastern University
+382-422,160621,Southern University and Agricultural and Mechanical College
+382-422,207865,Southwestern Oklahoma State University (SWOSU)
+382-422,137476,St. Thomas University (STU)
+382-422,228529,Tarleton State University
+382-422,224147,Texas A&M University – Corpus Christi
+382-422,229160,Texas Wesleyan University
+382-422,243601,Universidad Ana G. Méndez – Gurabo Campus
+382-422,102614,University of Alaska Fairbanks (UAF)
+382-422,126580,University of Colorado Colorado Springs (UCCS)
+382-422,159939,University of New Orleans
+382-422,161554,University of Southern Maine (USM)
+382-422,141264,Valdosta State University (VSU)
+382-422,206604,Wright State University

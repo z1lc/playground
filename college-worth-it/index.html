@@ -74,6 +74,15 @@
     .picker-list .st { margin-left: auto; padding-left: 8px; color: #999; font-size: 11px; white-space: nowrap; }
     .picker-list .more { color: #999; font-size: 12px; padding: 8px 4px; }
     .hint { font-size: 12px; color: #888; }
+    /* Vertical-axis switch */
+    .seg { display: inline-flex; align-items: center; gap: 0; }
+    .seg-lbl { font-size: 12px; font-weight: 600; color: #777; margin-right: 8px; }
+    .seg button { font: 600 13px/1 inherit; color: #444; padding: 9px 12px; border: 1px solid #cfcfcf; background: #fff; cursor: pointer; }
+    .seg button + button { border-left: none; }
+    .seg button:first-of-type { border-radius: 8px 0 0 8px; }
+    .seg button:last-of-type { border-radius: 0 8px 8px 0; }
+    .seg button[aria-checked="true"] { background: #111; border-color: #111; color: #fff; }
+    .unplotted { margin-top: 8px; }
 
     /* Chart */
     .chart { position: relative; min-width: 640px; }
@@ -166,6 +175,7 @@
     td { padding: 9px 10px; border-bottom: 1px solid #eee; }
     th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
     td.type { color: #777; }
+    .np { color: #999; font-size: 12px; }
     .chip { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
     .fr { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700; color: #2f8a4a; border: 1px solid #2f8a4a; border-radius: 3px; padding: 1px 4px; vertical-align: 1px; }
 
@@ -184,11 +194,11 @@
       <header>
         <div>
           <h1>Was your college worth it?</h1>
-          <p class="sub">Yearly cost for a family making $110k+ vs. median salary 10 years after enrolling.</p>
+          <p class="sub" id="sub">Yearly cost for a family making $110k+ vs. median salary 10 years after enrolling.</p>
           <p class="src" id="src">Source: U.S. Dept. of Education College Scorecard.</p>
         </div>
         <div class="head-right">
-          <button type="button" class="link-btn" id="copyLink" title="Copy a link to this chart with the schools shown now">Copy link</button>
+          <button type="button" class="link-btn" id="copyLink" title="Copy a link to this chart with the schools and axis shown now">Copy link</button>
           <div class="credit">After @forumdotmarket&rsquo;s chart</div>
         </div>
       </header>
@@ -204,15 +214,21 @@
             <ul class="picker-list" id="pickerList"></ul>
           </div>
         </div>
-        <span class="hint">Default: the efficient frontier plus the U.S. News 2027 top 10 national universities.</span>
+        <div class="seg" id="yAxis" role="radiogroup" aria-label="Vertical axis">
+          <span class="seg-lbl">Y axis</span>
+          <button type="button" role="radio" data-y="salary" aria-checked="true">Salary</button>
+          <button type="button" role="radio" data-y="rank" aria-checked="false">U.S. News rank</button>
+        </div>
+        <span class="hint">Default: the efficient frontier on either axis plus the U.S. News 2027 top 10 national universities.</span>
       </div>
       <div class="scroll">
         <div class="chart" id="chart">
           <svg id="svg" aria-hidden="true"></svg>
           <div class="tip" id="tip" hidden></div>
-          <div class="empty-msg">No schools picked. Use the Schools menu to add some.</div>
+          <div class="empty-msg" id="emptyMsg"></div>
         </div>
       </div>
+      <p class="src unplotted" id="unplotted" hidden></p>
     </div>
 
     <section class="card">
@@ -228,6 +244,15 @@
         shown schools that no other shown school beats on both cost and salary. Hover or tap a school on the chart for its numbers. Caltech (tied #5) is missing:
         the federal data has no $110k+ price for it.
       </p>
+      <p class="note">
+        <strong>U.S. News rank</strong> is the school&rsquo;s place on U.S. News &amp; World Report&rsquo;s 2027 Best
+        National Universities list (September 2026). Tied schools share a rank, and U.S. News gives the bottom quarter
+        only as a range (#382&ndash;422, plotted at #382). Liberal arts colleges such as Harvey Mudd and regional
+        universities such as Baruch are ranked on separate lists, so they have no national rank and drop off the chart
+        on that axis. The rank axis is logarithmic, so #1 to #10 takes as much height as #10 to #100, and its crosshair
+        is at the enrollment-weighted median rank of the ranked schools: the rank of the typical student&rsquo;s
+        national university.
+      </p>
       <div class="scroll">
         <table>
           <thead>
@@ -237,6 +262,7 @@
               <th class="num">Cost/yr ($110k+)</th>
               <th class="num">Sticker/yr</th>
               <th class="num">Median salary, 10 yrs</th>
+              <th class="num">U.S. News rank</th>
               <th>Quadrant</th>
             </tr>
           </thead>
@@ -284,15 +310,48 @@
       144050: { short: 'UChicago', cls: 'uchicago', color: '#800000', html: 'UCHICAGO' },
     };
 
-    // Shown until the visitor changes the selection:
-    // - the efficient frontier of well-known schools: nonprofit, 4,000+ undergrads (Hunter, Baruch, Georgia Tech,
-    //   Lehigh, Princeton, MIT), plus Harvey Mudd, which tops every school on salary;
+    // Shown until the visitor changes the selection, on both axes:
+    // - the efficient frontier of well-known schools (nonprofit, 4,000+ undergrads) on either axis. The cheapest
+    //   schools on them, Texas A&M International and Northern Kentucky, are left out as not widely known.
+    //   Salary: Hunter, Baruch, Georgia Tech, Lehigh, Princeton, MIT, plus Harvey Mudd, which tops every school.
+    //   Rank: Hunter, City College, Cal State LA, Florida, Georgia Tech, UNC, Michigan, UCLA, Princeton, MIT.
     // - the U.S. News 2027 top 10 national universities (11 with the tie at #9). Caltech (#5) has no $110k+ price
     //   in the Scorecard data, so it is not in data.js and is skipped.
-    const FRONTIER_IDS = [190594, 190512, 139755, 213543, 186131, 166683, 115409];
+    const FRONTIER_IDS = [
+      190594, 190512, 139755, 213543, 186131, 166683, 115409,  // salary
+      190567, 110592, 134130, 199120, 170976, 110662,  // rank (adding to the ones above)
+    ];
     const TOP10_IDS = [166683, 186131, 166027, 130794, 110404, 243744, 215062, 198419, 162928, 147767, 144050];
     const STORE_KEY = 'college-worth-it:selected';
+    const Y_STORE_KEY = 'college-worth-it:y';
     const LOGO_BOX = [80, 30];  // the most room a logo gets on the chart, in px (width, height)
+
+    // The two choices for the vertical axis. pos(s) is a school's height on it, higher being better, so quadrants, the
+    // frontier and the scale work the same for both. Rank is on a log scale (pos = -ln rank): #1 to #10 is as tall as
+    // #10 to #100. mid (where the axes cross) is set in init().
+    const Y_AXES = {
+      salary: {
+        sub: 'Yearly cost for a family making $110k+ vs. median salary 10 years after enrolling.',
+        up: '&uarr; Grads earn more', down: '&darr; Grads earn less', better: 'better paid',
+        has: () => true,
+        pos: s => s.earnings_10yr,
+        minSpan: 30000,
+        ticks: ([lo, hi]) => {
+          const t = [];
+          for (let v = Math.max(0, Math.ceil(lo / 20000) * 20000); v < hi; v += 20000) t.push([v, `$${v / 1000}k`]);
+          return t;
+        },
+      },
+      rank: {
+        sub: 'Yearly cost for a family making $110k+ vs. U.S. News 2027 national university rank.',
+        up: '&uarr; Ranked higher', down: '&darr; Ranked lower', better: 'higher ranked',
+        has: s => s.usnews != null,
+        pos: s => -Math.log(s.usnews),
+        minSpan: Math.log(4),
+        ticks: ([lo, hi]) => [1, 2, 5, 10, 20, 50, 100, 200, 400]
+          .filter(r => -Math.log(r) > lo && -Math.log(r) < hi).map(r => [-Math.log(r), '#' + r]),
+      },
+    };
 
     const QUADS = {
       goated: { label: 'Financially goated', color: '#2f8a4a' },
@@ -309,6 +368,14 @@
     // Average of f over schools, each counted in proportion to its undergraduate enrollment.
     const enrollmentAvg = (list, f) =>
       list.reduce((sum, s) => sum + f(s) * s.undergrads, 0) / list.reduce((sum, s) => sum + s.undergrads, 0);
+    // Enrollment-weighted median of f: the value at the school of the typical undergrad.
+    const enrollmentMedian = (list, f) => {
+      const sorted = [...list].sort((a, b) => f(a) - f(b));
+      const half = sorted.reduce((sum, s) => sum + s.undergrads, 0) / 2;
+      let seen = 0;
+      return f(sorted.find(s => (seen += s.undergrads) >= half));
+    };
+    const rankText = s => s.usnews == null ? '—' : `#${s.usnews}${s.usnews_to ? '–' + s.usnews_to : ''}`;
     const el = (cls, html) => {
       const d = document.createElement('div');
       d.className = cls;
@@ -333,7 +400,8 @@
       .replace(/ University$/, '')
       .replace(/^University of /, 'U. of ');
 
-    let all, byId, selected, schools = [], midX, midY, xDom, yDom, labels, frontier = [];
+    // schools: the ones picked; plotted: those of them the current y axis can place (all, or the nationally ranked).
+    let all, byId, selected, yKey, schools = [], plotted = [], midX, midY, xDom, yDom, labels, frontier = [];
 
     if (window.COLLEGE_DATA) init(window.COLLEGE_DATA);
     else chart.textContent = 'Could not load data.js.';
@@ -349,11 +417,17 @@
         return { ...s, short, color: st?.color || '#555', ...look };
       });
       byId = new Map(all.map(s => [s.id, s]));
+      yKey = loadAxis();
       selected = new Set(loadSelection());
       // The axes cross at the enrollment-weighted average of every school in the data: what the typical undergrad's
-      // school costs and pays. A school's quadrant compares it with that and doesn't change with what else is shown.
+      // school costs and pays. On the rank axis it's the enrollment-weighted median rank of the ranked schools (an
+      // average of ranks means little). A school's quadrant doesn't change with what else is shown.
       midX = enrollmentAvg(all, s => s.cost_110k);
-      midY = enrollmentAvg(all, s => s.earnings_10yr);
+      Y_AXES.salary.mid = enrollmentAvg(all, s => s.earnings_10yr);
+      const ranked = all.filter(Y_AXES.rank.has);
+      Y_AXES.rank.midRank = enrollmentMedian(ranked, s => s.usnews);
+      Y_AXES.rank.mid = -Math.log(Y_AXES.rank.midRank);
+      Y_AXES.rank.count = ranked.length;
 
       const release = new Date(data.release + 'T00:00').toLocaleString('en-US', { month: 'short', year: 'numeric' });
       $('src').dataset.release = release;
@@ -366,14 +440,17 @@
         vibes: el('lbl quad', QUADS.vibes.label),
         left: el('lbl', '&larr; Cheap'),
         right: el('lbl', 'Expensive &rarr;'),
-        up: el('lbl', '&uarr; Grads earn more'),
-        down: el('lbl', '&darr; Grads earn less'),
+        up: el('lbl', ''),
+        down: el('lbl', ''),
       };
       for (const q of Object.keys(QUADS)) labels[q].style.color = QUADS[q].color;
       chart.appendChild(tip);
       document.addEventListener('click', hideTip);
 
       setupPicker();
+      for (const b of $('yAxis').querySelectorAll('button')) {
+        b.addEventListener('click', () => { yKey = b.dataset.y; saveState(); render(); });
+      }
       $('copyLink').addEventListener('click', copyLink);
       render();
       let raf;
@@ -399,22 +476,35 @@
       return defaultIds();
     }
 
-    // This page's address with the current selection, so it can be shared or bookmarked.
-    function selectionUrl() {
+    // Same order for the vertical axis. A shared link without y= was made on the salary axis.
+    function loadAxis() {
+      const params = new URLSearchParams(location.search);
+      if (params.has('schools') || params.has('y')) {
+        const y = params.get('y') in Y_AXES ? params.get('y') : 'salary';
+        localStorage.setItem(Y_STORE_KEY, y);
+        return y;
+      }
+      const y = localStorage.getItem(Y_STORE_KEY);
+      return y in Y_AXES ? y : 'salary';
+    }
+
+    // This page's address with the current schools and axis, so it can be shared or bookmarked.
+    function stateUrl() {
       const url = new URL(location.href);
-      url.search = '?schools=' + [...selected].sort((a, b) => a - b).join(',');
+      url.search = '?schools=' + [...selected].sort((a, b) => a - b).join(',') + (yKey === 'salary' ? '' : '&y=' + yKey);
       url.hash = '';
       return url.href;
     }
 
-    // Save to localStorage and keep the address bar in step, so a refresh or a copied address shows the same schools.
-    function saveSelection() {
+    // Save to localStorage and keep the address bar in step, so a refresh or a copied address shows the same chart.
+    function saveState() {
       localStorage.setItem(STORE_KEY, JSON.stringify([...selected]));
-      history.replaceState(null, '', selectionUrl());
+      localStorage.setItem(Y_STORE_KEY, yKey);
+      history.replaceState(null, '', stateUrl());
     }
 
     async function copyLink() {
-      const btn = $('copyLink'), url = selectionUrl();
+      const btn = $('copyLink'), url = stateUrl();
       try {
         await navigator.clipboard.writeText(url);
       } catch {
@@ -438,7 +528,8 @@
       b.innerHTML = s.html;
       b.tabIndex = 0;
       b.setAttribute('role', 'button');
-      b.setAttribute('aria-label', `${s.name}: ${money(s.cost_110k)} a year, ${money(s.earnings_10yr)} median salary`);
+      b.setAttribute('aria-label', `${s.name}: ${money(s.cost_110k)} a year, ${money(s.earnings_10yr)} median salary` +
+        (s.usnews == null ? '' : `, U.S. News national rank ${rankText(s)}`));
       b.addEventListener('mouseenter', () => showTip(s));
       b.addEventListener('mouseleave', hideTip);
       b.addEventListener('focus', () => showTip(s));
@@ -447,31 +538,50 @@
       return (s.node = b);
     }
 
-    // Recompute everything that depends on which schools are shown, then redraw.
+    // Recompute everything that depends on which schools are shown and on the y axis, then redraw.
     function render() {
+      const A = Y_AXES[yKey];
+      midY = A.mid;
       schools = all.filter(s => selected.has(s.id));
-      for (const s of all) if (s.node && !selected.has(s.id)) s.node.remove();
-      for (const s of schools) if (!s.node || !s.node.isConnected) chart.insertBefore(badgeFor(s), tip);
+      plotted = schools.filter(A.has);
+      const onChart = new Set(plotted);
+      for (const s of all) if (s.node && !onChart.has(s)) s.node.remove();
+      for (const s of plotted) if (!s.node || !s.node.isConnected) chart.insertBefore(badgeFor(s), tip);
 
       $('pickerBtn').innerHTML = `Schools: ${schools.length} shown &#9662;`;
-      chart.classList.toggle('empty', !schools.length);
-      $('src').innerHTML = `Source: U.S. Dept. of Education College Scorecard, ${$('src').dataset.release}. ` +
-        `Axes cross at the enrollment-weighted average of all ${all.length.toLocaleString('en-US')} four-year schools ` +
-        `(${money(midX)}/yr, ${money(midY)} salary). ` +
-        'Dashed line: efficient frontier (no other school shown is both cheaper and better paid). ' +
+      for (const b of $('yAxis').querySelectorAll('button')) b.setAttribute('aria-checked', String(b.dataset.y === yKey));
+      $('sub').textContent = A.sub;
+      labels.up.innerHTML = A.up;
+      labels.down.innerHTML = A.down;
+      chart.classList.toggle('empty', !plotted.length);
+      $('emptyMsg').textContent = schools.length ? 'None of the schools shown has a U.S. News national rank.'
+        : 'No schools picked. Use the Schools menu to add some.';
+      const missing = schools.filter(s => !A.has(s));
+      $('unplotted').hidden = !missing.length;
+      $('unplotted').textContent = missing.length ? 'Not on U.S. News’s national universities list, so not plotted: ' +
+        missing.map(s => s.short).join(', ') + '. Liberal arts colleges and regional universities are ranked on separate lists.' : '';
+      const n = all.length.toLocaleString('en-US'), release = $('src').dataset.release;
+      $('src').innerHTML = (yKey === 'rank'
+        ? `Sources: U.S. Dept. of Education College Scorecard, ${release}; U.S. News &amp; World Report 2027 Best ` +
+          `National Universities. Axes cross at the enrollment-weighted average cost of all ${n} four-year schools ` +
+          `(${money(midX)}/yr) and the enrollment-weighted median rank of the ${A.count} ranked ones (#${A.midRank}). `
+        : `Source: U.S. Dept. of Education College Scorecard, ${release}. ` +
+          `Axes cross at the enrollment-weighted average of all ${n} four-year schools ` +
+          `(${money(midX)}/yr, ${money(midY)} salary). `) +
+        `Dashed line: efficient frontier (no other school shown is both cheaper and ${A.better}). ` +
         'Logos: <a href="logo-credits.html">Wikimedia Commons</a>.';
 
-      if (schools.length) {
-        for (const s of schools) {
-          const cheap = s.cost_110k < midX, rich = s.earnings_10yr >= midY;
-          s.quad = rich ? (cheap ? 'goated' : 'loans') : (cheap ? 'cheap' : 'vibes');
-          s.frontier = false;
+      for (const s of schools) { s.quad = null; s.frontier = false; }
+      if (plotted.length) {
+        for (const s of plotted) {
+          const cheap = s.cost_110k < midX, high = A.pos(s) >= midY;
+          s.quad = high ? (cheap ? 'goated' : 'loans') : (cheap ? 'cheap' : 'vibes');
         }
-        // Efficient frontier: going from cheapest up, keep each school that out-earns every cheaper one.
+        // Efficient frontier: going from cheapest up, keep each school that beats every cheaper one on the y axis.
         let best = -Infinity;
         frontier = [];
-        for (const s of [...schools].sort((a, b) => a.cost_110k - b.cost_110k || b.earnings_10yr - a.earnings_10yr)) {
-          if (s.earnings_10yr > best) { frontier.push(s); s.frontier = true; best = s.earnings_10yr; }
+        for (const s of [...plotted].sort((a, b) => a.cost_110k - b.cost_110k || A.pos(b) - A.pos(a))) {
+          if (A.pos(s) > best) { frontier.push(s); s.frontier = true; best = A.pos(s); }
         }
         // Pad the range of the shown schools and the crosshair, with a minimum span so one or two schools still get a
         // sensible chart.
@@ -480,15 +590,16 @@
           if (hi - lo < minSpan) { const mid = (lo + hi) / 2; lo = mid - minSpan / 2; hi = mid + minSpan / 2; }
           return [lo - (hi - lo) * f, hi + (hi - lo) * f];
         };
-        xDom = domain([midX, ...schools.map(s => s.cost_110k)], 20000, 0.13);
-        yDom = domain([midY, ...schools.map(s => s.earnings_10yr)], 30000, 0.14);
+        xDom = domain([midX, ...plotted.map(s => s.cost_110k)], 20000, 0.13);
+        yDom = domain([midY, ...plotted.map(A.pos)], A.minSpan, 0.14);
       }
       renderTable();
       layout();
     }
 
     function layout() {
-      if (!schools.length) return;
+      if (!plotted.length) return;
+      const A = Y_AXES[yKey];
       const W = chart.clientWidth;
       const H = Math.round(Math.min(Math.max(W * 0.78, 560), 860));
       chart.style.height = H + 'px';
@@ -540,10 +651,10 @@
         if (Math.abs(x - cx) < 34 || x < b.left.x + b.left.w + 30 || x > b.right.x - 30) continue;
         ticks.push({ x, y: cy, text: `$${v / 1000}k/yr`, axis: 'x' });
       }
-      for (let v = Math.max(0, Math.ceil(yDom[0] / 20000) * 20000); v < yDom[1]; v += 20000) {
+      for (const [v, text] of A.ticks(yDom)) {
         const y = Y(v);
         if (Math.abs(y - cy) < 24 || y < b.up.y + b.up.h + 20 || y > b.down.y - 20) continue;
-        ticks.push({ x: cx, y, text: `$${v / 1000}k`, axis: 'y' });
+        ticks.push({ x: cx, y, text, axis: 'y' });
       }
       for (const t of ticks) {
         const n = document.createElement('div');
@@ -561,9 +672,9 @@
       }
 
       // Wordmarks start centered on their data point, then get nudged apart so none overlap.
-      const nodes = schools.map(sc => {
+      const nodes = plotted.map(sc => {
         const w = sc.node.offsetWidth, h = sc.node.offsetHeight;
-        const ax = X(sc.cost_110k), ay = Y(sc.earnings_10yr);
+        const ax = X(sc.cost_110k), ay = Y(A.pos(sc));
         return { sc, w, h, ax, ay, x: ax, y: ay };
       });
       const obstacles = Object.values(boxes).map(o => ({ x: o.x + o.w / 2, y: o.y + o.h / 2, w: o.w, h: o.h }));
@@ -598,7 +709,7 @@
       };
       for (let i = 1; i < frontier.length; i++) {
         const p = frontier[i - 1], q = frontier[i];
-        const x1 = X(p.cost_110k), y1 = Y(p.earnings_10yr), dx = X(q.cost_110k) - x1, dy = Y(q.earnings_10yr) - y1;
+        const x1 = X(p.cost_110k), y1 = Y(A.pos(p)), dx = X(q.cost_110k) - x1, dy = Y(A.pos(q)) - y1;
         const t0 = exitT(x1, y1, dx, dy, p.box), t1 = 1 - exitT(x1 + dx, y1 + dy, -dx, -dy, q.box);
         if (t1 - t0 > 0.02) {
           s += `<line x1="${x1 + dx * t0}" y1="${y1 + dy * t0}" x2="${x1 + dx * t1}" y2="${y1 + dy * t1}" ` +
@@ -656,6 +767,7 @@
         <div class="row"><span>Cost/yr, family making $110k+</span><span>${money(s.cost_110k)}</span></div>
         <div class="row"><span>Sticker price/yr</span><span>${money(s.sticker)}</span></div>
         <div class="row"><span>Median salary 10 yrs after enrolling</span><span>${money(s.earnings_10yr)}</span></div>
+        <div class="row"><span>U.S. News national rank</span><span>${s.usnews == null ? 'Not ranked' : rankText(s)}</span></div>
         <div class="q" style="color:${q.color === '#6b6b6b' ? '#bbb' : q.color}">${q.label}</div>
         ${s.frontier ? '<div class="front">On the efficient frontier</div>' : ''}`;
       tip.hidden = false;
@@ -671,7 +783,10 @@
     function hideTip() { tip.hidden = true; }
 
     function renderTable() {
-      const rows = [...schools].sort((a, b) => b.earnings_10yr - a.earnings_10yr);
+      // Best first on the current y axis; schools it can't place (no national rank) go last, by salary.
+      const A = Y_AXES[yKey];
+      const rows = [...schools].sort((a, b) => (A.has(b) - A.has(a)) ||
+        (A.has(a) ? A.pos(b) - A.pos(a) : 0) || b.earnings_10yr - a.earnings_10yr);
       $('tbody').innerHTML = rows.map(s => `
         <tr>
           <td><span class="tlogo">${logoThumb(s)}</span><strong>${esc(s.short)}</strong>${s.frontier ? '<span class="fr">frontier</span>' : ''}</td>
@@ -679,7 +794,8 @@
           <td class="num">${money(s.cost_110k)}</td>
           <td class="num">${money(s.sticker)}</td>
           <td class="num">${money(s.earnings_10yr)}</td>
-          <td><span class="chip" style="color:${QUADS[s.quad].color}">${QUADS[s.quad].label}</span></td>
+          <td class="num">${rankText(s)}</td>
+          <td>${s.quad ? `<span class="chip" style="color:${QUADS[s.quad].color}">${QUADS[s.quad].label}</span>` : '<span class="np">Not plotted</span>'}</td>
         </tr>`).join('');
     }
 
@@ -700,11 +816,11 @@
       list.addEventListener('change', e => {
         const id = Number(e.target.dataset.id);
         if (e.target.checked) selected.add(id); else selected.delete(id);
-        saveSelection();
+        saveState();
         render();
       });
-      $('pickerReset').addEventListener('click', () => { selected = new Set(defaultIds()); saveSelection(); render(); renderPicker(); });
-      $('pickerClear').addEventListener('click', () => { selected = new Set(); saveSelection(); render(); renderPicker(); });
+      $('pickerReset').addEventListener('click', () => { selected = new Set(defaultIds()); saveState(); render(); renderPicker(); });
+      $('pickerClear').addEventListener('click', () => { selected = new Set(); saveState(); render(); renderPicker(); });
     }
 
     function renderPicker() {

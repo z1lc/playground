@@ -381,6 +381,7 @@
     .badge-n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-fill); color: var(--on-accent); font-size: 12px; font-weight: 700; }
     .gfci-ask { color: var(--warn); font-weight: 600; }
     .warn-txt { color: var(--warn); font-weight: 600; }
+    .opt-row { margin: 12px 0 0; }
     .elec .notes { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
     .elec .notes li + li { margin-top: 6px; }
     .costs .num { width: 7.5em; }
@@ -391,6 +392,19 @@
     .costs tr.total td { border-bottom: 0; font-size: 15px; font-weight: 800; }
     .costs tr.cont td { color: var(--ink-2); }
     .elec .hint { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+    .brand-tbl { min-width: 540px; table-layout: fixed; }
+    .brand-tbl col.k { width: 21%; }
+    .elec .brand-tbl thead th { font-size: 14px; font-weight: 700; color: var(--ink); white-space: normal; }
+    .elec .brand-tbl tbody th[scope="row"] { padding: 8px; border-bottom: 1px solid var(--line-2); font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: normal; vertical-align: top; }
+    .brand-tbl thead td { border-bottom: 1px solid var(--line); }
+    /* Labels stay put when the table scrolls sideways on a phone. */
+    .brand-tbl thead td, .elec .brand-tbl tbody th[scope="row"] { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+    .brand-tbl tr.grp .pin { display: inline-block; position: sticky; left: 8px; }
+    .brand-tbl .v { font-weight: 600; }
+    .brand-tbl tr.grp th { padding-top: 16px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+    .brand-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; align-items: start; }
+    @media (max-width: 700px) { .brand-grid { grid-template-columns: minmax(0, 1fr); } }
+    .elec .brand-grid h3 { margin-top: 4px; }
 
     @media print {
       :root {
@@ -408,7 +422,7 @@
       .sched .hook { min-width: 0; }
       .tbl-wrap { overflow: visible; }
       .elec td, .elec th { padding: 6px; }
-      .elec-grid { grid-template-columns: minmax(0, 1fr); }
+      .elec-grid, .brand-grid { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -434,10 +448,12 @@
       <button type="button" class="tab" role="tab" id="tab-layout" aria-controls="panel-layout">Layout</button>
       <button type="button" class="tab" role="tab" id="tab-elec" aria-controls="panel-elec">Electrician</button>
       <button type="button" class="tab" role="tab" id="tab-costs" aria-controls="panel-costs">Costs</button>
+      <button type="button" class="tab" role="tab" id="tab-brands" aria-controls="panel-brands">Brands</button>
     </div>
 
     <section class="elec" id="panel-elec" role="tabpanel" aria-labelledby="tab-elec" hidden></section>
     <section class="elec" id="panel-costs" role="tabpanel" aria-labelledby="tab-costs" hidden></section>
+    <section class="elec" id="panel-brands" role="tabpanel" aria-labelledby="tab-brands" hidden></section>
 
     <div class="layout" id="panel-layout" role="tabpanel" aria-labelledby="tab-layout">
       <div class="main-col">
@@ -650,6 +666,51 @@
           ],
           labels: [[37, 5.85, 'Rack ends'], [37, 18.25, 'Weight stacks'], [37, 37.6, 'Smith bar']],
           labelAt: [37, 50],
+          // REP sells this Ares with a 16″, 30″ or 41″ front bay (the rear Ares bay is always
+          // 16″). 30″ is the default above; an item's `v` picks 16″ or 41″ instead.
+          option: { label: 'Front bay', def: '30', choices: { 16: { label: '16″ front bay', hint: 'rack 44″ deep' }, 30: { label: '30″ front bay', hint: 'rack 58″ deep' }, 41: { label: '41″ front bay', hint: 'rack 69″ deep' } } },
+          variants: {
+            // 16″ + 16″: REP's sheet gives 44″ deep, so everything from the front uprights on
+            // moves 14″ back (front uprights at y 45.35). The Smith sits mid-bay, where REP's
+            // configuration guide draws it for this build (p. 18).
+            16: {
+              d: 50.45,
+              art: [
+                ['r', 11.6, 5.85, 50.8, 44, 'o'],
+                ['r', 24, 11.5, 26, 13.5, 'o s', 1], ['r', 25, 12.5, 5.5, 11.5, 'm'], ['r', 43.5, 12.5, 5.5, 11.5, 'm'],
+                ['r', 16.7, 34.5, 2.2, 5.75, 'o s'], ['r', 55.1, 34.5, 2.2, 5.75, 'o s'],
+                ['l', 11.7, 38.8, 62.3, 38.8, 'b'], ['r', 0.3, 37.6, 11.4, 2.4, 'm', 1], ['r', 62.3, 37.6, 11.4, 2.4, 'm', 1],
+                ['r', 8.2, 45.85, 3.4, 2, 'k'], ['c', 8.2, 46.85, 1.6, 'o'], ['r', 62.4, 45.85, 3.4, 2, 'k'], ['c', 65.8, 46.85, 1.6, 'o'],
+                ['r', 1.5, 7.85, 12, 2, 'm', 1], ['r', 60.5, 7.85, 12, 2, 'm', 1],
+                ['r', 11.4, 0, 2, 17.7, 'o s', 0.6], ['r', 9.3, 0, 2, 17.7, 'o s', 0.6], ['r', 60.6, 0, 2, 17.7, 'o s', 0.6], ['r', 62.7, 0, 2, 17.7, 'o s', 0.6],
+                ['r', 13.5, 7.35, 3, 3, 'k'], ['r', 57.5, 7.35, 3, 3, 'k'], ['r', 13.5, 26.35, 3, 3, 'k'], ['r', 57.5, 26.35, 3, 3, 'k'],
+                ['r', 13.5, 45.35, 3, 3, 'k'], ['r', 57.5, 45.35, 3, 3, 'k'],
+              ],
+              labels: [[37, 5.85, 'Rack ends'], [37, 18.25, 'Weight stacks'], [37, 36.1, 'Smith bar']],
+              labelAt: [37, 43.6],
+              note: 'Built from REP parts: a PR-5000 6-post rack with 93″ uprights (16″ front bay, 16″ rear bay), the Ares 2.0 cable attachment, REP’s Smith machine attachment and a set of weight horns. REP’s PR-5000 sheet gives this rack as 44″ deep and 50.8″ wide, 14″ shallower than with a 30″ front bay; the Ares 2.0 page says it adds 0.6″ of depth on a 6-post, and the Smith is 74″ across its bar sleeves. It’s drawn 50.45″ deep: 44″ plus 0.6″ for the Ares, plus 5.85″ for 45 lb plates (17.7″ across) on 12″ horns off the rear uprights, hanging behind the base. The two 260 lb stacks (310 lb as an upgrade) stand side by side in the rear bay, boxed in by one shroud. The Smith’s rail goes on the front bay’s side crossmembers (holes 2–7); it’s drawn mid-bay, where REP’s Smith configuration guide shows it for this build. With a 16″ front bay REP lists only the multi-grip pull-up bar as blocked inside the rack (with a 30″ bay it’s the safeties), and attachments still can’t mount outside it. A 16″ bay leaves little room to train inside the rack with a free barbell, so barbell work leans on the Smith. The Ares trolleys ride the front uprights, offset outward. Positions come from REP’s drawings, so they’re good to about an inch.',
+            },
+            // 41″ + 16″: REP's sheet gives 69″ deep, 11″ deeper than with 30″ (front uprights at
+            // y 70.35). The Smith sits about 19″ in front of the middle uprights, where REP's
+            // configuration guide draws it for this build (p. 20).
+            41: {
+              d: 75.45,
+              art: [
+                ['r', 11.6, 5.85, 50.8, 69, 'o'],
+                ['r', 24, 11.5, 26, 13.5, 'o s', 1], ['r', 25, 12.5, 5.5, 11.5, 'm'], ['r', 43.5, 12.5, 5.5, 11.5, 'm'],
+                ['r', 16.7, 43.7, 2.2, 5.75, 'o s'], ['r', 55.1, 43.7, 2.2, 5.75, 'o s'],
+                ['l', 11.7, 48, 62.3, 48, 'b'], ['r', 0.3, 46.8, 11.4, 2.4, 'm', 1], ['r', 62.3, 46.8, 11.4, 2.4, 'm', 1],
+                ['r', 8.2, 70.85, 3.4, 2, 'k'], ['c', 8.2, 71.85, 1.6, 'o'], ['r', 62.4, 70.85, 3.4, 2, 'k'], ['c', 65.8, 71.85, 1.6, 'o'],
+                ['r', 1.5, 7.85, 12, 2, 'm', 1], ['r', 60.5, 7.85, 12, 2, 'm', 1],
+                ['r', 11.4, 0, 2, 17.7, 'o s', 0.6], ['r', 9.3, 0, 2, 17.7, 'o s', 0.6], ['r', 60.6, 0, 2, 17.7, 'o s', 0.6], ['r', 62.7, 0, 2, 17.7, 'o s', 0.6],
+                ['r', 13.5, 7.35, 3, 3, 'k'], ['r', 57.5, 7.35, 3, 3, 'k'], ['r', 13.5, 26.35, 3, 3, 'k'], ['r', 57.5, 26.35, 3, 3, 'k'],
+                ['r', 13.5, 70.35, 3, 3, 'k'], ['r', 57.5, 70.35, 3, 3, 'k'],
+              ],
+              labels: [[37, 5.85, 'Rack ends'], [37, 18.25, 'Weight stacks'], [37, 45.3, 'Smith bar']],
+              labelAt: [37, 60],
+              note: 'Built from REP parts: a PR-5000 6-post rack with 93″ uprights (41″ front bay, 16″ rear bay), the Ares 2.0 cable attachment, REP’s Smith machine attachment and a set of weight horns. REP’s PR-5000 sheet gives this rack as 69″ deep and 50.8″ wide, 11″ deeper than with a 30″ front bay; the Ares 2.0 page says it adds 0.6″ of depth on a 6-post, and the Smith is 74″ across its bar sleeves. It’s drawn 75.45″ deep: 69″ plus 0.6″ for the Ares, plus 5.85″ for 45 lb plates (17.7″ across) on 12″ horns off the rear uprights, hanging behind the base. The two 260 lb stacks (310 lb as an upgrade) stand side by side in the rear bay, boxed in by one shroud. The Smith’s rail goes on the front bay’s side crossmembers (holes 2–18); it’s drawn where REP’s Smith configuration guide shows it for this build, about 19″ in front of the middle uprights, which leaves about 21″ clear between the Smith and the front uprights. As with a 30″ bay, safeties then can’t go inside the rack, and attachments can’t mount outside it. The Ares trolleys ride the front uprights, offset outward. Positions come from REP’s drawings, so they’re good to about an inch.',
+            },
+          },
           power: 'None: weight stacks, no motor.',
           needs: '36″ in front for cable work and the Smith bar, and 24″ each side to reach the trolleys, pins and plates (NSCA’s minimum between stations; 36″ is its ideal). With 93″ uprights, leave room overhead for pull-ups.',
           note: 'Built from REP parts: a PR-5000 6-post rack with 93″ uprights (30″ front bay, 16″ rear bay), the Ares 2.0 cable attachment, REP’s Smith machine attachment and a set of weight horns. REP’s PR-5000 sheet gives this rack as 58″ deep and 50.8″ wide (58″ with the Ares); the Ares 2.0 page says it adds 0.6″ of depth on a 6-post, and the Smith is 74″ across its bar sleeves. It’s drawn 64.45″ deep: 58″ plus 0.6″ for the Ares, plus 5.85″ for 45 lb plates (17.7″ across) on 12″ horns off the rear uprights, hanging behind the base. The two 260 lb stacks (310 lb as an upgrade) stand side by side in the rear bay, each narrow and long front to back, boxed in by one shroud (REP’s assembly manual). The Smith’s rail goes on the front bay’s side crossmembers, anywhere along them; it’s drawn where REP’s Smith configuration guide shows it for this build, about 10″ in front of the middle uprights. Safeties then can’t go inside the rack, and spotter arms can’t mount outside it. The Ares trolleys ride the front uprights, offset outward. Positions come from REP’s drawings, so they’re good to about an inch.',
@@ -698,6 +759,47 @@
           ],
           labels: [[41.95, 7.35, 'Rack ends'], [41.95, 23.7, 'Weight stacks'], [41.95, 42.2, 'Smith bar']],
           labelAt: [41.95, 71],
+        },
+        {
+          // Top view, back up, from Vesta's dimension drawing: feet 52.3″ across their outer edges
+          // and 39.8″ between them (so ~6.25″ base plates centered on 3″ uprights 46″ apart); 52.8″
+          // of frame front to back, with 10.8″ between the rear and middle base plates and 23.3″
+          // between the middle and front ones; feet reach 73.2″ and the spotter arms 72.5″. The
+          // first 5.75″ is where plates on horns off the rear uprights hang behind the base. Rear
+          // uprights at y 7.35, middle 24.4, front 53.95; the base ends at 58.55, the feet at 78.95.
+          id: 'vforce', group: 'strength', name: 'Vesta Fitness VForce 3IN1 Max', short: 'Vesta VForce 3IN1 Max', abbr: 'VForce',
+          w: 80.1, d: 78.95, h: 93, clear: { left: 24, right: 24, bottom: 36 }, zoneName: 'workout space', noFront: true,
+          art: [
+            ['r', 15.5, 5.75, 49.1, 52.8, 'o'],
+            // Two 200 lb stacks in the rear bay, either side of the pegboard spine, with the
+            // low-row footplate on the floor between them.
+            ['r', 33.25, 10.5, 13.6, 1.4, 'o s'], ['r', 34.05, 13, 12, 7, 'o s', 1],
+            ['r', 20.75, 11, 12.5, 6, 'm'], ['r', 46.85, 11, 12.5, 6, 'm'],
+            // Smith guide rods just behind the front uprights; the bar's sleeves set the 80.1″ width.
+            ['r', 18.9, 46.5, 2, 2, 'k'], ['r', 59.2, 46.5, 2, 2, 'k'],
+            ['l', 15.3, 47.5, 64.8, 47.5, 'b'], ['r', 0.3, 46.3, 15, 2.4, 'm', 1], ['r', 64.8, 46.3, 15, 2.4, 'm', 1],
+            // Pivot arms on top of the front uprights, folded forward (89.6″ across when spread).
+            ['l', 17, 55.45, 5.5, 61.5, 'b'], ['c', 4.3, 62.1, 1.6, 'o'], ['l', 63.1, 55.45, 74.6, 61.5, 'b'], ['c', 75.8, 62.1, 1.6, 'o'],
+            // Front foot extensions out to 73.2″.
+            ['r', 15.5, 58.55, 3, 15.2, 'o s'], ['r', 13.9, 73.7, 6.25, 5.25, 'o s', 1],
+            ['r', 61.6, 58.55, 3, 15.2, 'o s'], ['r', 59.95, 73.7, 6.25, 5.25, 'o s', 1],
+            // Weight horns off the outer faces of the rear uprights (assumed), two 45 lb plates
+            // (17.7″ across, ~2″ thick) shown on each side, seen edge-on.
+            ['r', 6, 7.85, 9.5, 2, 'm', 1], ['r', 64.6, 7.85, 9.5, 2, 'm', 1],
+            ['r', 13.3, 0, 2, 17.7, 'o s', 0.6], ['r', 11.2, 0, 2, 17.7, 'o s', 0.6], ['r', 64.8, 0, 2, 17.7, 'o s', 0.6], ['r', 66.9, 0, 2, 17.7, 'o s', 0.6],
+            ['r', 15.5, 7.35, 3, 3, 'k'], ['r', 61.6, 7.35, 3, 3, 'k'], ['r', 15.5, 24.4, 3, 3, 'k'], ['r', 61.6, 24.4, 3, 3, 'k'],
+            ['r', 15.5, 53.95, 3, 3, 'k'], ['r', 61.6, 53.95, 3, 3, 'k'],
+          ],
+          labels: [[40.05, 5.75, 'Rack ends'], [27, 14, 'Stack'], [53.1, 14, 'Stack'], [40.05, 45.2, 'Smith bar']],
+          labelAt: [40.05, 35],
+          power: 'None: weight stacks, no motor.',
+          needs: '36″ in front for cable work and the Smith bar, and 24″ each side to reach the pivot arms, pins and plates (NSCA’s minimum between stations; 36″ is its ideal). The pivot arms spread to 89.6″, about 5″ past the Smith bar on each side.',
+          note: 'Vesta lists 80.1″ wide (the Smith bar), 73.2″ deep and 93″ tall, on a 52.3″-wide footprint; the pivot arms spread to 89.6″. Six 3×3″ posts, three a side. From Vesta’s dimension drawing: 52.8″ of frame front to back, a 10.8″ gap between the rear and middle posts’ base plates and 23.3″ between the middle and front ones, with the front feet reaching 20.4″ past the front posts (the spotter arms 19.7″). It’s drawn 78.95″ deep: the extra 5.75″ is how far 45 lb plates on horns off the rear posts would hang behind the base. Vesta’s drawing shows no plate horns, so those are assumed, as for the other trainers here. The two 200 lb stacks stand in the rear bay on either side of a pegboard spine, with the 7-position low-row footplate between them. The cable ratio switches between 1:1 and 2:1 (200 or 100 lb a side). The Smith bar can run straight or angled 7°; its guide rods sit just behind the front posts, and in the angled setting the bar shifts about 8″ front to back over its 14–82″ travel. The pivot arms ride on top of the front posts. Positions are read off Vesta’s drawing and renderings, so they’re good to an inch or two. The PRO version ($100 more) swaps in taller block-style front feet.',
+          sources: [
+            { label: 'Vesta Fitness: VForce 3IN1 Max (specs)', url: 'https://vestafitness.com/products/vforce-3in1-max' },
+            { label: 'Vesta Fitness: VForce 3IN1 Max dimension drawing', url: 'https://vestafitness.com/cdn/shop/files/3IN1-Max-expanded-square.png' },
+            { label: 'NSCA safety checklist: 2′ between stations minimum, 3′ optimal', url: 'https://dxpprod.nsca.com/contentassets/2a0a87ccabbe4a149dd915168b20d603/nsca-safety-checklist.pdf' },
+          ],
         },
         {
           id: 'bench', group: 'strength', name: 'Adjustable bench', short: 'Bench', abbr: 'Bench',
@@ -947,7 +1049,20 @@
 
       const round1 = v => Math.round(v * 10) / 10;
       const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
-      const typeOf = it => BY_ID[it.type];
+      // A type with `variants` (e.g. the Ares's front bay) merges the item's chosen one over the
+      // default; merged types are cached so the same choice always returns the same object.
+      const VARIANTS = {};
+      const typeOf = it => {
+        const t = BY_ID[it.type], v = t && t.variants && it.v != null ? t.variants[it.v] : null;
+        if (!v) return t;
+        const key = `${t.id}:${it.v}`;
+        return VARIANTS[key] || (VARIANTS[key] = { ...t, ...v });
+      };
+      // The item's option value, or the type's default.
+      const optionOf = it => {
+        const t = BY_ID[it.type];
+        return t && t.option ? (t.variants && t.variants[it.v] ? String(it.v) : t.option.def) : null;
+      };
 
       function fmtLen(inches) {
         const n = Math.round(Math.abs(inches));
@@ -1433,7 +1548,7 @@
       }
       // Same pieces in the same spots, turned the same way, same sizes, same mat edge.
       function sameLayout(state, layout) {
-        const key = it => `${it.type}@${it.x},${it.y},${it.rot},${it.w ?? ''},${it.d ?? ''}`;
+        const key = it => `${it.type}@${it.x},${it.y},${it.rot},${it.w ?? ''},${it.d ?? ''},${it.v ?? ''}`;
         const a = state.items.map(key).sort().join('|'), b = layout.items.map(key).sort().join('|');
         return a === b && normMat(state.mat) === normMat(layout.mat);
       }
@@ -1525,8 +1640,113 @@
         { label: 'Recommended: 200 A panel upgrade in Atlanta, $1,500–$5,000 (May 2026)', url: 'https://www.recommended.app/atlanta/electrical' },
         { label: 'HomeGuide: subpanel, $500–$1,700 (2026)', url: 'https://homeguide.com/costs/cost-to-install-a-subpanel' },
       ];
+      // Background on the trainer makers for the Brands tab, fact-checked December 2026. Both are
+      // private, so most figures are the companies' own; estimates say so. Every brand lists
+      // the same rows in the same order; each cell is [headline, optional detail].
+      const BRANDS = [
+        {
+          id: 'rep', name: 'REP Fitness', types: ['ares', 'ab5200'],
+          facts: [
+            ['On your list', ['Ares 2.0, PR-5000 rack, Smith, AB-5200 bench']],
+            ['Founded', ['2012', 'By brothers Ryan and Shane McGrotty, in a 1,200 sq ft storefront with a garage in Longmont, CO']],
+            ['Headquarters', ['Westminster, CO (Denver suburb)', 'On Dover Street since 2022; R&D space added next door in 2025']],
+            ['Ownership', ['Private, founder-led', 'Ryan and Shane McGrotty are co-CEOs; no outside investment announced']],
+            ['Employees', ['200+', 'REP’s figure, 2024 through September 2026']],
+            ['Annual sales', ['$130M+ (2024)', 'Company-reported, up 30%. REP targeted +50% for 2025 but hasn’t published results']],
+            ['Reach', ['Direct: US, Canada, UK, 20+ European countries', 'Distributors in about 20 more, including Australia, Japan, Korea, Mexico and the Gulf states']],
+            ['Where to buy', ['Direct, plus REP’s own Amazon store', 'Or showrooms in Lafayette CO, Moreno Valley CA, Carlisle PA and Gloucester UK']],
+            ['Track record', ['Inc. 5000 in 2018 and 2021', '#450 in 2018, #962 in 2021']],
+            ['Metric or imperial', ['Mixed: inch frame, metric bolts', '3×3″ uprights with 1″ holes 2″ apart, bolted with M24s (36 mm wrench). Ares stacks come in lb or kg versions']],
+          ],
+          deals: [
+            ['Price', ['$5,970 for the Ares build', 'Ares $3,000 + rack $1,600 + Smith $1,000 (pre-order, expected to ship Dec 24) + horns $370']],
+            ['Black Friday', ['10%, spread across Black November', '2026: 10% off the whole cart with a rack (Nov 2–9), then 10% sitewide (Nov 27–29). Pre-orders excluded']],
+            ['Right now', ['5% off $5,000+ of in-stock gear', 'Ares + rack + horns is $4,970, so $30 more of in-stock gear unlocks it; the pre-order Smith isn’t discounted']],
+            ['Volume discount', ['5% / 7% / 10%', 'At $5,000 / $7,500 / $10,000 (the cart widget says 7.5%). Paused all November; never combined with sale codes']],
+            ['Memorial Day', ['Up to 25% off select items (2026)', 'Mostly apparel; no specific equipment discount confirmed']],
+            ['Other promos', ['Showroom pickup 10% / 12.5% / 15%', 'California and Pennsylvania, REP gear only (not the Smith). Doesn’t stack with online codes, except in Black November']],
+            ['Military / first responders', ['None since early 2023', 'Replaced by a $100,000 pledge to three military and first-responder charities']],
+            ['Always', ['Free shipping, Affirm, Shop Pay, PayPal, HSA/FSA', 'Lower 48 only. 14-day price adjustment. Truemed HSA/FSA needs a clinician’s letter; its “save 30%” is the tax saving']],
+          ],
+          sources: [
+            { label: 'REP: our story (timeline)', url: 'https://repfitness.com/pages/our-story-rep-fitness' },
+            { label: 'BusinessDen: REP moves its headquarters to Westminster (March 2022)', url: 'https://businessden.com/fitness-equipment-retailer-moving-local-headquarters-to-westminster/' },
+            { label: 'REP: meet the team (co-CEOs)', url: 'https://repfitness.com/pages/meet-the-team' },
+            { label: 'REP: UK launch release, with 2024 sales and the 2025 target (April 2025)', url: 'https://repfitness.com/pages/rep-fitness-uk-press-release' },
+            { label: 'REP: UK head office opening (January 2026)', url: 'https://insider.fitt.co/press-release/rep-fitness-opens-uk-headquarters-and-flagship-showroom-as-part-of-international-growth-strategy/' },
+            { label: 'REP: Colorado showroom grand opening (September 2026)', url: 'https://repfitness.com/blogs/rep-news/colorado-showroom-grand-opening' },
+            { label: 'REP: authorized distributors', url: 'https://repfitness.com/pages/authorized-distributors' },
+            { label: 'Seller tracker: Rep Fitness LLC on Amazon (November 2026)', url: 'https://www.cherrypicksreviews.com/sellers/amazon/rep-fitness' },
+            { label: 'Inc.: REP Fitness profile', url: 'https://www.inc.com/profile/rep-fitness' },
+            { label: 'Wayback Machine: REP’s 2026 Black November schedule', url: 'https://web.archive.org/web/20261123/https://repfitness.com/pages/black-friday' },
+            { label: 'Wayback Machine: REP deals page during Rack Week (November 8, 2026)', url: 'https://web.archive.org/web/20261108/https://repfitness.com/collections/deals' },
+            { label: 'REP: Black Friday deals guide (2026)', url: 'https://repfitness.com/blogs/rep-news/the-best-black-friday-gym-equipment-deals-you-cant-miss' },
+            { label: 'REP Advantage: cart tiers, showroom discounts and FAQ (December 2026)', url: 'https://repfitness.com/pages/rep-advantage-rep-fitness' },
+            { label: 'REP: FAQ (showroom pickup discounts)', url: 'https://repfitness.com/pages/faq' },
+            { label: 'REP: price adjustment policy', url: 'https://repfitness.com/pages/rep-price-adjustment-policy' },
+            { label: 'Wayback Machine: REP Gives Back, the 2023 charity pledge', url: 'https://web.archive.org/web/20230318/https://repfitness.com/pages/rep-gives-back' },
+            { label: 'BarBend: Memorial Day 2026 fitness sales', url: 'https://barbend.com/best-memorial-day-fitness-sales/' },
+            { label: 'REP: PR-5000 assembly instructions (36 mm wrench)', url: 'https://newrepcustomerfiles.blob.core.windows.net/publicfiles/Product/Assembly%20Instructions/PR-5000%20Assembly%20Instructions.pdf' },
+            { label: 'REP: Ares 2.0 assembly instructions (M24 rack bolts, lb and kg stacks)', url: 'https://newrepcustomerfiles.blob.core.windows.net/publicfiles/Product/Assembly%20Instructions/Ares%202.0%20Assembly%20Instructions%20(Rev%20K).pdf' },
+            { label: 'Garage Gym Reviews: PR-5000 review (3×3″, 1″ holes, 2″ spacing)', url: 'https://www.garagegymreviews.com/rep-fitness-pr-5000-v2-power-rack-review' },
+          ],
+        },
+        {
+          id: 'forceusa', name: 'Force USA', types: ['c20'],
+          facts: [
+            ['On your list', ['C20 All-In-One Trainer']],
+            ['Founded', ['Australia, by 2009 (claims early 2000s)', 'Sold in Australia by 2009 and in the US from 2015; its current US company was formed in Utah in 2023']],
+            ['Headquarters', ['Draper, Utah (North America)', 'The brand’s owner is on the Gold Coast, Queensland, Australia']],
+            ['Ownership', ['Private; Australian-owned brand', 'Trademark held by Australian Fitness Supplies, which trades as Gym and Fitness. Credit line from Assembled Brands in 2025']],
+            ['Employees', ['About 20–50 (US arm)', 'LinkedIn lists 11–50; the Australian parent says 50+']],
+            ['Annual sales', ['Not published; maybe $10–30M in the US', 'Rough guess from about 30 staff and about 100 import shipments in 2023–25. Low confidence']],
+            ['Reach', ['30+ countries', 'Its own figure; it also claims 1,800+ retail locations']],
+            ['Where to buy', ['Direct and through dealers', 'Such as Johnson Fitness & Wellness (100+ US stores) and Fitness Supply']],
+            ['Track record', ['Claims it invented the all-in-one', 'Unverified. Says 500k+ units sold; its first dated all-in-one, the G3, was on sale by 2016']],
+            ['Metric or imperial', ['Mixed: inch frame, metric bolts', '3×3″ uprights with 1″ holes 2″ apart, bolted with M10s and M12s (14–19 mm wrenches). Stacks are 200 lb (90 kg) each']],
+          ],
+          deals: [
+            ['Price', ['$6,499 for the C20', 'Its launch price (September 2025), never cut; the same at Johnson Fitness and Fitness Supply']],
+            ['Black Friday', ['Free gear on the C20, never a price cut', '2025: a $269 barbell. 2026: $360 of floor tiles (Johnson Fitness: $529 of plates and a bar)']],
+            ['Right now', ['Free floor tiles ($360)', 'Six tiles, 54 sq ft, no end date posted. Johnson Fitness gives $529 of plates and a bar instead']],
+            ['Volume discount', ['None now', 'Black Friday 2024 gave a free air bike on orders of $3,999+']],
+            ['Memorial Day', ['15% off Solitude machines (2026)', 'Not the C20. Review-site 5% codes (GGR5, BARBEND5) run year-round; whether they work on the C20 is unconfirmed']],
+            ['Other promos', ['$500 off some G-series, never the C20', 'Memorial Day, July and Black Friday 2025']],
+            ['Military / first responders', ['Up to 10% off', 'Orders over $500, through GovX; can’t be combined with other offers']],
+            ['Always', ['Free shipping, 0% APR (Affirm), HSA/FSA', 'Lower 48, curbside freight (about 1,300 lb in two crates). Johnson Fitness charges $729 for in-home delivery and assembly']],
+          ],
+          sources: [
+            { label: 'Force USA: home page (countries, units sold, all-in-one claim)', url: 'https://www.forceusa.com/' },
+            { label: 'Force USA: about', url: 'https://forceusa.com/pages/about' },
+            { label: 'USPTO: FORCE USA trademark (serial 85061264)', url: 'https://tsdr.uspto.gov/#caseNumber=85061264&caseType=SERIAL_NO&searchType=statusSearch' },
+            { label: 'Wayback Machine: Gym and Fitness article on Force USA (2009)', url: 'https://web.archive.org/web/20091207113758/http://www.gymandfitness.com.au/articles/force-usa-strength-equipment/' },
+            { label: 'Australasian Leisure Management: Australian Fitness Supplies buys Gym and Fitness (2014)', url: 'https://www.ausleisure.com.au/news/australian-fitness-supplies-acquires-retailer-gym-and-fitness' },
+            { label: 'Assembled Brands: credit line for Force USA (June 2025)', url: 'https://www.sfnet.com/home/chapters/canada/news-detail/2025/06/26/assembled-brands-fuels-force-usas-ascent-in-the-global-fitness-industry' },
+            { label: 'LinkedIn: Force USA (headcount)', url: 'https://www.linkedin.com/company/force-usa' },
+            { label: 'ImportYeti: Gym and Fitness import shipments', url: 'https://www.importyeti.com/company/gym-and-fitness' },
+            { label: 'Johnson Fitness & Wellness: Force USA', url: 'https://www.johnsonfitness.com/Force-USA-C17291.aspx' },
+            { label: 'Fitness Supply: Force USA', url: 'https://fitnesssupply.com/collections/force-usa' },
+            { label: 'Force USA: C20 (price, December 2026)', url: 'https://www.forceusa.com/products/c20' },
+            { label: 'Force USA: deals (free tiles)', url: 'https://www.forceusa.com/collections/deals' },
+            { label: 'Johnson Fitness: Cyber Week Force USA deals', url: 'https://www.johnsonfitness.com/Cyber-Week-Force-USA-Deals-C18890.aspx' },
+            { label: 'Wayback Machine: Force USA Black Friday 2025', url: 'https://web.archive.org/web/20251111230729/https://www.forceusa.com/collections/black-friday' },
+            { label: 'Wayback Machine: Force USA Black Friday 2024', url: 'https://web.archive.org/web/20241202144914/https://www.forceusa.com/' },
+            { label: 'Garage Gym Reviews: Memorial Day 2026 sales', url: 'https://www.garagegymreviews.com/memorial-day-sale' },
+            { label: 'BarBend: Labor Day 2026 fitness sales', url: 'https://barbend.com/labor-day-fitness-sales/' },
+            { label: 'Force USA: first-responder and military discount (GovX)', url: 'https://www.forceusa.com/pages/how-to-use-first-responder-discount' },
+            { label: 'Force USA: shipping policy', url: 'https://www.forceusa.com/pages/shipping' },
+            { label: 'Force USA support: C20 uprights, holes and spacing', url: 'https://support.forceusa.com/hc/en-us/articles/53572251258259' },
+            { label: 'Force USA: C20 owner’s manual (hardware list)', url: 'https://force-manuals.nmg.io/F-C20+MANUAL_2025.08.25-compressed.pdf' },
+          ],
+        },
+      ];
+      const BRAND_TIPS = [
+        'Neither brand discounts much online. REP tops out around 10% and its online codes don’t stack; Force USA has never cut the C20’s price and adds free gear instead.',
+        'On now: REP’s 5% tier needs $5,000 of in-stock gear. Adding $30 more to the Ares, rack and horns gets there. Buying the whole build once the Smith is in stock (expected Dec 24) should also qualify, for about $300 off. Force USA includes $360 of floor tiles with the C20.',
+        'Next likely sales: Memorial Day (May 31, 2027) and Black November 2027. Recent July 4 and Labor Day sales were free shipping or apparel at REP and never included the C20 at Force USA.',
+      ];
       // Choices the plan can't show: which kind of sauna, how big a mini-split, who installs it.
-      const TABS = ['layout', 'elec', 'costs'];
+      const TABS = ['layout', 'elec', 'costs', 'brands'];
       const ELEC_DEFAULT = { sauna: 'trad6', split: '18k', install: 'pro' };
       const ELEC_CHOICES = {
         sauna: { trad6: 'Traditional, 6 kW heater', trad8: 'Traditional, 8 kW heater', ir: 'Infrared' },
@@ -1715,7 +1935,9 @@
       // makers were running Black Friday prices with no end date posted.
       const PRICES = {
         c20: { low: 6499, high: 6499, note: '$6,499 at Force USA, with 200 lb stacks, 8 plate horns and 22 attachments; 250 or 300 lb stacks cost extra.', url: 'https://www.forceusa.com/products/c20' },
-        ares: { low: 5970, high: 5970, note: '$5,969.89 in REP’s Ares 2.0 builder: the Ares 2.0 $2,999.99, the PR-5000 6-post rack (93″, 30″ + 16″, with pull-up bar, J-cups and logo crossmember) $1,599.92, the Smith attachment $999.99 (pre-order, shipping late December) and weight horns $369.99.', url: 'https://repfitness.com/products/ares-2-0-builder' },
+        ares: { low: 5970, high: 5970, note: '$5,969.89 in REP’s Ares 2.0 builder: the Ares 2.0 $2,999.99, the PR-5000 6-post rack (93″, 30″ + 16″, with pull-up bar, J-cups and logo crossmember) $1,599.92, the Smith attachment $999.99 (pre-order, shipping late December) and weight horns $369.99.', url: 'https://repfitness.com/products/ares-2-0-builder',
+          byOption: { 16: { low: 5970, high: 5970, note: 'The Ares 2.0 ($2,999.99), Smith ($999.99, pre-order) and horns ($369.99) cost the same with a 16″ front bay; the rack is priced here as the 30″ + 16″ build ($1,599.92). REP’s builder price for 16″ + 16″ wasn’t checked and is probably a little lower.', url: 'https://repfitness.com/products/ares-2-0-builder' },
+            41: { low: 5970, high: 5970, note: 'The Ares 2.0 ($2,999.99), Smith ($999.99, pre-order) and horns ($369.99) cost the same with a 41″ front bay; the rack is priced here as the 30″ + 16″ build ($1,599.92). REP’s builder price for 41″ + 16″ wasn’t checked and is probably a little higher.', url: 'https://repfitness.com/products/ares-2-0-builder' } } },
         bench: { low: 350, high: 645, note: 'Model not picked: REP AB-3000 2.0 $349.99 up to a Rogue Adjustable Bench 3.0 at $535–$645.', url: 'https://repfitness.com/products/ab-3000-fid-adjustable-bench' },
         ab5200: { low: 500, high: 560, note: '$539.99 as REP’s builder starts it (standard pad, adjustable post for decline); $499.99 with the fixed post, $559.99 with the wide pad. Clear coat adds $90. 10% off with code REP10 at the moment.', url: 'https://repfitness.com/products/ab-5200-2-0' },
         dumbbells: { low: 1800, high: 1800, note: '125 lb pair $1,499.99 plus the matching REP stand $299.99; free shipping.', url: 'https://repfitness.com/products/rep-x-pepin-fast-series-adjustable-dumbbell?variant=43428954964126' },
@@ -1733,6 +1955,7 @@
         plunge: { low: 6990, high: 7490, note: 'Black Friday: $6,990 cold-only, $7,490 with heating; includes a cover and a maintenance kit; free in-home delivery in core zones.', url: 'https://plunge.com/products/plunge-all-in' },
         yoga: { low: 118, high: 156, note: 'Lululemon The Mat 5mm $118 to a Manduka PRO at $125–$156.', url: 'https://www.manduka.com/products/manduka-pro-yoga-mat' },
         prosquared: { low: 350, high: 350, note: '$350 at Manduka, in Black or Black Sage.', url: 'https://www.manduka.com/products/pro-squared-yoga-mat' },
+        vforce: { low: 6899, high: 6999, note: '$6,899 Standard, or $6,999 PRO with taller front feet; freight delivery is curbside.', url: 'https://vestafitness.com/products/vforce-3in1-max' },
         greatdane: { low: 3499, high: 3499, note: '$3,499 with the Smith bar, lat pulldown arm, low-row station, J-cups, needle spotter arms, El Toro plate horns, extension feet and 120 lb of extra stack weight included.', url: 'https://www.fringesport.com/products/the-great-dane-smith-machine-squat-rack-functional-trainer' },
         forestedge: { low: 5000, high: 5000, note: '$4,999.99 at Costco (online only), curbside delivery included; about 3–4 weeks to arrive.', url: 'https://www.costco.com/p/-/almost-heaven-saunas-forest-edge-3-person-indoor-sauna/4000407134' },
         tv: { low: 250, high: 330, note: 'Samsung U7900F $249.99 on sale (normally $329.99); TCL Q5 and Q6 $280–$300 at Best Buy.', url: 'https://www.samsung.com/us/tvs/uhd-4k-tv/50-inch-class-crystal-uhd-u7900f-4k-smart-tv-sku-un50u7900ffxza/' },
@@ -1743,12 +1966,13 @@
       // Gym mats per square foot, multiplied by the mat area right of the edge on the plan.
       const MAT_PRICE = { low: 1.45, high: 3.25, note: 'Basic rubber: 8 mm rolls $1.43–$2.08 a sq ft, 3/4″ stall mats $1.92 (Tractor Supply) to $3.21 (REP). Garage Floor Compare covers lower-emission options.', url: 'https://www.living.fit/products/rubber-flooring-rolls' };
 
-      function priceOf(typeId, elec) {
+      function priceOf(typeId, elec, v) {
         if (typeId === 'minisplit') {
           const e = normElec(elec), u = COSTS.unit[e.install][e.split];
           return { low: u[0], high: u[1], note: `${ELEC_CHOICES.split[e.split]}, ${ELEC_CHOICES.install[e.install].toLowerCase()}` };
         }
         const p = PRICES[typeId];
+        if (p && p.byOption && v != null && p.byOption[v]) return p.byOption[v];
         return p && p.byChoice ? p.byChoice[normElec(elec).sauna] : p || null;
       }
       const sumLines = ls => [ls.reduce((s, l) => s + l.low, 0), ls.reduce((s, l) => s + l.high, 0)];
@@ -1763,7 +1987,8 @@
           const lines = [];
           for (const t of TYPES) {
             if (t.group !== g.id || t.id === 'minisplit' || !onPlan.has(t.id)) continue;
-            lines.push({ type: t.id, label: t.name, ...priceOf(t.id, elec) });
+            const it = items.find(i => i.type === t.id), o = optionOf(it);
+            lines.push({ type: t.id, label: o ? `${t.name}, ${t.option.choices[o].label}` : t.name, ...priceOf(t.id, elec, it.v) });
             if (t.id === 'tv') lines.push({ type: 'tv-mount', label: 'Long-arm TV wall mount', ...MOUNT_PRICE });
           }
           if (lines.length) groups.push({ id: g.id, name: g.name, lines, subtotal: sumLines(lines) });
@@ -1807,6 +2032,7 @@
           const out = { uid: it.uid, type: it.type, x: it.x, y: it.y, rot: it.rot };
           if (it.w != null) out.w = it.w;
           if (it.d != null) out.d = it.d;
+          if (it.v != null) out.v = it.v;
           return out;
         });
         return JSON.stringify({
@@ -1859,6 +2085,8 @@
           const out = { uid, type: it.type, x: it.x, y: it.y, rot: it.rot };
           if (okSize(it.w)) out.w = it.w;
           if (okSize(it.d)) out.d = it.d;
+          const vs = BY_ID[it.type].variants;
+          if (vs && it.v != null && Object.hasOwn(vs, it.v)) out.v = String(it.v);
           types.add(it.type);
           if (isWall(out)) {
             const f = footprint(out);
@@ -1872,11 +2100,11 @@
 
       globalThis.GarageLayout = {
         ROOM, SNAP, ROTS, STORE_KEY, GARAGE_VERSION, GARAGE, DEFAULT_DOOR, DEFAULT_LANDING, DEFAULT_PANEL, PANEL, PANEL_INFO, normPanel, panelRects, airflowZone, STEP_CLEAR, WALLS, WALL_OF, BEHIND, GROUPS, TYPES,
-        DEFAULT_ITEMS, EXIT_CLEAR, typeOf, fmtLen, fmtIn, listJoin, size, footprint, rotateSides, useSide, zoneOf, overlaps, clampItem,
+        DEFAULT_ITEMS, EXIT_CLEAR, typeOf, optionOf, fmtLen, fmtIn, listJoin, size, footprint, rotateSides, useSide, zoneOf, overlaps, clampItem,
         applyLayout, sameLayout, cleanItems, SAVED_KEY, cleanName, uniqueName,
         snapshot, serializeSaved, parseSaved, DEFAULT_MAT, normMat, snapMat, matArea, isWall, onWall, hits, normDoor, normLanding, landingRects, overheadZone, CURRENT_GARAGE, DEFAULT_OVERLAY, normOverlay, overlayBox, turnOverlay, overlayPoints, rotateItem, snapAxis, moveItem, names, analyze, placeNew, coverage,
         defaultState, serialize, parse,
-        TABS, PRICES, MOUNT_PRICE, MAT_PRICE, priceOf, costSummary, COSTS, COST_SOURCES, ELEC_DEFAULT, ELEC_CHOICES, normElec, CIRCUIT_SPECS, SHARED_OUTLET, sidePoint, connectionPoint, runLength, circuits, costEstimate,
+        TABS, BRANDS, BRAND_TIPS, PRICES, MOUNT_PRICE, MAT_PRICE, priceOf, costSummary, COSTS, COST_SOURCES, ELEC_DEFAULT, ELEC_CHOICES, normElec, CIRCUIT_SPECS, SHARED_OUTLET, sidePoint, connectionPoint, runLength, circuits, costEstimate,
       };
     })();
   </script>
@@ -1958,16 +2186,20 @@
       }
 
       // Each type's drawing, in its own inches with the wall side up; turned and scaled per item.
-      const ART = {};
-      for (const t of G.TYPES) {
-        ART[t.id] = (t.art || [])
-          .map(([kind, ...v]) => {
-            if (kind === 'r') return `<rect class="${v[4]}" x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}"${v[5] ? ` rx="${v[5]}"` : ''}/>`;
-            if (kind === 'l') return `<line class="${v[4]}" x1="${v[0]}" y1="${v[1]}" x2="${v[2]}" y2="${v[3]}"/>`;
-            if (kind === 'p') return `<polygon class="${v[1]}" points="${v[0].map(pt => pt.join(',')).join(' ')}"/>`;
-            return `<circle class="${v[3]}" cx="${v[0]}" cy="${v[1]}" r="${v[2]}"/>`;
-          })
-          .join('');
+      // Keyed by the type object, not its id, so a variant (the Ares's 16″ front bay) gets its own.
+      const ART = new WeakMap();
+      function artOf(t) {
+        if (!ART.has(t)) {
+          ART.set(t, (t.art || [])
+            .map(([kind, ...v]) => {
+              if (kind === 'r') return `<rect class="${v[4]}" x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}"${v[5] ? ` rx="${v[5]}"` : ''}/>`;
+              if (kind === 'l') return `<line class="${v[4]}" x1="${v[0]}" y1="${v[1]}" x2="${v[2]}" y2="${v[3]}"/>`;
+              if (kind === 'p') return `<polygon class="${v[1]}" points="${v[0].map(pt => pt.join(',')).join(' ')}"/>`;
+              return `<circle class="${v[3]}" cx="${v[0]}" cy="${v[1]}" r="${v[2]}"/>`;
+            })
+            .join(''));
+        }
+        return ART.get(t);
       }
 
       // A point in a type's own drawing, turned and scaled the way the art is, in plan units.
@@ -2118,14 +2350,14 @@
             const r = Math.min(f.w, f.d) / 2;
             g.push(`<circle class="halo" cx="${cx}" cy="${cy}" r="${n1(r + 2.5)}"/>`);
             g.push(`<circle class="body" cx="${cx}" cy="${cy}" r="${n1(r)}"/>`);
-            if (ART[t.id]) g.push(`<g class="art" transform="translate(${cx} ${cy}) scale(${(2 * r) / t.w}) translate(${-t.w / 2} ${-t.d / 2})">${ART[t.id]}</g>`);
+            if (artOf(t)) g.push(`<g class="art" transform="translate(${cx} ${cy}) scale(${(2 * r) / t.w}) translate(${-t.w / 2} ${-t.d / 2})">${artOf(t)}</g>`);
           } else {
             const [fx1, fy1, fx2, fy2] = frontLine(f, G.useSide(it.rot));
             g.push(`<rect class="halo" x="${n1(f.x - 2.5)}" y="${n1(f.y - 2.5)}" width="${n1(f.w + 5)}" height="${n1(f.d + 5)}" rx="3"/>`);
             g.push(`<rect class="body" x="${n1(f.x)}" y="${n1(f.y)}" width="${n1(f.w)}" height="${n1(f.d)}" rx="2"/>`);
-            if (ART[t.id]) {
+            if (artOf(t)) {
               const sz = G.size(it);
-              g.push(`<g class="art" transform="translate(${cx} ${cy}) rotate(${it.rot}) scale(${sz.w / t.w} ${sz.d / t.d}) translate(${-t.w / 2} ${-t.d / 2})">${ART[t.id]}</g>`);
+              g.push(`<g class="art" transform="translate(${cx} ${cy}) rotate(${it.rot}) scale(${sz.w / t.w} ${sz.d / t.d}) translate(${-t.w / 2} ${-t.d / 2})">${artOf(t)}</g>`);
             }
             // Parts named right on the drawing (stacks, Smith bar, end of the rack), upright, at
             // 7–9.5 px depending on how big the piece is on screen; left off below about 95 px.
@@ -2253,6 +2485,8 @@
             <div class="stat"><div class="k">From left wall</div><div class="v">${G.fmtLen(f.x)}</div></div>
             <div class="stat"><div class="k">From back wall</div><div class="v">${G.fmtLen(f.y)}</div></div>
           </div>
+          ${t.option ? `<div class="opt-row"><label class="field">${esc(t.option.label)}<select id="sel-opt">${Object.entries(t.option.choices)
+            .map(([k, c]) => `<option value="${k}"${k === G.optionOf(it) ? ' selected' : ''}>${esc(c.label)} (${esc(c.hint)})</option>`).join('')}</select></label></div>` : ''}
           <p class="needs"><b>Needs:</b> ${esc(t.needs)}</p>
           ${t.power ? `<p class="needs"><b>Power:</b> ${esc(t.power)}</p>` : ''}
           <div class="btn-row">
@@ -2297,7 +2531,8 @@
           const rows = G.TYPES.filter(t => t.group === gr.id)
             .map(t => {
               const on = placed.has(t.id);
-              const size = t.wallMount ? `${n1(t.w)}″ wide, on a wall` : t.round ? `${n1(t.w)}″ across` : `${n1(t.w)}″ × ${n1(t.d)}″`;
+              const p = on ? G.typeOf(state.items.find(it => it.type === t.id)) : t;
+              const size = t.wallMount ? `${n1(p.w)}″ wide, on a wall` : t.round ? `${n1(p.w)}″ across` : `${n1(p.w)}″ × ${n1(p.d)}″`;
               return `<label class="cat-row${on ? ' on' : ''}"><input type="checkbox" data-type="${t.id}"${on ? ' checked' : ''}/><span class="cat-sw g-${t.group}" aria-hidden="true"></span><span class="cat-txt"><b>${esc(t.name)}</b><span>${size} · <span class="state">${on ? 'On the plan' : 'Not on the plan'}</span></span></span></label>`;
             })
             .join('');
@@ -2400,6 +2635,8 @@
           'Every new circuit the gym needs, where each one lands, what Georgia’s code asks for, and a rough cost. It follows the layout: move a piece on the Layout tab and this page updates. Print it for your electrician, or use it to compare quotes.'],
         costs: ['Costs', 'What the whole gym costs',
           'Every piece on the plan with its current price, the gym mats, and the electrical and mini-split work from the Electrician tab, added up. Add or remove equipment on the Layout tab and the total follows.'],
+        brands: ['Brands', 'Who makes the trainers',
+          'Background on REP Fitness and Force USA, who make two of the trainers on the list: when each started, where it’s based, how big it is, and when it tends to discount. Both are private, so most figures are the companies’ own; estimates are marked.'],
       };
       function renderTabs() {
         const tab = G.TABS.includes(state.tab) ? state.tab : 'layout';
@@ -2616,6 +2853,32 @@
             <p class="hint">A single price means that exact model at its current list price; a range means the model isn’t picked yet or the price depends on options. Not included: sealing the bare concrete (see <a href="../garage-floor/">Garage Floor Compare</a>), sales tax, and delivery where not noted.</p>
           </section>
           ${off}`;
+      }
+
+      // Static content, so it's drawn once at startup rather than on every change.
+      function renderBrands() {
+        const B = G.BRANDS;
+        const cell = ([main, note]) => `<td><span class="v">${esc(main)}</span>${note ? `<span class="cost-detail">${esc(note)}</span>` : ''}</td>`;
+        const rows = (title, key) => `<tr class="grp"><th colspan="${B.length + 1}" scope="colgroup"><span class="pin">${esc(title)}</span></th></tr>`
+          + B[0][key].map(([label], i) => `<tr><th scope="row">${esc(label)}</th>${B.map(b => cell(b[key][i][1])).join('')}</tr>`).join('');
+        $('panel-brands').innerHTML = `
+          <section class="card" aria-labelledby="when-title">
+            <h2 id="when-title">When to buy</h2>
+            <ul class="notes">${G.BRAND_TIPS.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+          </section>
+          <section class="card" aria-labelledby="brands-title">
+            <h2 id="brands-title">Side by side</h2>
+            <div class="tbl-wrap"><table class="brand-tbl">
+              <colgroup><col class="k">${B.map(() => '<col>').join('')}</colgroup>
+              <thead><tr><td></td>${B.map(b => `<th scope="col">${esc(b.name)}</th>`).join('')}</tr></thead>
+              <tbody>${rows('Company', 'facts')}${rows('Sales and discounts', 'deals')}</tbody>
+            </table></div>
+            <p class="hint">Fact-checked December 6, 2026. Estimates are marked; everything else is a company figure, a public record or a published price.</p>
+          </section>
+          <section class="card" aria-labelledby="brand-src-title">
+            <h2 id="brand-src-title">Sources</h2>
+            <div class="brand-grid">${B.map(b => `<div><h3>${esc(b.name)}</h3><ul class="srcs">${b.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></div>`).join('')}</div>
+          </section>`;
       }
 
       function renderAll() {
@@ -2910,7 +3173,21 @@
         if (e.target.id === 'sel-w') setSize('w', parseFloat(e.target.value));
         else if (e.target.id === 'sel-d') setSize('d', parseFloat(e.target.value));
         else if (e.target.id === 'sel-dia') setSize(['w', 'd'], parseFloat(e.target.value));
+        else if (e.target.id === 'sel-opt') setOption(e.target.value);
       });
+      // A new option (e.g. the Ares's front bay) redraws the piece at its own size, so any custom
+      // size is dropped; the piece stays put, clamped into the room.
+      function setOption(value) {
+        const i = findIdx(selected);
+        if (i < 0) return;
+        const it = { ...state.items[i] }, base = G.TYPES.find(t => t.id === it.type);
+        delete it.w;
+        delete it.d;
+        if (value === base.option.def) delete it.v;
+        else it.v = value;
+        state.items[i] = G.clampItem(it);
+        commit();
+      }
       $('issues').addEventListener('click', e => {
         const b = e.target.closest('[data-uid]');
         if (!b) return;
@@ -3058,6 +3335,7 @@
       $('tab-layout').addEventListener('click', () => setTab('layout'));
       $('tab-elec').addEventListener('click', () => setTab('elec'));
       $('tab-costs').addEventListener('click', () => setTab('costs'));
+      $('tab-brands').addEventListener('click', () => setTab('brands'));
       $('panel-costs').addEventListener('click', e => {
         if (e.target.closest('#costs-print')) window.print();
       });
@@ -3080,6 +3358,7 @@
 
       // Labels are sized in screen pixels, so redraw when the plan changes width.
       if (window.ResizeObserver) new ResizeObserver(() => scheduleRender()).observe(planSvg);
+      renderBrands();
       renderAll();
     })();
   </script>

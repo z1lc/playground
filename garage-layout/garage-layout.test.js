@@ -17,7 +17,7 @@ describe('catalog', () => {
   it('has every requested piece of equipment, both trainer options, with unique ids', () => {
     const ids = G.TYPES.map(t => t.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toEqual(['c20', 'ares', 'greatdane', 'bench', 'ab5200', 'dumbbells', 'treadmill', 'stair', 'bag-hanging', 'bag-standing', 'sauna', 'forestedge', 'plunge', 'yoga', 'prosquared', 'tv', 'minisplit', 'ebikes']);
+    expect(ids).toEqual(['c20', 'ares', 'greatdane', 'vforce', 'bench', 'ab5200', 'dumbbells', 'treadmill', 'stair', 'bag-hanging', 'bag-standing', 'sauna', 'forestedge', 'plunge', 'yoga', 'prosquared', 'tv', 'minisplit', 'ebikes']);
   });
 
   it('gives each type positive dimensions, a known group and https sources', () => {
@@ -33,7 +33,8 @@ describe('catalog', () => {
   });
 
   it('keeps every drawing inside its item’s outline', () => {
-    for (const t of G.TYPES) {
+    const all = G.TYPES.flatMap(b => [b, ...Object.keys(b.variants || {}).map(v => G.typeOf({ type: b.id, v }))]);
+    for (const t of all) {
       expect(t.art && t.art.length, t.id).toBeGreaterThan(0);
       for (const [kind, ...v] of t.art) {
         const xs = kind === 'p' ? v[0].map(pt => pt[0]) : null, ys = kind === 'p' ? v[0].map(pt => pt[1]) : null;
@@ -48,7 +49,7 @@ describe('catalog', () => {
   });
 
   it('gives every trainer 24" each side and 36" in front', () => {
-    for (const id of ['c20', 'ares', 'greatdane']) {
+    for (const id of ['c20', 'ares', 'greatdane', 'vforce']) {
       expect(plain(G.TYPES.find(t => t.id === id).clear), id).toEqual({ left: 24, right: 24, bottom: 36 });
     }
   });
@@ -520,13 +521,43 @@ describe('costs tab', () => {
 
   it('lists pieces left off the plan for comparison, the mini-split at its chosen size', () => {
     const off = G.costSummary(base()).notOnPlan;
-    expect(off.map(l => l.type)).toEqual(['ares', 'greatdane', 'ab5200', 'bag-hanging', 'bag-standing', 'forestedge', 'yoga', 'prosquared', 'tv', 'minisplit', 'ebikes']);
+    expect(off.map(l => l.type)).toEqual(['ares', 'greatdane', 'vforce', 'ab5200', 'bag-hanging', 'bag-standing', 'forestedge', 'yoga', 'prosquared', 'tv', 'minisplit', 'ebikes']);
     expect(off.find(l => l.type === 'minisplit')).toMatchObject({ low: G.COSTS.unit.pro['18k'][0], high: G.COSTS.unit.pro['18k'][1] });
   });
 
-  it('remembers the Costs tab, and falls back to Layout for anything else', () => {
+  it('remembers the Costs and Brands tabs, and falls back to Layout for anything else', () => {
     expect(G.parse(G.serialize({ ...base(), tab: 'costs' })).tab).toBe('costs');
+    expect(G.parse(G.serialize({ ...base(), tab: 'brands' })).tab).toBe('brands');
     expect(G.parse(G.serialize({ ...base(), tab: 'nope' })).tab).toBe('layout');
+  });
+});
+
+describe('brands', () => {
+  it('covers REP and Force USA, each tied to trainers on the list', () => {
+    expect(G.TABS).toEqual(['layout', 'elec', 'costs', 'brands']);
+    expect(G.BRANDS.map(b => b.id)).toEqual(['rep', 'forceusa']);
+    const t = Object.fromEntries(G.TYPES.map(x => [x.id, x]));
+    for (const b of G.BRANDS) for (const id of b.types) expect(t[id], `${b.id} → ${id}`).toBeTruthy();
+    expect(G.BRANDS.flatMap(b => b.types)).toEqual(expect.arrayContaining(['c20', 'ares']));
+  });
+
+  it('lines every brand up on the same table rows, each cell a headline and an optional detail', () => {
+    const facts = G.BRANDS[0].facts.map(f => f[0]), deals = G.BRANDS[0].deals.map(f => f[0]);
+    expect(facts).toEqual(['On your list', 'Founded', 'Headquarters', 'Ownership', 'Employees', 'Annual sales', 'Reach', 'Where to buy', 'Track record', 'Metric or imperial']);
+    expect(deals).toEqual(['Price', 'Black Friday', 'Right now', 'Volume discount', 'Memorial Day', 'Other promos', 'Military / first responders', 'Always']);
+    for (const b of G.BRANDS) {
+      expect(b.facts.map(f => f[0])).toEqual(facts);
+      expect(b.deals.map(f => f[0])).toEqual(deals);
+      for (const [, cell] of [...b.facts, ...b.deals]) {
+        expect(cell.length).toBeGreaterThanOrEqual(1);
+        expect(cell.length).toBeLessThanOrEqual(2);
+        expect(cell[0].length, cell[0]).toBeLessThanOrEqual(48);
+        for (const s of cell) expect(s.trim().length).toBeGreaterThan(1);
+      }
+      expect(b.sources.length).toBeGreaterThan(2);
+      for (const s of b.sources) expect(s.url).toMatch(/^https:\/\//);
+    }
+    expect(G.BRAND_TIPS.length).toBeGreaterThan(0);
   });
 });
 
@@ -809,8 +840,8 @@ describe('Manduka PRO Squared mat', () => {
 
 describe('trainers', () => {
   it('name the weight stacks, the Smith bar and where the rack ends right on each drawing', () => {
-    for (const id of ['c20', 'ares', 'greatdane']) {
-      const t = G.TYPES.find(x => x.id === id);
+    for (const [id, v] of [['c20'], ['ares'], ['ares', '16'], ['ares', '41'], ['greatdane'], ['vforce']]) {
+      const t = G.typeOf({ type: id, v });
       const y = re => t.labels.filter(l => re.test(l[2])).map(l => l[1]);
       const [end, stacks, smith] = [y(/^Rack ends$/), y(/^(Weight stacks|Stack)$/), y(/^Smith bar$/)];
       expect([end.length, smith.length, stacks.length > 0], id).toEqual([1, 1, true]);
@@ -831,6 +862,47 @@ describe('trainers', () => {
     expect(G.PRICES.c20).toMatchObject({ low: 6499, high: 6499 });
     expect(G.PRICES.ares).toMatchObject({ low: 5970, high: 5970 });
     expect(2999.99 + 1599.92 + 999.99 + 369.99).toBeCloseTo(5969.89, 2); // Ares, rack, Smith, horns
+  });
+
+  it('offers the Ares with a 16″, 30″ or 41″ front bay, as REP sells it', () => {
+    const a30 = G.typeOf({ type: 'ares' }), a16 = G.typeOf({ type: 'ares', v: '16' }), a41 = G.typeOf({ type: 'ares', v: '41' });
+    expect(Object.keys(G.TYPES.find(t => t.id === 'ares').option.choices)).toEqual(['16', '30', '41']);
+    expect([G.optionOf({ type: 'ares' }), G.optionOf({ type: 'ares', v: '16' }), G.optionOf({ type: 'c20' })]).toEqual(['30', '16', null]);
+    expect([a16.w, a16.d, a16.h]).toEqual([74, 50.45, 93.9]);
+    expect(a30.d - a16.d).toBeCloseTo(14, 6); // REP: 58″ vs 44″ deep
+    expect(a41.d - a30.d).toBeCloseTo(11, 6); // and 69″ with 41″
+    expect(a16.clear).toBe(a30.clear);
+    expect(G.typeOf({ type: 'ares', v: '16' })).toBe(a16); // cached
+    expect(G.typeOf({ type: 'ares', v: '24' })).toBe(a30); // not offered on the PR-5000: the default
+    expect(G.footprint({ type: 'ares', v: '16', x: 0, y: 0, rot: 90 })).toEqual({ x: 0, y: 0, w: 50.45, d: 74 });
+  });
+
+  it('saves the front bay with the layout and drops choices that don’t exist', () => {
+    const s = G.parse(JSON.stringify({ v: 1, gv: G.GARAGE_VERSION, items: [
+      { uid: 'a', type: 'ares', x: 0, y: 0, rot: 0, v: '16' }, { uid: 'b', type: 'c20', x: 120, y: 0, rot: 0, v: '16' },
+    ] }));
+    expect(plain(s.items)).toEqual([{ uid: 'a', type: 'ares', x: 0, y: 0, rot: 0, v: '16' }, { uid: 'b', type: 'c20', x: 120, y: 0, rot: 0 }]);
+    expect(plain(G.parse(G.serialize(s)).items)[0].v).toBe('16');
+    const bad = G.parse(JSON.stringify({ v: 1, gv: G.GARAGE_VERSION, items: [{ uid: 'a', type: 'ares', x: 0, y: 0, rot: 0, v: '24' }] }));
+    expect(bad.items[0].v).toBeUndefined();
+    expect(G.sameLayout(s, { items: s.items.map(i => ({ ...i, v: undefined })), mat: s.mat })).toBe(false);
+  });
+
+  it('labels and prices the Ares by its front bay on the Costs tab', () => {
+    const line = v => G.costSummary({ ...G.defaultState(), items: [{ uid: 'a', type: 'ares', x: 0, y: 0, rot: 0, ...(v ? { v } : {}) }] })
+      .groups.flatMap(g => g.lines).find(l => l.type === 'ares');
+    expect(line().label).toMatch(/30″ front bay$/);
+    expect(line('16')).toMatchObject({ low: 5970, high: 5970 });
+    expect(line('16').label).toMatch(/16″ front bay$/);
+    expect(line('16').note).toMatch(/16″/);
+    expect(line('41').label).toMatch(/41″ front bay$/);
+  });
+
+  it('draws the VForce 3IN1 Max from Vesta’s drawing, plus plates on the rear horns', () => {
+    const t = G.TYPES.find(x => x.id === 'vforce');
+    expect([t.w, t.d, t.h]).toEqual([80.1, 78.95, 93]);
+    expect(t.d).toBeCloseTo(73.2 + 5.75, 2); // Vesta's depth, plus plates hanging behind the base
+    expect(G.PRICES.vforce).toMatchObject({ low: 6899, high: 6999 });
   });
 });
 

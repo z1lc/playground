@@ -7,9 +7,11 @@ Every operating school that mainly awards bachelor's degrees and reports both a 
 10-year median salary goes in, so the page's checklist can offer any of them. The page loads data.js with a <script>
 tag (not fetch) so it also works when opened straight from disk.
 
-Logos: each school's Wikidata entry (found by its IPEDS ID) names a logo file on Wikimedia Commons. We download a
-thumbnail, trim and shrink it to logos/<IPEDS ID>.webp, and list every file with its license in logo-credits.html.
-Downloads are cached in the system temp folder, so re-runs only fetch new or changed logos.
+Logos: each school's Wikidata entry (found by its IPEDS ID) names logo files on Wikimedia Commons, and so does the
+entry for its athletics program. The athletics mark (Auburn's AU, Georgia Tech's GT) is usually the compact one, so it
+wins when it is no wider than 2:1; otherwise we take the narrowest logo that isn't a seal. We download a thumbnail, trim
+and shrink it to logos/<IPEDS ID>.webp, and list every file with its license in logo-credits.html. Downloads are cached
+in the system temp folder, so re-runs only fetch new or changed logos.
 
 Run: uv run college-worth-it/fetch_data.py [path/to/Most-Recent-Cohorts-Institution_MMDDYYYY.zip]
 Without a path it downloads SCORECARD_ZIP_URL (about 24 MB). When a new release comes out, copy its
@@ -45,16 +47,22 @@ LOGO_CACHE = Path(tempfile.gettempdir()) / "college-worth-it-logo-cache"
 LOGO_HEIGHT = 64  # px; the page shows logos at about half this, so they stay sharp on high-DPI screens
 LOGO_MAX_WIDTH = 256
 USER_AGENT = "college-worth-it-chart/1.0 (school logo fetch; https://www.mediawiki.org/wiki/API:Etiquette)"
-# Commons file to use instead of the one Wikidata lists (or where it lists none), keyed by IPEDS ID. Most of these
-# replace a seal, shield or coat of arms, which can't be read at chart size.
+# Commons file to use instead of the one picked from Wikidata (or where it lists none), keyed by IPEDS ID: compact
+# marks that are on Commons but not on Wikidata.
 LOGO_OVERRIDES: dict[int, str] = {
-    139755: "Georgia Tech logo 2021.svg",
-    147767: "Northwestern University wordmark.svg",
-    190150: "Columbia University 1754 updated.svg",
-    215062: "University of Pennsylvania wordmark.svg",
-    130794: "Yale University logo.svg",
-    139959: "Georgia Athletics logo.svg",  # University of Georgia: no logo on Wikidata
+    139959: "Georgia Athletics logo.svg",  # University of Georgia
+    139940: "Georgia State Athletics wordmark.svg",  # its own logo is a stacked lockup too small to read
+    100706: "Alabama-Huntsville UAH logo cropped.svg",  # UAH without the full name underneath
+    190150: "Columbia University Shield Blue-White.svg",
+    193900: "Nyu stacked color.svg",
+    196097: "Stony Brook Seawolves wordmark.svg",  # the SB monogram, despite the name
+    213543: "Lehigh Mountain Hawks monogram plain brown.svg",
+    236595: "Seattle Redhawks logo.svg",
 }
+ATHLETICS_MAX_ASPECT = 2.0  # widest athletics mark (width / height) we take over the school's own logo
+NOT_A_LOGO = re.compile(r"seal|coat of arms|shield|crest|escudo|emblem", re.I)  # unreadable at chart size
+# Versions made for dark backgrounds (white or knocked-out parts), which vanish on the chart's white page.
+FOR_DARK_BACKGROUNDS = re.compile(r"\bbgd\b|\bdark\b|\bwhite\b|reverse|negative|inverted|knockout", re.I)
 
 
 def num(value: str) -> int | None:
@@ -100,7 +108,7 @@ def read_schools(zip_path: Path) -> list[dict]:
 
 
 def fetch(url: str, form: dict | None = None) -> bytes:
-    """GET (or POST a form), retrying with backoff when rate limited."""
+    """GET (or POST a form), retrying with backoff when rate limited or the server times out."""
     data = urllib.parse.urlencode(form).encode() if form else None
     for attempt in range(5):
         try:
@@ -108,7 +116,7 @@ def fetch(url: str, form: dict | None = None) -> bytes:
             with urllib.request.urlopen(req, timeout=120) as resp:
                 return resp.read()
         except urllib.error.HTTPError as e:
-            if e.code not in (429, 503) or attempt == 4:
+            if e.code not in (429, 502, 503, 504) or attempt == 4:
                 raise
             wait = int(e.headers.get("Retry-After") or 5 * (attempt + 1))
             print(f"  HTTP {e.code} from {urllib.parse.urlsplit(url).netloc}; retrying in {wait}s", flush=True)
@@ -116,24 +124,72 @@ def fetch(url: str, form: dict | None = None) -> bytes:
     raise AssertionError("unreachable")
 
 
-def wikidata_logo_files(ids: list[int]) -> dict[int, str]:
-    """IPEDS ID -> Commons file name of the school's logo (Wikidata P154), matched on the IPEDS ID (P1771)."""
-    query = "SELECT ?ipeds ?logo WHERE { VALUES ?ipeds { %s } ?item wdt:P1771 ?ipeds; wdt:P154 ?logo . }" % " ".join(
-        f'"{i}"' for i in ids
+def wikidata_logo_files(ids: list[int]) -> tuple[dict[int, set[str]], dict[int, set[str]]]:
+    """Commons logo file names per IPEDS ID: (the school's own logos, its athletics program's logos).
+
+    A school's own logos are its Wikidata entry's logo (P154) and small logo (P8972), matched on its IPEDS ID (P1771).
+    Athletics logos are the logos of the college sports club (Q2367225) that represents it (P1268). A program shared by
+    several schools (Claremont-Mudd-Scripps) identifies none of them, so it is left out.
+    """
+    vals = " ".join(f'"{i}"' for i in ids)
+    own_q = "SELECT ?ipeds ?f WHERE { VALUES ?ipeds { %s } ?u wdt:P1771 ?ipeds . ?u wdt:P154|wdt:P8972 ?f . }" % vals
+    team_q = (
+        "SELECT ?ipeds ?team ?f WHERE { VALUES ?ipeds { %s } ?u wdt:P1771 ?ipeds . "
+        "?team wdt:P1268 ?u ; wdt:P31 wd:Q2367225 ; wdt:P154 ?f . }" % vals
     )
-    result = json.loads(fetch("https://query.wikidata.org/sparql", {"query": query, "format": "json"}))
-    files: dict[int, list[str]] = {}
-    for b in result["results"]["bindings"]:
-        files.setdefault(int(b["ipeds"]["value"]), []).append(
-            urllib.parse.unquote(b["logo"]["value"].rsplit("/", 1)[-1])
+
+    def rows(query: str) -> list[dict]:
+        return json.loads(fetch("https://query.wikidata.org/sparql", {"query": query, "format": "json"}))["results"][
+            "bindings"
+        ]
+
+    def file_name(b: dict) -> str:
+        return urllib.parse.unquote(b["f"]["value"].rsplit("/", 1)[-1])
+
+    own: dict[int, set[str]] = {}
+    for b in rows(own_q):
+        own.setdefault(int(b["ipeds"]["value"]), set()).add(file_name(b))
+    team_rows = rows(team_q)
+    schools_per_team: dict[str, set[int]] = {}
+    for b in team_rows:
+        schools_per_team.setdefault(b["team"]["value"], set()).add(int(b["ipeds"]["value"]))
+    athletics: dict[int, set[str]] = {}
+    for b in team_rows:
+        if len(schools_per_team[b["team"]["value"]]) == 1:
+            athletics.setdefault(int(b["ipeds"]["value"]), set()).add(file_name(b))
+    return own, athletics
+
+
+def pick_logo(own: set[str], athletics: set[str], info: dict[str, dict]) -> str | None:
+    """The most compact readable logo: the narrowest athletics mark if it is at most ATHLETICS_MAX_ASPECT wide, else
+    the narrowest of all that isn't a seal (falling back to seals when there is nothing else)."""
+
+    def aspect(name: str) -> float:
+        return info[name]["width"] / info[name]["height"]
+
+    def narrowest(names: set[str]) -> str | None:
+        found = [n for n in names if n in info and info[n]["height"]]
+        # Skip versions for dark backgrounds, prefer SVG (Commons renders it sharp at any size), then go by name.
+        return min(
+            found,
+            key=lambda n: (
+                bool(FOR_DARK_BACKGROUNDS.search(n)),
+                round(aspect(n), 2),
+                not n.lower().endswith(".svg"),
+                n,
+            ),
+            default=None,
         )
-    # When Wikidata lists several, prefer an SVG (Commons renders it sharp at any size), then go by name for stable output.
-    picked = {i: sorted(names, key=lambda n: (not n.lower().endswith(".svg"), n))[0] for i, names in files.items()}
-    return picked | LOGO_OVERRIDES
+
+    mark = narrowest(athletics)
+    if mark and aspect(mark) <= ATHLETICS_MAX_ASPECT:
+        return mark
+    everything = own | athletics
+    return narrowest({n for n in everything if not NOT_A_LOGO.search(n)}) or narrowest(everything)
 
 
 def commons_file_info(names: list[str]) -> dict[str, dict]:
-    """Commons file name -> thumbnail URL, description page, license and author, 50 files per API call."""
+    """Commons file name -> thumbnail URL, size, description page, license and author, 50 files per API call."""
     info = {}
     for i in range(0, len(names), 50):
         sent = ["File:" + n for n in names[i : i + 50]]
@@ -142,7 +198,7 @@ def commons_file_info(names: list[str]) -> dict[str, dict]:
             "format": "json",
             "formatversion": "2",
             "prop": "imageinfo",
-            "iiprop": "url|extmetadata",
+            "iiprop": "url|size|extmetadata",
             "iiurlheight": str(LOGO_HEIGHT * 2),
             "iiextmetadatafilter": "LicenseShortName|Artist",
             "titles": "|".join(sent),
@@ -157,6 +213,8 @@ def commons_file_info(names: list[str]) -> dict[str, dict]:
             name = original.get(page["title"], page["title"]).removeprefix("File:")
             info[name] = {
                 "thumb": ii.get("thumburl") or ii["url"],
+                "width": ii["width"],
+                "height": ii["height"],
                 "page": ii["descriptionurl"],
                 "license": meta.get("LicenseShortName", {}).get("value", ""),
                 "artist": re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip(),
@@ -179,10 +237,16 @@ def shrink(raw: Path, out: Path) -> tuple[int, int]:
 
 def build_logos(schools: list[dict]) -> dict[int, tuple[int, int]]:
     """Download, shrink and credit a logo for every school that has one; return IPEDS ID -> logo size."""
-    files = wikidata_logo_files([s["id"] for s in schools])
-    info = commons_file_info(sorted(set(files.values())))
+    own, athletics = wikidata_logo_files([s["id"] for s in schools])
+    names_wanted = set(LOGO_OVERRIDES.values()).union(*own.values(), *athletics.values())
+    info = commons_file_info(sorted(names_wanted))
+    files = {
+        sid: pick_logo(own.get(sid, set()), athletics.get(sid, set()), info) for sid in own.keys() | athletics.keys()
+    }
+    files = {sid: name for sid, name in files.items() if name} | {s: n for s, n in LOGO_OVERRIDES.items() if n in info}
     print(
-        f"Logos named for {len(files)} of {len(schools)} schools (Wikidata plus overrides); {len(info)} found on Commons"
+        f"Logos picked for {len(files)} of {len(schools)} schools ({len(athletics)} have athletics marks on Wikidata, "
+        f"{len(own)} their own logo); {len(info)} files found on Commons"
     )
     LOGO_CACHE.mkdir(exist_ok=True)
     LOGO_DIR.mkdir(exist_ok=True)
@@ -236,7 +300,8 @@ def write_credits(credits: list[tuple[int, str, str, dict]]) -> None:
 <body>
   <h1>Logo credits</h1>
   <p><a href="./">&larr; Back to the chart</a></p>
-  <p>Each logo is a Wikimedia Commons file named in the school&rsquo;s Wikidata entry, shrunk for the chart. Logos are
+  <p>Each logo is a Wikimedia Commons file named in the Wikidata entry for the school or its athletics program
+  (whose compact mark is usually the one shown), shrunk for the chart. Logos are
   trademarks of their schools and are shown only to identify them. Licenses and authors are as Commons lists them;
   follow a file&rsquo;s link for its full terms. Generated by fetch_data.py.</p>
   <table>

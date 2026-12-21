@@ -132,13 +132,13 @@
   <div class="container">
     <div class="summary-card">
       <h2>What happened to Big Tech hiring</h2>
-      <div class="summary-sub">A short narrative of the 2011–2025 arc. Written April 2026.</div>
+      <div class="summary-sub">A short narrative of the 2011–2026 arc. Written April 2026, updated December 2026.</div>
 
       <p>
-        From 2011 through 2019, the nine companies above grew headcount at roughly 11% per year — the steady
+        From 2011 through 2019, the nine companies above grew headcount at roughly 10.5% per year — the steady
         compounding of a maturing platform era built on smartphones, cloud, and digital advertising. Then COVID hit,
         e-commerce and remote work surged, and CEOs read the spike as permanent. <strong>Meta nearly doubled
-        headcount from 2019 to 2022; Alphabet added 71,000 (+72%); Microsoft added ~80,000.</strong>
+        headcount from 2019 to 2022; Alphabet added 71,000 (+60%); Microsoft added 77,000 (+53%).</strong>
       </p>
 
       <p>
@@ -151,31 +151,37 @@
           broadly — Meta posted three consecutive quarters of YoY revenue declines, the first ever.
         </li>
         <li>
-          <strong>Activist pressure and the "Year of Efficiency" cascade.</strong> Brad Gerstner's October 2022 letter
-          to Zuckerberg and Chris Hohn's parallel letter to Pichai demanded specific headcount cuts. Meta's February
-          2023 Year-of-Efficiency announcement was rewarded with a ~20% single-day stock pop, signaling to every other
-          CEO that capital markets would pay for layoffs. The cascade played out in weeks: Meta (Nov 9), Amazon
-          (Nov 14), Salesforce (Jan 4), Microsoft (Jan 18), Google (Jan 20).
+          <strong>Activist pressure and the "Year of Efficiency."</strong> Brad Gerstner's October 2022 letter to
+          Zuckerberg and Chris Hohn's November letter to Pichai demanded headcount cuts. The first big rounds landed
+          within weeks of each other: Meta (Nov 9), Amazon (Nov 14), Salesforce (Jan 4), Microsoft (Jan 18), Google
+          (Jan 20). When Meta then declared 2023 its Year of Efficiency that February, the stock jumped ~20% in a day,
+          signaling to every other CEO that capital markets would pay for staying lean.
         </li>
         <li>
-          <strong>Post-ChatGPT capital reallocation.</strong> ChatGPT launched two weeks after Meta's first cuts.
-          Within a year, the operative question shifted from "how many engineers" to "how many GPUs." The hyperscalers
-          now spend $300B+/yr combined on AI capex while keeping headcount roughly flat — capital substituting for
-          labor at unprecedented scale.
+          <strong>Post-ChatGPT capital reallocation.</strong> ChatGPT launched three weeks after Meta's first cuts.
+          Within a year, the operative question shifted from "how many engineers" to "how many GPUs." The nine
+          companies' combined capex went from $119B in 2023 to $273B in 2025 and is heading for roughly $550B in 2026,
+          while headcount stayed roughly flat — capital substituting for labor at unprecedented scale.
         </li>
         <li>
           <strong>Macro backdrop.</strong> The end of zero rates re-rated growth equities, dried up VC funding (down
-          ~50% by 2023), and eliminated the startup wage competition that had let Big Tech treat headcount as cheap.
+          54% from 2021 to 2023), and eliminated the startup wage competition that had let Big Tech treat headcount as cheap.
           TCJA Section 174 (R&amp;D capitalization, effective 2022) added a real cash-tax hit — Microsoft's cash taxes
           jumped ~$7B — though it was repealed for domestic R&amp;D in July 2025.
         </li>
       </ol>
 
       <p>
-        Two empirical signals confirm this is a deliberate efficiency correction rather than a slump: <strong>revenue
-        per employee is climbing sharply</strong> (Meta +57% in FY24), and <strong>without Nvidia's AI-boom hiring,
-        the other 8 companies collectively added approximately zero from 2022 onward.</strong> The platform-era growth
-        machine has matured; the next chapter is being written in compute, not headcount.
+        2026 looks like more of the same, with wider gaps between companies. On provisional numbers, combined headcount
+        slipped about 1%. <strong>Oracle is down 21,000 (−13%) and Meta 12,000 (−15%)</strong>, and Microsoft is down
+        5,000, while Alphabet (+14,000), Salesforce (+7,000), and Nvidia (+6,000) grew.
+      </p>
+
+      <p>
+        Two empirical signals suggest this is a deliberate efficiency correction rather than a slump: <strong>revenue
+        per employee is climbing sharply</strong> (Meta's rose 65% from 2022 to 2024), and <strong>without Nvidia's
+        AI-boom hiring, the other 8 companies have grown headcount by less than 2% in total since 2022.</strong> The
+        platform-era growth machine has matured; the next chapter is being written in compute, not headcount.
       </p>
     </div>
   </div>
@@ -187,7 +193,8 @@
     const html = htm.bind(React.createElement);
 
     // fedRate: FRED FEDFUNDS, calendar-year avg.  t10y: FRED DGS10, calendar-year avg (2026: year-to-date).
-    // vc: US VC investment ($B), PitchBook–NVCA Venture Monitor (full-year totals).
+    // vc: US VC investment ($B), PitchBook–NVCA Venture Monitor (full-year totals). 2016+ from the Q3 2026 edition, 2015 from
+    // Q4 2025; 2011–2014 are from older editions (the newer ones no longer list them), so they may run a bit low.
     // adGrowth: US digital ad spending YoY % (IAB/PwC Internet Advertising Revenue Report actuals).
     // revPerEmp: combined revenue across all 9 companies / combined year-end headcount, in $K (10-Ks).
     // capex: combined capex across all 9 companies, $B (cash-flow-statement "Purchases of property and equipment").
@@ -196,24 +203,24 @@
       { year: 2012, microsoft: 94000, google: 53861, apple: 72800, oracle: 115000, tesla: 2964, meta: 4619, salesforce: 7785, nvidia: 7133, netflix: 2045, fedRate: 0.14, t10y: 1.80, vc: 33.1, adGrowth: 15.5, revPerEmp: 913, capex: 17.5 },
       { year: 2013, microsoft: 99000, google: 47756, apple: 80300, oracle: 120000, tesla: 5859, meta: 6337, salesforce: 9800, nvidia: 7974, netflix: 2022, fedRate: 0.11, t10y: 2.35, vc: 47.7, adGrowth: 16.9, revPerEmp: 958, capex: 23.5 },
       { year: 2014, microsoft: 128000, google: 53600, apple: 92600, oracle: 122000, tesla: 10161, meta: 9199, salesforce: 13300, nvidia: 8808, netflix: 2189, fedRate: 0.09, t10y: 2.54, vc: 73.6, adGrowth: 15.7, revPerEmp: 917, capex: 30.4 },
-      { year: 2015, microsoft: 118000, google: 61814, apple: 110000, oracle: 132000, tesla: 13058, meta: 12691, salesforce: 16000, nvidia: 9228, netflix: 3500, fedRate: 0.13, t10y: 2.14, vc: 79.3, adGrowth: 20.4, revPerEmp: 1007, capex: 33.6 },
-      { year: 2016, microsoft: 114000, google: 72053, apple: 116000, oracle: 136000, tesla: 17782, meta: 17048, salesforce: 19000, nvidia: 9227, netflix: 4500, fedRate: 0.40, t10y: 1.84, vc: 74.0, adGrowth: 21.6, revPerEmp: 968, capex: 40.2 },
-      { year: 2017, microsoft: 124000, google: 80110, apple: 123000, oracle: 138000, tesla: 37543, meta: 25105, salesforce: 25000, nvidia: 10299, netflix: 5400, fedRate: 1.00, t10y: 2.33, vc: 84.2, adGrowth: 21.4, revPerEmp: 974, capex: 47.8 },
-      { year: 2018, microsoft: 131000, google: 98771, apple: 132000, oracle: 137000, tesla: 48817, meta: 35587, salesforce: 29000, nvidia: 11528, netflix: 7100, fedRate: 1.83, t10y: 2.91, vc: 130.9, adGrowth: 22.2, revPerEmp: 1055, capex: 69.5 },
-      { year: 2019, microsoft: 144000, google: 118899, apple: 137000, oracle: 136000, tesla: 48016, meta: 44942, salesforce: 35000, nvidia: 13277, netflix: 8600, fedRate: 2.16, t10y: 2.14, vc: 146.6, adGrowth: 15.9, revPerEmp: 1061, capex: 67.8 },
-      { year: 2020, microsoft: 163000, google: 135301, apple: 147000, oracle: 135000, tesla: 70757, meta: 58604, salesforce: 49000, nvidia: 13775, netflix: 9400, fedRate: 0.38, t10y: 0.89, vc: 166.6, adGrowth: 12.2, revPerEmp: 1036, capex: 66.6 },
-      { year: 2021, microsoft: 181000, google: 156500, apple: 154000, oracle: 132000, tesla: 99290, meta: 71970, salesforce: 56606, nvidia: 18975, netflix: 11300, fedRate: 0.08, t10y: 1.45, vc: 329.9, adGrowth: 35.4, revPerEmp: 1215, capex: 87.5 },
-      { year: 2022, microsoft: 221000, google: 190234, apple: 164000, oracle: 143000, tesla: 127855, meta: 86482, salesforce: 73541, nvidia: 22473, netflix: 12800, fedRate: 1.68, t10y: 2.95, vc: 238.3, adGrowth: 10.8, revPerEmp: 1153, capex: 111.3 },
-      { year: 2023, microsoft: 221000, google: 182502, apple: 161000, oracle: 164000, tesla: 140473, meta: 67317, salesforce: 79390, nvidia: 26196, netflix: 13000, fedRate: 5.03, t10y: 3.96, vc: 170.6, adGrowth: 7.3, revPerEmp: 1210, capex: 119.2 },
-      { year: 2024, microsoft: 228000, google: 183323, apple: 164000, oracle: 159000, tesla: 125665, meta: 74067, salesforce: 72682, nvidia: 29600, netflix: 14000, fedRate: 5.15, t10y: 4.21, vc: 213.2, adGrowth: 14.9, revPerEmp: 1367, capex: 164.2 },
-      { year: 2025, microsoft: 228000, google: 190820, apple: 166000, oracle: 162000, tesla: 134785, meta: 78865, salesforce: 76453, nvidia: 36000, netflix: 16000, fedRate: 4.21, t10y: 4.29, vc: 339.4, adGrowth: 13.9, revPerEmp: 1531, capex: 272.8 },
+      { year: 2015, microsoft: 118000, google: 61814, apple: 110000, oracle: 132000, tesla: 13058, meta: 12691, salesforce: 16000, nvidia: 9228, netflix: 3500, fedRate: 0.13, t10y: 2.14, vc: 87.6, adGrowth: 20.4, revPerEmp: 1007, capex: 33.6 },
+      { year: 2016, microsoft: 114000, google: 72053, apple: 116000, oracle: 136000, tesla: 17782, meta: 17048, salesforce: 19000, nvidia: 9227, netflix: 4500, fedRate: 0.40, t10y: 1.84, vc: 83.8, adGrowth: 21.6, revPerEmp: 968, capex: 40.2 },
+      { year: 2017, microsoft: 124000, google: 80110, apple: 123000, oracle: 138000, tesla: 37543, meta: 25105, salesforce: 25000, nvidia: 10299, netflix: 5400, fedRate: 1.00, t10y: 2.33, vc: 93.9, adGrowth: 21.4, revPerEmp: 974, capex: 47.8 },
+      { year: 2018, microsoft: 131000, google: 98771, apple: 132000, oracle: 137000, tesla: 48817, meta: 35587, salesforce: 29000, nvidia: 11528, netflix: 7100, fedRate: 1.83, t10y: 2.91, vc: 150.6, adGrowth: 22.2, revPerEmp: 1055, capex: 69.5 },
+      { year: 2019, microsoft: 144000, google: 118899, apple: 137000, oracle: 136000, tesla: 48016, meta: 44942, salesforce: 35000, nvidia: 13277, netflix: 8600, fedRate: 2.16, t10y: 2.14, vc: 156.2, adGrowth: 15.9, revPerEmp: 1061, capex: 67.8 },
+      { year: 2020, microsoft: 163000, google: 135301, apple: 147000, oracle: 135000, tesla: 70757, meta: 58604, salesforce: 49000, nvidia: 13775, netflix: 9400, fedRate: 0.38, t10y: 0.89, vc: 177.2, adGrowth: 12.2, revPerEmp: 1036, capex: 66.6 },
+      { year: 2021, microsoft: 181000, google: 156500, apple: 154000, oracle: 132000, tesla: 99290, meta: 71970, salesforce: 56606, nvidia: 18975, netflix: 11300, fedRate: 0.08, t10y: 1.45, vc: 357.9, adGrowth: 35.4, revPerEmp: 1215, capex: 87.5 },
+      { year: 2022, microsoft: 221000, google: 190234, apple: 164000, oracle: 143000, tesla: 127855, meta: 86482, salesforce: 73541, nvidia: 22473, netflix: 12800, fedRate: 1.68, t10y: 2.95, vc: 236.7, adGrowth: 10.8, revPerEmp: 1153, capex: 111.3 },
+      { year: 2023, microsoft: 221000, google: 182502, apple: 161000, oracle: 164000, tesla: 140473, meta: 67317, salesforce: 79390, nvidia: 26196, netflix: 13000, fedRate: 5.03, t10y: 3.96, vc: 166.0, adGrowth: 7.3, revPerEmp: 1210, capex: 119.2 },
+      { year: 2024, microsoft: 228000, google: 183323, apple: 164000, oracle: 159000, tesla: 125665, meta: 74067, salesforce: 72682, nvidia: 29600, netflix: 14000, fedRate: 5.15, t10y: 4.21, vc: 215.3, adGrowth: 14.9, revPerEmp: 1367, capex: 164.2 },
+      { year: 2025, microsoft: 228000, google: 190820, apple: 166000, oracle: 162000, tesla: 134785, meta: 78865, salesforce: 76453, nvidia: 36000, netflix: 16000, fedRate: 4.21, t10y: 4.29, vc: 319.7, adGrowth: 13.9, revPerEmp: 1531, capex: 272.8 },
       // Provisional: MSFT, ORCL, CRM, NVDA, AAPL have filed FY2026 10-Ks; GOOG and META are Sep 30 10-Q headcounts;
-      // TSLA and NFLX repeat 2025. Rates are averages through Nov 5. adGrowth is left blank.
+      // TSLA and NFLX repeat 2025. Rates are averages through Dec 17 (NY Fed EFFR) and Dec 18 (Treasury 10Y par yield). adGrowth is left blank.
       // capex: FY2026 actuals (MSFT 116.0, ORCL 55.7, CRM 0.6, NVDA 6.0, AAPL 9.0) + 2026 guidance midpoints (GOOG 200,
       // META 140, TSLA 20) + trailing 12 months (NFLX 0.9 through Sep).
       // vc: Q1–Q3 only (Q3 2026 Venture Monitor). revPerEmp: $2,001.5B revenue / 1,078,651 headcount — FY2026 revenue for
       // MSFT, AAPL, ORCL, CRM, NVDA; trailing 12 months through Sep 30 for GOOG, META, TSLA, NFLX (XBRL companyfacts).
-      { year: 2026, microsoft: 223000, google: 204757, apple: 167000, oracle: 141000, tesla: 134785, meta: 66775, salesforce: 83334, nvidia: 42000, netflix: 16000, fedRate: 3.67, t10y: 4.54, vc: 515.8, revPerEmp: 1856, capex: 548.2,
+      { year: 2026, microsoft: 223000, google: 204757, apple: 167000, oracle: 141000, tesla: 134785, meta: 66775, salesforce: 83334, nvidia: 42000, netflix: 16000, fedRate: 3.70, t10y: 4.59, vc: 515.8, revPerEmp: 1856, capex: 548.2,
         provisional: { google: 'as of Sep 30 (Q3)', meta: 'as of Sep 30 (Q3)', tesla: '2025 carried forward', netflix: '2025 carried forward' } },
     ];
 
@@ -276,7 +283,7 @@
         domain: [0, 600],
         axisFormat: (v) => '$' + v + 'B',
         tooltipFormat: (v) => '$' + v.toFixed(1) + 'B',
-        description: 'Yellow line is total annual U.S. venture capital investment, in billions of dollars (PitchBook–NVCA Venture Monitor). 2026 counts January–September only ($515.8B, Q3 2026 Venture Monitor) and is already the largest year on record, with AI companies taking 83% of the dollars.',
+        description: 'Yellow line is total annual U.S. venture capital investment, in billions of dollars (PitchBook–NVCA Venture Monitor; 2011–2014 come from older editions and may run slightly low). 2026 counts January–September only ($515.8B, Q3 2026 Venture Monitor) and is already the largest year on record, with AI companies taking 83% of the dollars.',
       },
       {
         key: 'revPerEmp',

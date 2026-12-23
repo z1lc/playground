@@ -85,6 +85,10 @@
     .cell a + a { margin-left: -8px; }
     .cell a:hover .seal { transform: scale(1.14); }
     .lab a:focus-visible { outline-color: #fff; outline-offset: 0; }
+    tbody td.place { padding: 14px 10px 14px 14px; }
+    .flags { font-size: 24px; line-height: 1.25; white-space: nowrap; }
+    .place .display { font-size: 18px; }
+    .place p { margin-top: 2px; font-size: 14px; line-height: 1.35; color: var(--muted); }
     .cost th, .cost td { border-top: 2px solid var(--ink); padding-bottom: 18px; }
     .cost td { padding: 14px 10px 18px 14px; }
     .cost .price { font-size: 28px; font-weight: 800; line-height: 1.1; }
@@ -170,6 +174,9 @@
     .strip .paper, .strip .word { color: var(--ink); }
     .tile { display: flex; align-items: center; justify-content: center; height: 34px; border-radius: 10px; font: 800 17px/1 var(--display); }
     .num { font: 800 19px/1.2 var(--display); }
+    .where { display: block; font-size: 14px; line-height: 1.2; }
+    .five .flags { display: block; font-size: clamp(18px, 6.2cqw, 24px); word-spacing: -0.12em; }
+    .proof .flags { flex: none; width: 58px; text-align: center; }
     .body { padding: 2px 0 18px; font-size: 16px; }
     .body p { font-size: 16px; }
     .body p + p, .body .row + p { margin-top: 10px; }
@@ -328,6 +335,14 @@
     const LAPSED = [1, 2];   // Esembly and Green Mountain: scored as if their OEKO-TEX certificate were current
     const lapsed = LAPSED.map(i => scoreOf(ALL.map(r => [ESEMBLY, GREEN].includes(r[2][i]) ? 'paper' : r[2][i][0])));   // the same rows at half a point
 
+    /* ---------- Where it's from (not scored): name, why, then for each diaper [country codes, place, note, phone caption] ---------- */
+    const flag = code => String.fromCodePoint(...[...code].map(c => c.charCodeAt(0) + 127397));   // 'US' to its flag emoji
+    const flags = codes => codes.split(' ').map(flag).join(' ');
+    const PLACES = [
+      ['Made in', 'Cloth includes the cover', [['US', 'USA', 'Some materials imported'], ['PK CN', 'Pakistan, China', ''], ['PK DE', 'Pakistan, Germany', ''], ['CZ', 'Czechia', ''], ['CA', 'Canada', 'Materials from several countries']]],
+      ['Company based in', 'Where the brand has its office', [['US', 'Issaquah, WA', 'Costco', 'WA'], ['US', 'Brooklyn, NY', '', 'NY'], ['US', 'Brattleboro, VT', '', 'VT'], ['US', 'New York, NY', '', 'NY'], ['US', 'New York, NY', '', 'NY']]],
+    ];
+
     /* ---------- Dryness: Consumer Reports, out of 5 (member ratings, read 2026-12-22) ---------- */
     const CR = 'https://www.consumerreports.org/babies-kids/diapers/';
     const DRYNESS = [
@@ -375,11 +390,12 @@
       return `<td><div class="cell ${look}"><div><b>${word}</b>${badgeLinks(badges, 22, look === 'lab')}<span class="display">${mark}</span></div><p>${detail}</p></div></td>`;
     };
     const best = Math.max(...scores);
-    const section = (title, rows) => `<tr class="band"><th scope="row" class="rh display">${title}</th>${'<td></td>'.repeat(BRANDS.length)}</tr>` +
-      rows.map(([name, why, cells]) => `<tr><th scope="row" class="rh"><div class="display">${name}</div><p>${why}</p></th>${cells.map(cell).join('')}</tr>`).join('');
+    const place = ([codes, where, note]) => `<td class="place"><div class="flags" aria-hidden="true">${flags(codes)}</div><div class="display">${where}</div><p>${note}</p></td>`;
+    const section = (title, rows, draw = cell) => `<tr class="band"><th scope="row" class="rh display">${title}</th>${'<td></td>'.repeat(BRANDS.length)}</tr>` +
+      rows.map(([name, why, cells]) => `<tr><th scope="row" class="rh"><div class="display">${name}</div><p>${why}</p></th>${cells.map(draw).join('')}</tr>`).join('');
     $('table').innerHTML = `
       <thead><tr><td class="rh"></td>${BRANDS.map(([kind, name, item]) => `<th scope="col">${kind}<div class="display">${name}</div>${item}</th>`).join('')}</tr></thead>
-      <tbody>${section('Keep out', ROWS)}${section('Good signs', GOOD)}
+      <tbody>${section('Keep out', ROWS)}${section('Good signs', GOOD)}${section('Where it’s from', PLACES, place)}
       <tr class="cost"><th scope="row" class="rh"><div class="display">Monthly cost</div><p>Daytime only, first 6 months, one cloth set for three kids</p></th>${COSTS.map(([n, note]) => `<td><div class="display price">${usd(n)}</div><p>${note}</p></td>`).join('')}</tr></tbody>
       <tfoot><tr class="score"><th scope="row" class="rh display">Score</th>${scores.map((s, i) => `<td class="display${s === best ? ' best' : ''}">${s}%${LAPSED.includes(i) ? '<sup>*</sup>' : ''}</td>`).join('')}</tr>
       <tr class="gap"><td colspan="6"></td></tr>
@@ -389,7 +405,7 @@
     $('footnote').innerHTML = '* ' + LAPSED_NOTE;
 
     const NOTES = [
-      ['How the score works', 'Every row is worth up to one point, whatever its risk. The score is the share of possible points earned, so cloth loses nothing for having no gel to test. Good signs earn the same points for strong, fair and weak. Cost and dryness don’t count.'],
+      ['How the score works', 'Every row is worth up to one point, whatever its risk. The score is the share of possible points earned, so cloth loses nothing for having no gel to test. Good signs earn the same points for strong, fair and weak. Dryness, cost and location don’t count.'],
       ['A low score isn’t unsafe', 'It means there’s little proof. Kirkland’s two outside marks cover forests (<a href="#sfi">SFI</a>) and skin reactions (<a href="#dermatologist">Dermatest</a>), not chemicals.'],
       ['How dryness works', `Consumer Reports, a nonprofit that buys what it tests, soaks each diaper with saline, presses a paper towel on top and weighs what comes back out. It rates cloth and disposables in separate lists and says <a href="${CR}best-cloth-diapers-a3648210551/">even the best cloth is less absorbent than the best disposables</a>, so a 4 may not mean the same in both. Drier should mean less rash, but a <a href="https://doi.org/10.1002/14651858.CD004262.pub2">Cochrane review</a> found too little good evidence to say.`],
       ['Why these good signs', `They show how a diaper treats skin and how open the brand is. The order for the layer on the skin follows <a href="${CR}does-an-eco-friendly-diaper-really-exist-a6768931967/">Consumer Reports and Made Safe</a>. Costco declined to give them more detail on Kirkland. We found no brand here that shares the levels its labs measured.`],
@@ -423,6 +439,11 @@
       ['Healthybaby materials', 'https://healthybaby.com/blogs/blog/whats-in-healthybaby-diapers-pullups-our-full-material-list'],
       ['Healthybaby testing', 'https://healthybaby.com/blogs/experts/our-safety-standards'],
       ['Coterie safety reports', 'https://www.coterie.com/safety-reports'],
+      ['Coterie on where it’s made', 'https://www.coterie.com/faq'],
+      ['Coterie’s address', 'https://www.coterie.com/terms-of-service'],
+      ['Healthybaby’s address', 'https://healthybaby.com/policies/terms-of-service'],
+      ['Esembly’s address', 'https://esemblybaby.com/pages/accessibility'],
+      ['Green Mountain’s address', 'https://www.greenmountaindiapers.com/pages/pickup'],
       ['Consumer Reports diaper ratings', CR],
       ['EWG diaper listings', 'https://www.ewg.org/skindeep/browse/category/Diapers/'],
     ];
@@ -455,6 +476,9 @@
         ${ROWS.map(evidence).join('')}
         <h2>Good signs</h2>
         ${GOOD.map(evidence).join('')}
+        <h2>Where it’s from</h2>
+        ${PLACES.map(([name, why, cells]) => item(name, five(cells.map(([codes, where, , caption]) => `<span><span class="flags" role="img" aria-label="${where}">${flags(codes)}</span>${caption ? `<b class="where">${caption}</b>` : ''}</span>`)),
+          `<p>${why}.</p><ul class="proof">${cells.map(([codes, where, note], i) => `<li><span class="flags" aria-hidden="true">${flags(codes)}</span><div><b>${BRANDS[i][1]}</b><br>${where}${note ? `. ${note}` : ''}</div></li>`).join('')}</ul>`)).join('')}
       </div>
       <div>${[...NOTES.map(([h, p]) => [h, `<p>${p}</p>`]), MONEY, ['Sources', `<p>${SOURCE_TEXT}</p>`]].map(([h, body]) => item(h, '', body)).join('')}</div>`;
 

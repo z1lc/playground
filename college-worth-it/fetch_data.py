@@ -4,8 +4,9 @@
 """Build data.js and logos/ from the College Scorecard bulk institution file and Wikidata (no API keys needed).
 
 Every operating school that mainly awards bachelor's degrees and reports both a net price for $110k+ families and a
-10-year median salary goes in, so the page's checklist can offer any of them. The page loads data.js with a <script>
-tag (not fetch) so it also works when opened straight from disk.
+10-year median salary goes in, so the page's checklist can offer any of them. Each also gets its admission rate (open
+admission counts as 100%) and 75th-percentile salary. The page loads data.js with a <script> tag (not fetch) so it
+also works when opened straight from disk.
 
 Logos: each school's Wikidata entry (found by its IPEDS ID) names logo files on Wikimedia Commons, and so does the
 entry for its athletics program. The athletics mark (Auburn's AU, Georgia Tech's GT) is usually the compact one, so it
@@ -84,6 +85,15 @@ def release_date(name: str) -> str:
     return f"{m[3]}-{m[1]}-{m[2]}" if m else datetime.date.today().isoformat()
 
 
+def admit_rate(row: dict) -> tuple[float | None, bool]:
+    """(Fall admission rate, whether the school has open admission). Open-admission schools report no rate but take
+    every applicant, so they count as 1.0."""
+    try:
+        return round(float(row["ADM_RATE"]), 4), False
+    except ValueError:
+        return (1.0, True) if row["OPENADMP"] == "1" else (None, False)
+
+
 def read_schools(zip_path: Path) -> list[dict]:
     schools = []
     with zipfile.ZipFile(zip_path) as zf:
@@ -97,6 +107,7 @@ def read_schools(zip_path: Path) -> list[dict]:
                 earnings = num(row["MD_EARN_WNE_P10"])
                 if cost is None or earnings is None:
                     continue
+                rate, open_admission = admit_rate(row)
                 schools.append(
                     {
                         "id": int(row["UNITID"]),
@@ -109,6 +120,11 @@ def read_schools(zip_path: Path) -> list[dict]:
                         "avg_net_price": num(row["NPT4_PUB"] if public else row["NPT4_PRIV"]),
                         "sticker": num(row["COSTT4_A"]),
                         "earnings_10yr": earnings,
+                        # The top quarter's salary, same graduates as the median. The file's 90th percentile isn't used:
+                        # it is below the 75th at most schools, so it can't come from the same graduates.
+                        "earnings_p75": num(row["PCT75_EARN_WNE_P10"]),
+                        "admit_rate": rate,
+                        **({"open_admission": True} if open_admission else {}),
                     }
                 )
     return sorted(schools, key=lambda s: s["name"])

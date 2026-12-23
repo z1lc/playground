@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Czech and Slovak books to commission</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" />
+  <style>
+    :root { --ink: #0c0d12; --muted: #555866; --line: #d5d7e0; --blue: #1a35c9; --gutter: max(4vw, 16px); }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.45 Archivo, Arial, sans-serif; }
+    a { color: var(--blue); }
+    a:hover { color: #0e1f85; }
+    button, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+    header {
+      background: var(--blue); color: #fff; padding: 40px var(--gutter) 32px;
+      display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between;
+    }
+    h1 { margin: 0; flex: 1 1 420px; min-width: 0; max-width: 22ch; font-size: clamp(34px, 5vw, 44px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+    .totals { display: flex; flex-wrap: wrap; gap: 20px 40px; margin: 0; }
+    .totals div { display: flex; flex-direction: column-reverse; }
+    .totals dt { font-size: 15px; margin-top: 6px; }
+    .totals dd { margin: 0; font-size: clamp(30px, 5vw, 40px); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .filters { padding: 20px var(--gutter); display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: end; border-bottom: 2px solid var(--ink); }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field > label, .field > span { font-size: 14px; font-weight: 600; }
+    .field select { height: 44px; width: 100%; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: 0; background: #fff; }
+    .toggles { display: flex; flex-wrap: wrap; gap: 4px; }
+    .toggles button { height: 44px; min-width: 44px; padding: 0 11px; border: 1.5px solid var(--ink); background: #fff; font-weight: 600; }
+    .toggles button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+    .table { overflow-x: auto; padding: 0 var(--gutter); }
+    table { width: 100%; min-width: 880px; border-collapse: separate; border-spacing: 0; text-align: left; }
+    th, td { vertical-align: top; border-bottom: 1px solid var(--line); padding: 12px 16px 12px 0; font-weight: 400; }
+    tr > :last-child { padding-right: 0; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    thead th { vertical-align: middle; padding: 14px 16px 10px 0; border-color: var(--ink); font-size: 14px; font-weight: 700; white-space: nowrap; }
+    thead th button { border: 0; background: none; padding: 0; min-height: 28px; font-weight: 700; }
+    tbody tr:hover > * { background: #f1f3ff; }
+    .muted { color: var(--muted); }
+    thead th button.info {
+      position: relative; width: 18px; height: 18px; min-height: 0; margin-left: 4px; border: 1.5px solid currentColor; border-radius: 50%;
+      color: var(--blue); font-size: 12px; line-height: 15px; font-weight: 800; text-align: center;
+    }
+    .info::after { content: ""; position: absolute; inset: -13px -9px -13px -3px; }
+    .info:hover { background: var(--blue); color: #fff; }
+
+    .title { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 0; font-size: 17px; font-weight: 700; line-height: 1.3; }
+    .by { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .more { font-size: 15px; line-height: 1.5; max-width: 62ch; }
+    .more p { margin: 8px 0 0; }
+    .chance { display: flex; align-items: center; gap: 10px; font-weight: 600; white-space: nowrap; }
+    .bars { display: flex; gap: 2px; }
+    .bars i { width: 7px; height: 16px; background: var(--line); }
+    .bars i.on { background: var(--blue); }
+    .fame { width: 28px; height: 28px; margin-top: -2px; display: grid; place-items: center; font-weight: 800; border: 1.5px solid var(--ink); }
+    .fame.A { background: var(--ink); color: #fff; }
+    .fame.B { background: #c9d0f7; border-color: #c9d0f7; }
+    .fame.D { color: var(--muted); border-color: #c3c6d2; }
+    .over { font-weight: 700; }
+    .empty { padding: 40px 0; font-size: 18px; }
+
+    .below { padding: 20px var(--gutter) 48px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; color: var(--muted); }
+    .below button { height: 48px; padding: 0 22px; border: 0; background: var(--ink); color: #fff; font-weight: 700; }
+    [hidden] { display: none !important; }
+
+    .tip {
+      position: absolute; inset: auto; margin: 0; width: min(340px, calc(100vw - 32px)); padding: 16px 18px; border: 1.5px solid var(--ink);
+      background: #fff; color: var(--ink); font-size: 15px; line-height: 1.45; box-shadow: 6px 6px 0 rgba(12, 13, 18, 0.14);
+    }
+    .tip p { margin: 0; }
+    .tip p + p, .tip dl + p, .tip p + dl { margin-top: 10px; }
+    .tip dl { margin: 0; display: grid; grid-template-columns: fit-content(105px) minmax(0, 1fr); gap: 6px 12px; }
+    .tip dt { font-weight: 700; }
+    .tip dd { margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Czech and Slovak books to commission</h1>
+    <dl class="totals" role="status">
+      <div><dt>Total cost</dt><dd id="t-cost"></dd></div>
+      <div><dt>Total books</dt><dd id="t-books"></dd></div>
+      <div><dt>Total words</dt><dd id="t-words"></dd></div>
+    </dl>
+  </header>
+
+  <main>
+    <div class="filters">
+      <div class="field" role="group" aria-labelledby="l-chance">
+        <span id="l-chance">Chance</span>
+        <div class="toggles" data-filter="chance">
+          <button type="button" value="yes">Yes</button>
+          <button type="button" value="likely">Likely</button>
+          <button type="button" value="unlikely">Not likely</button>
+          <button type="button" value="no">No</button>
+        </div>
+      </div>
+      <div class="field" role="group" aria-labelledby="l-fame">
+        <span id="l-fame">Fame</span>
+        <div class="toggles" data-filter="fame">
+          <button type="button" value="A">A</button>
+          <button type="button" value="B">B</button>
+          <button type="button" value="C">C</button>
+          <button type="button" value="D">D</button>
+        </div>
+      </div>
+      <div class="field" role="group" aria-labelledby="l-available">
+        <span id="l-available">Current availability</span>
+        <div class="toggles" data-filter="available">
+          <button type="button" value="ebook">Ebook</button>
+          <button type="button" value="web">Web page</button>
+          <button type="button" value="scans">Scans</button>
+          <button type="button" value="none">None</button>
+        </div>
+      </div>
+      <div class="field" role="group" aria-labelledby="l-lang">
+        <span id="l-lang">Source language</span>
+        <div class="toggles" data-filter="lang">
+          <button type="button" value="czech">Czech</button>
+          <button type="button" value="slovak">Slovak</button>
+          <button type="button" value="other">Other</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="genre">Kind</label>
+        <select id="genre"><option value="">All kinds</option></select>
+      </div>
+    </div>
+
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" style="width: 5%">#</th>
+            <th scope="col" style="width: 40%" data-sort="title"><button type="button">Book <span></span></button></th>
+            <th scope="col" style="width: 13%" data-sort="rank"><button type="button">Chance <span></span></button><button type="button" class="info" popovertarget="tip-chance" aria-label="What the chance ratings mean">i</button></th>
+            <th scope="col" style="width: 9%" data-sort="fame"><button type="button">Fame <span></span></button><button type="button" class="info" popovertarget="tip-fame" aria-label="What the fame grades mean">i</button></th>
+            <th scope="col" style="width: 16%" data-sort="level"><button type="button">Current availability <span></span></button><button type="button" class="info" popovertarget="tip-available" aria-label="What the availability levels mean">i</button></th>
+            <th scope="col" style="width: 9%" data-sort="cost" class="num"><button type="button">Cost <span></span></button><button type="button" class="info" popovertarget="tip-cost" aria-label="How the cost is worked out">i</button></th>
+            <th scope="col" style="width: 8%" data-sort="words" class="num"><button type="button">Words <span></span></button></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No books match these filters.</p>
+    </div>
+    <div class="below" id="below">
+      <button type="button" id="all"></button>
+      <span id="shown"></span>
+    </div>
+  </main>
+
+  <div class="tip" id="tip-chance" popover>
+    <dl>
+      <dt>Yes</dt><dd>Meets every written rule, and they have published something like it.</dd>
+      <dt>Likely</dt><dd>Meets the rules, with one open question.</dd>
+      <dt>Not likely</dt><dd>Conflicts with a rule, or has no transcription.</dd>
+      <dt>No</dt><dd>Breaks a firm rule, or is still in copyright.</dd>
+    </dl>
+    <p>These are estimates from their <a id="policy">collections policy</a>. The Editor-in-Chief decides.</p>
+  </div>
+  <div class="tip" id="tip-fame" popover>
+    <dl>
+      <dt>A</dt><dd>A cornerstone of its literature, or read worldwide.</dd>
+      <dt>B</dt><dd>Well known.</dd>
+      <dt>C</dt><dd>Known to readers of Czech or Slovak literature.</dd>
+      <dt>D</dt><dd>Obscure.</dd>
+    </dl>
+  </div>
+  <div class="tip" id="tip-available" popover>
+    <p>The best copy anyone can open online for free today.</p>
+    <dl>
+      <dt>Ebook</dt><dd>A ready-made file to download, nearly always from Project Gutenberg. Often plainly formatted.</dd>
+      <dt>Web page</dt><dd>Read in a browser, usually on Wikisource, Wikipedia’s volunteer-typed library. Easy to miss, so a new edition adds the most.</dd>
+      <dt>Scans</dt><dd>Photos of the printed pages. Someone has to type it up before it can be sponsored.</dd>
+      <dt>None</dt><dd>I found nothing open to everyone, though a few can be borrowed from the Internet Archive.</dd>
+    </dl>
+    <p>Open a book to see how much its ebook or web page is read. Downloads and page views can’t be compared.</p>
+  </div>
+  <div class="tip" id="tip-cost" popover>
+    <p id="price"></p>
+    <p>The text must already be transcribed online. Complex formatting can cost more. Books rated No can’t be sponsored, so they have no cost.</p>
+    <p>From their <a id="donate">donate page</a>, checked <span id="checked"></span>.</p>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const DATA = window.EBOOKS_DATA;
+    const $ = (id) => document.getElementById(id);
+    const PAGE = 20;
+    const AVAILABLE = { ebook: 'Ebook', web: 'Web page', scans: 'Scans', none: 'None' };
+    const LEVELS = Object.keys(AVAILABLE);
+    const GAIN = ['web', 'ebook', 'scans', 'none']; // for the ranking: where a new edition would add the most, first
+    const CHANCE = { yes: 'Yes', likely: 'Likely', unlikely: 'Not likely', no: 'No' };
+    const CHANCES = Object.keys(CHANCE);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+    const number = (n) => n.toLocaleString('en-US');
+    const money = (n) => '$' + number(n);
+
+    // Cost and rank are worked out here, so data.js only holds what was researched.
+    const { base, perWordOver, threshold } = DATA.pricing;
+    const costOf = (b) => b.accept === 'no' || !b.words ? null
+      : Math.round((base + Math.max(0, b.words - threshold) * perWordOver) / 10) * 10;
+    const books = DATA.books.map((b) => ({ ...b, cost: costOf(b), level: LEVELS.indexOf(b.available) }));
+    books.sort((a, b) => CHANCES.indexOf(a.accept) - CHANCES.indexOf(b.accept) || a.fame.localeCompare(b.fame)
+      || GAIN.indexOf(a.available) - GAIN.indexOf(b.available) || (a.cost || 0) - (b.cost || 0) || (b.words || 0) - (a.words || 0));
+    books.forEach((b, i) => { b.rank = i + 1; });
+
+    // ---- State, saved to localStorage ----
+    const KEY = 'czech-slovak-ebooks:v1';
+    const state = {
+      chance: ['yes', 'likely', 'unlikely'], fame: ['A', 'B', 'C', 'D'], available: LEVELS, lang: ['czech', 'slovak', 'other'], genre: '',
+      sort: 'rank', dir: 1, open: 'grandmother', all: false,
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY)) || {};
+      for (const k of Object.keys(state)) if (k in saved) state[k] = saved[k];
+    } catch (e) { /* keep defaults */ }
+    if (!document.querySelector(`[data-sort="${state.sort}"]`)) state.sort = 'rank'; // a column that has since been renamed
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ } };
+
+    const byline = (b) => b.author + ', ' + b.written + (b.translated && b.translated !== b.written ? ` (English ${b.translated})` : '');
+
+    function details(b) {
+      const facts = [
+        b.original && `Original title: ${b.original}`, b.writtenIn && `Written in ${b.writtenIn}`,
+        b.translator && `Translated by ${b.translator}`, b.genre,
+      ].filter(Boolean);
+      const link = { ebook: 'Get it from ', web: 'Read it on ', scans: 'See the scans at ' }[b.available];
+      return `<div class="more">
+        <p>${esc(b.about)}</p>
+        <p><strong>What decides it:</strong> ${esc(b.flag.replace(/\.$/, ''))}. ${esc(b.why)}</p>
+        <p class="muted">${facts.map((f) => esc(f) + '.').join(' ')}${b.level > 1 ? ' No transcription found.' : ''}</p>
+        ${b.reads == null ? '' : `<p class="muted">${b.source === 'Wikisource' ? 'Its Wikisource title page gets' : 'The Gutenberg ebook gets'} about ${number(b.reads)} ${b.source === 'Wikisource' ? 'view' : 'download'}${b.reads === 1 ? '' : 's'} a month.</p>`}
+        ${b.url ? `<p><a href="${esc(b.url)}"><strong>${link ? link + esc(b.source) : 'More about this book'}</strong></a></p>` : ''}
+      </div>`;
+    }
+
+    function row(b) {
+      const open = b.id === state.open;
+      const filled = 3 - CHANCES.indexOf(b.accept);
+      return `<tr>
+        <td class="num muted" style="text-align: left">${b.rank}</td>
+        <th scope="row"><button type="button" class="title" data-id="${b.id}" aria-expanded="${open}">${esc(b.title)}</button>
+          <div class="by">${esc(byline(b))}</div>${open ? details(b) : ''}</th>
+        <td><div class="chance"><span class="bars" aria-hidden="true">${[0, 1, 2].map((i) => `<i${i < filled ? ' class="on"' : ''}></i>`).join('')}</span>${CHANCE[b.accept]}</div></td>
+        <td><div class="fame ${b.fame}">${b.fame}</div></td>
+        <td>${b.available === 'none' ? '<span class="muted">None</span>'
+          : `<a href="${esc(b.url)}" aria-label="${AVAILABLE[b.available]}: ${esc(b.title)}, at ${esc(b.source)}">${AVAILABLE[b.available]}</a>`}</td>
+        <td class="num${b.cost > base ? ' over' : ''}">${b.cost == null ? '—' : money(b.cost)}</td>
+        <td class="num muted">${b.words ? number(b.words) : '—'}</td>
+      </tr>`;
+    }
+
+    function matches() {
+      const list = books.filter((b) => state.chance.includes(b.accept) && state.fame.includes(b.fame) && state.lang.includes(b.lang)
+        && state.available.includes(b.available) && (!state.genre || b.genre === state.genre));
+      const key = state.sort;
+      return list.sort((a, b) => {
+        const x = a[key], y = b[key];
+        if (x == null || y == null) return (x == null) - (y == null) || a.rank - b.rank; // unknowns last, either way
+        return (typeof x === 'string' ? x.localeCompare(y) : x - y) * state.dir || a.rank - b.rank;
+      });
+    }
+
+    function render() {
+      const list = matches();
+      const shown = state.all ? list : list.slice(0, PAGE);
+      const sum = (k) => list.reduce((n, b) => n + (b[k] || 0), 0);
+      $('t-cost').textContent = money(sum('cost'));
+      $('t-books').textContent = number(list.length);
+      $('t-words').textContent = number(sum('words'));
+
+      $('rows').innerHTML = shown.map(row).join('');
+      $('empty').hidden = list.length > 0;
+      $('below').hidden = list.length === 0;
+      $('all').hidden = shown.length === list.length;
+      $('all').textContent = `Show all ${list.length} books`;
+      $('shown').textContent = `Showing ${shown.length} of ${list.length}`;
+
+      for (const b of document.querySelectorAll('.toggles button')) b.setAttribute('aria-pressed', state[b.parentNode.dataset.filter].includes(b.value));
+      for (const th of document.querySelectorAll('[data-sort]')) {
+        const on = th.dataset.sort === state.sort;
+        th.querySelector('span').textContent = on ? (state.dir === 1 ? '↓' : '↑') : '';
+        if (on) th.setAttribute('aria-sort', state.dir === 1 ? 'ascending' : 'descending');
+        else th.removeAttribute('aria-sort');
+      }
+      save();
+    }
+
+    for (const g of [...new Set(books.map((b) => b.genre))].sort()) $('genre').add(new Option(g, g));
+    $('genre').value = state.genre;
+    if ($('genre').selectedIndex < 0) $('genre').value = state.genre = '';
+
+    $('genre').addEventListener('change', (e) => { state.genre = e.target.value; render(); });
+    $('all').addEventListener('click', () => { state.all = true; render(); });
+    for (const b of document.querySelectorAll('.toggles button')) {
+      b.addEventListener('click', () => {
+        const name = b.parentNode.dataset.filter;
+        // Rebuilt in button order, so the saved list never depends on click order.
+        state[name] = [...b.parentNode.children].map((c) => c.value).filter((v) => state[name].includes(v) !== (v === b.value));
+        render();
+      });
+    }
+    for (const th of document.querySelectorAll('[data-sort]')) {
+      th.firstElementChild.addEventListener('click', () => {
+        state.dir = state.sort === th.dataset.sort ? -state.dir : 1;
+        state.sort = th.dataset.sort;
+        render();
+      });
+    }
+    $('rows').addEventListener('click', (e) => {
+      const id = e.target.closest('.title')?.dataset.id;
+      if (!id) return;
+      state.open = state.open === id ? null : id;
+      render();
+      $('rows').querySelector(`[data-id="${id}"]`).focus();
+    });
+
+    // ---- Info popovers: open under their icon, kept inside the window ----
+    $('policy').href = DATA.policy;
+    $('donate').href = DATA.pricing.source;
+    $('price').textContent = `${money(base)} to sponsor a book, plus $${perWordOver} for each word over ${number(threshold)}. Rounded to the nearest $10.`;
+    $('checked').textContent = new Date(DATA.checked + 'T12:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    for (const button of document.querySelectorAll('.info')) {
+      const tip = $(button.getAttribute('popovertarget'));
+      tip.addEventListener('beforetoggle', (e) => {
+        if (e.newState !== 'open') return;
+        const r = button.getBoundingClientRect();
+        const width = Math.min(340, innerWidth - 32);
+        tip.style.left = Math.max(16, Math.min(r.left - 8, document.documentElement.clientWidth - width - 16)) + scrollX + 'px';
+        tip.style.top = r.bottom + scrollY + 10 + 'px';
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>

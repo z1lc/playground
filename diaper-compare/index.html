@@ -66,6 +66,7 @@
     thead th { padding: 16px 10px 12px 14px; vertical-align: bottom; font-size: 14px; line-height: 1.35; color: var(--muted); }
     thead .rh { padding: 16px 14px 12px 0; font-size: 15px; }
     thead .display { font-size: 20px; line-height: 1.15; color: var(--ink); }
+    thead a { color: inherit; text-decoration-thickness: 2px; text-decoration-color: var(--edge); }
     thead th:nth-child(2) { border-radius: 18px 18px 0 0; }
     thead th:nth-child(2), tbody td:nth-child(2) { background: var(--band); }
     tbody th, tbody td { border-top: 1px solid var(--line); vertical-align: top; }
@@ -124,6 +125,7 @@
     .group { display: flex; flex-direction: column; gap: 18px; }
     .group > h2, .bed h2 { font-size: 26px; }
     .group .row { gap: 20px; }
+    #medium { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
     .card { flex: 1 1 265px; min-width: 0; padding: 22px; border-radius: 20px; display: flex; flex-direction: column; gap: 16px; }
     .card .top { display: flex; align-items: center; gap: 14px; }
     .card h3 { font-size: 20px; line-height: 1.05; text-wrap: balance; }
@@ -165,12 +167,13 @@
       .score th, .score td { font-size: 32px; }
     }
 
-    /* Phones and upright tablets: one tile per diaper, tap a row for the evidence */
+    /* Phones and upright tablets: one tile per brand, tap a row for the evidence */
     .phone { display: none; }
     .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; text-align: center; }
     .pin { position: sticky; top: 0; z-index: 2; margin: 0 calc(-1 * var(--gutter)); padding: 11px var(--gutter) 12px; background: var(--ink); color: #fff; }
-    .pin > div { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
-    .pin span { font-size: clamp(10.5px, 3.3cqw, 14px); font-weight: 700; line-height: 1.1; }
+    .pin a { color: inherit; text-decoration: none; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+    .pin a:focus-visible { outline-color: #fff; }
+    .pin span { text-decoration: underline 1px #8B96C9; text-underline-offset: 2px; font-size: clamp(10.5px, 3.3cqw, 14px); font-weight: 700; line-height: 1.1; }
     .pin b { font-size: clamp(17px, 5.4cqw, 30px); font-weight: 800; line-height: 1; }
     .pin sup { font-size: 0.65em; line-height: 0; }
     .pin .best { color: var(--gold); }
@@ -207,7 +210,7 @@
     .proof .seals { flex: none; display: flex; }
     .proof .seals a { padding: 7px 5px; }
     @container (max-width: 860px) {
-      #key, #badges, #wide, #notes, #sources, .wide { display: none; }
+      .key, .badges, .chart, .notes, .sources, .wide { display: none; }
       .view { gap: 24px; }
       .phone { display: flex; flex-direction: column; gap: 36px; }
     }
@@ -225,7 +228,8 @@
 <body>
   <div class="page">
     <nav class="tabs" aria-label="Views">
-      <a href="#compare">Compare diapers</a>
+      <a href="#compare">Diapers</a>
+      <a href="#wipes">Wipes</a>
       <a href="#labels">What labels mean</a>
     </nav>
 
@@ -235,20 +239,18 @@
           <h1>Who checked this diaper?</h1>
           <p class="lead">Ten things to keep off your baby’s skin, five good signs, and the best evidence for each diaper.<span class="wide"> Stronger evidence earns more points.</span></p>
         </header>
-        <div class="row key" id="key"></div>
-        <div class="row badges" id="badges"></div>
-        <div class="phone" id="phone"></div>
-        <div id="wide">
-          <div class="scroll" tabindex="0" role="region" aria-label="Diaper comparison table"><table id="table"></table></div>
-          <p class="footnote" id="footnote"></p>
-        </div>
-        <div class="row" id="notes"></div>
-        <p class="sources" id="sources"></p>
+      </section>
+
+      <section class="view" id="wipes-view" hidden>
+        <header>
+          <h1>What’s in this wipe?</h1>
+          <p class="lead">Wipes leave their liquid on your baby’s skin, so the ingredients matter most.<span class="wide"> Safer ingredients and outside checks earn more points.</span></p>
+        </header>
       </section>
 
       <section class="view" id="labels" hidden>
         <header>
-          <h1>Which diaper labels mean something?</h1>
+          <h1>Which labels mean something?</h1>
           <p class="lead">The bigger the card, the more that label tells you about your baby’s health. Start at the top and stop when you’ve heard enough.</p>
         </header>
         <div class="group"><h2>Look for these first</h2><div class="row" id="big"></div></div>
@@ -273,6 +275,7 @@
 
     /* ---------- Seals ---------- */
     const ICONS = {
+      shield: '<path d="M50 25l21 8v15c0 14-9 22-21 27-12-5-21-13-21-27V33ZM41 50l7 7 12-14"/>',
       flask: '<path d="M40 26h20M44 26v18L30 70a5 5 0 0 0 5 7h30a5 5 0 0 0 5-7L56 44V26M36 60h28"/>',
       list: '<path d="M32 36l5 5 8-10M52 37h18M32 54l5 5 8-10M52 55h18M34 73h8M52 73h18"/>',
       boll: '<path d="M50 78V56M50 56c-14 0-20-9-16-18 5-3 9-1 11 3 0-8 3-13 5-13s5 5 5 13c2-4 6-6 11-3 4 9-2 18-16 18M50 70c-6 0-11-3-13-8M50 70c6 0 11-3 13-8"/>',
@@ -303,6 +306,18 @@
       fair: { word: 'Fair', points: 0.5, mark: '½', look: 'paper' },
       weak: { word: 'Weak', points: 0.25, mark: '¼', look: 'word' },
       missing: { word: 'None', points: 0, mark: '0', look: 'none' },
+      // Wipes
+      clean: { word: 'Not in it', points: 1, mark: '1', look: 'lab' },
+      gentle: { word: 'Gentle', points: 1, mark: '1', look: 'lab' },
+      some: { word: 'Some concern', points: 0.5, mark: '½', look: 'paper' },
+      more: { word: 'More concern', points: 0.25, mark: '¼', look: 'word' },
+      safe: { word: 'No known risks', points: 1, mark: '1', look: 'lab' },
+      maybe: { word: 'Possible risks', points: 0.5, mark: '½', look: 'paper' },
+      risky: { word: 'Known risks', points: 0, mark: '0', look: 'none' },
+      clear: { word: 'None found', points: 1, mark: '1', look: 'lab' },
+      untested: { word: 'Not tested', points: null, mark: '', look: 'na' },
+      unread: { word: 'Not reviewed', points: null, mark: '', look: 'na' },
+      skip: { word: 'Doesn’t apply', points: null, mark: '', look: 'na' },
     };
     const KEY = [
       ['lab', 'A lab measured it, for an outside certificate'],
@@ -310,13 +325,14 @@
       ['word', 'The company says so, and nobody outside checked'],
       ['none', 'No claim either way'],
     ];
+    // Kind, name, item, product page
     const BRANDS = [
-      ['Benchmark', 'Kirkland Signature', 'Costco disposable'],
-      ['Cloth', 'Esembly', 'Cotton inner, waterproof cover'],
-      ['Cloth', 'Green Mountain', 'Cotton prefold, wool cover'],
-      ['Disposable', 'Healthybaby', 'Our Diaper'],
-      ['Disposable', 'Coterie', 'The Diaper'],
-      ['Disposable', 'Kudos', 'Cotton-lined diaper'],
+      ['Benchmark', 'Kirkland Signature', 'Costco disposable', 'https://www.costco.com/p/-/kirkland-signature-diaper-sizes-1-2/4201002118'],
+      ['Cloth', 'Esembly', 'Cotton inner, waterproof cover', 'https://esemblybaby.com/products/inner-diaper'],
+      ['Cloth', 'Green Mountain', 'Cotton prefold, wool cover', 'https://www.greenmountaindiapers.com/products/cloth-eez-prefold-diapers-organic'],
+      ['Disposable', 'Healthybaby', 'Our Diaper', 'https://healthybaby.com/products/our-diaper'],
+      ['Disposable', 'Coterie', 'The Diaper', 'https://www.coterie.com/products/the-diaper'],
+      ['Disposable', 'Kudos', 'Cotton-lined diaper', 'https://mykudos.com/products/diaper'],
     ];
     // Each cell: level, detail, badges
     const NO = ['none', 'No claim on its page'];
@@ -350,9 +366,8 @@
       const points = levels.map(l => LEVELS[l].points).filter(p => p !== null);
       return Math.round(100 * points.reduce((a, b) => a + b, 0) / points.length);
     };
-    const scores = BRANDS.map((_, i) => scoreOf(ALL.map(r => r[2][i][0])));
-    const LAPSED = [1, 2];   // Esembly and Green Mountain: scored as if their OEKO-TEX certificate were current
-    const lapsed = LAPSED.map(i => scoreOf(ALL.map(r => [ESEMBLY, GREEN].includes(r[2][i]) ? 'paper' : r[2][i][0])));   // the same rows at half a point
+    const LAPSED = [1];   // Esembly: scored as if its OEKO-TEX certificate were current
+    const lapsed = scoreOf(ALL.map(r => r[2][1] === ESEMBLY ? 'paper' : r[2][1][0]));   // the same rows at half a point
 
     /* ---------- Where it's from (not scored): name, why, then for each diaper [country codes, place, note, phone caption] ---------- */
     const flag = code => String.fromCodePoint(...[...code].map(c => c.charCodeAt(0) + 127397));   // 'US' to its flag emoji
@@ -397,36 +412,14 @@
     const reusable = set => [cloth(set, KIDS), `${usd(share(set, KIDS))} diapers, ${usd(laundry)} laundry`];
     const COSTS = [disposable(kirkland), reusable(esemblySet), reusable(greenSet), disposable(healthybaby), disposable(coterie), disposable(kudos)];
 
-    /* ---------- Compare tab ---------- */
-    $('key').innerHTML = KEY.map(([l, text]) =>
-      `<div><span class="pt display ${l}">${LEVELS[l].mark}</span><div><b>${LEVELS[l].word}</b><p>${text}</p></div></div>`).join('');
-    $('badges').innerHTML = Object.values(BADGES).map(b => `<a href="${b.href}">${b.draw(30)}Checked by ${b.name}</a>`).join('') +
-      '<span>Tap a badge to see what it checks.</span>';
-
-    const badgeLinks = (badges, size, onBlue) => badges.map(b =>
-      `<a href="${BADGES[b].href}" aria-label="What ${BADGES[b].name} checks" title="What ${BADGES[b].name} checks">${BADGES[b].draw(size, onBlue)}</a>`).join('');
-    const cell = ([level, detail, badges = []]) => {
-      const { word, mark, look = level } = LEVELS[level];
-      return `<td><div class="cell ${look}"><div><b>${word}</b>${badgeLinks(badges, 22, look === 'lab')}<span class="display">${mark}</span></div><p>${detail}</p></div></td>`;
-    };
-    const best = Math.max(...scores);
-    const place = ([codes, where, note]) => `<td class="place"><div class="flags" aria-hidden="true">${flags(codes)}</div><div class="display">${where}</div><p>${note}</p></td>`;
-    const section = (title, rows, draw = cell) => `<tr class="band"><th scope="row" class="rh display">${title}</th>${'<td></td>'.repeat(BRANDS.length)}</tr>` +
-      rows.map(([name, why, cells]) => `<tr><th scope="row" class="rh"><div class="display">${name}</div><p>${why}</p></th>${cells.map(draw).join('')}</tr>`).join('');
-    $('table').innerHTML = `
-      <thead><tr><td class="rh"></td>${BRANDS.map(([kind, name, item]) => `<th scope="col">${kind}<div class="display">${name}</div>${item}</th>`).join('')}</tr></thead>
-      <tbody>${section('Keep out', ROWS)}${section('Good signs', GOOD)}${section('Where it’s from', PLACES, place)}
-      <tr class="cost"><th scope="row" class="rh"><div class="display">Monthly cost</div><p>Daytime only, first 6 months, one cloth set for three kids</p></th>${COSTS.map(([n, note]) => `<td><div class="display price">${usd(n)}</div><p>${note}</p></td>`).join('')}</tr></tbody>
-      <tfoot><tr class="score"><th scope="row" class="rh display">Score</th>${scores.map((s, i) => `<td class="display${s === best ? ' best' : ''}">${s}%${LAPSED.includes(i) ? '<sup>*</sup>' : ''}</td>`).join('')}</tr>
-      <tr class="gap"><td colspan="7"></td></tr>
-      <tr class="dry"><th scope="row" class="rh"><div class="display">Dryness</div><p>Consumer Reports test, not in the score</p></th>${DRYNESS.map(([n, page, note]) => `<td><a class="display" href="${CR + page}">${n}/5</a><p>${note}</p></td>`).join('')}</tr></tfoot>`;
-
-    const LAPSED_NOTE = `Scored as if the OEKO-TEX certificate were current. Green Mountain’s prefold and, <a href="https://www.target.com/p/-/A-88858590">according to Target</a>, Esembly’s cotton inner share <a href="${oekoCheck('20.HPK.35238')}">one number</a> that OEKO-TEX lists as expired. It may have been replaced, because <a href="https://www.textileworld.com/textile-world/2025/01/oeko-tex-new-regulations-2025/">organic cotton claims moved to a separate certificate</a> in 2025. At half a point for those rows, Esembly would score ${lapsed[0]}% and Green Mountain ${lapsed[1]}%.`;
-    $('footnote').innerHTML = '* ' + LAPSED_NOTE;
+    /* ---------- Diaper notes ---------- */
+    const LAPSED_NOTE = `Scored as if Esembly’s OEKO-TEX certificate were current. For its cotton inner, <a href="https://www.target.com/p/-/A-88858590">Target lists</a> <a href="${oekoCheck('20.HPK.35238')}">a number</a> that OEKO-TEX shows as expired. Green Mountain used the same number and now has a valid replacement, so Esembly may have one too. At half a point for those rows, Esembly would score ${lapsed}%.`;
+    const GREEN_NOTE = ['Green Mountain’s certificate', `The brand says what it sells now was made while <a href="${oekoCheck('20.HPK.35238')}">its old OEKO-TEX certificate</a> was still valid. That one has since expired. Its replacement, for the batches being made now, is valid in OEKO-TEX’s database and covers organic cotton diapers and wipes, so both get full credit.`];
 
     const NOTES = [
       ['How the score works', 'Every row is worth up to one point, whatever its risk. The score is the share of possible points earned, so cloth loses nothing for having no gel to test. Good signs earn the same points for strong, fair and weak. Dryness, cost and location don’t count.'],
       ['A low score isn’t unsafe', 'It means there’s little proof. Kirkland’s two outside marks cover forests (<a href="#sfi">SFI</a>) and skin reactions (<a href="#dermatologist">Dermatest</a>), not chemicals.'],
+      GREEN_NOTE,
       ['How dryness works', `Consumer Reports, a nonprofit that buys what it tests, soaks each diaper with saline, presses a paper towel on top and weighs what comes back out. It rates cloth and disposables in separate lists and says <a href="${CR}best-cloth-diapers-a3648210551/">even the best cloth is less absorbent than the best disposables</a>, so a 4 may not mean the same in both. Drier should mean less rash, but a <a href="https://doi.org/10.1002/14651858.CD004262.pub2">Cochrane review</a> found too little good evidence to say.`],
       ['How the outside PFAS test works', `<a href="https://mamavation.com/motherhood/diapers-pfas-forever-chemicals.html">Mamavation</a> had a lab look for fluorine, a sign of PFAS. It found 10 to 53 parts per million in Kirkland and Kudos, under California’s limit of 100 for children’s products. <a href="https://www.babygearlab.com/reviews/diapering-potty/disposable-diaper/kirkland-signature">Kirkland was redesigned in 2024</a>, and <a href="https://mykudos.com/pages/total-organic-fluorine-testing-kudos-enhanced-diapers">Kudos’ own 2024 lab report</a> found none, so both get ¼ instead of 0. The site earns commissions from some brands, including Healthybaby and Coterie.`],
       ['No recalls, but that says little', 'The US recall database lists none for any of these six. But regulators <a href="https://www.cbsnews.com/news/diapers-child-injury-reports-no-recalls/">have never recalled a diaper</a>, even after hundreds of rash reports about various brands.'],
@@ -441,8 +434,6 @@
           <div><h3>Laundry: ${usd(laundry)} a month</h3><p>${WASHES} washes at about $${wash.toFixed(2)} each for water, power and Costco detergent. This is an estimate, and your rates will differ.</p></div>
         </div>
         <p><b>One set should last three kids at this pace.</b> Esembly says most families use theirs for two or three babies. Green Mountain says about 24 prefolds typically last 9 months of full-time use, and this is lighter wear than that. Elastic also ages in storage, so check it before each new baby. With only one child, cloth would cost about ${usd(cloth(esemblySet, 1))} (Esembly) or ${usd(cloth(greenSet, 1))} (Green Mountain) a month. Wipes, tax, shipping and Costco membership aren’t included.</p>`];
-    $('notes').innerHTML = NOTES.map(([h, p]) => `<article class="note"><h2>${h}</h2><p>${p}</p></article>`).join('') +
-      `<article class="note money"><h2>${MONEY[0]}</h2>${MONEY[1]}</article>`;
 
     const SOURCES = [
       ['Costco sizes 1–2', 'https://www.costco.com/p/-/kirkland-signature-diaper-sizes-1-2/4201002118'],
@@ -473,40 +464,173 @@
       ['Consumer Reports diaper ratings', CR],
       ['EWG diaper listings', 'https://www.ewg.org/skindeep/browse/category/Diapers/'],
     ];
-    const SOURCE_TEXT = 'Prices and certificates checked December 22, 2026. Sources: ' + SOURCES.map(([t, u]) => `<a href="${u}">${t}</a>`).join(', ') + '.';
-    $('sources').innerHTML = SOURCE_TEXT;
 
-    /* ---------- Compare tab on a phone: the same data, one tile per diaper ---------- */
-    const SHORT = ['Kirkland', 'Esembly', 'Green Mountain', 'Healthy&shy;baby', 'Coterie', 'Kudos'];
-    const item = (name, summary, body) => `<details class="item" data-name="${name}"><summary><span class="name">${name}</span>${summary}</summary><div class="body">${body}</div></details>`;
+    /* ---------- Wipes: the same layout, but the first question is what's in them ---------- */
+    const LISTED = ['clean', 'Not on its ingredient list'];
+    const NEITHER = ['clean', 'Neither is on its list'];
+    const PLANT = ['strong', 'Plant fiber, no plastic'];
+    const WIPE_OEKO = ['strong', 'Certificate covers cloth wipes', ['oeko']];
+    const WIPE_BRANDS = [
+      ['Benchmark', 'Kirkland Signature', 'Fragrance-free wipes', 'https://www.costco.com/p/-/kirkland-signature-baby-wipes-fragrance-free,-900-count/100801219'],
+      ['Disposable', 'WaterWipes', 'Newborn & Baby Wipes', 'https://www.waterwipes.com/products/newborn/waterwipes-original-baby-wipes'],
+      ['Cloth', 'Green Mountain', 'Cotton wipes, used with water', 'https://www.greenmountaindiapers.com/products/birdseye-wipes'],
+      ['Disposable', 'Healthybaby', 'Our Wet Wipes', 'https://healthybaby.com/products/wet-wipes-2'],
+      ['Disposable', 'Coterie', 'The Wipe', 'https://www.coterie.com/products/the-wipe'],
+      ['Disposable', 'Kudos', 'Wet Wipes', 'https://mykudos.com/products/monthly-supply-of-wipes'],
+    ];
+    const LIQUID = [
+      ['Worst rash triggers', 'MI, MCI and preservatives that release formaldehyde', [LISTED, LISTED, ['clean', 'Just your own water'], LISTED, LISTED, LISTED]],
+      ['Preservative', 'Wet wipes need one to stop bacteria, so gentle beats none', [['more', 'Phenoxyethanol, which France warns against for diaper areas'], ['some', 'Trace of benzalkonium chloride, an irritant'], ['gentle', 'None needed, you wet it fresh'], ['gentle', 'Sodium benzoate, also used in food'], ['gentle', 'Sodium benzoate, also used in food'], ['some', 'Caprylhydroxamic acid, tied to one rash outbreak']]],
+      ['Fragrance and plant extracts', 'Either can set off an allergy, even when natural', [NEITHER, ['some', 'Grapefruit seed extract'], ['clean', 'Just your own water'], ['some', 'Chamomile and honeysuckle, with a faint scent'], NEITHER, ['some', 'Aloe and raspberry ketone']]],
+      ['Expert label review', 'Made Safe read 18 ingredient lists for Consumer Reports', [['risky', 'Ranked with the “worse choices”'], ['maybe', 'Ranked a “good choice”'], ['skip', 'No ingredients to review'], ['safe', 'Ranked a “top choice”'], ['safe', 'Ranked a “top choice”'], ['unread', 'Not one of the 18']]],
+    ];
+    const FABRIC = [
+      ['Fabric', 'Cotton or plant fiber, not plastic', [['strong', 'Plant fiber, including Tencel'], PLANT, ['strong', 'Unbleached organic cotton'], PLANT, PLANT, PLANT]],
+      ['Outside PFAS test', 'By Consumer Reports, and for some by a parenting site too', [['strong', 'None of 30 types found'], ['strong', 'None found, in two tests'], ['untested', 'In neither test'], ['strong', 'None found, in two tests'], ['strong', 'None of 30 types found'], ['untested', 'In neither test']]],
+    ];
+    const LOW = ['weak', 'Rated low hazard, but not verified'];
+    const VERIFIED = ['strong', 'On EWG’s list', ['ewg']];
+    const OUTSIDE = [
+      ['EWG Verified', 'A nonprofit reviews the full recipe', [LOW, LOW, ['skip', 'No recipe to review'], VERIFIED, VERIFIED, VERIFIED]],
+      ['OEKO-TEX', 'A lab tests for harmful residue', [['missing', 'No claim found'], ['missing', 'No claim found'], WIPE_OEKO, ['missing', 'No claim for its wipes'], ['strong', 'Certificate names its wipes', ['oeko']], ['missing', 'Covers its diapers, not its wipes']]],
+      ['Skin-tested', 'Best when a named outside group signs off, like the <a href="#eczema">eczema association</a>', [['strong', 'National Eczema Association'], ['strong', 'National Eczema Association'], NO_PATCH, ['weak', 'Says “dermatologist tested”'], ['fair', 'Outside lab, but not named'], NO_PATCH]],
+      ['Recalls', 'Wipes do get recalled, as Target’s were in 2026 for bacteria', WIPE_BRANDS.map(() => ['clear', 'Not on the FDA’s recall list'])],
+    ];
+    const WIPE_SECTIONS = [['In the liquid', LIQUID], ['In the cloth', FABRIC], ['Outside checks', OUTSIDE]];
+    const WIPE_PLACES = [
+      ['Made in', 'Where the wipes are made', [['US', 'USA', 'From a shopper’s label entry'], ['IE', 'Ireland', ''], ['PK', 'Pakistan', ''], ['US', 'USA', ''], ['CN', 'China', ''], ['CN', 'China', 'An older answer said New York']]],
+      ['Company based in', 'Where the brand has its office', PLACES[1][2].map((p, i) => i === 1 ? ['IE', 'Drogheda, Ireland', '', 'IE'] : p)],
+    ];
+
+    /* Monthly cost: every change, day and night (prices checked 2026-12-22) */
+    const WIPES = 600;
+    const packs = price => [WIPES * price, `${+(100 * price).toFixed(1)} cents a wipe`];
+    const wipeSet = 48 * 12.95 / 12;
+    const WIPE_COSTS = [packs(23.99 / 900), packs(34.49 / 540), [share(wipeSet, KIDS), `${usd(wipeSet)} for 48, washed with the diapers`], packs(25.20 / 256), packs(0.9 * 66 / 448), packs(24 / 240)];
+
+
+    const CR_WIPES = 'https://www.consumerreports.org/babies-kids/baby-wipes/';
+    const WIPE_NOTES = [
+      ['How the score works', 'Every row is worth up to one point, and the score is the share of possible points earned. Rows that don’t apply or weren’t tested are left out, so cloth and Kudos are judged on fewer rows. Kirkland’s phenoxyethanol counts against it twice, once as the preservative and once in the expert review. Cost and location don’t count.'],
+      ['Why “preservative-free” isn’t the goal', 'A wet pack can grow bacteria. In June 2026 Target <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/target-recalls-fragrance-free-and-fresh-cucumber-scented-baby-wipes-due-potential-microbial">recalled its Up &amp; Up wipes</a> for that reason. It was the only wipes recall on the FDA’s list when checked on December 22, 2026.'],
+      ['Experts disagree on phenoxyethanol', `France says leave-on products with it <a href="https://ansm.sante.fr/actualites/les-produits-cosmetiques-non-rinces-contenant-du-phenoxyethanol-ne-doivent-pas-etre-utilises-sur-les-fesses-des-enfants-de-3-ans-ou-moins">shouldn’t be used on the bottoms</a> of children 3 and under. The EU’s science committee <a href="https://health.ec.europa.eu/publications/phenoxyethanol_en">called it safe</a> at up to 1%. Costco <a href="${CR_WIPES}how-to-choose-baby-wipes-without-harmful-chemicals-a1051850790/">told Consumer Reports</a> it uses very small amounts.`],
+      ['Two other preservatives to know', `WaterWipes lists two ingredients, but <a href="https://www.waterwipes.com/products/newborn/waterwipes-original-baby-wipes">its small print</a> adds a trace of benzalkonium chloride, a <a href="https://pubmed.ncbi.nlm.nih.gov/28885313/">known irritant</a>. Kudos uses caprylhydroxamic acid, which <a href="https://pubmed.ncbi.nlm.nih.gov/28421670/">caused rashes in Finland</a> as part of a moisturizer. That was a cream, not a wipe.`],
+      GREEN_NOTE,
+      ['How the PFAS tests work', `<a href="${CR_WIPES}pfas-in-baby-wipes-safety-a2172742579/">Consumer Reports</a> looked for 30 types of PFAS in 18 wipes. <a href="https://mamavation.com/motherhood/safest-baby-wipes-pfas.html">Mamavation</a>, which earns commissions from some brands, also reports no fluorine, a broader sign of PFAS, in WaterWipes and Healthybaby. A 2024 lawsuit claimed Kirkland’s wipes had PFAS. <a href="https://www.mealeys.com/mealeys/articles/2412772">Both sides agreed to end it</a> in November 2025.`],
+    ];
+    const WIPE_MONEY = ['How the monthly cost works', `
+        <p>This assumes about ${WIPES} wipes a month, day and night. Published estimates run from about 400 to 1,000, with the most in the newborn weeks. Bigger wipes may mean you use fewer: Coterie says its wipe is up to 30% larger than others.</p>
+        <div class="row">
+          <div><h3>Kirkland</h3><p>Costco’s online price for 900. It was $4 less in the warehouse.</p></div>
+          <div><h3>WaterWipes</h3><p>Target’s price for 540.</p></div>
+          <div><h3>Healthybaby, Coterie and Kudos</h3><p>Each brand’s own site, with the subscription discount for Healthybaby and Coterie.</p></div>
+          <div><h3>Cloth set: ${usd(wipeSet)}</h3><p>48 wipes, the number Green Mountain suggests, shared by three kids over ${KIDS * MONTHS} months. They go in with the cloth diapers, so no extra laundry is counted.</p></div>
+        </div>
+        <p>Tax, shipping and Costco membership aren’t included.</p>`];
+    const WIPE_SOURCES = [
+      ['Kirkland wipes', 'https://www.costco.com/p/-/kirkland-signature-baby-wipes-fragrance-free,-900-count/100801219'],
+      ['Kirkland ingredients', 'https://www.ewg.org/skindeep/products/9763403-Kirkland_Signature_Baby_Wipes_Fragrance_Free/'],
+      ['Kirkland at the eczema association', 'https://nationaleczema.org/eczema-products/kirkland-signature-baby-wipes-fragrance-free/'],
+      ['Kirkland label entry', 'https://world.openfoodfacts.org/product/0096619057504/kirkland-babywipes'],
+      ['WaterWipes', 'https://www.waterwipes.com/products/newborn/waterwipes-original-baby-wipes'],
+      ['WaterWipes at Target', 'https://www.target.com/p/-/A-14409160'],
+      ['WaterWipes’ address', 'https://www.waterwipes.com/au/en/our-story'],
+      ['Green Mountain wipes', 'https://www.greenmountaindiapers.com/products/birdseye-wipes'],
+      ['Healthybaby wipes', 'https://healthybaby.com/products/wet-wipes-2'],
+      ['Healthybaby on where they’re made', 'https://healthybaby.gorgias.help/en-US/where-are-your-products-made-1186509'],
+      ['Coterie wipes', 'https://www.coterie.com/products/the-wipe'],
+      ['Coterie safety reports', 'https://www.coterie.com/safety-reports'],
+      ['Coterie on ingredients and where they’re made', 'https://www.coterie.com/faq'],
+      ['How many wipes babies use', 'https://littlebabygear.com/how-many-baby-wipes-do-i-need'],
+      ['Kudos wipes', 'https://mykudos.com/products/monthly-supply-of-wipes'],
+      ['Kudos on where they’re made', 'https://mykudos.gorgias.help/en-US/where-are-kudos-wipes-manufactured-398807'],
+      ['EWG wipes listings', 'https://www.ewg.org/skindeep/browse/category/Baby_wipes/'],
+      ['FDA recall list', 'https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts'],
+    ];
+
+    /* ---------- Draw a comparison: a table on wide screens, tappable rows on phones, from the same data ---------- */
+    const badgeLinks = (badges, size, onBlue) => badges.map(b =>
+      `<a href="${BADGES[b].href}" aria-label="What ${BADGES[b].name} checks" title="What ${BADGES[b].name} checks">${BADGES[b].draw(size, onBlue)}</a>`).join('');
+    const cell = ([level, detail, badges = []]) => {
+      const { word, mark, look = level } = LEVELS[level];
+      return `<td><div class="cell ${look}"><div><b>${word}</b>${badgeLinks(badges, 22, look === 'lab')}<span class="display">${mark}</span></div><p>${detail}</p></div></td>`;
+    };
+    const place = ([codes, where, note]) => `<td class="place"><div class="flags" aria-hidden="true">${flags(codes)}</div><div class="display">${where}</div><p>${note}</p></td>`;
     const tiles = parts => `<span class="tiles">${parts.join('')}</span>`;
     const tile = (level, label) => {
       const { word, mark, look = level } = LEVELS[level];
       return `<span class="tile ${look}" role="img" aria-label="${label ? label + ': ' : ''}${word}">${mark || '–'}</span>`;
     };
-    const evidence = ([name, why, cells]) => item(name, tiles(cells.map(([level], i) => tile(level, BRANDS[i][1]))),
-      `<p>${why}</p><ul class="proof">${cells.map(([level, detail, badges = []], i) => `<li>${tile(level)}<div><b>${BRANDS[i][1]}</b><br>${LEVELS[level].word}: ${detail}</div>${badges.length ? `<span class="seals">${badgeLinks(badges, 30)}</span>` : ''}</li>`).join('')}</ul>`);
-    // Rows with a number for each diaper instead of a tile
-    const numbers = (name, why, values, details) => item(name, tiles(values.map(v => `<span class="num">${v}</span>`)),
-      `<p>${why}</p><ul class="proof">${values.map((v, i) => `<li><span class="tile wide-num">${v}</span><div><b>${BRANDS[i][1]}</b><br>${details[i]}</div></li>`).join('')}</ul>`);
-    $('phone').innerHTML = `
-      <div class="board">
-        <p class="hint">Score: the share of possible points earned</p>
-        <div class="tiles pin">${scores.map((s, i) => `<div><span>${SHORT[i]}</span><b class="display${s === best ? ' best' : ''}">${s}%${LAPSED.includes(i) ? '<sup>*</sup>' : ''}</b></div>`).join('')}</div>
-        ${item('* Assumes a current certificate', '', `<p>${LAPSED_NOTE}</p>`)}
-        ${numbers('Dryness', 'Consumer Reports test, not in the score.', DRYNESS.map(d => d[0] + '/5'), DRYNESS.map(([, page, note]) => `<a href="${CR + page}">See the rating</a>${note ? `<br>${note}` : ''}`))}
-        ${numbers('Monthly cost', 'Daytime only, first 6 months, one cloth set for three kids.', COSTS.map(c => usd(c[0])), COSTS.map(c => c[1]))}
-        ${item('What the tiles mean', `<span class="tiles strip">${KEY.map(([l]) => `<span>${tile(l)}${LEVELS[l].word}</span>`).join('')}</span>`,
-          `<ul class="proof">${KEY.map(([l, text]) => `<li>${tile(l)}<div><b>${LEVELS[l].word}</b><br>${text}</div></li>`).join('')}</ul>`)}
-        <h2>Keep out</h2><p class="hint">Tap a row for the evidence.</p>
-        ${ROWS.map(evidence).join('')}
-        <h2>Good signs</h2>
-        ${GOOD.map(evidence).join('')}
-        <h2>Where it’s from</h2>
-        ${PLACES.map(([name, why, cells]) => item(name, tiles(cells.map(([codes, where, , caption]) => `<span><span class="flags" role="img" aria-label="${where}">${flags(codes)}</span>${caption ? `<b class="where">${caption}</b>` : ''}</span>`)),
-          `<p>${why}.</p><ul class="proof">${cells.map(([codes, where, note], i) => `<li><span class="flags" aria-hidden="true">${flags(codes)}</span><div><b>${BRANDS[i][1]}</b><br>${where}${note ? `. ${note}` : ''}</div></li>`).join('')}</ul>`)).join('')}
-      </div>
-      <div>${[...NOTES.map(([h, p]) => [h, `<p>${p}</p>`]), MONEY, ['Sources', `<p>${SOURCE_TEXT}</p>`]].map(([h, body]) => item(h, '', body)).join('')}</div>`;
+
+    function draw({ view, prefix = '', noun, brands, short, key, sections, places, costs, costWhy, dryness, lapsed = [], lapsedNote, notes, money, sources }) {
+      const scores = brands.map((_, i) => scoreOf(sections.flatMap(s => s[1]).map(r => r[2][i][0])));
+      const best = Math.max(...scores);
+      const percent = (s, i) => `${s}%${lapsed.includes(i) ? '<sup>*</sup>' : ''}`;
+      const sourceText = 'Prices and certificates checked December 22, 2026. Sources: ' + sources.map(([t, u]) => `<a href="${u}">${t}</a>`).join(', ') + '.';
+
+      // Wide screens
+      const section = (title, rows, drawCell = cell) => `<tr class="band"><th scope="row" class="rh display">${title}</th>${'<td></td>'.repeat(brands.length)}</tr>` +
+        rows.map(([name, why, cells]) => `<tr><th scope="row" class="rh"><div class="display">${name}</div><p>${why}</p></th>${cells.map(drawCell).join('')}</tr>`).join('');
+      const table = `
+        <thead><tr><td class="rh"></td>${brands.map(([kind, name, item, url]) => `<th scope="col">${kind}<div class="display"><a href="${url}">${name}</a></div>${item}</th>`).join('')}</tr></thead>
+        <tbody>${sections.map(([title, rows]) => section(title, rows)).join('')}${section('Where it’s from', places, place)}
+        <tr class="cost"><th scope="row" class="rh"><div class="display">Monthly cost</div><p>${costWhy}</p></th>${costs.map(([n, note]) => `<td><div class="display price">${usd(n)}</div><p>${note}</p></td>`).join('')}</tr></tbody>
+        <tfoot><tr class="score"><th scope="row" class="rh display">Score</th>${scores.map((s, i) => `<td class="display${s === best ? ' best' : ''}">${percent(s, i)}</td>`).join('')}</tr>
+        ${dryness ? `<tr class="gap"><td colspan="${brands.length + 1}"></td></tr>
+        <tr class="dry"><th scope="row" class="rh"><div class="display">Dryness</div><p>Consumer Reports test, not in the score</p></th>${dryness.map(([n, page, note]) => `<td><a class="display" href="${CR + page}">${n}/5</a><p>${note}</p></td>`).join('')}</tr>` : ''}</tfoot>`;
+
+      // Phones: one tile per brand
+      const item = (name, summary, body) => `<details class="item" data-name="${prefix}${name}"><summary><span class="name">${name}</span>${summary}</summary><div class="body">${body}</div></details>`;
+      const evidence = ([name, why, cells]) => item(name, tiles(cells.map(([level], i) => tile(level, brands[i][1]))),
+        `<p>${why}</p><ul class="proof">${cells.map(([level, detail, badges = []], i) => `<li>${tile(level)}<div><b>${brands[i][1]}</b><br>${LEVELS[level].word}: ${detail}</div>${badges.length ? `<span class="seals">${badgeLinks(badges, 30)}</span>` : ''}</li>`).join('')}</ul>`);
+      // Rows with a number for each brand instead of a tile
+      const numbers = (name, why, values, details) => item(name, tiles(values.map(v => `<span class="num">${v}</span>`)),
+        `<p>${why}</p><ul class="proof">${values.map((v, i) => `<li><span class="tile wide-num">${v}</span><div><b>${brands[i][1]}</b><br>${details[i]}</div></li>`).join('')}</ul>`);
+      const phone = `
+        <div class="board">
+          <p class="hint">Score: the share of possible points earned</p>
+          <div class="tiles pin">${scores.map((s, i) => `<a href="${brands[i][3]}"><span>${short[i]}</span><b class="display${s === best ? ' best' : ''}">${percent(s, i)}</b></a>`).join('')}</div>
+          ${lapsedNote ? item('* Assumes a current certificate', '', `<p>${lapsedNote}</p>`) : ''}
+          ${dryness ? numbers('Dryness', 'Consumer Reports test, not in the score.', dryness.map(d => d[0] + '/5'), dryness.map(([, page, note]) => `<a href="${CR + page}">See the rating</a>${note ? `<br>${note}` : ''}`)) : ''}
+          ${numbers('Monthly cost', costWhy + '.', costs.map(c => usd(c[0])), costs.map(c => c[1]))}
+          ${item('What the tiles mean', `<span class="tiles strip">${key.map(([l, word]) => `<span>${tile(l)}${word}</span>`).join('')}</span>`,
+            `<ul class="proof">${key.map(([l, word, text]) => `<li>${tile(l)}<div><b>${word}</b><br>${text}</div></li>`).join('')}</ul>`)}
+          ${sections.map(([title, rows], i) => `<h2>${title}</h2>${i ? '' : '<p class="hint">Tap a row for the evidence.</p>'}${rows.map(evidence).join('')}`).join('')}
+          <h2>Where it’s from</h2>
+          ${places.map(([name, why, cells]) => item(name, tiles(cells.map(([codes, where, , caption]) => `<span><span class="flags" role="img" aria-label="${where}">${flags(codes)}</span>${caption ? `<b class="where">${caption}</b>` : ''}</span>`)),
+            `<p>${why}.</p><ul class="proof">${cells.map(([codes, where, note], i) => `<li><span class="flags" aria-hidden="true">${flags(codes)}</span><div><b>${brands[i][1]}</b><br>${where}${note ? `. ${note}` : ''}</div></li>`).join('')}</ul>`)).join('')}
+        </div>
+        <div>${[...notes.map(([h, p]) => [h, `<p>${p}</p>`]), money, ['Sources', `<p>${sourceText}</p>`]].map(([h, body]) => item(h, '', body)).join('')}</div>`;
+
+      $(view).insertAdjacentHTML('beforeend', `
+        <div class="row key">${key.map(([l, word, text]) => `<div><span class="pt display ${LEVELS[l].look || l}">${LEVELS[l].mark}</span><div><b>${word}</b><p>${text}</p></div></div>`).join('')}</div>
+        <div class="row badges">${Object.values(BADGES).map(b => `<a href="${b.href}">${b.draw(30)}Checked by ${b.name}</a>`).join('')}<span>Tap a badge to see what it checks.</span></div>
+        <div class="phone">${phone}</div>
+        <div class="chart">
+          <div class="scroll" tabindex="0" role="region" aria-label="${noun} comparison table"><table>${table}</table></div>
+          ${lapsedNote ? `<p class="footnote">* ${lapsedNote}</p>` : ''}
+        </div>
+        <div class="row notes">${notes.map(([h, p]) => `<article class="note"><h2>${h}</h2><p>${p}</p></article>`).join('')}<article class="note money"><h2>${money[0]}</h2>${money[1]}</article></div>
+        <p class="sources">${sourceText}</p>`);
+    }
+
+    draw({
+      view: 'compare-view', noun: 'Diaper', brands: BRANDS, short: ['Kirkland', 'Esembly', 'Green Mountain', 'Healthy&shy;baby', 'Coterie', 'Kudos'],
+      key: KEY.map(([l, text]) => [l, LEVELS[l].word, text]), sections: [['Keep out', ROWS], ['Good signs', GOOD]], places: PLACES,
+      costs: COSTS, costWhy: 'Daytime only, first 6 months, one cloth set for three kids', dryness: DRYNESS,
+      lapsed: LAPSED, lapsedNote: LAPSED_NOTE, notes: NOTES, money: MONEY, sources: SOURCES,
+    });
+    draw({
+      view: 'wipes-view', prefix: 'Wipes: ', noun: 'Wipes', brands: WIPE_BRANDS, short: ['Kirkland', 'Water&shy;Wipes', 'Green Mountain', 'Healthy&shy;baby', 'Coterie', 'Kudos'],
+      key: [
+        ['strong', 'Good', 'Not in it, or an outside group found it fine'],
+        ['fair', 'Fair', 'Some concern, or only partly proven'],
+        ['weak', 'Weak', 'More concern, or little outside proof'],
+        ['missing', 'Poor', 'Known risks, or no proof found'],
+      ],
+      sections: WIPE_SECTIONS, places: WIPE_PLACES, costs: WIPE_COSTS, costWhy: `About ${WIPES} wipes, day and night, one cloth set for three kids`,
+      notes: WIPE_NOTES, money: WIPE_MONEY, sources: WIPE_SOURCES,
+    });
 
     // Rows you opened stay open after a refresh
     const OPEN_STORE = 'diaper-compare-open';
@@ -522,17 +646,18 @@
     /* ---------- Labels tab ---------- */
     // id, icon, name, gist, checks, misses, who has it, colors: card, text, seal, seal icon
     const BIG = [
-      ['oeko-tex', 'flask', 'OEKO-TEX Standard 100', 'A lab tests every component for harmful residue. Baby products get the strictest limits.', 'PFAS, lead, cadmium, formaldehyde, pesticides and hundreds more, on the actual material.', 'How the cotton was grown. It also expires after a year, so <a href="https://www.oeko-tex.com/en/label-check">look up the number</a> before you buy.', `<a href="${oekoCheck('25.HUS.21538')}">Coterie</a> (valid), <a href="${oekoCheck('2109189')}">Kudos</a> (valid), <a href="${oekoCheck('18.HCN.46820')}">Esembly’s cover</a> (valid), and <a href="${oekoCheck('20.HPK.35238')}">Green Mountain’s prefold and, per Target, Esembly’s inner</a> (expired). All were tested to the baby limits.`, '#2340C7', '#fff', '#fff', '#2340C7'],
-      ['ewg-verified', 'list', 'EWG Verified', 'A nonprofit’s rulebook written specifically for diapers, covering what goes in and what’s left behind.', 'Lab reports on the whole diaper for PAHs, phthalates, formaldehyde and VOCs, plus residue in the gel. Bans fragrance, lotion and chlorine bleach, and requires a full materials list.', 'PFAS is banned, but on the company’s signed statement. It’s written around disposables, so cloth can’t really earn it.', 'Coterie, Healthybaby. Kudos has it for its wipes, not its diapers.', '#FFC23D', '#241A02', '#241A02', '#FFC23D'],
+      ['oeko-tex', 'flask', 'OEKO-TEX Standard 100', 'A lab tests every component for harmful residue. Baby products get the strictest limits.', 'PFAS, lead, cadmium, formaldehyde, pesticides and hundreds more, on the actual material.', 'How the cotton was grown. It also expires after a year, so <a href="https://www.oeko-tex.com/en/label-check">look up the number</a> before you buy.', `<a href="${oekoCheck('25.HUS.21538')}">Coterie’s diaper and wipes</a> (valid), <a href="${oekoCheck('2109189')}">Kudos’ diaper</a> (valid), <a href="${oekoCheck('18.HCN.46820')}">Esembly’s cover</a> (valid), and Green Mountain’s prefold and wipes (<a href="${oekoCheck('20.HPK.35238')}">old one</a> expired, replacement valid). Target lists that same expired one for Esembly’s inner. All were tested to the baby limits.`, '#2340C7', '#fff', '#fff', '#2340C7'],
+      ['ewg-verified', 'list', 'EWG Verified', 'A nonprofit’s rulebooks for diapers and for wipes, covering what goes in and what’s left behind.', 'For diapers, lab reports on PAHs, phthalates, formaldehyde and VOCs, plus residue in the gel. It bans fragrance, lotion and chlorine bleach, and requires a full materials list. For wipes, its scientists review every ingredient.', 'PFAS is banned from diapers, but on the company’s signed statement. It’s written around disposables, so cloth can’t really earn it.', 'Diapers: Coterie and Healthybaby. Wipes: Coterie, Healthybaby and Kudos.', '#FFC23D', '#241A02', '#241A02', '#FFC23D'],
     ];
     const MEDIUM = [
       ['gots', 'boll', 'GOTS organic', 'Follows organic fiber through every step to the finished textile, with yearly audits.', 'At least 95% organic fiber for the “organic” label, and which chemicals mills may use.', 'It’s for textiles, so it says nothing about gel or pulp.', 'Disana, which makes the wool cover. Both cloth brands use organic cotton, but neither says its finished diaper is GOTS certified.', '#DCE4FF', '#141B3D', '#2340C7', '#fff'],
       ['chlorine-free', 'drop', 'Totally chlorine-free', 'Wood pulp whitened without any chlorine, which can leave dioxins behind.', 'How the pulp was bleached.', 'It’s a claim, not a certificate. EWG requires it, so it means more next to that mark.', 'Coterie, Healthybaby, Kudos. Kirkland says only “no elemental chlorine”, a weaker version.', '#D3EEF0', '#0B2B30', '#0F6A75', '#fff'],
-      ['microbiome', 'dots', 'Microbiome-Friendly', 'Tests whether a product upsets the bacteria that live on skin.', 'Effect on the skin’s bacteria, by a group called MyMicrobiome.', 'Chemicals. It’s a skin-balance test, not a residue test.', 'Healthybaby', '#FFE9B8', '#2E2206', '#8A5A00', '#fff'],
-      ['dermatologist', 'patch', 'Dermatologist tested', 'A patch test on volunteers for irritation and allergy.', 'Whether skin reacts over a few weeks.', 'Chemical limits. It’s a test result, not a certification with a public rulebook.', 'Coterie (SGS, 100 people, 2019), Kirkland and Kudos (Dermatest), and Healthybaby (lab not named).', '#FFDCD2', '#3A150C', '#B8351B', '#fff'],
+      ['microbiome', 'dots', 'Microbiome-Friendly', 'Tests whether a product upsets the bacteria that live on skin.', 'Effect on the skin’s bacteria, by a group called MyMicrobiome.', 'Chemicals. It’s a skin-balance test, not a residue test.', 'Healthybaby’s diaper and WaterWipes.', '#FFE9B8', '#2E2206', '#8A5A00', '#fff'],
+      ['dermatologist', 'patch', 'Dermatologist tested', 'A patch test on volunteers for irritation and allergy.', 'Whether skin reacts over a few weeks.', 'Chemical limits. It’s a test result, not a certification with a public rulebook.', 'Coterie (SGS, 100 people, 2019), Kirkland and Kudos (Dermatest), and Healthybaby (lab not named). For wipes, Coterie (lab not named).', '#FFDCD2', '#3A150C', '#B8351B', '#fff'],
+      ['eczema', 'shield', 'Eczema association seal', 'The National Eczema Association reviews products for sensitive skin.', 'Ingredients and safety data, with eczema-prone skin in mind.', 'It isn’t a ban list. Kirkland’s wipes made it with a preservative that other experts flag.', '<a href="https://nationaleczema.org/eczema-products/">Kirkland’s wipes and WaterWipes</a>', '#E3F0DC', '#16301B', '#2F7A3D', '#fff'],
     ];
     const SMALL = [
-      ['fsc', 'FSC', 'Wood pulp from well-managed forests.', 'Healthybaby, Kudos'],
+      ['fsc', 'FSC', 'Wood pulp from well-managed forests.', 'Healthybaby and Kudos diapers, Coterie’s wipes'],
       ['sfi', 'SFI', 'Also about forests, from a different program.', 'Kirkland'],
       ['grs', 'GRS', 'How much of the material is recycled.', 'Esembly’s cover'],
     ];
@@ -542,14 +667,15 @@
     $('medium').innerHTML = MEDIUM.map(card(false)).join('');
     $('small').innerHTML = SMALL.map(([id, name, what, who]) => `<article class="note" id="${id}" tabindex="-1"><h3>${name}</h3><p>${what}</p><p class="who">${who}</p></article>`).join('');
 
-    /* ---------- Tabs: #compare, #labels, or a label's id to open that tab with its card highlighted ---------- */
+    /* ---------- Tabs: #compare (diapers), #wipes, #labels, or a label's id to open that tab with its card highlighted ---------- */
     const STORE = 'diaper-compare-tab';
     const LABEL_IDS = [...BIG, ...MEDIUM, ...SMALL].map(l => l[0]);
     function route() {
       const where = location.hash.slice(1);
       const picked = LABEL_IDS.includes(where) ? $(where) : null;
-      const tab = picked || where === 'labels' ? 'labels' : 'compare';
+      const tab = picked ? 'labels' : ['wipes', 'labels'].includes(where) ? where : 'compare';
       $('compare-view').hidden = tab !== 'compare';
+      $('wipes-view').hidden = tab !== 'wipes';
       $('labels').hidden = tab !== 'labels';
       document.querySelectorAll('.tabs a').forEach(a => a.hash === '#' + tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
       document.querySelector('.picked')?.classList.remove('picked');
@@ -563,7 +689,7 @@
       }
     }
     document.addEventListener('click', e => {
-      if (e.target.closest('a[href^="#"]')) history.replaceState({ y: scrollY }, '');
+      if (e.target.closest('a[href]')) history.replaceState({ y: scrollY }, '');
     });
     addEventListener('hashchange', route);
     if (!location.hash) {

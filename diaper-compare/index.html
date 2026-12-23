@@ -30,7 +30,7 @@
     h1, h2, h3, .display { font-family: var(--display); font-weight: 700; line-height: 1.2; }
     p { text-wrap: pretty; }
 
-    .page { container-type: inline-size; max-width: 1288px; margin: 0 auto; padding: 32px var(--gutter) 56px; display: flex; flex-direction: column; gap: 44px; }
+    .page { container-type: inline-size; max-width: 1400px; margin: 0 auto; padding: 32px var(--gutter) 56px; display: flex; flex-direction: column; gap: 44px; }
     .tabs { align-self: flex-start; max-width: 100%; display: flex; gap: 6px; padding: 6px; border-radius: 21px; background: #E1E6F6; }
     .tabs a { display: flex; align-items: center; min-height: 52px; padding: 0 clamp(8px, 2cqw, 28px); border-radius: 15px; white-space: nowrap; font: 700 clamp(16px, 1.5cqw, 20px) var(--display); color: var(--ink); text-decoration: none; }
     .tabs a[aria-current] { background: var(--cobalt); color: #fff; }
@@ -62,7 +62,7 @@
     .scroll { overflow-x: auto; }
     table { width: 100%; min-width: 1030px; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
     th { text-align: left; font-weight: 400; }
-    .rh { position: sticky; left: 0; z-index: 1; width: 17%; background: var(--ground); }
+    .rh { position: sticky; left: 0; z-index: 1; width: 15.5%; background: var(--ground); }
     thead th { padding: 16px 10px 12px 14px; vertical-align: bottom; font-size: 14px; line-height: 1.35; color: var(--muted); }
     thead .rh { padding: 16px 14px 12px 0; font-size: 15px; }
     thead .display { font-size: 20px; line-height: 1.15; color: var(--ink); }
@@ -149,13 +149,29 @@
     @keyframes pick { 0% { outline-offset: 22px; outline-color: transparent; } 100% { outline-offset: 5px; } }
     @media (prefers-reduced-motion: reduce) { .picked { animation: none; } .cell a:hover .seal { transform: none; } }
 
-    /* Phones and upright tablets: five tiles per row, tap a row for the evidence */
+    /* Smaller laptops: tighter cells, so all six columns fit */
+    @container (max-width: 1290px) {
+      .cell { padding: 9px 8px; }
+      .cell > div { gap: 3px; }
+      .cell b { font-size: 13.5px; letter-spacing: -0.01em; }
+      .cell .display { min-width: 11px; font-size: 16px; }
+      .cell a + a { margin-left: -10px; }
+      .cell p { font-size: 13.5px; }
+      .cell .seal { width: 18px; height: 18px; }
+      tbody td { padding: 4px; }
+      thead .display { font-size: 18px; }
+      tbody th .display { font-size: 17px; }
+      .place .display { font-size: 16px; }
+      .score th, .score td { font-size: 32px; }
+    }
+
+    /* Phones and upright tablets: one tile per diaper, tap a row for the evidence */
     .phone { display: none; }
-    .five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; text-align: center; }
+    .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; text-align: center; }
     .pin { position: sticky; top: 0; z-index: 2; margin: 0 calc(-1 * var(--gutter)); padding: 11px var(--gutter) 12px; background: var(--ink); color: #fff; }
     .pin > div { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
-    .pin span { font-size: clamp(11.5px, 3.6cqw, 13px); font-weight: 700; line-height: 1.1; }
-    .pin b { font-size: clamp(19px, 6cqw, 30px); font-weight: 800; line-height: 1; }
+    .pin span { font-size: clamp(10.5px, 3.3cqw, 14px); font-weight: 700; line-height: 1.1; }
+    .pin b { font-size: clamp(17px, 5.4cqw, 30px); font-weight: 800; line-height: 1; }
     .pin sup { font-size: 0.65em; line-height: 0; }
     .pin .best { color: var(--gold); }
     .phone h2 { margin: 30px 0 4px; font-size: 24px; font-weight: 800; }
@@ -168,14 +184,14 @@
     .item[open] summary::after { top: 22px; transform: rotate(225deg); }
     .item summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
     .item .name { display: block; padding-right: 30px; font: 700 17px/1.3 var(--display); }
-    .item .five { margin-top: 8px; }
-    .item .five.strip { grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 13px; line-height: 1.2; color: var(--muted); }
+    .item .tiles { margin-top: 8px; }
+    .item .tiles.strip { grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 13px; line-height: 1.2; color: var(--muted); }
     .strip .tile { margin-bottom: 4px; }
     .strip .paper, .strip .word { color: var(--ink); }
     .tile { display: flex; align-items: center; justify-content: center; height: 34px; border-radius: 10px; font: 800 17px/1 var(--display); }
     .num { font: 800 19px/1.2 var(--display); }
     .where { display: block; font-size: 14px; line-height: 1.2; }
-    .five .flags { display: block; font-size: clamp(18px, 6.2cqw, 24px); word-spacing: -0.12em; }
+    .tiles .flags { display: block; font-size: clamp(15px, 5.1cqw, 24px); word-spacing: -0.12em; }
     .proof .flags { flex: none; width: 58px; text-align: center; }
     .body { padding: 2px 0 18px; font-size: 16px; }
     .body p { font-size: 16px; }
@@ -195,6 +211,7 @@
       .view { gap: 24px; }
       .phone { display: flex; flex-direction: column; gap: 36px; }
     }
+    @media (max-width: 340px) { .page { padding-inline: 12px; } .phone .tiles { gap: 3px; } .phone .pin { margin: 0 -12px; padding-inline: 12px; } }
     @media (max-width: 600px) {
       :root { --gutter: 16px; }
       .page { padding-top: 16px; gap: 24px; }
@@ -216,7 +233,7 @@
       <section class="view" id="compare-view">
         <header>
           <h1>Who checked this diaper?</h1>
-          <p class="lead">Ten things to keep off your baby’s skin, four good signs, and the best evidence for each diaper.<span class="wide"> Stronger evidence earns more points.</span></p>
+          <p class="lead">Ten things to keep off your baby’s skin, five good signs, and the best evidence for each diaper.<span class="wide"> Stronger evidence earns more points.</span></p>
         </header>
         <div class="row key" id="key"></div>
         <div class="row badges" id="badges"></div>
@@ -239,7 +256,7 @@
         <div class="group"><h2>Good to have, but not about health</h2><div class="row" id="small"></div></div>
         <div class="bed">
           <h2>How that compares to a Naturepedic mattress</h2>
-          <p>It carries GOTS and EWG Verified too, plus three labels that turned up on none of these five diapers.</p>
+          <p>It carries GOTS and EWG Verified too, plus three labels that turned up on none of these diapers.</p>
           <div class="row">
             <div><h3>MADE SAFE</h3><p>Screens every ingredient against lists of known toxins.</p></div>
             <div><h3>GREENGUARD Gold</h3><p>Measures what a product gives off into the air. Matters more for a bed than a diaper.</p></div>
@@ -299,32 +316,34 @@
       ['Cloth', 'Green Mountain', 'Cotton prefold, wool cover'],
       ['Disposable', 'Healthybaby', 'Our Diaper'],
       ['Disposable', 'Coterie', 'The Diaper'],
+      ['Disposable', 'Kudos', 'Cotton-lined diaper'],
     ];
     // Each cell: level, detail, badges
     const NO = ['none', 'No claim on its page'];
     const ESEMBLY = ['lab', 'OEKO-TEX, both pieces', ['oeko']];
     const GREEN = ['lab', 'OEKO-TEX, prefold only', ['oeko']];
-    const COTERIE = ['lab', 'OEKO-TEX', ['oeko']];
+    const OEKO = ['lab', 'OEKO-TEX', ['oeko']];
     const BOTH = ['lab', 'OEKO-TEX and EWG', ['oeko', 'ewg']];
     const PULP = ['paper', 'EWG allows only chlorine-free pulp', ['ewg']];
     const ROWS = [
-      ['PFAS', '“Forever chemicals” used to repel water', [NO, ESEMBLY, GREEN, ['paper', 'EWG takes a signed statement, no lab test', ['ewg']], COTERIE]],
-      ['Phthalates', 'Plastic softeners that can disrupt hormones', [['word', '“Made without phthalates”'], ESEMBLY, GREEN, ['lab', 'EWG, whole diaper under 50 ppm', ['ewg']], BOTH]],
-      ['Formaldehyde', 'Irritant and carcinogen, from glues and finishes', [NO, ESEMBLY, GREEN, ['lab', 'EWG, none detectable', ['ewg']], BOTH]],
-      ['VOCs', 'Fumes from glues, inks and solvents', [NO, ESEMBLY, GREEN, ['lab', 'EWG, air test under 60 ppb', ['ewg']], BOTH]],
-      ['PAHs', 'Soot and oil residues, some cause cancer', [NO, ESEMBLY, GREEN, ['lab', 'EWG, whole diaper under 0.2 ppm', ['ewg']], BOTH]],
-      ['Dioxins', 'Left behind by chlorine bleaching', [['word', '“No elemental chlorine”, a weaker claim'], ['word', 'Cotton is unbleached'], ['word', 'Cotton is unbleached'], PULP, PULP]],
-      ['Lead and cadmium', 'Heavy metals, from dyes and pigments', [NO, ESEMBLY, GREEN, ['word', 'Tests to OEKO-TEX limits, not certified'], COTERIE]],
-      ['Pesticides', 'Residue from growing cotton', [NO, ESEMBLY, GREEN, ['paper', 'EWG wants organic papers or a lab report', ['ewg']], COTERIE]],
-      ['Fragrance and lotion', 'Common rash triggers', [['word', '“Made without” either'], ['word', 'Plain cotton'], ['word', 'Plain cotton'], ['paper', 'EWG bans both', ['ewg']], ['paper', 'EWG bans both', ['ewg']]]],
-      ['Gel residue', 'Leftover acrylic acid in the absorbent gel', [['none', 'Has a gel core, no limit stated'], ['na', 'No gel in cloth'], ['na', 'No gel in cloth'], ['lab', 'EWG, under 400 ppm', ['ewg']], ['lab', 'EWG, under 400 ppm', ['ewg']]]],
+      ['PFAS', '“Forever chemicals” used to repel water', [NO, ESEMBLY, GREEN, ['paper', 'EWG takes a signed statement, no lab test', ['ewg']], OEKO, OEKO]],
+      ['Phthalates', 'Plastic softeners that can disrupt hormones', [['word', '“Made without phthalates”'], ESEMBLY, GREEN, ['lab', 'EWG, whole diaper under 50 ppm', ['ewg']], BOTH, OEKO]],
+      ['Formaldehyde', 'Irritant and carcinogen, from glues and finishes', [NO, ESEMBLY, GREEN, ['lab', 'EWG, none detectable', ['ewg']], BOTH, OEKO]],
+      ['VOCs', 'Fumes from glues, inks and solvents', [NO, ESEMBLY, GREEN, ['lab', 'EWG, air test under 60 ppb', ['ewg']], BOTH, OEKO]],
+      ['PAHs', 'Soot and oil residues, some cause cancer', [NO, ESEMBLY, GREEN, ['lab', 'EWG, whole diaper under 0.2 ppm', ['ewg']], BOTH, OEKO]],
+      ['Dioxins', 'Left behind by chlorine bleaching', [['word', '“No elemental chlorine”, a weaker claim'], ['word', 'Cotton is unbleached'], ['word', 'Cotton is unbleached'], PULP, PULP, ['word', 'Chlorine-free pulp, its own claim']]],
+      ['Lead and cadmium', 'Heavy metals, from dyes and pigments', [NO, ESEMBLY, GREEN, ['word', 'Tests to OEKO-TEX limits, not certified'], OEKO, OEKO]],
+      ['Pesticides', 'Residue from growing cotton', [NO, ESEMBLY, GREEN, ['paper', 'EWG wants organic papers or a lab report', ['ewg']], OEKO, OEKO]],
+      ['Fragrance and lotion', 'Common rash triggers', [['word', '“Made without” either'], ['word', 'Plain cotton'], ['word', 'Plain cotton'], ['paper', 'EWG bans both', ['ewg']], ['paper', 'EWG bans both', ['ewg']], ['word', '“Made without” either']]],
+      ['Gel residue', 'Leftover acrylic acid in the absorbent gel', [['none', 'Has a gel core, no limit stated'], ['na', 'No gel in cloth'], ['na', 'No gel in cloth'], ['lab', 'EWG, under 400 ppm', ['ewg']], ['lab', 'EWG, under 400 ppm', ['ewg']], ['none', 'Has a gel core, no limit stated']]],
     ];
     const NO_PATCH = ['missing', 'No skin test found'];
     const GOOD = [
-      ['Skin-tested', 'A <a href="#dermatologist">patch test</a> for rash and allergy, best from a named outside lab', [['strong', 'Dermatest, an outside institute'], NO_PATCH, NO_PATCH, ['fair', 'Outside lab, but not named'], ['strong', 'SGS lab, 100 people, in 2019']]],
-      ['Layer on the skin', 'Cotton is best, then plastic tested for residue', [['weak', 'Synthetic, no residue test'], ['strong', 'Unbleached organic cotton'], ['strong', 'Unbleached organic cotton'], ['fair', 'Two plastics, one plant-based, tested'], ['fair', 'Polypropylene, tested']]],
-      ['Full materials list', 'Everything named, down to the glue and ink', [['weak', 'Says only “adhesives” and “inks”'], ['fair', 'Fabrics named, elastic isn’t'], ['strong', 'Cotton, polyester thread, wool'], ['strong', 'By part, with percentages'], ['strong', 'Names glues, inks and wetness dye']]],
-      ['Shares its results', 'Measured levels, or at least a certificate to look up', [['weak', 'Says “clinically tested”'], ['weak', 'Says OEKO-TEX, gives no number'], ['fair', 'Certificate number, no levels'], ['fair', 'EWG listing, no levels'], ['fair', 'Certificate and lab dates, no levels']]],
+      ['Skin-tested', 'A <a href="#dermatologist">patch test</a> for rash and allergy, best from a named outside lab', [['strong', 'Dermatest, an outside institute'], NO_PATCH, NO_PATCH, ['fair', 'Outside lab, but not named'], ['strong', 'SGS lab, 100 people, in 2019'], ['strong', 'Dermatest, an outside institute']]],
+      ['Layer on the skin', 'Cotton is best, then plastic tested for residue', [['weak', 'Synthetic, no residue test'], ['strong', 'Unbleached organic cotton'], ['strong', 'Unbleached organic cotton'], ['fair', 'Two plastics, one plant-based, tested'], ['fair', 'Polypropylene, tested'], ['strong', 'Cotton, tested but not organic']]],
+      ['Full materials list', 'Everything named, down to the glue and ink', [['weak', 'Says only “adhesives” and “inks”'], ['fair', 'Fabrics named, elastic isn’t'], ['strong', 'Cotton, polyester thread, wool'], ['strong', 'By part, with percentages'], ['strong', 'Names glues, inks and wetness dye'], ['strong', 'Names glues, inks and wetness dye']]],
+      ['Shares its results', 'Measured levels, or at least a certificate to look up', [['weak', 'Says “clinically tested”'], ['weak', 'Says OEKO-TEX, gives no number'], ['fair', 'Certificate number, no levels'], ['fair', 'EWG listing, no levels'], ['fair', 'Certificate and lab dates, no levels'], ['strong', 'Posts a full PFAS lab report']]],
+      ['Outside PFAS test', 'A parenting site had a lab check samples from 2023 and 2024', [['weak', 'Found in 2 of 2, before a redesign'], ['strong', 'None found'], ['strong', 'None found in the diaper'], ['strong', 'None found'], ['strong', 'None found, twice'], ['weak', 'Found in 3 of 4, brand disputes it']]],
     ];
     const ALL = [...ROWS, ...GOOD];
     const scoreOf = levels => {
@@ -339,8 +358,8 @@
     const flag = code => String.fromCodePoint(...[...code].map(c => c.charCodeAt(0) + 127397));   // 'US' to its flag emoji
     const flags = codes => codes.split(' ').map(flag).join(' ');
     const PLACES = [
-      ['Made in', 'Cloth includes the cover', [['US', 'USA', 'Some materials imported'], ['PK CN', 'Pakistan, China', ''], ['PK DE', 'Pakistan, Germany', ''], ['CZ', 'Czechia', ''], ['CA', 'Canada', 'Materials from several countries']]],
-      ['Company based in', 'Where the brand has its office', [['US', 'Issaquah, WA', 'Costco', 'WA'], ['US', 'Brooklyn, NY', '', 'NY'], ['US', 'Brattleboro, VT', '', 'VT'], ['US', 'New York, NY', '', 'NY'], ['US', 'New York, NY', '', 'NY']]],
+      ['Made in', 'Cloth includes the cover', [['US', 'USA', 'Some materials imported'], ['PK CN', 'Pakistan, China', ''], ['PK DE', 'Pakistan, Germany', ''], ['CZ', 'Czechia', ''], ['CA', 'Canada', 'Materials from several countries'], ['MX', 'Mexico', 'US-grown cotton']]],
+      ['Company based in', 'Where the brand has its office', [['US', 'Issaquah, WA', 'Costco', 'WA'], ['US', 'Brooklyn, NY', '', 'NY'], ['US', 'Brattleboro, VT', '', 'VT'], ['US', 'New York, NY', '', 'NY'], ['US', 'New York, NY', '', 'NY'], ['US', 'Boston, MA', '', 'MA']]],
     ];
 
     /* ---------- Dryness: Consumer Reports, out of 5 (member ratings, read 2026-12-22) ---------- */
@@ -351,17 +370,18 @@
       [3, 'green-mountain-diapers-cloth-eez-prefold-diapers-classic-white-dozen/m412318/', 'Tested in white, not organic'],
       [5, 'healthybaby-our-diapers/m413614/', ''],
       [5, 'coterie-the-diaper/m409283/', ''],
+      [5, 'kudos-cotton-lined-diapers/m416432/', ''],
     ];
 
     /* ---------- Monthly cost: daytime diapers for a child's first 6 months (prices checked 2026-12-22) ---------- */
     const KIDS = 3;
     const NIGHT = 2 * 365 / 12;   // two overnight diapers, disposable whichever column you pick
-    // Months in the size, diapers a month (Coterie and Healthybaby box counts), Kirkland price per diaper
-    const SIZES = [[2, 198, 24.99 / 160], [4, 186, 24.99 / 144]];
+    // Months in the size, diapers a month (Coterie and Healthybaby box counts), Costco price per diaper for Kirkland and Kudos
+    const SIZES = [[2, 198, 24.99 / 160, 47.99 / 140], [4, 186, 24.99 / 144, 47.99 / 132]];
     const MONTHS = SIZES.reduce((sum, s) => sum + s[0], 0);
     const perMonth = price => SIZES.reduce((sum, s) => sum + s[0] * (s[1] - NIGHT) * price(s), 0) / MONTHS;
     const changes = Math.round(perMonth(() => 1));
-    const kirkland = s => s[2], healthybaby = s => 87.15 / s[1], coterie = s => 95 / s[1];
+    const kirkland = s => s[2], kudos = s => s[3], healthybaby = s => 87.15 / s[1], coterie = s => 95 / s[1];
     // Esembly size 1: 24 inners (4 six-packs) and 6 covers
     const esemblySet = 4 * 77 + 6 * 18.5;
     // Green Mountain: 3 dozen Novice, 1 dozen Medium for month six, 6 wool covers in each of 2 sizes, a fastener pack per child
@@ -375,7 +395,7 @@
     const usd = n => '$' + Math.round(n).toLocaleString('en-US');
     const disposable = price => [perMonth(price), SIZES.map(s => Math.round(100 * price(s))).join(' to ') + ' cents a diaper'];
     const reusable = set => [cloth(set, KIDS), `${usd(share(set, KIDS))} diapers, ${usd(laundry)} laundry`];
-    const COSTS = [disposable(kirkland), reusable(esemblySet), reusable(greenSet), disposable(healthybaby), disposable(coterie)];
+    const COSTS = [disposable(kirkland), reusable(esemblySet), reusable(greenSet), disposable(healthybaby), disposable(coterie), disposable(kudos)];
 
     /* ---------- Compare tab ---------- */
     $('key').innerHTML = KEY.map(([l, text]) =>
@@ -398,7 +418,7 @@
       <tbody>${section('Keep out', ROWS)}${section('Good signs', GOOD)}${section('Where it’s from', PLACES, place)}
       <tr class="cost"><th scope="row" class="rh"><div class="display">Monthly cost</div><p>Daytime only, first 6 months, one cloth set for three kids</p></th>${COSTS.map(([n, note]) => `<td><div class="display price">${usd(n)}</div><p>${note}</p></td>`).join('')}</tr></tbody>
       <tfoot><tr class="score"><th scope="row" class="rh display">Score</th>${scores.map((s, i) => `<td class="display${s === best ? ' best' : ''}">${s}%${LAPSED.includes(i) ? '<sup>*</sup>' : ''}</td>`).join('')}</tr>
-      <tr class="gap"><td colspan="6"></td></tr>
+      <tr class="gap"><td colspan="7"></td></tr>
       <tr class="dry"><th scope="row" class="rh"><div class="display">Dryness</div><p>Consumer Reports test, not in the score</p></th>${DRYNESS.map(([n, page, note]) => `<td><a class="display" href="${CR + page}">${n}/5</a><p>${note}</p></td>`).join('')}</tr></tfoot>`;
 
     const LAPSED_NOTE = `Scored as if the OEKO-TEX certificate were current. Green Mountain’s prefold and, <a href="https://www.target.com/p/-/A-88858590">according to Target</a>, Esembly’s cotton inner share <a href="${oekoCheck('20.HPK.35238')}">one number</a> that OEKO-TEX lists as expired. It may have been replaced, because <a href="https://www.textileworld.com/textile-world/2025/01/oeko-tex-new-regulations-2025/">organic cotton claims moved to a separate certificate</a> in 2025. At half a point for those rows, Esembly would score ${lapsed[0]}% and Green Mountain ${lapsed[1]}%.`;
@@ -408,13 +428,14 @@
       ['How the score works', 'Every row is worth up to one point, whatever its risk. The score is the share of possible points earned, so cloth loses nothing for having no gel to test. Good signs earn the same points for strong, fair and weak. Dryness, cost and location don’t count.'],
       ['A low score isn’t unsafe', 'It means there’s little proof. Kirkland’s two outside marks cover forests (<a href="#sfi">SFI</a>) and skin reactions (<a href="#dermatologist">Dermatest</a>), not chemicals.'],
       ['How dryness works', `Consumer Reports, a nonprofit that buys what it tests, soaks each diaper with saline, presses a paper towel on top and weighs what comes back out. It rates cloth and disposables in separate lists and says <a href="${CR}best-cloth-diapers-a3648210551/">even the best cloth is less absorbent than the best disposables</a>, so a 4 may not mean the same in both. Drier should mean less rash, but a <a href="https://doi.org/10.1002/14651858.CD004262.pub2">Cochrane review</a> found too little good evidence to say.`],
-      ['Why these good signs', `They show how a diaper treats skin and how open the brand is. The order for the layer on the skin follows <a href="${CR}does-an-eco-friendly-diaper-really-exist-a6768931967/">Consumer Reports and Made Safe</a>. Costco declined to give them more detail on Kirkland. We found no brand here that shares the levels its labs measured.`],
-      ['Why these chemicals', 'In 2019 France’s health agency found dioxins and PAHs in disposable diapers above its health limits, and called formaldehyde levels potentially unsafe.'],
+      ['How the outside PFAS test works', `<a href="https://mamavation.com/motherhood/diapers-pfas-forever-chemicals.html">Mamavation</a> had a lab look for fluorine, a sign of PFAS. It found 10 to 53 parts per million in Kirkland and Kudos, under California’s limit of 100 for children’s products. <a href="https://www.babygearlab.com/reviews/diapering-potty/disposable-diaper/kirkland-signature">Kirkland was redesigned in 2024</a>, and <a href="https://mykudos.com/pages/total-organic-fluorine-testing-kudos-enhanced-diapers">Kudos’ own 2024 lab report</a> found none, so both get ¼ instead of 0. The site earns commissions from some brands, including Healthybaby and Coterie.`],
+      ['No recalls, but that says little', 'The US recall database lists none for any of these six. But regulators <a href="https://www.cbsnews.com/news/diapers-child-injury-reports-no-recalls/">have never recalled a diaper</a>, even after hundreds of rash reports about various brands.'],
+      ['Why these rows', `In 2019 France’s health agency found dioxins and PAHs in disposable diapers above its health limits, and called formaldehyde levels potentially unsafe. The good signs show how a diaper treats skin and how open the brand is. Ranking cotton first follows <a href="${CR}does-an-eco-friendly-diaper-really-exist-a6768931967/">Consumer Reports and Made Safe</a>. Costco declined to give them more detail on Kirkland.`],
     ];
     const MONEY = ['How the monthly cost works', `
         <p>This covers daytime diapers for a child’s first six months, about ${changes} a month. The cloth set is bought once and used by three kids, one after another, so its price is spread over ${KIDS * MONTHS} months. Nights and everything after six months are left out, because those would be disposables whichever column you pick.</p>
         <div class="row">
-          <div><h3>Disposables</h3><p>The same number of diapers at Costco’s online price, or at Healthybaby’s and Coterie’s subscription price.</p></div>
+          <div><h3>Disposables</h3><p>Kirkland and Kudos at Costco’s online price, Healthybaby and Coterie at their subscription price.</p></div>
           <div><h3>Esembly set: ${usd(esemblySet)}</h3><p>24 inners and 6 covers in size 1, which fits up to about 17 pounds.</p></div>
           <div><h3>Green Mountain set: ${usd(greenSet)}</h3><p>3 dozen prefolds, 1 dozen in a bigger size, 12 wool covers across two sizes, and fasteners.</p></div>
           <div><h3>Laundry: ${usd(laundry)} a month</h3><p>${WASHES} washes at about $${wash.toFixed(2)} each for water, power and Costco detergent. This is an estimate, and your rates will differ.</p></div>
@@ -444,40 +465,45 @@
       ['Healthybaby’s address', 'https://healthybaby.com/policies/terms-of-service'],
       ['Esembly’s address', 'https://esemblybaby.com/pages/accessibility'],
       ['Green Mountain’s address', 'https://www.greenmountaindiapers.com/pages/pickup'],
+      ['Kudos', 'https://mykudos.com/products/diaper'],
+      ['Kudos at Costco', 'https://www.costco.com/p/-/kudos-total-chlorine-free-100-cotton-liner-premium-diapers-sizes-1-6/4201052255'],
+      ['Kudos on where it’s made', 'https://mykudos.gorgias.help/en-US/articles/products-49943'],
+      ['Kudos on Dermatest', 'https://mykudos.com/pages/about'],
+      ['US recall database', 'https://www.cpsc.gov/Recalls'],
       ['Consumer Reports diaper ratings', CR],
       ['EWG diaper listings', 'https://www.ewg.org/skindeep/browse/category/Diapers/'],
     ];
     const SOURCE_TEXT = 'Prices and certificates checked December 22, 2026. Sources: ' + SOURCES.map(([t, u]) => `<a href="${u}">${t}</a>`).join(', ') + '.';
     $('sources').innerHTML = SOURCE_TEXT;
 
-    /* ---------- Compare tab on a phone: the same data, five tiles per row ---------- */
-    const SHORT = ['Kirkland', 'Esembly', 'Green Mountain', 'Healthy&shy;baby', 'Coterie'];
+    /* ---------- Compare tab on a phone: the same data, one tile per diaper ---------- */
+    const SHORT = ['Kirkland', 'Esembly', 'Green Mountain', 'Healthy&shy;baby', 'Coterie', 'Kudos'];
     const item = (name, summary, body) => `<details class="item" data-name="${name}"><summary><span class="name">${name}</span>${summary}</summary><div class="body">${body}</div></details>`;
-    const five = parts => `<span class="five">${parts.join('')}</span>`;
+    const tiles = parts => `<span class="tiles">${parts.join('')}</span>`;
     const tile = (level, label) => {
       const { word, mark, look = level } = LEVELS[level];
       return `<span class="tile ${look}" role="img" aria-label="${label ? label + ': ' : ''}${word}">${mark || '–'}</span>`;
     };
-    const evidence = ([name, why, cells]) => item(name, five(cells.map(([level], i) => tile(level, BRANDS[i][1]))),
+    const evidence = ([name, why, cells]) => item(name, tiles(cells.map(([level], i) => tile(level, BRANDS[i][1]))),
       `<p>${why}</p><ul class="proof">${cells.map(([level, detail, badges = []], i) => `<li>${tile(level)}<div><b>${BRANDS[i][1]}</b><br>${LEVELS[level].word}: ${detail}</div>${badges.length ? `<span class="seals">${badgeLinks(badges, 30)}</span>` : ''}</li>`).join('')}</ul>`);
     // Rows with a number for each diaper instead of a tile
-    const numbers = (name, why, values, details) => item(name, five(values.map(v => `<span class="num">${v}</span>`)),
+    const numbers = (name, why, values, details) => item(name, tiles(values.map(v => `<span class="num">${v}</span>`)),
       `<p>${why}</p><ul class="proof">${values.map((v, i) => `<li><span class="tile wide-num">${v}</span><div><b>${BRANDS[i][1]}</b><br>${details[i]}</div></li>`).join('')}</ul>`);
     $('phone').innerHTML = `
       <div class="board">
         <p class="hint">Score: the share of possible points earned</p>
-        <div class="five pin">${scores.map((s, i) => `<div><span>${SHORT[i]}</span><b class="display${s === best ? ' best' : ''}">${s}%${LAPSED.includes(i) ? '<sup>*</sup>' : ''}</b></div>`).join('')}</div>
+        <div class="tiles pin">${scores.map((s, i) => `<div><span>${SHORT[i]}</span><b class="display${s === best ? ' best' : ''}">${s}%${LAPSED.includes(i) ? '<sup>*</sup>' : ''}</b></div>`).join('')}</div>
         ${item('* Assumes a current certificate', '', `<p>${LAPSED_NOTE}</p>`)}
         ${numbers('Dryness', 'Consumer Reports test, not in the score.', DRYNESS.map(d => d[0] + '/5'), DRYNESS.map(([, page, note]) => `<a href="${CR + page}">See the rating</a>${note ? `<br>${note}` : ''}`))}
         ${numbers('Monthly cost', 'Daytime only, first 6 months, one cloth set for three kids.', COSTS.map(c => usd(c[0])), COSTS.map(c => c[1]))}
-        ${item('What the tiles mean', `<span class="five strip">${KEY.map(([l]) => `<span>${tile(l)}${LEVELS[l].word}</span>`).join('')}</span>`,
+        ${item('What the tiles mean', `<span class="tiles strip">${KEY.map(([l]) => `<span>${tile(l)}${LEVELS[l].word}</span>`).join('')}</span>`,
           `<ul class="proof">${KEY.map(([l, text]) => `<li>${tile(l)}<div><b>${LEVELS[l].word}</b><br>${text}</div></li>`).join('')}</ul>`)}
         <h2>Keep out</h2><p class="hint">Tap a row for the evidence.</p>
         ${ROWS.map(evidence).join('')}
         <h2>Good signs</h2>
         ${GOOD.map(evidence).join('')}
         <h2>Where it’s from</h2>
-        ${PLACES.map(([name, why, cells]) => item(name, five(cells.map(([codes, where, , caption]) => `<span><span class="flags" role="img" aria-label="${where}">${flags(codes)}</span>${caption ? `<b class="where">${caption}</b>` : ''}</span>`)),
+        ${PLACES.map(([name, why, cells]) => item(name, tiles(cells.map(([codes, where, , caption]) => `<span><span class="flags" role="img" aria-label="${where}">${flags(codes)}</span>${caption ? `<b class="where">${caption}</b>` : ''}</span>`)),
           `<p>${why}.</p><ul class="proof">${cells.map(([codes, where, note], i) => `<li><span class="flags" aria-hidden="true">${flags(codes)}</span><div><b>${BRANDS[i][1]}</b><br>${where}${note ? `. ${note}` : ''}</div></li>`).join('')}</ul>`)).join('')}
       </div>
       <div>${[...NOTES.map(([h, p]) => [h, `<p>${p}</p>`]), MONEY, ['Sources', `<p>${SOURCE_TEXT}</p>`]].map(([h, body]) => item(h, '', body)).join('')}</div>`;
@@ -496,17 +522,17 @@
     /* ---------- Labels tab ---------- */
     // id, icon, name, gist, checks, misses, who has it, colors: card, text, seal, seal icon
     const BIG = [
-      ['oeko-tex', 'flask', 'OEKO-TEX Standard 100', 'A lab tests every component for harmful residue. Baby products get the strictest limits.', 'PFAS, lead, cadmium, formaldehyde, pesticides and hundreds more, on the actual material.', 'How the cotton was grown. It also expires after a year, so <a href="https://www.oeko-tex.com/en/label-check">look up the number</a> before you buy.', `<a href="${oekoCheck('25.HUS.21538')}">Coterie</a> (valid), <a href="${oekoCheck('18.HCN.46820')}">Esembly’s cover</a> (valid), and <a href="${oekoCheck('20.HPK.35238')}">Green Mountain’s prefold and, per Target, Esembly’s inner</a> (expired). All were tested to the baby limits.`, '#2340C7', '#fff', '#fff', '#2340C7'],
-      ['ewg-verified', 'list', 'EWG Verified', 'A nonprofit’s rulebook written specifically for diapers, covering what goes in and what’s left behind.', 'Lab reports on the whole diaper for PAHs, phthalates, formaldehyde and VOCs, plus residue in the gel. Bans fragrance, lotion and chlorine bleach, and requires a full materials list.', 'PFAS is banned, but on the company’s signed statement. It’s written around disposables, so cloth can’t really earn it.', 'Coterie, Healthybaby', '#FFC23D', '#241A02', '#241A02', '#FFC23D'],
+      ['oeko-tex', 'flask', 'OEKO-TEX Standard 100', 'A lab tests every component for harmful residue. Baby products get the strictest limits.', 'PFAS, lead, cadmium, formaldehyde, pesticides and hundreds more, on the actual material.', 'How the cotton was grown. It also expires after a year, so <a href="https://www.oeko-tex.com/en/label-check">look up the number</a> before you buy.', `<a href="${oekoCheck('25.HUS.21538')}">Coterie</a> (valid), <a href="${oekoCheck('2109189')}">Kudos</a> (valid), <a href="${oekoCheck('18.HCN.46820')}">Esembly’s cover</a> (valid), and <a href="${oekoCheck('20.HPK.35238')}">Green Mountain’s prefold and, per Target, Esembly’s inner</a> (expired). All were tested to the baby limits.`, '#2340C7', '#fff', '#fff', '#2340C7'],
+      ['ewg-verified', 'list', 'EWG Verified', 'A nonprofit’s rulebook written specifically for diapers, covering what goes in and what’s left behind.', 'Lab reports on the whole diaper for PAHs, phthalates, formaldehyde and VOCs, plus residue in the gel. Bans fragrance, lotion and chlorine bleach, and requires a full materials list.', 'PFAS is banned, but on the company’s signed statement. It’s written around disposables, so cloth can’t really earn it.', 'Coterie, Healthybaby. Kudos has it for its wipes, not its diapers.', '#FFC23D', '#241A02', '#241A02', '#FFC23D'],
     ];
     const MEDIUM = [
       ['gots', 'boll', 'GOTS organic', 'Follows organic fiber through every step to the finished textile, with yearly audits.', 'At least 95% organic fiber for the “organic” label, and which chemicals mills may use.', 'It’s for textiles, so it says nothing about gel or pulp.', 'Disana, which makes the wool cover. Both cloth brands use organic cotton, but neither says its finished diaper is GOTS certified.', '#DCE4FF', '#141B3D', '#2340C7', '#fff'],
-      ['chlorine-free', 'drop', 'Totally chlorine-free', 'Wood pulp whitened without any chlorine, which can leave dioxins behind.', 'How the pulp was bleached.', 'It’s a claim, not a certificate. EWG requires it, so it means more next to that mark.', 'Coterie, Healthybaby. Kirkland says only “no elemental chlorine”, a weaker version.', '#D3EEF0', '#0B2B30', '#0F6A75', '#fff'],
+      ['chlorine-free', 'drop', 'Totally chlorine-free', 'Wood pulp whitened without any chlorine, which can leave dioxins behind.', 'How the pulp was bleached.', 'It’s a claim, not a certificate. EWG requires it, so it means more next to that mark.', 'Coterie, Healthybaby, Kudos. Kirkland says only “no elemental chlorine”, a weaker version.', '#D3EEF0', '#0B2B30', '#0F6A75', '#fff'],
       ['microbiome', 'dots', 'Microbiome-Friendly', 'Tests whether a product upsets the bacteria that live on skin.', 'Effect on the skin’s bacteria, by a group called MyMicrobiome.', 'Chemicals. It’s a skin-balance test, not a residue test.', 'Healthybaby', '#FFE9B8', '#2E2206', '#8A5A00', '#fff'],
-      ['dermatologist', 'patch', 'Dermatologist tested', 'A patch test on volunteers for irritation and allergy.', 'Whether skin reacts over a few weeks.', 'Chemical limits. It’s a test result, not a certification with a public rulebook.', 'Coterie (SGS, 100 people, 2019), Kirkland (Dermatest) and Healthybaby (lab not named).', '#FFDCD2', '#3A150C', '#B8351B', '#fff'],
+      ['dermatologist', 'patch', 'Dermatologist tested', 'A patch test on volunteers for irritation and allergy.', 'Whether skin reacts over a few weeks.', 'Chemical limits. It’s a test result, not a certification with a public rulebook.', 'Coterie (SGS, 100 people, 2019), Kirkland and Kudos (Dermatest), and Healthybaby (lab not named).', '#FFDCD2', '#3A150C', '#B8351B', '#fff'],
     ];
     const SMALL = [
-      ['fsc', 'FSC', 'Wood pulp from well-managed forests.', 'Healthybaby'],
+      ['fsc', 'FSC', 'Wood pulp from well-managed forests.', 'Healthybaby, Kudos'],
       ['sfi', 'SFI', 'Also about forests, from a different program.', 'Kirkland'],
       ['grs', 'GRS', 'How much of the material is recycled.', 'Esembly’s cover'],
     ];

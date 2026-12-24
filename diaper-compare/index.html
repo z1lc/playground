@@ -98,7 +98,6 @@
     .score .rh { background: var(--ink); padding-left: 24px; font-size: 26px; border-radius: 20px 0 0 20px; }
     .score td:last-child { border-radius: 0 20px 20px 0; }
     .score .best { color: var(--gold); }
-    .score sup { font-size: 0.7em; line-height: 0; }
     .gap td { height: 12px; }
     .dry th, .dry td { background: #fff; border: solid var(--edge); border-width: 1.5px 0; padding: 14px 10px 16px 14px; vertical-align: top; }
     .dry .rh { background: #fff; padding-left: 24px; border-left-width: 1.5px; border-radius: 20px 0 0 20px; }
@@ -106,7 +105,6 @@
     .dry th .display { font-size: 22px; }
     .dry a { font-size: 28px; font-weight: 800; line-height: 1.1; color: var(--ink); text-decoration-thickness: 2px; text-decoration-color: var(--edge); }
     .dry p { margin-top: 2px; font-size: 14px; line-height: 1.35; color: var(--muted); }
-    .footnote { margin-top: 14px; max-width: 900px; font-size: 15px; }
 
     /* Notes */
     .note { flex: 1 1 340px; padding: 18px 20px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--edge); }
@@ -175,7 +173,6 @@
     .pin a:focus-visible { outline-color: #fff; }
     .pin span { text-decoration: underline 1px #8B96C9; text-underline-offset: 2px; font-size: clamp(10.5px, 3.3cqw, 14px); font-weight: 700; line-height: 1.1; }
     .pin b { font-size: clamp(17px, 5.4cqw, 30px); font-weight: 800; line-height: 1; }
-    .pin sup { font-size: 0.65em; line-height: 0; }
     .pin .best { color: var(--gold); }
     .phone h2 { margin: 30px 0 4px; font-size: 24px; font-weight: 800; }
     .hint { font-size: 15px; color: var(--muted); }
@@ -358,7 +355,7 @@
       ['Skin-tested', 'A <a href="#dermatologist">patch test</a> for rash and allergy, best from a named outside lab', [['strong', 'Dermatest, an outside institute'], NO_PATCH, NO_PATCH, ['fair', 'Outside lab, but not named'], ['strong', 'SGS lab, 100 people, in 2019'], ['strong', 'Dermatest, an outside institute']]],
       ['Layer on the skin', 'Cotton is best, then plastic tested for residue', [['weak', 'Synthetic, no residue test'], ['strong', 'Unbleached organic cotton'], ['strong', 'Unbleached organic cotton'], ['fair', 'Two plastics, one plant-based, tested'], ['fair', 'Polypropylene, tested'], ['strong', 'Cotton, tested but not organic']]],
       ['Full materials list', 'Everything named, down to the glue and ink', [['weak', 'Says only “adhesives” and “inks”'], ['fair', 'Fabrics named, elastic isn’t'], ['strong', 'Cotton, polyester thread, wool'], ['strong', 'By part, with percentages'], ['strong', 'Names glues, inks and wetness dye'], ['strong', 'Names glues, inks and wetness dye']]],
-      ['Shares its results', 'Measured levels, or at least a certificate to look up', [['weak', 'Says “clinically tested”'], ['weak', 'Says OEKO-TEX, gives no number'], ['fair', 'Certificate number, no levels'], ['fair', 'EWG listing, no levels'], ['fair', 'Certificate and lab dates, no levels'], ['strong', 'Posts a full PFAS lab report']]],
+      ['Shares its results', 'Measured levels, or at least a certificate to look up', [['weak', 'Says “clinically tested”'], ['fair', 'Gives certificate numbers if asked, no levels'], ['fair', 'Certificate number, no levels'], ['fair', 'EWG listing, no levels'], ['fair', 'Certificate and lab dates, no levels'], ['strong', 'Posts a full PFAS lab report']]],
       ['Outside PFAS test', 'A parenting site had a lab check samples from 2023 and 2024', [['weak', 'Found in 2 of 2, before a redesign'], ['strong', 'None found'], ['strong', 'None found in the diaper'], ['strong', 'None found'], ['strong', 'None found, twice'], ['weak', 'Found in 3 of 4, brand disputes it']]],
     ];
     const ALL = [...ROWS, ...GOOD];
@@ -366,8 +363,6 @@
       const points = levels.map(l => LEVELS[l].points).filter(p => p !== null);
       return Math.round(100 * points.reduce((a, b) => a + b, 0) / points.length);
     };
-    const LAPSED = [1];   // Esembly: scored as if its OEKO-TEX certificate were current
-    const lapsed = scoreOf(ALL.map(r => r[2][1] === ESEMBLY ? 'paper' : r[2][1][0]));   // the same rows at half a point
 
     /* ---------- Where it's from (not scored): name, why, then for each diaper [country codes, place, note, phone caption] ---------- */
     const flag = code => String.fromCodePoint(...[...code].map(c => c.charCodeAt(0) + 127397));   // 'US' to its flag emoji
@@ -413,13 +408,14 @@
     const COSTS = [disposable(kirkland), reusable(esemblySet), reusable(greenSet), disposable(healthybaby), disposable(coterie), disposable(kudos)];
 
     /* ---------- Diaper notes ---------- */
-    const LAPSED_NOTE = `Scored as if Esembly’s OEKO-TEX certificate were current. For its cotton inner, <a href="https://www.target.com/p/-/A-88858590">Target lists</a> <a href="${oekoCheck('20.HPK.35238')}">a number</a> that OEKO-TEX shows as expired. Green Mountain used the same number and now has a valid replacement, so Esembly may have one too. At half a point for those rows, Esembly would score ${lapsed}%.`;
     const GREEN_NOTE = ['Green Mountain’s certificate', `The brand says what it sells now was made while <a href="${oekoCheck('20.HPK.35238')}">its old OEKO-TEX certificate</a> was still valid. That one has since expired. Its replacement, for the batches being made now, is valid in OEKO-TEX’s database and covers organic cotton diapers and wipes, so both get full credit.`];
+
+    const CLOTH_NOTE = ['The cloth brands’ certificates', `Green Mountain says what it sells now was made while <a href="${oekoCheck('20.HPK.35238')}">its old OEKO-TEX certificate</a> was still valid. The replacement, for batches being made now, is valid too. Esembly named two certificates when asked, and OEKO-TEX lists both as valid: <a href="${oekoCheck('BJ025%20280116')}">one for cotton and polyester cloth diapers</a>, and one for organic cotton diapers.`];
 
     const NOTES = [
       ['How the score works', 'Every row is worth up to one point, whatever its risk. The score is the share of possible points earned, so cloth loses nothing for having no gel to test. Good signs earn the same points for strong, fair and weak. Dryness, cost and location don’t count.'],
       ['A low score isn’t unsafe', 'It means there’s little proof. Kirkland’s two outside marks cover forests (<a href="#sfi">SFI</a>) and skin reactions (<a href="#dermatologist">Dermatest</a>), not chemicals.'],
-      GREEN_NOTE,
+      CLOTH_NOTE,
       ['How dryness works', `Consumer Reports, a nonprofit that buys what it tests, soaks each diaper with saline, presses a paper towel on top and weighs what comes back out. It rates cloth and disposables in separate lists and says <a href="${CR}best-cloth-diapers-a3648210551/">even the best cloth is less absorbent than the best disposables</a>, so a 4 may not mean the same in both. Drier should mean less rash, but a <a href="https://doi.org/10.1002/14651858.CD004262.pub2">Cochrane review</a> found too little good evidence to say.`],
       ['How the outside PFAS test works', `<a href="https://mamavation.com/motherhood/diapers-pfas-forever-chemicals.html">Mamavation</a> had a lab look for fluorine, a sign of PFAS. It found 10 to 53 parts per million in Kirkland and Kudos, under California’s limit of 100 for children’s products. <a href="https://www.babygearlab.com/reviews/diapering-potty/disposable-diaper/kirkland-signature">Kirkland was redesigned in 2024</a>, and <a href="https://mykudos.com/pages/total-organic-fluorine-testing-kudos-enhanced-diapers">Kudos’ own 2024 lab report</a> found none, so both get ¼ instead of 0. The site earns commissions from some brands, including Healthybaby and Coterie.`],
       ['No recalls, but that says little', 'The US recall database lists none for any of these six. But regulators <a href="https://www.cbsnews.com/news/diapers-child-injury-reports-no-recalls/">have never recalled a diaper</a>, even after hundreds of rash reports about various brands.'],
@@ -441,7 +437,7 @@
       ['Esembly inner', 'https://esemblybaby.com/products/inner-diaper'],
       ['Esembly cover', 'https://esemblybaby.com/products/outer-cover'],
       ['Esembly on lifespan', 'https://esemblybaby.com/blogs/trash-talk/how-long-do-cloth-diapers-last-and-how-do-i-know-when-its-time-to-replace-them'],
-      ['Esembly’s certificate number, from Target', 'https://www.target.com/p/-/A-88858590'],
+      ['Esembly’s older certificate number, from Target', 'https://www.target.com/p/-/A-88858590'],
       ['Green Mountain prefolds', 'https://www.greenmountaindiapers.com/products/cloth-eez-prefold-diapers-organic'],
       ['Green Mountain wool cover', 'https://www.greenmountaindiapers.com/products/disana-wool-pull-on'],
       ['Green Mountain on lifespan', 'https://www.greenmountaindiapers.com/pages/onesizediapers'],
@@ -562,10 +558,9 @@
       return `<span class="tile ${look}" role="img" aria-label="${label ? label + ': ' : ''}${word}">${mark || '–'}</span>`;
     };
 
-    function draw({ view, prefix = '', noun, brands, short, key, sections, places, costs, costWhy, dryness, lapsed = [], lapsedNote, notes, money, sources }) {
+    function draw({ view, prefix = '', noun, brands, short, key, sections, places, costs, costWhy, dryness, notes, money, sources }) {
       const scores = brands.map((_, i) => scoreOf(sections.flatMap(s => s[1]).map(r => r[2][i][0])));
       const best = Math.max(...scores);
-      const percent = (s, i) => `${s}%${lapsed.includes(i) ? '<sup>*</sup>' : ''}`;
       const sourceText = 'Prices and certificates checked December 22, 2026. Sources: ' + sources.map(([t, u]) => `<a href="${u}">${t}</a>`).join(', ') + '.';
 
       // Wide screens
@@ -575,7 +570,7 @@
         <thead><tr><td class="rh"></td>${brands.map(([kind, name, item, url]) => `<th scope="col">${kind}<div class="display"><a href="${url}">${name}</a></div>${item}</th>`).join('')}</tr></thead>
         <tbody>${sections.map(([title, rows]) => section(title, rows)).join('')}${section('Where it’s from', places, place)}
         <tr class="cost"><th scope="row" class="rh"><div class="display">Monthly cost</div><p>${costWhy}</p></th>${costs.map(([n, note]) => `<td><div class="display price">${usd(n)}</div><p>${note}</p></td>`).join('')}</tr></tbody>
-        <tfoot><tr class="score"><th scope="row" class="rh display">Score</th>${scores.map((s, i) => `<td class="display${s === best ? ' best' : ''}">${percent(s, i)}</td>`).join('')}</tr>
+        <tfoot><tr class="score"><th scope="row" class="rh display">Score</th>${scores.map((s, i) => `<td class="display${s === best ? ' best' : ''}">${s}%</td>`).join('')}</tr>
         ${dryness ? `<tr class="gap"><td colspan="${brands.length + 1}"></td></tr>
         <tr class="dry"><th scope="row" class="rh"><div class="display">Dryness</div><p>Consumer Reports test, not in the score</p></th>${dryness.map(([n, page, note]) => `<td><a class="display" href="${CR + page}">${n}/5</a><p>${note}</p></td>`).join('')}</tr>` : ''}</tfoot>`;
 
@@ -589,8 +584,7 @@
       const phone = `
         <div class="board">
           <p class="hint">Score: the share of possible points earned</p>
-          <div class="tiles pin">${scores.map((s, i) => `<a href="${brands[i][3]}"><span>${short[i]}</span><b class="display${s === best ? ' best' : ''}">${percent(s, i)}</b></a>`).join('')}</div>
-          ${lapsedNote ? item('* Assumes a current certificate', '', `<p>${lapsedNote}</p>`) : ''}
+          <div class="tiles pin">${scores.map((s, i) => `<a href="${brands[i][3]}"><span>${short[i]}</span><b class="display${s === best ? ' best' : ''}">${s}%</b></a>`).join('')}</div>
           ${dryness ? numbers('Dryness', 'Consumer Reports test, not in the score.', dryness.map(d => d[0] + '/5'), dryness.map(([, page, note]) => `<a href="${CR + page}">See the rating</a>${note ? `<br>${note}` : ''}`)) : ''}
           ${numbers('Monthly cost', costWhy + '.', costs.map(c => usd(c[0])), costs.map(c => c[1]))}
           ${item('What the tiles mean', `<span class="tiles strip">${key.map(([l, word]) => `<span>${tile(l)}${word}</span>`).join('')}</span>`,
@@ -608,7 +602,6 @@
         <div class="phone">${phone}</div>
         <div class="chart">
           <div class="scroll" tabindex="0" role="region" aria-label="${noun} comparison table"><table>${table}</table></div>
-          ${lapsedNote ? `<p class="footnote">* ${lapsedNote}</p>` : ''}
         </div>
         <div class="row notes">${notes.map(([h, p]) => `<article class="note"><h2>${h}</h2><p>${p}</p></article>`).join('')}<article class="note money"><h2>${money[0]}</h2>${money[1]}</article></div>
         <p class="sources">${sourceText}</p>`);
@@ -618,7 +611,7 @@
       view: 'compare-view', noun: 'Diaper', brands: BRANDS, short: ['Kirkland', 'Esembly', 'Green Mountain', 'Healthy&shy;baby', 'Coterie', 'Kudos'],
       key: KEY.map(([l, text]) => [l, LEVELS[l].word, text]), sections: [['Keep out', ROWS], ['Good signs', GOOD]], places: PLACES,
       costs: COSTS, costWhy: 'Daytime only, first 6 months, one cloth set for three kids', dryness: DRYNESS,
-      lapsed: LAPSED, lapsedNote: LAPSED_NOTE, notes: NOTES, money: MONEY, sources: SOURCES,
+      notes: NOTES, money: MONEY, sources: SOURCES,
     });
     draw({
       view: 'wipes-view', prefix: 'Wipes: ', noun: 'Wipes', brands: WIPE_BRANDS, short: ['Kirkland', 'Water&shy;Wipes', 'Green Mountain', 'Healthy&shy;baby', 'Coterie', 'Kudos'],
@@ -646,7 +639,7 @@
     /* ---------- Labels tab ---------- */
     // id, icon, name, gist, checks, misses, who has it, colors: card, text, seal, seal icon
     const BIG = [
-      ['oeko-tex', 'flask', 'OEKO-TEX Standard 100', 'A lab tests every component for harmful residue. Baby products get the strictest limits.', 'PFAS, lead, cadmium, formaldehyde, pesticides and hundreds more, on the actual material.', 'How the cotton was grown. It also expires after a year, so <a href="https://www.oeko-tex.com/en/label-check">look up the number</a> before you buy.', `<a href="${oekoCheck('25.HUS.21538')}">Coterie’s diaper and wipes</a> (valid), <a href="${oekoCheck('2109189')}">Kudos’ diaper</a> (valid), <a href="${oekoCheck('18.HCN.46820')}">Esembly’s cover</a> (valid), and Green Mountain’s prefold and wipes (<a href="${oekoCheck('20.HPK.35238')}">old one</a> expired, replacement valid). Target lists that same expired one for Esembly’s inner. All were tested to the baby limits.`, '#2340C7', '#fff', '#fff', '#2340C7'],
+      ['oeko-tex', 'flask', 'OEKO-TEX Standard 100', 'A lab tests every component for harmful residue. Baby products get the strictest limits.', 'PFAS, lead, cadmium, formaldehyde, pesticides and hundreds more, on the actual material.', 'How the cotton was grown. It also expires after a year, so <a href="https://www.oeko-tex.com/en/label-check">look up the number</a> before you buy.', `<a href="${oekoCheck('25.HUS.21538')}">Coterie’s diaper and wipes</a> (valid), <a href="${oekoCheck('2109189')}">Kudos’ diaper</a> (valid), Esembly’s <a href="${oekoCheck('18.HCN.46820')}">cover fabric</a> and <a href="${oekoCheck('BJ025%20280116')}">cloth diapers</a> (valid), and Green Mountain’s prefold and wipes (<a href="${oekoCheck('20.HPK.35238')}">old one</a> expired, replacement valid). All were tested to the baby limits.`, '#2340C7', '#fff', '#fff', '#2340C7'],
       ['ewg-verified', 'list', 'EWG Verified', 'A nonprofit’s rulebooks for diapers and for wipes, covering what goes in and what’s left behind.', 'For diapers, lab reports on PAHs, phthalates, formaldehyde and VOCs, plus residue in the gel. It bans fragrance, lotion and chlorine bleach, and requires a full materials list. For wipes, its scientists review every ingredient.', 'PFAS is banned from diapers, but on the company’s signed statement. It’s written around disposables, so cloth can’t really earn it.', 'Diapers: Coterie and Healthybaby. Wipes: Coterie, Healthybaby and Kudos.', '#FFC23D', '#241A02', '#241A02', '#FFC23D'],
     ];
     const MEDIUM = [

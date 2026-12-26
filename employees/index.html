@@ -48,6 +48,23 @@
       font-size: 13px;
       color: #94a3b8;
     }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-right: 10px;
+    }
+    .view-toggle button {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 0;
+      padding: 7px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .view-toggle button[aria-pressed="true"] { background: #475569; color: #f8fafc; }
+    .view-toggle button:focus-visible { outline: 2px solid #fbbf24; outline-offset: -2px; }
     .controls select {
       background: #1e293b;
       color: #e2e8f0;
@@ -135,7 +152,7 @@
       <div class="summary-sub">A short narrative of the 2011–2026 arc. Written April 2026, updated December 2026.</div>
 
       <p>
-        From 2011 through 2019, the nine companies above grew headcount at roughly 10.5% per year — the steady
+        From 2011 through 2019, the fifteen companies above grew headcount at roughly 9% per year — the steady
         compounding of a maturing platform era built on smartphones, cloud, and digital advertising. Then COVID hit,
         e-commerce and remote work surged, and CEOs read the spike as permanent. <strong>Meta nearly doubled
         headcount from 2019 to 2022; Alphabet added 71,000 (+60%); Microsoft added 77,000 (+53%).</strong>
@@ -159,9 +176,9 @@
         </li>
         <li>
           <strong>Post-ChatGPT capital reallocation.</strong> ChatGPT launched three weeks after Meta's first cuts.
-          Within a year, the operative question shifted from "how many engineers" to "how many GPUs." The nine
-          companies' combined capex went from $119B in 2023 to $273B in 2025 and is heading for roughly $550B in 2026,
-          while headcount stayed roughly flat — capital substituting for labor at unprecedented scale.
+          Within a year, the operative question shifted from "how many engineers" to "how many GPUs." The fifteen
+          companies' combined capex went from $114B in 2023 to $268B in 2025 and is heading for roughly $534B in 2026,
+          while headcount grew less than 5% in total — capital substituting for labor at unprecedented scale.
         </li>
         <li>
           <strong>Macro backdrop.</strong> The end of zero rates re-rated growth equities, dried up VC funding (down
@@ -173,14 +190,14 @@
 
       <p>
         2026 looks like more of the same, with wider gaps between companies. On provisional numbers, combined headcount
-        slipped about 1%. <strong>Oracle is down 21,000 (−13%) and Meta 12,000 (−15%)</strong>, and Microsoft is down
-        5,000, while Alphabet (+14,000), Salesforce (+7,000), and Nvidia (+6,000) grew.
+        was flat. <strong>Oracle is down 21,000 (−13%) and Meta 12,000 (−15%)</strong>, Microsoft is down
+        5,000, and Cisco is down 4,000, while Alphabet (+14,000), Salesforce (+7,000), Nvidia (+6,000), and Qualcomm (+5,000) grew.
       </p>
 
       <p>
         Two empirical signals suggest this is a deliberate efficiency correction rather than a slump: <strong>revenue
         per employee is climbing sharply</strong> (Meta's rose 65% from 2022 to 2024), and <strong>without Nvidia's
-        AI-boom hiring, the other 8 companies have grown headcount by less than 2% in total since 2022.</strong> The
+        AI-boom hiring, the other 14 companies have grown headcount by only about 3% in total since 2022.</strong> The
         platform-era growth machine has matured; the next chapter is being written in compute, not headcount.
       </p>
     </div>
@@ -196,32 +213,43 @@
     // vc: US VC investment ($B), PitchBook–NVCA Venture Monitor (full-year totals). 2016+ from the Q3 2026 edition, 2015 from
     // Q4 2025; 2011–2014 are from older editions (the newer ones no longer list them), so they may run a bit low.
     // adGrowth: US digital ad spending YoY % (IAB/PwC Internet Advertising Revenue Report actuals).
-    // revPerEmp: combined revenue across all 9 companies / combined year-end headcount, in $K (10-Ks).
-    // capex: combined capex across all 9 companies, $B (cash-flow-statement "Purchases of property and equipment").
+    // revPerEmp: combined revenue across all 15 companies / combined year-end headcount, in $K (10-Ks).
+    // capex: combined capex across all 15 companies, $B (cash-flow-statement "Purchases of property and equipment").
+    // uber: 10-Ks from 2019; 2012 (159) and 2018 (22,263) are from the 2019 IPO prospectus. The rest are estimates:
+    //   2011 ~50 in early 2012 (thediagonal.com/2014/01/14/under-the-covers-at-uber); 2013 550 and 2016 12,000 from the Stanford GSB
+    //   case HR-46. 2014, 2015 and 2017 are checked against Uber's US 401(k) count (1,440, 4,032 and 9,231): 2014 ~2,100 from that and
+    //   the ~70% US share TechCrunch reported in Apr 2014; 2015 ~6,000 (the case says 2016 doubled from there; TechCrunch had ~6,700 in
+    //   Apr 2016); 2017 ~17,000 (CNN: 18,000 in early 2018). Undisclosed revenue (before 2014) and capex (before 2016) count as zero.
+    // qualcomm: 2017 uses the 37,800 restated in the FY2018 10-K (includes the RF360 joint venture, like later years); counts
+    //   include part-time and temporary staff. intuit excludes seasonal tax staff. servicenow 2011 revenue/capex are FY ended June 2011.
+    const PROVISIONAL_YEAR = 2026;
     const DATA = [
-      { year: 2011, microsoft: 90000, google: 32467, apple: 60400, oracle: 108000, tesla: 1417, meta: 3200, salesforce: 5306, nvidia: 6029, netflix: 2348, fedRate: 0.10, t10y: 2.78, vc: 30.0, adGrowth: 21.9, revPerEmp: 854, capex: 15.1 },
-      { year: 2012, microsoft: 94000, google: 53861, apple: 72800, oracle: 115000, tesla: 2964, meta: 4619, salesforce: 7785, nvidia: 7133, netflix: 2045, fedRate: 0.14, t10y: 1.80, vc: 33.1, adGrowth: 15.5, revPerEmp: 913, capex: 17.5 },
-      { year: 2013, microsoft: 99000, google: 47756, apple: 80300, oracle: 120000, tesla: 5859, meta: 6337, salesforce: 9800, nvidia: 7974, netflix: 2022, fedRate: 0.11, t10y: 2.35, vc: 47.7, adGrowth: 16.9, revPerEmp: 958, capex: 23.5 },
-      { year: 2014, microsoft: 128000, google: 53600, apple: 92600, oracle: 122000, tesla: 10161, meta: 9199, salesforce: 13300, nvidia: 8808, netflix: 2189, fedRate: 0.09, t10y: 2.54, vc: 73.6, adGrowth: 15.7, revPerEmp: 917, capex: 30.4 },
-      { year: 2015, microsoft: 118000, google: 61814, apple: 110000, oracle: 132000, tesla: 13058, meta: 12691, salesforce: 16000, nvidia: 9228, netflix: 3500, fedRate: 0.13, t10y: 2.14, vc: 87.6, adGrowth: 20.4, revPerEmp: 1007, capex: 33.6 },
-      { year: 2016, microsoft: 114000, google: 72053, apple: 116000, oracle: 136000, tesla: 17782, meta: 17048, salesforce: 19000, nvidia: 9227, netflix: 4500, fedRate: 0.40, t10y: 1.84, vc: 83.8, adGrowth: 21.6, revPerEmp: 968, capex: 40.2 },
-      { year: 2017, microsoft: 124000, google: 80110, apple: 123000, oracle: 138000, tesla: 37543, meta: 25105, salesforce: 25000, nvidia: 10299, netflix: 5400, fedRate: 1.00, t10y: 2.33, vc: 93.9, adGrowth: 21.4, revPerEmp: 974, capex: 47.8 },
-      { year: 2018, microsoft: 131000, google: 98771, apple: 132000, oracle: 137000, tesla: 48817, meta: 35587, salesforce: 29000, nvidia: 11528, netflix: 7100, fedRate: 1.83, t10y: 2.91, vc: 150.6, adGrowth: 22.2, revPerEmp: 1055, capex: 69.5 },
-      { year: 2019, microsoft: 144000, google: 118899, apple: 137000, oracle: 136000, tesla: 48016, meta: 44942, salesforce: 35000, nvidia: 13277, netflix: 8600, fedRate: 2.16, t10y: 2.14, vc: 156.2, adGrowth: 15.9, revPerEmp: 1061, capex: 67.8 },
-      { year: 2020, microsoft: 163000, google: 135301, apple: 147000, oracle: 135000, tesla: 70757, meta: 58604, salesforce: 49000, nvidia: 13775, netflix: 9400, fedRate: 0.38, t10y: 0.89, vc: 177.2, adGrowth: 12.2, revPerEmp: 1036, capex: 66.6 },
-      { year: 2021, microsoft: 181000, google: 156500, apple: 154000, oracle: 132000, tesla: 99290, meta: 71970, salesforce: 56606, nvidia: 18975, netflix: 11300, fedRate: 0.08, t10y: 1.45, vc: 357.9, adGrowth: 35.4, revPerEmp: 1215, capex: 87.5 },
-      { year: 2022, microsoft: 221000, google: 190234, apple: 164000, oracle: 143000, tesla: 127855, meta: 86482, salesforce: 73541, nvidia: 22473, netflix: 12800, fedRate: 1.68, t10y: 2.95, vc: 236.7, adGrowth: 10.8, revPerEmp: 1153, capex: 111.3 },
-      { year: 2023, microsoft: 221000, google: 182502, apple: 161000, oracle: 164000, tesla: 140473, meta: 67317, salesforce: 79390, nvidia: 26196, netflix: 13000, fedRate: 5.03, t10y: 3.96, vc: 166.0, adGrowth: 7.3, revPerEmp: 1210, capex: 119.2 },
-      { year: 2024, microsoft: 228000, google: 183323, apple: 164000, oracle: 159000, tesla: 125665, meta: 74067, salesforce: 72682, nvidia: 29600, netflix: 14000, fedRate: 5.15, t10y: 4.21, vc: 215.3, adGrowth: 14.9, revPerEmp: 1367, capex: 164.2 },
-      { year: 2025, microsoft: 228000, google: 190820, apple: 166000, oracle: 162000, tesla: 134785, meta: 78865, salesforce: 76453, nvidia: 36000, netflix: 16000, fedRate: 4.21, t10y: 4.29, vc: 319.7, adGrowth: 13.9, revPerEmp: 1531, capex: 272.8 },
-      // Provisional: MSFT, ORCL, CRM, NVDA, AAPL have filed FY2026 10-Ks; GOOG and META are Sep 30 10-Q headcounts;
-      // TSLA and NFLX repeat 2025. Rates are averages through Dec 17 (NY Fed EFFR) and Dec 18 (Treasury 10Y par yield). adGrowth is left blank.
-      // capex: FY2026 actuals (MSFT 116.0, ORCL 55.7, CRM 0.6, NVDA 6.0, AAPL 9.0) + 2026 guidance midpoints (GOOG 200,
-      // META 140, TSLA 20) + trailing 12 months (NFLX 0.9 through Sep).
-      // vc: Q1–Q3 only (Q3 2026 Venture Monitor). revPerEmp: $2,001.5B revenue / 1,078,651 headcount — FY2026 revenue for
-      // MSFT, AAPL, ORCL, CRM, NVDA; trailing 12 months through Sep 30 for GOOG, META, TSLA, NFLX (XBRL companyfacts).
-      { year: 2026, microsoft: 223000, google: 204757, apple: 167000, oracle: 141000, tesla: 134785, meta: 66775, salesforce: 83334, nvidia: 42000, netflix: 16000, fedRate: 3.70, t10y: 4.59, vc: 515.8, revPerEmp: 1856, capex: 548.2,
-        provisional: { google: 'as of Sep 30 (Q3)', meta: 'as of Sep 30 (Q3)', tesla: '2025 carried forward', netflix: '2025 carried forward' } },
+      { year: 2011, microsoft: 90000, google: 32467, apple: 60400, oracle: 108000, cisco: 71825, meta: 3200, salesforce: 5306, qualcomm: 21200, nvidia: 6029, uber: 50, adobe: 9925, servicenow: 603, booking: 5000, intuit: 8000, netflix: 2348, fedRate: 0.10, t10y: 2.78, vc: 30.0, adGrowth: 21.9, revPerEmp: 788, capex: 13.5, notes: { uber: 'press estimate' } },
+      { year: 2012, microsoft: 94000, google: 53861, apple: 72800, oracle: 115000, cisco: 66639, meta: 4619, salesforce: 7785, qualcomm: 26600, nvidia: 7133, uber: 159, adobe: 11144, servicenow: 1077, booking: 7000, intuit: 8500, netflix: 2045, fedRate: 0.14, t10y: 1.80, vc: 33.1, adGrowth: 15.5, revPerEmp: 852, capex: 19.0 },
+      { year: 2013, microsoft: 99000, google: 47756, apple: 80300, oracle: 120000, cisco: 75049, meta: 6337, salesforce: 9800, qualcomm: 31000, nvidia: 7974, uber: 550, adobe: 11847, servicenow: 1830, booking: 9500, intuit: 8000, netflix: 2022, fedRate: 0.11, t10y: 2.35, vc: 47.7, adGrowth: 16.9, revPerEmp: 881, capex: 24.9, notes: { uber: 'press estimate' } },
+      { year: 2014, microsoft: 128000, google: 53600, apple: 92600, oracle: 122000, cisco: 74042, meta: 9199, salesforce: 13300, qualcomm: 31300, nvidia: 8808, uber: 2100, adobe: 12499, servicenow: 2826, booking: 12700, intuit: 8000, netflix: 2189, fedRate: 0.09, t10y: 2.54, vc: 73.6, adGrowth: 15.7, revPerEmp: 858, capex: 31.9, notes: { uber: 'press estimate' } },
+      { year: 2015, microsoft: 118000, google: 61814, apple: 110000, oracle: 132000, cisco: 71833, meta: 12691, salesforce: 16000, qualcomm: 33000, nvidia: 9228, uber: 6000, adobe: 13893, servicenow: 3686, booking: 15500, intuit: 7700, netflix: 3500, fedRate: 0.13, t10y: 2.14, vc: 87.6, adGrowth: 20.4, revPerEmp: 929, capex: 34.3, notes: { uber: 'press estimate' } },
+      { year: 2016, microsoft: 114000, google: 72053, apple: 116000, oracle: 136000, cisco: 73700, meta: 17048, salesforce: 19000, qualcomm: 30500, nvidia: 9227, uber: 12000, adobe: 15706, servicenow: 4801, booking: 18500, intuit: 7900, netflix: 4500, fedRate: 0.40, t10y: 1.84, vc: 83.8, adGrowth: 21.6, revPerEmp: 893, capex: 41.7, notes: { uber: 'press estimate' } },
+      { year: 2017, microsoft: 124000, google: 80110, apple: 123000, oracle: 138000, cisco: 72900, meta: 25105, salesforce: 25000, qualcomm: 37800, nvidia: 10299, uber: 17000, adobe: 17973, servicenow: 6222, booking: 22900, intuit: 8200, netflix: 5400, fedRate: 1.00, t10y: 2.33, vc: 93.9, adGrowth: 21.4, revPerEmp: 907, capex: 46.5, notes: { uber: 'press estimate' } },
+      { year: 2018, microsoft: 131000, google: 98771, apple: 132000, oracle: 137000, cisco: 74200, meta: 35587, salesforce: 29000, qualcomm: 35400, nvidia: 11528, uber: 22263, adobe: 21357, servicenow: 8154, booking: 24500, intuit: 8900, netflix: 7100, fedRate: 1.83, t10y: 2.91, vc: 150.6, adGrowth: 22.2, revPerEmp: 978, capex: 70.2 },
+      { year: 2019, microsoft: 144000, google: 118899, apple: 137000, oracle: 136000, cisco: 75900, meta: 44942, salesforce: 35000, qualcomm: 37000, nvidia: 13277, uber: 26900, adobe: 22634, servicenow: 10371, booking: 26400, intuit: 9400, netflix: 8600, fedRate: 2.16, t10y: 2.14, vc: 156.2, adGrowth: 15.9, revPerEmp: 981, capex: 69.7 },
+      { year: 2020, microsoft: 163000, google: 135301, apple: 147000, oracle: 135000, cisco: 77500, meta: 58604, salesforce: 49000, qualcomm: 41000, nvidia: 13775, uber: 22800, adobe: 22516, servicenow: 13096, booking: 20300, intuit: 10600, netflix: 9400, fedRate: 0.38, t10y: 0.89, vc: 177.2, adGrowth: 12.2, revPerEmp: 973, capex: 67.3 },
+      { year: 2021, microsoft: 181000, google: 156500, apple: 154000, oracle: 132000, cisco: 79500, meta: 71970, salesforce: 56606, qualcomm: 45000, nvidia: 18975, uber: 29300, adobe: 25988, servicenow: 16881, booking: 20300, intuit: 13500, netflix: 11300, fedRate: 0.08, t10y: 1.45, vc: 357.9, adGrowth: 35.4, revPerEmp: 1146, capex: 83.4 },
+      { year: 2022, microsoft: 221000, google: 190234, apple: 164000, oracle: 143000, cisco: 83300, meta: 86482, salesforce: 73541, qualcomm: 51000, nvidia: 22473, uber: 32800, adobe: 29239, servicenow: 20433, booking: 21600, intuit: 17300, netflix: 12800, fedRate: 1.68, t10y: 2.95, vc: 236.7, adGrowth: 10.8, revPerEmp: 1113, capex: 108.6 },
+      { year: 2023, microsoft: 221000, google: 182502, apple: 161000, oracle: 164000, cisco: 84900, meta: 67317, salesforce: 79390, qualcomm: 50000, nvidia: 26196, uber: 30400, adobe: 29945, servicenow: 22668, booking: 23600, intuit: 18200, netflix: 13000, fedRate: 5.03, t10y: 3.96, vc: 166.0, adGrowth: 7.3, revPerEmp: 1170, capex: 114.4 },
+      { year: 2024, microsoft: 228000, google: 183323, apple: 164000, oracle: 159000, cisco: 90400, meta: 74067, salesforce: 72682, qualcomm: 49000, nvidia: 29600, uber: 31100, adobe: 30709, servicenow: 26293, booking: 24300, intuit: 18800, netflix: 14000, fedRate: 5.15, t10y: 4.21, vc: 215.3, adGrowth: 14.9, revPerEmp: 1295, capex: 156.4 },
+      { year: 2025, microsoft: 228000, google: 190820, apple: 166000, oracle: 162000, cisco: 86200, meta: 78865, salesforce: 76453, qualcomm: 52000, nvidia: 36000, uber: 34000, adobe: 31360, servicenow: 29187, booking: 24300, intuit: 18200, netflix: 16000, fedRate: 4.21, t10y: 4.29, vc: 319.7, adGrowth: 13.9, revPerEmp: 1471, capex: 268.1 },
+      // Provisional: MSFT, ORCL, CRM, NVDA, AAPL, CSCO, QCOM, INTU have filed FY2026 10-Ks; ADBE is the year-end count from its
+      // Dec 9 investor data sheet; GOOG, META, BKNG and UBER are Sep 30 10-Q headcounts;
+      // NFLX and NOW repeat 2025. Rates are averages through Dec 17 (NY Fed EFFR) and Dec 18 (Treasury 10Y par yield). adGrowth is left blank.
+      // capex: FY2026 actuals (MSFT 116.0, ORCL 55.7, CRM 0.6, NVDA 6.0, AAPL 9.0, CSCO 1.4,
+      // QCOM 2.5, INTU 0.2, ADBE 0.2) + 2026 guidance midpoints (GOOG 200,
+      // META 140) + trailing 12 months through Sep (NFLX 0.9, NOW 0.6, BKNG 0.3, UBER 0.3).
+      // vc: Q1–Q3 only (Q3 2026 Venture Monitor). revPerEmp: $2,152.5B revenue / 1,228,052 headcount — FY2026 revenue for
+      // MSFT, AAPL, ORCL, CRM, NVDA, CSCO, QCOM, INTU, ADBE; trailing 12 months through Sep 30 for GOOG, META, NFLX, NOW, BKNG,
+      // UBER (XBRL companyfacts; ADBE from its Q4 FY2026 earnings release).
+      { year: 2026, microsoft: 223000, google: 204757, apple: 167000, oracle: 141000, cisco: 82400, meta: 66775, salesforce: 83334, qualcomm: 57000, nvidia: 42000, uber: 37300, adobe: 33849, servicenow: 29187, booking: 25850, intuit: 18600, netflix: 16000, fedRate: 3.70, t10y: 4.59, vc: 515.8, revPerEmp: 1753, capex: 533.7,
+        notes: { google: 'as of Sep 30 (Q3)', meta: 'as of Sep 30 (Q3)', uber: 'as of Sep 30 (Q3)', servicenow: '2025 carried forward', booking: 'as of Sep 30 (Q3)', netflix: '2025 carried forward', other: 'partly provisional' } },
     ];
 
     const COMPANIES = [
@@ -229,14 +257,70 @@
       { key: 'google',    name: 'Google',    color: '#34A853' },
       { key: 'apple',     name: 'Apple',     color: '#A3AAAE' },
       { key: 'oracle',    name: 'Oracle',    color: '#F44336' },
-      { key: 'tesla',     name: 'Tesla',     color: '#E040FB' },
+      { key: 'cisco', name: 'Cisco', color: '#A5679F' },
       { key: 'meta',      name: 'Meta',       color: '#1877F2' },
       { key: 'salesforce', name: 'Salesforce', color: '#26C6DA' },
+      { key: 'qualcomm', name: 'Qualcomm', color: '#D749D0' },
       { key: 'nvidia',    name: 'Nvidia',     color: '#76B900' },
+      { key: 'uber', name: 'Uber', color: '#AA83EA' },
+      { key: 'adobe', name: 'Adobe', color: '#876B01' },
+      { key: 'servicenow', name: 'ServiceNow', color: '#566AAF' },
+      { key: 'booking', name: 'Booking', color: '#38804B' },
+      { key: 'intuit', name: 'Intuit', color: '#FE75C9' },
       { key: 'netflix',   name: 'Netflix',   color: '#FF9800' },
     ];
-    const COMPANY_KEYS = COMPANIES.map(c => c.key);
-    const VISIBLE_STORAGE_KEY = 'employees.visibleCompanies';
+    const sumKeys = (d, keys) => keys.reduce((s, k) => s + d[k], 0);
+
+    // Companies under OTHER_THRESHOLD employees in the latest year are drawn as one "Other" segment (largest first in the tooltip).
+    const OTHER_THRESHOLD = 50000;
+    const LATEST = DATA[DATA.length - 1];
+    const OTHER_MEMBERS = COMPANIES.filter(c => LATEST[c.key] < OTHER_THRESHOLD).sort((a, b) => LATEST[b.key] - LATEST[a.key]);
+    DATA.forEach(d => { d.other = sumKeys(d, OTHER_MEMBERS.map(c => c.key)); });
+    const SERIES = [
+      ...COMPANIES.filter(c => LATEST[c.key] >= OTHER_THRESHOLD),
+      { key: 'other', name: 'Other', color: '#64748B' },
+    ];
+    const SERIES_KEYS = SERIES.map(c => c.key);
+
+    // US-based headcount, 2011–2026 in order. The leading string has one character per year saying where the number comes from:
+    //   . = 10-K/10-Q, EEO-1 report or company report   b = active participants in the US 401(k) or health plan (Form 5500)
+    //   a = company's Americas headcount less a small non-US part   p = press report   e = estimate (US share interpolated between known years, or the last known share held)
+    const US = {
+      microsoft: ['................', 54000, 55000, 58000, 62000, 60000, 63000, 73000, 78000, 85000, 96000, 103000, 122000, 120000, 126000, 125000, 121000],
+      google: ['b............bbe', 20227, 30323, 31221, 34817, 40818, 49355, 55546, 67248, 79047, 88459, 98954, 116941, 110365, 108104, 108461, 116383],
+      apple: ['p.............ee', 41200, 50250, 55270, 61620, 74300, 77800, 82240, 88220, 88870, 94260, 94520, 106420, 100910, 101230, 102500, 103100],
+      oracle: ['................', 39000, 42000, 43000, 45000, 49000, 51000, 51000, 49000, 48000, 47000, 45000, 48000, 62000, 58000, 58000, 49000],
+      cisco: ['................', 37300, 36052, 37275, 36725, 36222, 37550, 37000, 37800, 39000, 38900, 38100, 39900, 40400, 43500, 40800, 38200],
+      meta: ['b.....b......bbe', 2512, 3522, 5098, 7015, 9784, 13221, 19695, 27705, 34634, 45699, 56034, 66496, 51976, 58499, 62776, 53152],
+      salesforce: ['bbbbbbb........b', 3444, 4327, 5930, 8232, 10182, 12380, 15581, 18015, 20563, 28678, 32831, 40448, 41283, 37068, 36505, 38338],
+      qualcomm: ['.............bbe', 15052, 17290, 20460, 20658, 19584, 17385, 17576, 14306, 13690, 14097, 14720, 16151, 15500, 13504, 13783, 14508],
+      nvidia: ['bbbaaaa.....aaaa', 3349, 3702, 4094, 4397, 4558, 4773, 5347, 6110, 7170, 7439, 8918, 10525, 12539, 14226, 17267, 20469],
+      uber: ['eeebbb..........', 49, 138, 409, 1445, 4046, 6906, 9382, 10775, 12400, 10400, 12300, 13600, 12900, 13100, 13700, 15700],
+      adobe: ['...............e', 5459, 5795, 5924, 6000, 6530, 7382, 8627, 10892, 11770, 11708, 13514, 14912, 14972, 15354, 15680, 16924],
+      servicenow: ['bbbbbbbbbb.....e', 441, 832, 1310, 1890, 2426, 3169, 4018, 4994, 6205, 7528, 9341, 10960, 11797, 13193, 14601, 14601],
+      booking: ['...............e', 1000, 1400, 1800, 2800, 3200, 3600, 4200, 4200, 4300, 3400, 3400, 3100, 3100, 3100, 2900, 3084],
+      intuit: ['bbeb..b..bbbbeee', 7022, 7114, 6762, 6829, 6364, 5911, 6334, 6937, 7268, 8364, 10860, 14042, 14625, 15107, 14625, 14946],
+      netflix: ['eeeeb.bbb.....be', 2320, 2010, 1980, 2130, 3380, 4270, 4610, 5880, 6560, 7400, 8250, 7627, 7890, 8530, 9870, 9870],
+    };
+    const US_NOTES = { b: 'benefit-plan count', a: 'from Americas headcount', p: 'press report', e: 'estimate' };
+    const isSoft = (note) => !!note && note !== US_NOTES.b && note !== US_NOTES.a; // drawn faded
+    const US_DATA = DATA.map((d, i) => {
+      const row = { ...d, world: d, notes: {} };
+      COMPANIES.forEach(({ key }) => {
+        const [sources, ...counts] = US[key];
+        row[key] = counts[i];
+        row.notes[key] = US_NOTES[sources[i]] || (d.year === PROVISIONAL_YEAR ? d.notes[key] : undefined);
+      });
+      const otherKeys = OTHER_MEMBERS.map(c => c.key);
+      row.other = sumKeys(row, otherKeys);
+      const estimated = sumKeys(row, otherKeys.filter(k => row.notes[k] === US_NOTES.e));
+      if (estimated > row.other / 4) row.notes.other = 'partly estimated';
+      return row;
+    });
+    const VIEWS = { world: { label: 'Worldwide', data: DATA }, us: { label: 'US only', data: US_DATA } };
+    const VIEW_STORAGE_KEY = 'employees.view';
+    // Stores the hidden segments (not the visible ones) so newly added companies show up for returning visitors.
+    const HIDDEN_STORAGE_KEY = 'employees.hiddenCompanies';
 
     const RATE_COLOR = '#fbbf24';
 
@@ -286,24 +370,37 @@
         description: 'Yellow line is total annual U.S. venture capital investment, in billions of dollars (PitchBook–NVCA Venture Monitor; 2011–2014 come from older editions and may run slightly low). 2026 counts January–September only ($515.8B, Q3 2026 Venture Monitor) and is already the largest year on record, with AI companies taking 83% of the dollars.',
       },
       {
+        key: 'usShare',
+        label: 'Share of Workforce in US',
+        legendName: 'Share of Workforce in US',
+        tooltipLabel: 'Workforce in US',
+        // Computed for the segments shown, so there's no fixed domain (see rateAxis).
+        value: (i, keys) => 100 * sumKeys(US_DATA[i], keys) / sumKeys(DATA[i], keys),
+        axisFormat: (v) => +v.toFixed(1) + '%',
+        tooltipFormat: (v) => v.toFixed(1) + '%',
+        description: 'Yellow line is the percentage of employees based in the US, across the companies shown in the chart. Click companies in the legend to hide them and see the share for just the rest. Some US headcounts are estimates, including most of 2026; see the note below the chart.',
+      },
+      {
         key: 'revPerEmp',
+        worldwide: true, // stays worldwide in the US view
         label: 'Revenue per Employee',
         legendName: 'Revenue per Employee (combined)',
         tooltipLabel: 'Revenue per employee',
-        domain: [800, 2000],
+        domain: [600, 1800],
         axisFormat: (v) => '$' + (v / 1000).toFixed(1) + 'M',
         tooltipFormat: (v) => '$' + (v / 1000).toFixed(2) + 'M',
-        description: 'Yellow line is combined annual revenue divided by combined year-end headcount across all 9 companies (sourced from each company\'s 10-K). Rising sharply post-2022 — the empirical signature of deliberate efficiency, not an under-hiring slump. 2026 is provisional: FY2026 revenue for MSFT, AAPL, ORCL, CRM, and NVDA, and trailing 12 months through Sep 30 for GOOG, META, TSLA, and NFLX, divided by the 2026 headcounts in the chart.',
+        description: 'Yellow line is combined annual revenue divided by combined year-end headcount across all 15 companies (sourced from each company\'s 10-K). Rising sharply post-2022 — the empirical signature of deliberate efficiency, not an under-hiring slump. 2026 is provisional: FY2026 revenue for the companies whose fiscal year is over, and trailing 12 months through Sep 30 for GOOG, META, NFLX, NOW, BKNG, and UBER, divided by the 2026 headcounts in the chart.',
       },
       {
         key: 'capex',
+        worldwide: true, // stays worldwide in the US view
         label: 'Combined Capex',
         legendName: 'Combined Capex ($B/yr)',
         tooltipLabel: 'Combined capex',
         domain: [0, 600],
         axisFormat: (v) => '$' + v + 'B',
         tooltipFormat: (v) => '$' + v.toFixed(0) + 'B',
-        description: 'Yellow line is combined annual capital expenditures across all 9 companies, in billions of dollars (cash-flow-statement capex from each 10-K). The post-2022 vertical climb is overwhelmingly AI/data-center spending at MSFT, GOOG, META, and ORCL. 2026 is provisional: FY2026 actuals for MSFT, ORCL, CRM, NVDA, and AAPL; full-year guidance midpoints for GOOG ($195–205B, reaffirmed in Q3), META ($135–145B, incl. finance leases), and TSLA (>$20B); trailing 12 months for NFLX.',
+        description: 'Yellow line is combined annual capital expenditures across all 15 companies, in billions of dollars (cash-flow-statement capex from each 10-K). The post-2022 vertical climb is overwhelmingly AI/data-center spending at MSFT, GOOG, META, and ORCL. 2026 is provisional: FY2026 actuals for the companies whose fiscal year is over; full-year guidance midpoints for GOOG ($195–205B, reaffirmed in Q3) and META ($135–145B, incl. finance leases); trailing 12 months for NFLX, NOW, BKNG, and UBER.',
       },
       {
         key: 'adGrowth',
@@ -323,11 +420,10 @@
     const BASELINE_START = 2011;
     const BASELINE_END = 2019;
 
-    const isProvisional = (year) => !!DATA.find(d => d.year === year)?.provisional;
+    const isProvisional = (year) => year === PROVISIONAL_YEAR;
     const formatK = (v) => v >= 1000 ? (v / 1000).toFixed(0) + 'K' : v;
     const formatNum = (v) => v.toLocaleString();
     const cagrPct = (start, end, years) => ((Math.pow(end / start, 1 / years) - 1) * 100).toFixed(1);
-    const sumKeys = (d, keys) => keys.reduce((s, k) => s + d[k], 0);
     const MISSING_LABEL = `Missing (vs. ${BASELINE_START}–${BASELINE_END} CAGR)`;
 
     function CustomTooltip({ active, payload, label, rate }) {
@@ -339,7 +435,9 @@
       const rateValue = rateEntry?.value;
       const total = real.reduce((s, p) => s + (p.value || 0), 0);
       const sorted = [...real].reverse();
-      const provisional = payload[0].payload.provisional || {};
+      const row = payload[0].payload;
+      const notes = row.notes || {};
+      const usShare = (count, key) => row.world && Math.round(100 * count / sumKeys(row.world, [].concat(key))) + '% in US';
       return html`
         <div style=${{ background: '#1e293b', border: '1px solid #334155', borderRadius: 8, padding: '12px 16px', fontSize: 13 }}>
           <div style=${{ fontWeight: 700, marginBottom: 8, fontSize: 14 }}>${label}${isProvisional(label) ? ' (provisional)' : ''}</div>
@@ -348,13 +446,24 @@
               <span style=${{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style=${{ width: 10, height: 10, borderRadius: 2, background: p.color, display: 'inline-block' }} />
                 ${p.name}
-                ${provisional[p.dataKey] && html`<span style=${{ color: '#64748b', fontSize: 11, fontStyle: 'italic' }}>${provisional[p.dataKey]}</span>`}
+                <span style=${{ color: '#64748b', fontSize: 11, fontStyle: 'italic' }}>
+                  ${[row.world && usShare(p.value, p.dataKey), notes[p.dataKey]].filter(Boolean).join(', ')}
+                </span>
               </span>
               <span style=${{ fontFamily: 'monospace', fontWeight: 500 }}>${formatNum(p.value)}</span>
             </div>
+            ${p.dataKey === 'other' && OTHER_MEMBERS.map(c => html`
+              <div key=${c.key} style=${{ display: 'flex', justifyContent: 'space-between', gap: 24, paddingLeft: 16, fontSize: 11, color: '#94a3b8' }}>
+                <span>
+                  ${c.name}
+                  ${notes[c.key] && html`<span style=${{ color: '#64748b', fontStyle: 'italic', marginLeft: 6 }}>${notes[c.key]}</span>`}
+                </span>
+                <span style=${{ fontFamily: 'monospace' }}>${formatNum(row[c.key])}</span>
+              </div>
+            `)}
           `)}
           <div style=${{ borderTop: '1px solid #475569', marginTop: 6, paddingTop: 6, display: 'flex', justifyContent: 'space-between', fontWeight: 700 }}>
-            <span>Total</span>
+            <span>Total${row.world && html`<span style=${{ color: '#94a3b8', fontWeight: 400, fontSize: 11, marginLeft: 6 }}>${usShare(total, real.map(p => p.dataKey))}</span>`}</span>
             <span style=${{ fontFamily: 'monospace' }}>${formatNum(total)}</span>
           </div>
           ${missing > 0 && html`
@@ -383,18 +492,21 @@
       });
       useEffect(() => { localStorage.setItem(STORAGE_KEY, selectedKey); }, [selectedKey]);
 
+      const [view, setView] = useState(() => VIEWS[localStorage.getItem(VIEW_STORAGE_KEY)] ? localStorage.getItem(VIEW_STORAGE_KEY) : 'world');
+      useEffect(() => { localStorage.setItem(VIEW_STORAGE_KEY, view); }, [view]);
+      const isUS = view === 'us';
+      const rows = VIEWS[view].data;
+
       const [visibleSet, setVisibleSet] = useState(() => {
         try {
-          const saved = JSON.parse(localStorage.getItem(VISIBLE_STORAGE_KEY) || 'null');
-          if (Array.isArray(saved)) {
-            const filtered = saved.filter(k => COMPANY_KEYS.includes(k));
-            if (filtered.length > 0) return new Set(filtered);
-          }
+          const hidden = JSON.parse(localStorage.getItem(HIDDEN_STORAGE_KEY) || '[]');
+          const visible = SERIES_KEYS.filter(k => !hidden.includes(k));
+          if (visible.length > 0) return new Set(visible);
         } catch {}
-        return new Set(COMPANY_KEYS);
+        return new Set(SERIES_KEYS);
       });
       useEffect(() => {
-        localStorage.setItem(VISIBLE_STORAGE_KEY, JSON.stringify([...visibleSet]));
+        localStorage.setItem(HIDDEN_STORAGE_KEY, JSON.stringify(SERIES_KEYS.filter(k => !visibleSet.has(k))));
       }, [visibleSet]);
 
       const toggleCompany = (key) => {
@@ -412,21 +524,22 @@
 
       const selected = RATES_BY_KEY[selectedKey];
       const showRate = selected.key !== 'none';
+      const rateName = selected.legendName + (isUS && selected.worldwide ? ', worldwide' : '');
 
       const visibleCompanies = useMemo(
-        () => COMPANIES.filter(c => visibleSet.has(c.key)),
+        () => SERIES.filter(c => visibleSet.has(c.key)),
         [visibleSet]
       );
 
       const { chartDataNoRate, baselineCagr } = useMemo(() => {
         const visibleKeys = visibleCompanies.map(c => c.key);
-        const startRow = DATA.find(d => d.year === BASELINE_START);
-        const endRow = DATA.find(d => d.year === BASELINE_END);
+        const startRow = rows.find(d => d.year === BASELINE_START);
+        const endRow = rows.find(d => d.year === BASELINE_END);
         const startTotal = sumKeys(startRow, visibleKeys);
         const endTotal = sumKeys(endRow, visibleKeys);
         const cagr = cagrPct(startTotal, endTotal, BASELINE_END - BASELINE_START);
         const growthRate = Math.pow(endTotal / startTotal, 1 / (BASELINE_END - BASELINE_START));
-        const data = DATA.map(d => {
+        const data = rows.map(d => {
           let missing = 0;
           if (d.year > BASELINE_END) {
             const projected = endTotal * Math.pow(growthRate, d.year - BASELINE_END);
@@ -436,15 +549,24 @@
           return { ...d, missing };
         });
         return { chartDataNoRate: data, baselineCagr: cagr };
-      }, [visibleCompanies]);
+      }, [visibleCompanies, rows]);
 
       const chartData = useMemo(() => {
         if (!showRate) return chartDataNoRate;
-        return chartDataNoRate.map(d => ({ ...d, rateValue: d[selected.key] }));
-      }, [chartDataNoRate, selected.key, showRate]);
+        const keys = visibleCompanies.map(c => c.key);
+        return chartDataNoRate.map((d, i) => ({ ...d, rateValue: selected.value ? selected.value(i, keys) : d[selected.key] }));
+      }, [chartDataNoRate, selected, showRate, visibleCompanies]);
+
+      const rateAxis = useMemo(() => {
+        if (!selected.value) return { domain: selected.domain };
+        const values = chartData.map(d => d.rateValue);
+        const lo = Math.floor(Math.min(...values) / 10) * 10;
+        const hi = Math.max(lo + 10, Math.ceil(Math.max(...values) / 10) * 10);
+        return { domain: [lo, hi], ticks: [0, 1, 2, 3, 4].map(n => lo + (hi - lo) * n / 4) };
+      }, [chartData, selected]);
 
       const legendPayload = useMemo(() => {
-        const items = COMPANIES.map(c => ({
+        const items = SERIES.map(c => ({
           value: c.name,
           type: 'square',
           id: c.key,
@@ -453,27 +575,32 @@
         }));
         items.push({ value: MISSING_LABEL, type: 'square', id: '__missing', color: '#94a3b8' });
         if (showRate) {
-          items.push({ value: selected.legendName, type: 'line', id: '__rate', color: RATE_COLOR });
+          items.push({ value: rateName, type: 'line', id: '__rate', color: RATE_COLOR });
         }
         return items;
-      }, [visibleSet, showRate, selected.legendName]);
+      }, [visibleSet, showRate, rateName]);
 
       return html`
         <div class="container">
           <h1>Big Tech Employment (2011–2026)</h1>
           <p class="subtitle">
-            Full-time employee headcount from SEC 10-K filings.
+            ${isUS ? 'US-based employees, from annual reports and other company filings, with some estimates.' : 'Full-time employee headcount from SEC 10-K filings.'}${' '}
             Combined headcount CAGR: +${baselineCagr}% (${BASELINE_START}–${BASELINE_END}).
             Striped segments show jobs that <em>would</em> exist in ${BASELINE_END + 1}+ if that pre-COVID CAGR had continued.
           </p>
           <div class="chart-card">
             <div class="controls">
+              <div class="view-toggle" role="group" aria-label="Headcount shown">
+                ${Object.entries(VIEWS).map(([key, v]) => html`
+                  <button key=${key} type="button" aria-pressed=${view === key} onClick=${() => setView(key)}>${v.label}</button>
+                `)}
+              </div>
               <label for="rate-select">Compare with:</label>
               <select id="rate-select" value=${selectedKey} onChange=${(e) => setSelectedKey(e.target.value)}>
                 ${RATES.map(r => html`<option key=${r.key} value=${r.key}>${r.label}</option>`)}
               </select>
             </div>
-            ${showRate && html`<p class="rate-description">${selected.description}</p>`}
+            ${showRate && html`<p class="rate-description">${selected.description}${isUS && selected.worldwide ? ' This line stays worldwide in the US view.' : ''}</p>`}
             <${ResponsiveContainer} width="100%" height=${500}>
               <${ComposedChart} data=${chartData} margin=${{ top: 10, right: 20, left: 10, bottom: 5 }}>
                 <defs>
@@ -489,7 +616,8 @@
                   <${YAxis}
                     yAxisId="rate"
                     orientation="right"
-                    domain=${selected.domain}
+                    domain=${rateAxis.domain}
+                    ticks=${rateAxis.ticks}
                     tickFormatter=${selected.axisFormat}
                     tick=${{ fill: RATE_COLOR, fontSize: 12 }}
                     width=${55}
@@ -500,7 +628,7 @@
                   payload=${legendPayload}
                   wrapperStyle=${{ fontSize: 13, color: '#94a3b8', paddingTop: 8, cursor: 'pointer' }}
                   onClick=${(entry) => {
-                    if (entry.id && COMPANY_KEYS.includes(entry.id)) toggleCompany(entry.id);
+                    if (entry.id && SERIES_KEYS.includes(entry.id)) toggleCompany(entry.id);
                   }}
                   formatter=${(value, entry) => html`<span style=${{
                     color: entry.inactive ? '#475569' : '#94a3b8',
@@ -534,7 +662,7 @@
                     stackId="a"
                     fill=${c.color}
                   >
-                    ${chartData.map(d => html`<${Cell} key=${d.year} fillOpacity=${d.provisional?.[c.key] ? 0.45 : 1} />`)}
+                    ${chartData.map(d => html`<${Cell} key=${d.year} fillOpacity=${isSoft(d.notes?.[c.key]) ? 0.45 : 1} />`)}
                   <//>
                 `)}
                 <${Bar}
@@ -549,7 +677,7 @@
                     yAxisId="rate"
                     type="monotone"
                     dataKey="rateValue"
-                    name=${selected.legendName}
+                    name=${rateName}
                     stroke=${RATE_COLOR}
                     strokeWidth=${2.5}
                     dot=${false}
@@ -562,11 +690,29 @@
               <//>
             <//>
             <p class="footnote">
-              * 2026 is provisional. Microsoft, Oracle, Salesforce, Nvidia, and Apple are from FY2026 10-Ks; faded segments
-              are stand-ins: Alphabet and Meta use their Sep 30 (Q3) headcount, and Tesla and Netflix repeat their 2025 values
-              until their FY2026 10-Ks are filed. Rates are year-to-date averages, VC investment covers January–September only,
-              revenue per employee uses trailing-12-month revenue where the fiscal year isn't over, and combined capex mixes
-              FY2026 actuals with company guidance; digital ad spending ends at 2025.
+              Other combines the companies with fewer than ${formatNum(OTHER_THRESHOLD)} employees worldwide in
+              ${' '}${LATEST.year}: ${OTHER_MEMBERS.map(c => c.name).join(', ')}. Hover a bar to see each one.
+            </p>
+            ${(isUS || selected.key === 'usShare') && html`
+              <p class="footnote">
+                US headcounts come from annual reports, EEO-1 reports to the federal government, and company diversity reports.
+                Where a year has none of those, the chart counts active participants in the company's US 401(k) or health plan
+                (Form 5500, filed with the Labor Department), usually within a few percent of the reported US headcount, or for
+                Nvidia, its Americas headcount less a small non-US part. Some counts are adjusted to the date of the worldwide figure
+                or for acquired companies. In the US view, faded segments are, or include, press reports, Sep 30 (Q3) counts, or estimates; most 2026
+                estimates hold the last known US share. Uber's 2019 and 2021 annual reports give US numbers that clash
+                with the quarterly reports on either side, so the chart uses 12,400 and 12,300 instead of 10,700 and 17,000.
+              </p>
+            `}
+            <p class="footnote">
+              * 2026 is provisional. Microsoft, Apple, Oracle, Salesforce, Cisco, Qualcomm, Nvidia, and Intuit are from FY2026
+              10-Ks, and Adobe is from its December data sheet. In the worldwide view, faded segments are, or include, stand-ins: Alphabet, Meta, Booking,
+              and Uber use their Sep 30 (Q3) headcount, and Netflix and ServiceNow repeat their 2025 values until their FY2026
+              10-Ks are filed. Rates are year-to-date averages, VC investment covers January–September only, revenue per employee
+              uses trailing-12-month revenue where the fiscal year isn't over, and combined capex mixes FY2026 actuals with company
+              guidance; digital ad spending ends at 2025. Uber went public in 2019: its 2012 and 2018 headcounts come from its IPO
+              filing, and its 2011 and 2013–2017 values are estimates from press reports, a Stanford case study, and its 401(k) filings. Uber's
+              revenue before 2014 and capex before 2016 aren't public and count as zero.
             </p>
           </div>
         </div>

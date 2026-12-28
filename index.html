@@ -4,158 +4,286 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Playground</title>
+  <script>
+    // Motion follows the visitor's system setting until they flip the toggle. Set here, before the page is drawn.
+    const root = document.documentElement;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const loadMotion = () => {
+      root.dataset.motion = localStorage.getItem('playground-motion') ?? (reducedMotion.matches ? 'off' : 'on');
+    };
+    loadMotion();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap" />
   <style>
+    /* 0 = icon at rest, 1 = its moving part at full stretch */
+    @property --t { syntax: "<number>"; inherits: true; initial-value: 0; }
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#ffffff, #0f1626);
+      --text: light-dark(#1d2433, #f1eee4);
+      --muted: light-dark(#566076, #a9b2c6);
+      /* Icon outline and fills */
+      --ink: light-dark(#1d2433, #f1eee4);
+      --paper: light-dark(#ffffff, #2b3654);
+      --red: light-dark(#f2553d, #d94a35);
+      --yellow: light-dark(#ffc93c, #d99d1f);
+      --green: light-dark(#35a66f, #2b8a5c);
+      --blue: light-dark(#4a8bf0, #356bcb);
+      --pink: light-dark(#f79ac0, #c9658f);
+      --grey: light-dark(#c9d2df, #56617d);
+    }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #0b0f1a;
-      color: #e8e8e8;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font: 1rem/1.45 Gabarito, system-ui, sans-serif;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 60px 20px;
+      padding: 48px 20px 64px;
     }
     .container {
       max-width: 1200px;
-      width: 100%;
+      margin: 0 auto;
     }
     h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 32px;
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.1;
     }
-    .section + .section {
-      margin-top: 56px;
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .motion {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .motion input {
+      appearance: none;
+      width: 44px;
+      height: 26px;
+      padding: 3px;
+      border-radius: 13px;
+      background: light-dark(#8b95a8, #56617d);
+      cursor: pointer;
+    }
+    .motion input::before {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+    .motion input:checked { background: var(--green); }
+    .motion input:checked::before { transform: translateX(18px); }
+    .motion input:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+    [data-motion="on"] .motion input,
+    [data-motion="on"] .motion input::before { transition: background 0.2s, transform 0.2s; }
+    .section {
+      margin-top: 40px;
     }
     .section-title {
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: rgba(255, 255, 255, 0.45);
-      margin-bottom: 16px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
     .tools {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 32px 20px;
     }
     .card {
       display: block;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 32px;
-      text-decoration: none;
       color: inherit;
-      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      text-decoration: none;
+      border-radius: 22px;
     }
-    .card:hover {
-      border-color: rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.06);
-      transform: translateY(-2px);
-    }
-    .card .emoji {
-      font-size: 2.4rem;
-      margin-bottom: 16px;
-      display: block;
+    .card:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 5px;
     }
     .card h2 {
-      font-size: 1.3rem;
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .card:hover h2 {
+      text-decoration: underline 2px;
+      text-underline-offset: 3px;
     }
     .card .description {
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.5);
-      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Icons: a coloured panel with one moving part */
+    .icon {
+      display: block;
+      width: 100%;
+      height: 172px;
+      padding: 30px;
       margin-bottom: 12px;
+      border-radius: 22px;
+      background: light-dark(#ffe28f, #57430f);
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .card:nth-child(5n + 2) .icon { background: light-dark(#bcdcff, #173a68); }
+    .card:nth-child(5n + 3) .icon { background: light-dark(#ffc6b8, #64291d); }
+    .card:nth-child(5n + 4) .icon { background: light-dark(#bfe9cf, #164730); }
+    .card:nth-child(5n) .icon { background: light-dark(#ffd0e3, #5c2944); }
+    .icon .n { fill: var(--ink); }
+    .icon .p { fill: var(--paper); }
+    .icon .r { fill: var(--red); }
+    .icon .y { fill: var(--yellow); }
+    .icon .g { fill: var(--green); }
+    .icon .b { fill: var(--blue); }
+    .icon .k { fill: var(--pink); }
+    .icon .q { fill: var(--grey); }
+    .icon .w1 { stroke-width: 13; }
+    .icon .w2 { stroke-width: 8; stroke: var(--green); }
+    .icon .move, .icon .spin {
+      transform-box: fill-box;
+      transform-origin: var(--pivot, 50% 50%);
+    }
+    .icon .move {
+      transform:
+        translate(calc(var(--t) * var(--x, 0px)), calc(var(--t) * var(--y, 0px)))
+        rotate(calc(var(--t) * var(--turn, 0deg)))
+        scale(calc(1 + var(--t) * var(--grow-x, 0)), calc(1 + var(--t) * var(--grow-y, 0)));
+    }
+    .icon .draw {
+      stroke-width: 4;
+      stroke-dasharray: 1 2;
+    }
+
+    @keyframes act {
+      0%, 100% { --t: 0; }
+      45%, 55% { --t: 1; }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes draw {
+      0% { stroke-dashoffset: 1; }
+      65%, 100% { stroke-dashoffset: 0; }
+    }
+    /* Mouse and keyboard: loop while the card is hovered or focused */
+    @media (hover: hover) {
+      [data-motion="on"] .icon.playing { animation: act 1.8s ease-in-out infinite; }
+      [data-motion="on"] .icon.playing .spin { animation: spin 1.8s linear infinite; }
+      [data-motion="on"] .icon.playing .draw { animation: draw 1.8s ease-in-out infinite; }
+    }
+    /* Touch: play as the card scrolls through the screen */
+    @media (hover: none) {
+      @supports (animation-timeline: view()) {
+        [data-motion="on"] .icon { animation: act linear both; animation-timeline: view(); }
+        [data-motion="on"] .icon .spin { animation: spin linear both; animation-timeline: view(); }
+        [data-motion="on"] .icon .draw { animation: draw linear both; animation-timeline: view(); }
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Playground</h1>
+    <header>
+      <h1>Playground</h1>
+      <label class="motion">Motion <input type="checkbox" role="switch" id="motion" /></label>
+    </header>
     <section class="section">
       <h2 class="section-title">Active</h2>
       <div class="tools">
         <a href="tv-compare/" class="card">
-          <span class="emoji">📺</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 56h20M34 42v14"/><rect class="move y" style="--x: 5px; --y: -4px" x="15" y="9" width="40" height="27" rx="3"/><rect class="b" x="11" y="13" width="40" height="27" rx="3"/><g class="move" style="--x: -5px; --y: 5px"><rect class="k" x="7" y="17" width="40" height="27" rx="3"/><path d="M14 30l7-7M14 37l14-14"/></g></svg>
           <h2>Hisense U7SG vs LG C6H</h2>
           <p class="description">A 100-inch mini-LED against an 83-inch OLED at about the same price, drawn to scale from RTINGS' lab results.</p>
         </a>
         <a href="employees/" class="card">
-          <span class="emoji">👥</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 57h54"/><circle class="k" cx="15" cy="32" r="5"/><path class="b" d="M9 57V41h12v16z"/><circle class="y" cx="32" cy="24" r="5"/><path class="b" d="M26 57V46h12v11z"/><path class="r" d="M26 46V33h12v13z"/><circle class="move g" style="--y: -6px" cx="49" cy="20" r="5"/><g class="move" style="--grow-y: .22; --pivot: 50% 100%"><path class="b" d="M43 57V45h12v12z"/><path class="y" d="M43 45V29h12v16z"/></g></svg>
           <h2>Big Tech Employment</h2>
           <p class="description">Stacked bar chart showing employee headcount trends across major tech companies from 2011 to 2026.</p>
         </a>
         <a href="college-worth-it/" class="card">
-          <span class="emoji">🎓</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="y" d="M15 45v7c0 4 8 7 17 7s17-3 17-7v-7"/><ellipse class="y" cx="32" cy="45" rx="17" ry="6"/><g class="move" style="--y: -6px; --turn: -8deg"><path class="r" d="M18 25v9c0 4 6 7 14 7s14-3 14-7v-9"/><path class="b" d="M32 9l27 12-27 12L5 21z"/><path d="M53 24v11"/><circle class="y" cx="53" cy="38" r="3"/></g></svg>
           <h2>Was Your College Worth It?</h2>
           <p class="description">What families making $110k+ pay at 1,500+ colleges, against what grads earn 10 years after enrolling.</p>
         </a>
         <a href="diaper-compare/" class="card">
-          <span class="emoji">🍼</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="p" d="M6 14h52v14c-11 0-17 9-17 22H23c0-13-6-22-17-22z"/><path class="b" d="M6 14h52v8H6z"/><path class="y" d="M6 14h9v8H6zM49 14h9v8h-9z"/><g class="move" style="--grow-x: .25; --grow-y: .25"><circle class="g" cx="47" cy="47" r="11"/><path d="M42 47l4 4 7-8"/></g></svg>
           <h2>Diaper Health Compare</h2>
           <p class="description">Cloth and disposable diapers compared on who has checked each for ten chemicals, with a second tab for baby wipes.</p>
         </a>
         <a href="czech-slovak-ebooks/" class="card">
-          <span class="emoji">📚</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 57h54"/><rect class="r" x="9" y="11" width="14" height="46" rx="2"/><rect class="b" x="23" y="19" width="13" height="38" rx="2"/><path d="M13 21l3 3 3-3M26 29l3.5 3 3.5-3M13 49h6M26 49h7"/><g class="move" style="--turn: 14deg; --pivot: 0% 100%"><path class="y" d="M37 21l11-3 9 36-11 3z"/><path d="M42 28l5-1"/></g></svg>
           <h2>Czech and Slovak Books to Commission</h2>
           <p class="description">Czech and Slovak books you could sponsor for Standard Ebooks, ranked by acceptance odds, fame, availability and cost.</p>
         </a>
         <a href="garage-layout/" class="card">
-          <span class="emoji">📐</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect class="p" x="7" y="7" width="50" height="50" rx="2"/><path d="M20 57h24" stroke-dasharray="4 5"/><rect class="b" x="13" y="13" width="15" height="13" rx="1"/><rect class="g" x="42" y="13" width="9" height="20" rx="1"/><g class="move" style="--x: 18px; --y: 3px"><path d="M17 41h12"/><rect class="r" x="12" y="35" width="6" height="12" rx="2"/><rect class="r" x="28" y="35" width="6" height="12" rx="2"/></g></svg>
           <h2>Garage Gym Layout</h2>
           <p class="description">Drag gym equipment, a sauna and e-bikes around a garage to see what fits, what it costs and the wiring it needs.</p>
         </a>
         <a href="sectional-compare/" class="card">
-          <span class="emoji">🛋️</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="g" d="M10 9h44a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H45V27H19v30h-9a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z"/><path d="M19 27l-8-13M45 27l8-13M32 11v16M6 42h13M45 39h13"/><circle class="move y" style="--y: -7px" cx="32" cy="46" r="7"/></svg>
           <h2>U-Sectional Compare</h2>
           <p class="description">U-shaped sectionals around 150&Prime; wide in natural fabrics, compared on materials, certifications, layout and price.</p>
         </a>
         <a href="gym-mat-air/" class="card">
-          <span class="emoji">🌬️</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="move" style="--x: 8px" d="M7 21h25a6 6 0 1 0-6-6M7 30h16"/><path class="b" d="M5 45h39v10H5z"/><circle class="b" cx="45" cy="42" r="13"/><path d="M51 42a6 6 0 1 1-6-6 9 9 0 0 1 8 6"/></svg>
           <h2>Gym Mat Air Compare</h2>
           <p class="description">Mats for 250&nbsp;sq&nbsp;ft of garage gym, plotted by delivered cost against how strong their air-emissions proof is.</p>
         </a>
         <a href="garage-floor/" class="card">
-          <span class="emoji">🧱</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="move q" style="--y: 4px" d="M32 32l26 12-26 12L6 44z"/><path class="y" d="M32 22l26 12-26 12L6 34z"/><g class="move" style="--y: -7px"><path class="r" d="M32 9l26 12-26 12L6 21z"/><path d="M19 15l26 12M45 15L19 27"/></g></svg>
           <h2>Garage Floor Compare</h2>
           <p class="description">Sealers, epoxy, polyaspartic and tiles for a garage gym, compared on kid safety, durability and 10-year cost.</p>
         </a>
         <a href="kid-effort/" class="card">
-          <span class="emoji">🍼</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12v40"/><rect class="b" x="8" y="47" width="48" height="10" rx="5"/><rect class="g" x="13" y="37" width="38" height="10" rx="5"/><rect class="y" x="18" y="27" width="28" height="10" rx="5"/><g class="move" style="--y: -6px; --turn: -9deg"><rect class="r" x="22" y="17" width="20" height="10" rx="5"/><circle class="k" cx="32" cy="12" r="5"/></g></svg>
           <h2>Birth to Pre-K Effort Map</h2>
           <p class="description">Ten kinds of work a kid asks of you, from nights to tantrums, across nine stages from birth to Georgia Pre-K.</p>
         </a>
         <a href="valuation-curves/" class="card">
-          <span class="emoji">📈</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 7v49h50"/><path class="draw" pathLength="1" style="stroke: var(--blue)" d="M8 56c18-2 30-10 46-20"/><path class="draw" pathLength="1" style="stroke: var(--green)" d="M8 56c16-4 26-18 40-32"/><path class="draw" pathLength="1" style="stroke: var(--red)" d="M8 56c10-8 12-30 26-44"/><circle class="y" cx="8" cy="56" r="4"/></svg>
           <h2>Valuation Curves</h2>
           <p class="description">Thirty-nine companies&rsquo; valuations on one log chart, every clock starting at zero, from funding rounds to market caps.</p>
         </a>
         <a href="ipo-index-exposure/" class="card">
-          <span class="emoji">🚀</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="move y" style="--grow-y: .5; --pivot: 50% 0%" d="M25 45h14l-7 14z"/><g class="move" style="--y: -4px"><path class="r" d="M21 30L10 41v9l12-5zM43 30l11 11v9l-12-5z"/><path class="p" d="M32 5c9 7 12 17 12 26l-3 15H23l-3-15c0-9 3-19 12-26z"/><circle class="b" cx="32" cy="26" r="6"/><path d="M32 26v-6M32 26l5 3"/></g></svg>
           <h2>IPO Index Fund Exposure</h2>
           <p class="description">If SpaceX, OpenAI or Anthropic IPOs, how much of it does a $200k position in VT, VTI, VOO or EUSA actually buy?</p>
         </a>
         <a href="eusa-vti/" class="card">
-          <span class="emoji">⚖️</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="b" d="M20 58h24l-6-7H26z"/><path d="M32 51V15"/><g class="move" style="--turn: -16deg; --pivot: 50% 0%"><path d="M10 12l44 6"/><path d="M10 12L4 31M10 12l7 19M54 18l-7 17M54 18l6 17"/><path class="g" d="M3 31h15a7.5 6 0 0 1-15 0z"/><path class="r" d="M46 35h15a7.5 6 0 0 1-15 0z"/></g><circle class="y" cx="32" cy="14" r="5"/></svg>
           <h2>EUSA vs VTI vs VT</h2>
           <p class="description">Equal-weighted US, cap-weighted US and world ETFs over time: AI concentration, drawdowns and total return.</p>
         </a>
         <a href="area-comparison/" class="card">
-          <span class="emoji">📊</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="g" d="M5 21l18-7 18 7 18-7v36l-18 7-18-7-18 7z"/><path class="y" d="M23 14l18 7v36l-18-7z"/><g class="move" style="--y: -6px"><path class="r" d="M32 43c-7-9-11-14-11-21a11 11 0 0 1 22 0c0 7-4 12-11 21z"/><circle class="p" cx="32" cy="22" r="4"/></g></svg>
           <h2>Area Comparison</h2>
           <p class="description">Compare demographic and statistical data across states, cities, and neighborhoods in California, New York, and Georgia.</p>
         </a>
         <a href="country-freedom/" class="card">
-          <span class="emoji">🗽</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="b" d="M27 37h10l-2 22h-6z"/><path class="g" d="M18 29h28l-5 8H23z"/><path class="move y" style="--grow-y: .22; --grow-x: .08; --pivot: 50% 100%" d="M33 4c1 8 10 10 10 18 0 4-2 7-4 7H25c-3-2-4-5-4-8 0-5 4-7 4-12 3 1 4 3 5 6 3-3 3-7 3-11z"/><path d="M32 29c-3-3-1-6 1-8"/></svg>
           <h2>Country Freedom</h2>
           <p class="description">Filter countries by government and economic freedom, combining Freedom House, EIU, Heritage and Fraser indices.</p>
         </a>
         <a href="mortgage/" class="card">
-          <span class="emoji">🏠</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><circle class="move y" style="--y: 9px" cx="46" cy="8" r="5"/><path class="q" d="M41 27V17h10v14z"/><path class="p" d="M11 30v27h42V30L32 13z"/><path class="r" d="M4 33L32 9l28 24-5 4-23-20L9 37z"/><path d="M26 51l12-14"/><circle class="b" cx="26" cy="39" r="3.5"/><circle class="b" cx="38" cy="49" r="3.5"/></svg>
           <h2>Mortgage Calculator & ROI Projection</h2>
           <p class="description">Project mortgage payments, equity buildup, and investment returns across different scenarios.</p>
         </a>
@@ -165,107 +293,107 @@
       <h2 class="section-title">Archive</h2>
       <div class="tools">
         <a href="housing-squeeze/" class="card">
-          <span class="emoji">🏠</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g class="move" style="--grow-x: -.3; --grow-y: .12; --pivot: 50% 100%"><path class="y" d="M20 33v24h24V33z"/><path class="r" d="M16 34l16-18 16 18z"/><path class="b" d="M28 57V44h8v13z"/></g><g class="move" style="--x: 5px"><path class="q" d="M4 20h7v37H4z"/><path d="M4 12h9m-4-4l4 4-4 4"/></g><g class="move" style="--x: -5px"><path class="q" d="M53 20h7v37h-7z"/><path d="M60 12h-9m4-4l-4 4 4 4"/></g></svg>
           <h2>Housing Squeeze</h2>
           <p class="description">Home prices, rents, housing stock and population in Czechia and the US, against 20 other rich countries.</p>
         </a>
         <a href="monitor-sizes/" class="card">
-          <span class="emoji">🖥️</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 40v7"/><rect class="move b" style="--grow-x: .09; --grow-y: .14; --pivot: 50% 100%" x="7" y="9" width="50" height="31" rx="2"/><rect class="y" x="14" y="16" width="36" height="24" rx="2"/><rect class="k" x="21" y="24" width="22" height="16" rx="2"/><path class="move r" style="--grow-y: .6" d="M8 58c14-10 34-10 48 0l-2 1c-13-7-31-7-44 0z"/></svg>
           <h2>Monitor Sizes</h2>
           <p class="description">Nine displays from 27 to 57 inches, flat and curved, drawn to true scale from the front and from above.</p>
         </a>
         <a href="token-usage/" class="card">
-          <span class="emoji">🎟️</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 57h54"/><g class="b"><rect x="8" y="49" width="14" height="8" rx="3"/><rect x="8" y="41" width="14" height="8" rx="3"/></g><g class="g"><rect x="25" y="49" width="14" height="8" rx="3"/><rect x="25" y="41" width="14" height="8" rx="3"/><rect x="25" y="33" width="14" height="8" rx="3"/></g><g class="r"><rect x="42" y="49" width="14" height="8" rx="3"/><rect x="42" y="41" width="14" height="8" rx="3"/><rect x="42" y="33" width="14" height="8" rx="3"/></g><rect class="move y" style="--y: 13px" x="42" y="12" width="14" height="8" rx="3"/></svg>
           <h2>AI Token Usage by Week</h2>
           <p class="description">Fifteen weeks of AI token usage: input and output tokens as stacked columns, with prompt count as a line.</p>
         </a>
         <a href="monroe-safe-street/" class="card">
-          <span class="emoji">🚸</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="q" d="M4 38h56v20H4z"/><path class="p" d="M10 42h6v12h-6zM22 42h6v12h-6zM34 42h6v12h-6z"/><path d="M52 34v18"/><rect class="b" x="45" y="7" width="14" height="28" rx="4"/><circle class="r" cx="52" cy="15" r="4"/><circle class="g" cx="52" cy="27" r="4"/><g class="move" style="--x: 22px"><circle class="k" cx="13" cy="17" r="5"/><path class="y" d="M7 38v-9a6 6 0 0 1 12 0v9z"/></g></svg>
           <h2>Monroe Dr Safe Streets</h2>
           <p class="description">A map of every new signal, crossing and lane change in Atlanta's Monroe Dr NE road-diet redesign.</p>
         </a>
         <a href="main-metro-dominance/" class="card">
-          <span class="emoji">🏙️</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 57h56"/><path class="g" d="M7 57V43h11v14zM46 57V45h11v12z"/><path class="move b" style="--grow-y: .16; --pivot: 50% 100%" d="M20 57V17l12-9 12 9v40z"/><path d="M27 26h0M37 26h0M27 35h0M37 35h0M27 44h0M37 44h0" stroke-width="4"/></svg>
           <h2>Main Metro Dominance</h2>
           <p class="description">All 50 states ranked by how much of the state lives in its single biggest metro, from Rhode Island to West Virginia.</p>
         </a>
         <a href="screen-sizes/" class="card">
-          <span class="emoji">🎬</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="move b" style="--grow-x: .1; --grow-y: .16; --pivot: 50% 100%" d="M7 10c16 4 34 4 50 0v32c-16-4-34-4-50 0z"/><path class="y" d="M28 19l11 7-11 7z"/><circle class="r" cx="32" cy="48" r="4"/><path class="r" d="M26 59v-1a6 6 0 0 1 12 0v1z"/><path d="M8 58h10M46 58h10"/></svg>
           <h2>Georgia's Biggest Movie Screens</h2>
           <p class="description">Georgia's IMAX screens drawn to true scale on a shared floor, with a person for scale.</p>
         </a>
         <a href="buy-vs-rent/" class="card">
-          <span class="emoji">🔑</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g class="move" style="--turn: 38deg; --pivot: 26% 50%"><path class="y" d="M30 27h29v9h-4v7h-7v-7h-4v5h-6v-5h-8z"/><circle class="y" cx="19" cy="31" r="14"/><path class="r" d="M12 32l7-7 7 7M14 31v6h10v-6"/></g></svg>
           <h2>Atlanta Buy vs. Rent Break-even</h2>
           <p class="description">Compare a cash-funded home purchase in Atlanta with renting, and see when buying and selling comes out ahead.</p>
         </a>
         <a href="living-wage/" class="card">
-          <span class="emoji">💵</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><circle class="y" cx="30" cy="35" r="23"/><path class="b" d="M30 35v23A23 23 0 0 1 7 35z"/><path class="g" d="M30 35l16 16a23 23 0 0 1-16 7z"/><path class="move r" style="--x: 4px; --y: -4px" d="M34 31V8a23 23 0 0 1 23 23z"/></svg>
           <h2>Living Wage Expenses</h2>
           <p class="description">Pick a city and family size to see where a household's budget goes, using MIT's Living Wage “typical expenses.”</p>
         </a>
         <a href="ebike-breakeven/" class="card">
-          <span class="emoji">🚲</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g class="spin"><circle class="p" cx="15" cy="44" r="11"/><path d="M15 33v22M4 44h22"/></g><g class="spin"><circle class="p" cx="49" cy="44" r="11"/><path d="M49 33v22M38 44h22"/></g><path d="M15 44l9-19h18l7 19M24 25l8 19H15M42 25L32 44M20 21h9M42 25l-2-8h7"/><path class="move y" style="--grow-x: .3; --grow-y: .3" d="M35 3l-9 11h6l-2 8 9-11h-6z"/></svg>
           <h2>E-bike vs. Rental Breakeven</h2>
           <p class="description">Set your weekly NYC riding and a bike price to see when buying an e-bike beats renting Citi Bike or Lime.</p>
         </a>
         <a href="tech-ipo-sp500/" class="card">
-          <span class="emoji">📈</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><circle class="move r" style="--x: 8px" cx="32" cy="51" r="6"/><g class="move" style="--turn: -20deg; --pivot: 50% 0%"><path d="M32 12V6"/><path class="y" d="M10 49c6-4 7-11 7-20a15 15 0 0 1 30 0c0 9 1 16 7 20z"/><path d="M24 30c0-5 2-8 6-9"/></g></svg>
           <h2>Biggest Tech IPOs vs S&amp;P 500</h2>
           <p class="description">Each year's biggest tech IPO from 1990&ndash;2025, sized against the S&amp;P 500's total market cap on the IPO date.</p>
         </a>
         <a href="exe-vs-hetzner/" class="card">
-          <span class="emoji">☁️</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="r" d="M12 30h11v18H12z"/><path class="y" d="M27 30h11v26H27z"/><path class="g" d="M42 30h11v13H42z"/><path d="M17 43h1M32 51h1M47 38h1" stroke-width="4"/><path class="move p" style="--y: -4px" d="M17 35a11 11 0 0 1 0-22 16 16 0 0 1 30 2 10 10 0 0 1 0 20z"/></svg>
           <h2>exe.dev vs Hetzner vs AWS</h2>
           <p class="description">What exe.dev, Hetzner Cloud and AWS EC2 cost side by side, matched by vCPU and RAM, with a transfer slider.</p>
         </a>
         <a href="free-models/" class="card">
-          <span class="emoji">🤖</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 19v-8M8 32v10M56 32v10"/><circle class="move r" style="--y: -3px" cx="32" cy="9" r="4"/><rect class="b" x="12" y="19" width="40" height="36" rx="9"/><circle class="p" cx="24" cy="34" r="6"/><circle class="p" cx="40" cy="34" r="6"/><g class="move" style="--x: 5px"><circle class="n" cx="22" cy="34" r="1.5"/><circle class="n" cx="38" cy="34" r="1.5"/></g><path d="M25 47h14"/></svg>
           <h2>Free Model Ranker</h2>
           <p class="description">See which free models on OpenRouter are actually good, ranked by ArtificialAnalysis intelligence index.</p>
         </a>
         <a href="fde-jobs/" class="card">
-          <span class="emoji">🧭</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><circle class="y" cx="32" cy="33" r="25"/><circle class="p" cx="32" cy="33" r="18"/><path d="M32 18v2M32 46v2M17 33h2M45 33h2"/><g class="move" style="--turn: 140deg"><path class="r" d="M42 21L35 36l-6-6z"/><path class="b" d="M22 45l7-15 6 6z"/></g></svg>
           <h2>FDE Jobs</h2>
           <p class="description">Forward Deployed Engineer roles at prestigious smaller tech companies, compared by skills, focus and industry.</p>
         </a>
         <a href="mergers/" class="card">
-          <span class="emoji">🤝</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g class="move" style="--x: -3px"><path class="r" d="M46 32c4-6 9-6 12-1l4-4v10l-4-4c-3 5-8 5-12-1z"/></g><g class="move" style="--x: 8px"><path class="b" d="M9 32L2 20v24z"/><path class="b" d="M7 32c7-19 27-22 38-9l-11 9 11 9C34 54 14 51 7 32z"/><circle class="p" cx="29" cy="22" r="3"/><path d="M19 28c3 2 3 6 0 8"/></g></svg>
           <h2>Mega Mergers by Presidential Term</h2>
           <p class="description">The 10 largest US M&amp;A deals announced in each presidential term since Clinton I, sized as a share of US GDP.</p>
         </a>
         <a href="rome/" class="card">
-          <span class="emoji">🏛️</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="q" d="M5 52h54v7H5z"/><path class="p" d="M11 28h8v24h-8zM28 28h8v24h-8zM45 28h8v24h-8z"/><g class="move" style="--y: -4px; --turn: -4deg"><path class="y" d="M6 22h52v6H6z"/><path class="r" d="M6 22L32 7l26 15z"/></g></svg>
           <h2>Stages of Rome</h2>
           <p class="description">The five eras of Roman civilization, from Kingdom to Byzantine Empire, with an interactive timeline and maps.</p>
         </a>
         <a href="python-kata/" class="card">
-          <span class="emoji">🐍</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="w1" d="M12 53h28a10 10 0 0 0 0-20H25a10 10 0 0 1 0-20h19"/><path class="w2" d="M12 53h28a10 10 0 0 0 0-20H25a10 10 0 0 1 0-20h19"/><path class="r" d="M28 27h9v12h-9z"/><path class="move" style="--x: 5px" d="M49 13h5l4-3M54 13l4 3"/><rect class="g" x="38" y="6" width="14" height="14" rx="6"/><circle class="n" cx="45" cy="11" r="1"/></svg>
           <h2>Python Kata Practice</h2>
           <p class="description">Practice Python coding challenges with an in-browser editor and automated test validation, powered by Pyodide.</p>
         </a>
         <a href="sliding-window/" class="card">
-          <span class="emoji">🪟</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 54h56"/><path class="b" d="M7 54V40h8v14zM18 54V30h8v24zM29 54V44h8v10zM40 54V24h8v30zM51 54V37h8v17z"/><rect class="move" style="--x: 22px; stroke: var(--red)" x="4" y="14" width="34" height="45" rx="3" stroke-width="4"/></svg>
           <h2>Sliding Window Maximum Visualizer</h2>
           <p class="description">Step through the monotonic deque approach to the sliding window maximum problem, one phase at a time.</p>
         </a>
         <a href="sunrise-sunset/" class="card">
-          <span class="emoji">🌅</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g class="move" style="--y: -10px"><circle class="y" cx="32" cy="36" r="13"/><path d="M32 17v-5M16 24l-4-4M48 24l4-4"/></g><path class="b" d="M4 40c5-4 9-4 14 0s9 4 14 0 9-4 14 0 9 4 14 0v18H4z"/><path d="M12 50h12M34 50h16"/></svg>
           <h2>Sunrise & Sunset Comparison</h2>
           <p class="description">Compare sunrise and sunset times across different cities throughout the year with interactive charts.</p>
         </a>
         <a href="margin/" class="card">
-          <span class="emoji">📉</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g class="move" style="--y: 5px; --turn: 10deg"><path d="M8 28l24 18 24-18M24 28l8 18 8-18"/><path class="r" d="M7 28a25 21 0 0 1 50 0c-5-4-11-4-16 0-5-4-13-4-18 0-5-4-11-4-16 0z"/><circle class="y" cx="32" cy="50" r="8"/><path d="M32 46v8"/></g></svg>
           <h2>Margin Drawdown Calculator</h2>
           <p class="description">See how much you can borrow on margin without a margin call in a drawdown, including historical crashes.</p>
         </a>
         <a href="slotted-page/" class="card">
-          <span class="emoji">📄</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect class="p" x="10" y="5" width="44" height="54" rx="3"/><path class="b" d="M15 11h7v7h-7z"/><path class="g" d="M26 11h7v7h-7z"/><path class="r" d="M37 11h7v7h-7z"/><path class="b" d="M33 46h16v8H33z"/><path class="g" d="M15 46h14v8H15z"/><path class="move r" style="--y: 11px" d="M15 25h22v7H15z"/></svg>
           <h2>Slotted Page Visualizer</h2>
           <p class="description">See how B-Tree storage organizes cells within slotted pages: cell layouts, offset pointers and free space.</p>
         </a>
         <a href="manacher/" class="card">
-          <span class="emoji">🪞</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7v50" stroke-dasharray="4 5"/><path class="draw" pathLength="1" d="M32 14c12 0 20 6 22 16"/><path class="draw" pathLength="1" d="M32 14c-12 0-20 6-22 16"/><circle class="y" cx="32" cy="42" r="6"/><circle class="b" cx="20" cy="42" r="6"/><circle class="b" cx="44" cy="42" r="6"/><circle class="move r" style="--x: -2px; --y: -4px" cx="9" cy="42" r="6"/><circle class="move r" style="--x: 2px; --y: -4px" cx="55" cy="42" r="6"/></svg>
           <h2>Manacher's Algorithm Visualizer</h2>
           <p class="description">Step through Manacher's linear-time algorithm for finding the longest palindromic substring.</p>
         </a>
@@ -275,57 +403,78 @@
       <h2 class="section-title">Eng Docs</h2>
       <div class="tools">
         <a href="asyncio/" class="card">
-          <span class="emoji">🔄</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g class="spin"><path d="M32 10a22 22 0 1 1-19 11" stroke-width="4"/><path d="M12 11v11h11" stroke-width="4"/><circle class="r" cx="32" cy="10" r="6"/><circle class="b" cx="51" cy="43" r="6"/><circle class="y" cx="13" cy="43" r="6"/></g><circle class="g" cx="32" cy="32" r="7"/></svg>
           <h2>Python asyncio: An Interview Guide</h2>
           <p class="description">A staff interview guide to Python's asyncio: the event loop, tasks, cancellation, and asyncio vs threads.</p>
         </a>
         <a href="firecracker/" class="card">
-          <span class="emoji">🔥</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M40 22c2-7 8-3 11-9"/><g class="move" style="--grow-x: .5; --grow-y: .5; --turn: 40deg"><path class="y" d="M52 3l2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1z"/></g><path class="r" d="M33 16l14 13-23 26a9.5 9.5 0 0 1-14-13z"/><path class="p" d="M26 24l14 13-7 8-14-13z"/></svg>
           <h2>Firecracker: An Engineering Doc</h2>
           <p class="description">A staff engineer's design doc for AWS's microVM monitor: architecture, threat model, snapshots and alternatives.</p>
         </a>
         <a href="clickhouse/" class="card">
-          <span class="emoji">🐘</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="r" d="M5 27L32 7l27 20z"/><path class="y" d="M10 27h8v30h-8z"/><path class="b" d="M22 27h8v30h-8z"/><path class="g" d="M34 27h8v30h-8z"/><path class="y" d="M46 27h8v30h-8z"/><path class="move p" style="--x: -7px; --y: -6px" d="M41 37l17 8-7 3-3 8z"/></svg>
           <h2>ClickHouse: An Engineering Doc</h2>
           <p class="description">A staff engineer's design doc for the OLAP database: storage, vectorized execution, aggregation and alternatives.</p>
         </a>
         <a href="iceberg/" class="card">
-          <span class="emoji">🧊</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g class="move" style="--y: -5px; --turn: 3deg"><path class="p" d="M17 28l9-18 7 6 6-8 9 20z"/><path class="b" d="M10 28h45l-7 17-9 5-5 9-10-8-9-9z"/><path d="M26 28l4 11-4 7M44 28l-5 12"/></g><path d="M3 28h6M56 28h5M3 36h5M57 36h4"/></svg>
           <h2>Apache Iceberg: An Engineering Doc</h2>
           <p class="description">A staff engineer's design doc for the open table format: metadata, snapshots, ACID commits and schema evolution.</p>
         </a>
         <a href="durable-execution/" class="card">
-          <span class="emoji">♾️</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="w1" d="M32 32c-6-10-11-12-16-12a12 12 0 0 0 0 24c5 0 10-2 16-12s11-12 16-12a12 12 0 0 1 0 24c-5 0-10-2-16-12z"/><path class="w2" d="M32 32c-6-10-11-12-16-12a12 12 0 0 0 0 24c5 0 10-2 16-12s11-12 16-12a12 12 0 0 1 0 24c-5 0-10-2-16-12z"/><g class="move" style="--turn: 90deg"><path class="y" d="M22 36l14-14 6 6-14 14z"/><path d="M32 30h0M32 34h0" stroke-width="3"/></g></svg>
           <h2>Durable Execution: An Engineering Doc</h2>
           <p class="description">A staff engineer's design doc for Temporal and Cadence: workflows as code, deterministic replay and versioning.</p>
         </a>
         <a href="llm-inference/" class="card">
-          <span class="emoji">🚦</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="b" d="M20 27h24v15H32l-5 5v-5h-7z"/><path d="M27 35h0M32 35h0M37 35h0" stroke-width="4"/><g class="move" style="--y: -15px; --turn: -16deg; --pivot: 100% 100%"><circle class="r" cx="32" cy="18" r="4"/><path class="y" d="M10 47a22 25 0 0 1 44 0z"/><path d="M18 41c1-7 5-11 10-12"/></g><path class="q" d="M4 47h56l-6 9H10z"/></svg>
           <h2>LLM Inference Serving: An Engineering Doc</h2>
           <p class="description">A system-design walkthrough of serving LLMs at scale, from KV-cache math to disaggregated prefill and decode.</p>
         </a>
         <a href="metrics-pipeline/" class="card">
-          <span class="emoji">📡</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="p" d="M5 48a27 27 0 0 1 54 0z"/><path class="g" d="M5 48a27 27 0 0 1 8-19l9 9a14 14 0 0 0-4 10z"/><path class="y" d="M13 29a27 27 0 0 1 38 0l-9 9a14 14 0 0 0-20 0z"/><path class="r" d="M51 29a27 27 0 0 1 8 19H46a14 14 0 0 0-4-10z"/><path class="move n" style="--turn: 100deg; --pivot: 100% 100%" d="M15 33l19 13-3 4z"/><circle class="b" cx="32" cy="48" r="5"/></svg>
           <h2>The Metrics Pipeline: An Engineering Doc</h2>
           <p class="description">How services collect, store and query time-series metrics, from Prometheus and its alternatives to OpenTelemetry.</p>
         </a>
         <a href="workflow-orchestration/" class="card">
-          <span class="emoji">🔀</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 18v12M14 44V30h36v14"/><circle class="move k" style="--y: 12px" cx="32" cy="18" r="4"/><rect class="b" x="21" y="5" width="22" height="13" rx="3"/><rect class="y" x="4" y="44" width="20" height="14" rx="3"/><circle class="r" cx="50" cy="50" r="9"/></svg>
           <h2>Workflow Orchestration: A Comparison</h2>
           <p class="description">Temporal, Apache Airflow and AWS Step Functions compared on execution, durability, scaling and pricing.</p>
         </a>
         <a href="vllm/" class="card">
-          <span class="emoji">⚡</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g class="q"><path d="M6 12h14v11H6zM6 27h14v11H6zM6 42h14v11H6zM44 12h14v11H44zM44 27h14v11H44zM44 42h14v11H44z"/></g><path class="b" d="M6 27h14v11H6zM44 12h14v11H44z"/><path class="g" d="M44 42h14v11H44z"/><path class="move y" style="--grow-x: .16; --grow-y: .16; --turn: -8deg" d="M36 4L15 36h13l-4 24 23-34H33z"/></svg>
           <h2>vLLM: An Engineering Doc</h2>
           <p class="description">A staff engineer's design doc for the LLM inference engine: PagedAttention, continuous batching, prefix caching.</p>
         </a>
         <a href="hypothesis/" class="card">
-          <span class="emoji">🧪</span>
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="p" d="M25 7v17L10 49a6 6 0 0 0 5 9h34a6 6 0 0 0 5-9L39 24V7z"/><path class="g" d="M18 36h28l8 13a6 6 0 0 1-5 9H15a6 6 0 0 1-5-9z"/><path d="M21 7h22"/><circle class="move y" style="--y: -9px; --grow-x: -.5; --grow-y: -.5" cx="27" cy="47" r="6"/><circle class="move r" style="--y: -13px; --grow-x: -.4; --grow-y: -.4" cx="40" cy="50" r="3.5"/></svg>
           <h2>Hypothesis: Property-Based Testing</h2>
           <p class="description">A Python developer's guide to property-based testing with Hypothesis: strategies, shrinking and stateful tests.</p>
         </a>
       </div>
     </section>
   </div>
+  <script>
+    const toggle = document.getElementById('motion');
+    const showMotion = () => { toggle.checked = root.dataset.motion === 'on'; };
+    showMotion();
+    toggle.addEventListener('change', () => {
+      root.dataset.motion = toggle.checked ? 'on' : 'off';
+      localStorage.setItem('playground-motion', root.dataset.motion);
+    });
+    reducedMotion.addEventListener('change', () => { loadMotion(); showMotion(); });
+
+    // Loop a card's icon while it is hovered or focused, then let it finish its move instead of snapping back.
+    for (const card of document.querySelectorAll('.card')) {
+      const icon = card.querySelector('.icon');
+      const play = () => icon.classList.toggle('playing', root.dataset.motion === 'on');
+      card.addEventListener('mouseenter', play);
+      card.addEventListener('focus', play);
+      icon.addEventListener('animationiteration', (event) => {
+        if (event.target === icon && !card.matches(':hover, :focus-visible')) icon.classList.remove('playing');
+      });
+    }
+  </script>
 </body>
 </html>

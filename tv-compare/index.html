@@ -26,7 +26,7 @@
     a:hover { color: var(--ink); }
     a:focus-visible, input:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
     svg { display: block; }
-    figure > svg, .wide svg { width: 100%; }
+    figure > svg, .wide > svg { width: 100%; }
     svg text { font-family: 'Saira', 'Segoe UI', sans-serif; }
 
     h1, h2, h3, h4, .big { font-family: 'Saira Condensed', 'Arial Narrow', sans-serif; font-weight: 700; }
@@ -95,6 +95,33 @@
     tbody tr:last-child > * { border-bottom: 0; }
     td.win { font-weight: 800; background: #fff; }
     td.bench, td.why { color: var(--muted); }
+    /* Where it comes from: neighboring white cells read as one country */
+    .route { table-layout: fixed; }
+    .route th, .route td { border: 0; padding: 14px 18px; vertical-align: middle; }
+    .route thead th { padding: 0 18px 10px; vertical-align: bottom; }
+    .route thead th:first-child { padding-left: 0; }
+    .route thead .big, .route .home { display: block; font: 800 34px/1.05 'Saira Condensed', 'Arial Narrow', sans-serif; }
+    .route tbody :is(th, td):not(.link) { background: #fff; }
+    .route tbody .home { display: table-cell; padding-left: 18px; }
+    .route .logo { margin-bottom: 5px; }
+    .route thead .big { display: flex; align-items: center; gap: 11px; }
+    .route .home .flag { margin-bottom: 9px; }
+    .flag { flex: none; outline: 1px solid var(--rule); }
+
+    /* Where the staff are */
+    .staff { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 6px 20px; align-items: center; }
+    .staff .small { grid-column: 2; }
+    .split { display: flex; height: 40px; border: 2.5px solid var(--ink); font-weight: 800; line-height: 35px; }
+    .split span { flex: none; padding-left: 10px; overflow: hidden; }
+    .split span + span { border-left: 2.5px solid var(--ink); }
+    .not-oecd { background: #fff; }
+    .mixed { background: repeating-linear-gradient(135deg, #fff 0 5px, #c9d5da 5px 10px); }
+    @media (max-width: 600px) { .staff { grid-template-columns: minmax(0, 1fr); } .staff .small { grid-column: 1; } .split span { padding-left: 4px; } }
+    .route .ends { border-bottom: 12px solid var(--page); }
+    .route .link { padding: 0; }
+    .route .link i { display: block; border-top: 6px solid; }
+    .route .bench .link i { border-top-width: 3.5px; }
+    .route .link i.unsure { border-top-style: dashed; }
     footer { border-top: 3px solid var(--ink); padding-top: 18px; }
     footer p { max-width: 60em; }
   </style>
@@ -106,6 +133,11 @@
   <symbol id="sony" viewBox="0 9.88 24 4.24"><path d="M8.5505 9.8881c.921 0 1.6574.2303 2.2209.7423.3848.3485.5999.8454.5939 1.3665a1.9081 1.9081 0 0 1-.5939 1.3726c-.5272.4848-1.3483.7423-2.221.7423-.8725 0-1.6785-.2575-2.2148-.7423-.3908-.3485-.609-.8484-.603-1.3726 0-.518.2182-1.015.603-1.3665.5-.4545 1.3847-.7423 2.2149-.7423zm.003 3.6692c.4606 0 .8878-.1606 1.1878-.4575.2999-.2999.4332-.6605.4332-1.1029 0-.4242-.1484-.821-.4333-1.1029-.2938-.2908-.7332-.4545-1.1877-.4545s-.8938.1637-1.1907.4545c-.2848.2818-.4333.6787-.4333 1.103-.006.409.1485.806.4333 1.1029.2969.2939.7332.4575 1.1907.4575zm-4.8418-1.9665c.1605.0424.315.094.4666.1636a1.352 1.352 0 0 1 .3787.2576c.197.206.309.4817.306.7665a.9643.9643 0 0 1-.3787.7788 2.0662 2.0662 0 0 1-.709.3485 3.7231 3.7231 0 0 1-1.1938.1697c-.352 0-.5467-.0406-.8138-.0962l-.077-.016c-.294-.0666-.5817-.1575-.8575-.2787a.0695.0695 0 0 0-.0424-.0121c-.0454 0-.0818.0394-.0818.0848v.203H.1212v-1.4786h.5242a.7559.7559 0 0 0 .1363.418c.2121.2607.4394.3607.6575.4395.3666.1212.7514.1848 1.1362.1969.5526 0 .8756-.134.9455-.163l.009-.0037.0062-.0023c.0616-.0226.3119-.1143.3119-.3916 0-.2743-.2338-.334-.387-.373l-.022-.0058c-.1708-.046-.562-.0872-.9897-.1323l-.1526-.016c-.4848-.0515-.9696-.1273-1.1968-.1758-.4977-.1097-.6942-.2917-.816-.4045l-.0082-.0076A1.0192 1.0192 0 0 1 0 11.1608c0-.497.3394-.797.7575-.9817.4454-.2.9756-.288 1.4392-.288.8211.0031 1.4877.2697 1.727.394.097.0515.1455-.0121.1455-.0606v-.1484h.5272v1.2876h-.4727a.9056.9056 0 0 0-.2939-.4909 1.289 1.289 0 0 0-.297-.1787c-.3968-.1667-.821-.2515-1.2513-.2455-.4423 0-.8665.085-1.0786.2153-.1333.0818-.2.1848-.2.306 0 .1727.1454.2424.2182.2636.1967.0597.6328.103.972.1369.0736.0073.1426.0142.2036.0206.3272.0334 1.012.1243 1.315.2zm18.1673-.9966v-.4787H24v.4696h-.4757c-.1727 0-.2424.0334-.3727.1788l-1.4271 1.63a.098.098 0 0 0-.0182.0698v.7423a1.106 1.106 0 0 0 .0121.103.1496.1496 0 0 0 .1.0909.9368.9368 0 0 0 .1303.009h.4848v.4698h-2.5724v-.4697h.4606a.9343.9343 0 0 0 .1302-.0091.1627.1627 0 0 0 .1031-.091.5626.5626 0 0 0 .009-.1v-.7422c0-.0242 0-.0242-.0333-.0636a606.7592 606.7592 0 0 0-1.4119-1.6028c-.0758-.0788-.2061-.2061-.406-.2061h-.4576v-.4696h2.5876v.4696h-.3121c-.0697 0-.1182.0697-.0576.1455 0 0 .8696 1.0392.8787 1.0513.0091.0122.0152.0122.0273.003.0121-.009.8938-1.0453.8999-1.0543a.0912.0912 0 0 0-.0182-.1273.1095.1095 0 0 0-.0606-.0182zm-6.284-.0031h.4848c.2212 0 .2606.0848.2636.2909l.0273 1.5664-2.5815-2.324H11.944v.4697h.412c.297 0 .3182.1636.3182.309v2.2138c.0004.1285.0009.295-.1818.295h-.506v.4667h2.1634v-.4697h-.5273c-.212 0-.2211-.097-.2242-.303v-1.8816l2.9724 2.6511h.7575l-.0394-2.9966c.003-.218.0182-.2908.2424-.2908h.4726v-.4697H15.595Z"/></symbol>
   <symbol id="hisense" viewBox="0 0 1476.3 234"><path d="M 266.1 0 248.4 230.4 h -72.3 l 8 -102 H 80.5 L 72.5 230.4 H 0 L 17.9 0 H 71.4 C 77.3 0 89.3 0.6 89.1 14.8 L 83.9 80.5 H 187.5 L 193.9 0 Z M 1186.4 130.7 c 32.2 14.5 65.1 28.5 60.3 59.9 -5.5 34.4 -55.8 40.9 -97.1 40.9 -3.2 0 -6.5 -0.2 -9.9 -0.2 -56.7 -1.7 -85.1 -6.1 -85.1 -6.1 l 2.3 -37.3 c 0 0 39.2 7.2 76.3 8.4 21.1 0.6 36.5 -0.6 36.9 -7.8 0.4 -6.5 -10.1 -9.9 -32.5 -18.8 l -19.6 -7.8 c -23.6 -9.9 -62.2 -24 -60.3 -56.3 1.9 -31.6 40.2 -41.5 62.8 -44.7 13.3 -1.9 27.2 -2.5 46.6 -2.3 42.6 0.6 78.4 8.2 78.4 8.2 l -3.4 34.8 c 0 0 -37.9 -8.2 -76.1 -8.2 -24.2 0.2 -32.5 3 -33.7 7 -2.3 7.4 11.2 12.6 28.9 19.8 l 25.3 10.5 M 355.1 0 c 11.4 0 15.4 4.8 14.5 14.8 -0.2 4.2 -2.1 29.3 -2.1 29.3 H 296.7 L 300.1 0 h 55 M 366.2 62.8 353.2 230.4 H 282.4 L 295.2 62.8 Z M 968.1 120.2 c 1.5 -24 -16.9 -23.8 -23.2 -24 -18.5 -0.8 -42.1 2.5 -42.1 2.5 l -8 131.3 H 828.8 L 839.1 68.1 c 0 0 52.3 -6.1 93.4 -7.6 4.8 -0.2 9.7 -0.2 14.1 -0.2 17.3 0 29.7 1.1 31.4 1.3 23.8 2.3 59.6 6.1 56.5 56.9 l -7.2 111.7 h -66.2 c 0 0 5.1 -80.3 7 -110 M 1474.4 160.2 c 14.1 -80.7 -57.3 -96.5 -74.2 -99.1 -6.1 -0.8 -12.9 -1.5 -20 -1.5 -75.2 -0.6 -112.7 46.8 -115.9 86 -3 35.6 10.5 88.3 121 88.3 40.5 0 66.6 -6.1 77.8 -9.3 1.3 -7.4 3.6 -22.8 5.5 -34.6 -5.5 1.1 -38.6 8.2 -74.6 8.2 h -3.4 c -50.2 -1.9 -60.3 -26.3 -60.3 -37.7 v -0.6 z m -141.4 -32 c 3.2 -17.7 16.9 -35.6 45.7 -35.8 42.1 0.4 39.4 35.8 39.4 35.8 z M 807.3 160.2 c 14.3 -80.7 -57.3 -96.5 -74.2 -99.1 -6.1 -0.8 -12.9 -1.5 -20 -1.5 -75.2 -0.6 -112.9 46.8 -116.1 86 -3 35.6 10.5 88.3 121 88.3 40.7 0 66.6 -6.1 77.8 -9.3 1.3 -7.4 3.6 -22.8 5.5 -34.6 -5.5 1.1 -38.6 8.2 -74.6 8.2 h -3.4 c -50.2 -1.9 -60.3 -26.3 -60.3 -37.7 v -0.6 z M 665.7 128.2 c 3.2 -17.7 16.9 -35.6 45.7 -35.8 42.1 0.4 39.4 35.8 39.4 35.8 z M 518.2 130.7 l -25.1 -10.3 c -17.7 -7 -31.2 -12.2 -28.9 -19.6 1.3 -4.2 9.5 -7 33.7 -7 38.1 0 76.1 8.2 76.1 8.2 l 3.4 -34.8 c 0 0 -35.8 -7.8 -78.4 -8.2 -19.4 -0.2 -33.3 0.4 -46.6 2.3 -22.8 3.2 -60.9 13.1 -62.8 44.7 -1.9 32.5 36.7 46.6 60.3 56.3 l 19.6 7.8 c 22.3 8.9 32.9 12.2 32.5 18.8 -0.4 7.4 -15.8 8.4 -36.9 7.8 -37.1 -1.3 -76.3 -8.4 -76.3 -8.4 l -2.3 37.3 c 0 0 28.4 4.6 85.1 6.1 h 9.9 c 41.3 0 91.7 -6.5 97.1 -40.9 5.1 -31.6 -28.2 -45.5 -60.5 -60.1"/></symbol>
   <symbol id="lg" viewBox="0 6.7 24 10.6"><path d="M14.522 14.078h3.27v1.33h-4.847v-6.83h1.577v5.5zm6.74-1.274h1.284v1.195c-.236.09-.698.18-1.137.18-1.42 0-1.893-.721-1.893-2.186 0-1.398.45-2.221 1.869-2.221.791 0 1.24.248 1.612.722l.982-.903c-.6-.855-1.646-1.114-2.629-1.114-2.208 0-3.368 1.205-3.368 3.504 0 2.288 1.047 3.528 3.358 3.528 1.06 0 2.096-.27 2.66-.665V11.53h-2.739v1.274zM5.291 6.709a5.29 5.29 0 1 1 0 10.582 5.291 5.291 0 1 1 0-10.582m3.16 8.457a4.445 4.445 0 0 0 1.31-3.161v-.242l-.22.001H6.596v.494h2.662l-.001.015a3.985 3.985 0 0 1-3.965 3.708 3.95 3.95 0 0 1-2.811-1.165 3.952 3.952 0 0 1-1.164-2.811c0-1.061.414-2.059 1.164-2.81a3.951 3.951 0 0 1 2.81-1.164l.252.003v-.495l-.251-.003a4.475 4.475 0 0 0-4.47 4.469c0 1.194.465 2.316 1.309 3.161a4.444 4.444 0 0 0 3.16 1.31 4.444 4.444 0 0 0 3.162-1.31m-2.91-1.297V9.644H5.04v4.72h1.556v-.495H5.543zm-1.265-3.552a.676.676 0 1 0-.675.674.676.676 0 0 0 .675-.674"/></symbol>
+  <!-- Flags, drawn by hand at 3:2. Mexico's emblem is only suggested. -->
+  <symbol id="flag-china" viewBox="0 0 30 20"><path fill="#ee1c25" d="M0 0h30v20H0z"/><path fill="#ff0" d="M5.00 2.00L5.67 4.07L7.85 4.07L6.09 5.35L6.76 7.43L5.00 6.15L3.24 7.43L3.91 5.35L2.15 4.07L4.33 4.07zM9.14 2.51L9.62 1.97L9.25 1.34L9.91 1.63L10.39 1.08L10.33 1.80L11.00 2.09L10.29 2.25L10.22 2.97L9.85 2.35zM11.01 4.14L11.66 3.82L11.56 3.10L12.07 3.62L12.72 3.30L12.38 3.95L12.88 4.47L12.17 4.34L11.83 4.99L11.73 4.27zM11.04 6.73L11.76 6.70L11.96 6.00L12.21 6.68L12.94 6.66L12.37 7.10L12.62 7.79L12.01 7.38L11.44 7.83L11.64 7.13zM9.22 8.38L9.90 8.63L10.35 8.06L10.32 8.79L11.00 9.05L10.30 9.24L10.26 9.96L9.87 9.36L9.16 9.55L9.62 8.98z"/></symbol>
+  <symbol id="flag-japan" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></symbol>
+  <symbol id="flag-korea" viewBox="-36 -24 72 48"><path fill="#fff" d="M-36-24h72v48h-72z"/><g transform="rotate(-56.31)"><path stroke="#000" stroke-width="2" d="M-6-26H6M-6-22H6M-6-18H6M-6 18H6M-6 22H6M-6 26H6"/><path stroke="#fff" d="M0 17v10"/><circle r="12" fill="#cd2e3a"/><path fill="#0047a0" d="M0-12A6 6 0 0 0 0 0A6 6 0 0 1 0 12A12 12 0 0 1 0-12z"/></g><g transform="rotate(-123.69)"><path stroke="#000" stroke-width="2" d="M-6-26H6M-6-22H6M-6-18H6M-6 18H6M-6 22H6M-6 26H6"/><path stroke="#fff" d="M0-23.5v3M0 17v3.5M0 23.5v3"/></g></symbol>
+  <symbol id="flag-mexico" viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#006341" d="M0 0h10v20H0z"/><path fill="#ce1126" d="M20 0h10v20H20z"/><path fill="#7a4a1e" d="M15 5.8l.8 1.2 2.7-.9-.5 3.1-1.7 1.1-.4 1.6h-1.8l-.4-1.6-1.7-1.1-.5-3.1 2.7.9z"/><path fill="none" stroke="#3f7d3a" stroke-width=".9" stroke-linecap="round" d="M11.6 11c.6 3.4 6.2 3.4 6.8 0"/></symbol>
   <defs>
     <filter id="blur-big" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
     <filter id="blur-small" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
@@ -192,6 +224,19 @@
       <div class="wide" data-table="living"></div>
     </section>
 
+    <section class="group" aria-labelledby="origin-h">
+      <h3 id="origin-h">Where it comes from</h3>
+      <article class="stack">
+        <div class="cols end" style="--gap:10px 64px"><h4>Whatever the brand, it probably starts as a Chinese panel and is finished in Mexico</h4><p>The panel is the sheet of glass that makes the picture. In December 2025, 85% of all TVs shipped to the US came from Mexico. These are the usual routes for each brand. The label on the back says where a given set was made.</p></div>
+        <div class="wide" id="route"></div>
+      </article>
+      <article class="stack" style="--gap:26px">
+        <div class="cols end" style="--gap:10px 64px"><h4>Hisense is the only one with most of its staff outside the OECD</h4><p>The OECD is a group of 38 mostly high-income countries. South Korea, Japan, the US and Mexico are in it. China, Vietnam and India aren’t. These counts cover each whole company, not only the people who make TVs.</p></div>
+        <div class="key"><span class="tag"><span class="swatch" style="background:var(--muted)"></span>In an OECD country</span><span class="tag"><span class="swatch mixed"></span>Can’t tell from the company’s figures</span><span class="tag"><span class="swatch not-oecd"></span>Not in the OECD</span></div>
+        <div class="stack" id="staff" style="--gap:24px"></div>
+      </article>
+    </section>
+
     <section class="group" aria-labelledby="bugs-h">
       <h3 id="bugs-h">What might bug me later?</h3>
       <div class="cols" id="bugs"></div>
@@ -199,7 +244,9 @@
     <p class="small">* The 100-inch U7SG has a glossy screen, and RTINGS tested the matte 65-inch. Expect worse reflections than that review shows.</p>
   </section>
 
-  <footer><p class="small">Test results are from RTINGS: <a href="https://www.rtings.com/tv/reviews/hisense/u7sg">U7SG</a>, <a href="https://www.rtings.com/tv/reviews/lg/c6h-oled">C6H</a>, <a href="https://www.rtings.com/tv/reviews/sony/x90l-x90cl">X90CL</a>, <a href="https://www.rtings.com/tv/reviews/samsung/u8000h">U8000H</a>. It tested the U7SG at 65 inches, the C6H at 77 and the U8000H at 65, and applies most results to the sizes here. The big exception is glare. The 65-inch U7SG is matte and the 100-inch is glossy, so its reflection results are left out or marked. Zone counts are for these exact sizes, except the X90CL’s, which is our estimate. Prices were checked December 27, 2026: Best Buy for the U7SG (mounting included) and U8000H, and Amazon, as listed by RTINGS, for the C6H. The X90CL is discontinued. Logos are trademarks of their owners.</p></footer>
+  <footer><p class="small">Test results are from RTINGS: <a href="https://www.rtings.com/tv/reviews/hisense/u7sg">U7SG</a>, <a href="https://www.rtings.com/tv/reviews/lg/c6h-oled">C6H</a>, <a href="https://www.rtings.com/tv/reviews/sony/x90l-x90cl">X90CL</a>, <a href="https://www.rtings.com/tv/reviews/samsung/u8000h">U8000H</a>. It tested the U7SG at 65 inches, the C6H at 77 and the U8000H at 65, and applies most results to the sizes here. The big exception is glare. The 65-inch U7SG is matte and the 100-inch is glossy, so its reflection results are left out or marked. Zone counts are for these exact sizes, except the X90CL’s, which is our estimate. Prices were checked December 27, 2026: Best Buy for the U7SG (mounting included) and U8000H, and Amazon, as listed by RTINGS, for the C6H. The X90CL is discontinued.</p>
+    <p class="small" style="margin-top:12px">Origins describe each brand’s usual route, not a particular set. Panels: <a href="https://www.flatpanelshd.com/news.php?subaction=showfull&amp;id=1785302409">FlatpanelsHD</a> on 100-inch LCDs, <a href="https://www.lgdisplay.com/eng/attachment/download?originFileName=LPL-20F-2025_260428_v0.1.pdf&amp;s3FileName=2026-04-29%2FCRr1Lxy4LHoIairnuecOGXYcEiqiAURU.pdf">LG Display’s 2025 annual report</a> (peak monthly glass input of 91,000 sheets in Guangzhou and 35,000 in Paju, where some becomes monitors), <a href="https://finance.biggo.com/news/b8fafcdd-3648-46bb-8500-c365bc72b7a3">Omdia’s 2026 forecast</a> for Samsung and <a href="https://decodingthedragon.substack.com/p/232-why-does-china-ship-most-screens">RUNTO</a> for the LCD market. Assembly: <a href="https://omdia.tech.informa.com/blogs/2026/mar/how-will-the-us-10percent-global-tariffs-affect-tv-production-given-that-85percent-of-tvs-are-now-made-in-mexico">Omdia</a> on US shipments, SlashGear on <a href="https://www.slashgear.com/1766702/hisense-tvs-who-makes-where-built/">Hisense</a> and <a href="https://www.slashgear.com/1828762/lg-tvs-who-makes-where-built/">LG</a>, <a href="https://www.newspim.com/news/view/20250407000448">Samsung’s TV chief</a> and <a href="https://www.sec.gov/Archives/edgar/data/0000313838/000115752309006287/a6040031.htm">Sony’s 2009 filing</a> on Tijuana.</p>
+    <p class="small" style="margin-top:12px">Staff: <a href="https://www.samsung.com/global/sustainability/policy-file/AZA5bnDqHM8ALYNu/Samsung_Electronics_The_Number_of_Employees_ENG.pdf">Samsung Electronics’ count by country</a>, <a href="https://www.lg.com/content/dam/lge/global/sustainability/pdf/2025-2026_LGE_Sustainability_Report_EN.pdf#page=122">LG Electronics’ count by region</a>, Sony Group’s <a href="https://www.sony.com/en/SonyInfo/csr/library/reports/SustainabilityReport2025_E.pdf">2025 sustainability report</a> and <a href="https://www.sec.gov/Archives/edgar/data/313838/000119312526274893/d28719d20f.htm">2026 annual report</a>, and <a href="https://news.qq.com/rain/a/20240125A02KI000">Hisense’s chairman</a>. LG and Sony report by region, so we counted Europe as OECD, LG’s “Asia” and former Soviet countries as not, and left regions with a real mix as unclear. Logos are trademarks of their owners.</p></footer>
 </main>
 
 <script>
@@ -212,17 +259,25 @@
   const TVS = [
     { model: 'U8000H', brand: 'samsung', inches: 50, role: 'Benchmark: a $250 basic TV', color: '#bcc9cf', text: MUTED, w: 43.7, h: 25.4,
       count: '1', unit: 'light, for the whole screen', about: 'Every light is on whenever anything is. The shutters leak a little, so black looks gray.', alt: 'Exploded view: a fully lit backlight, a shutter layer and a color layer',
-      nits: [274, 274, 274, 274, 274], motion: 5.0, delay: 14.7, gamut: 47, accuracy: 6.2, price: '$249.99', runs: 'Samsung Tizen', from: 'Best Buy' },
+      nits: [274, 274, 274, 274, 274], motion: 5.0, delay: 14.7, gamut: 47, accuracy: 6.2, price: '$249.99', runs: 'Samsung Tizen', from: 'Best Buy',
+      split: [60, 0, 40], staff: 'South Korea 48%, Vietnam 18%, India 8%, China 6%, US 5%. 259,000 people at the end of 2025.',
+      home: 'South Korea', founded: 'Suwon, 1969', panels: 'About 54% of its LCD panels in 2026. The rest come from makers elsewhere, such as AUO in Taiwan.', built: 'Mostly Tijuana, with some from Vietnam. Other big plants are in Hungary and Brazil.' },
     { model: 'X90CL', brand: 'sony', inches: 85, role: 'Benchmark: a TV we know', color: GRAY, text: MUTED, w: 74.5, h: 42.8, zones: [14, 8],
       count: 'About 112', unit: 'zones that dim separately', about: 'Only the zones behind the moon light up. Each is bigger than 5 inches across, so the glow spreads.', alt: 'Exploded view: a backlight with a few large lit zones, a shutter layer and a color layer',
-      nits: [1141, 1254, 952, 765, 715], motion: 5.6, delay: 17.8, gamut: 69, accuracy: 9.3, price: 'Discontinued', runs: 'Google TV', from: 'No longer sold new' },
+      nits: [1141, 1254, 952, 765, 715], motion: 5.6, delay: 17.8, gamut: 69, accuracy: 9.3, price: 'Discontinued', runs: 'Google TV', from: 'No longer sold new',
+      split: [78, 18, 4], staff: 'Japan 51%, US 16%, rest of Asia-Pacific 14%, Europe 11%, China 4%. 112,000 people in March 2025. Sony has since spun off its bank and insurers, which helped cut Japan’s share to 45%.',
+      home: 'Japan', founded: 'Tokyo, 1946', unsure: true, panels: 'Probably. Sony doesn’t name its suppliers, but Chinese makers ship about 70% of all LCD TV panels.', built: 'Tijuana, at a plant Foxconn runs. Sony’s own main TV plant is in Malaysia.' },
     { model: 'U7SG', brand: 'hisense', inches: 100, role: 'Finalist', color: INK, text: INK, w: 87.8, h: 50.5, zones: [64, 36], angle: 23,
       count: '2,304', unit: 'zones that dim separately', about: 'Same parts, much smaller zones. The glow shrinks to a thin halo.', alt: 'Exploded view: a backlight with many small lit zones, a shutter layer and a color layer',
       nits: [1679, 2764, 2035, 1327, 788], motion: 6.7, delay: 11.6, gamut: 73, accuracy: 6.0, price: '$2,499.99', runs: 'Google TV', from: 'Best Buy, wall mounting included',
+      split: [0, 25, 75], staff: 'China 75%. Hisense doesn’t say where the other 25% are. About 100,000 people in January 2024.',
+      home: 'China', founded: 'Qingdao, 1969', panels: 'All 100-inch LCD panels come from two Chinese makers, BOE and HKC.', built: 'Rosarito. For the rest of the world, its main base is China.',
       bugs: ['Blotchy patches on plain areas like grass or ice, which RTINGS calls very distracting', 'A glossy screen at this size, so lamps and windows will show', 'Faint halos around subtitles', 'It weighs 137 lb'] },
     { model: 'C6H', brand: 'lg', inches: 83, role: 'Finalist', color: ORANGE, text: RUST, w: 72.5, h: 41.5, oled: true, angle: 47,
       count: '8.3 million', unit: 'pixels that make their own light', about: 'No backlight and no shutters. A black pixel is simply off, so there is nothing to leak.', alt: 'Exploded view: a layer of glowing pixels and a color layer',
       nits: [2841, 1978, 1049, 598, 338], motion: 9.6, delay: 10.0, gamut: 78, accuracy: 6.5, price: '$2,599.99', runs: 'LG webOS', from: 'Amazon, as listed by RTINGS',
+      split: [57, 12, 31], staff: 'South Korea 46%, Latin America 10%, China 9%, India 7%, the rest of Asia 13%. 74,000 people at the end of 2025.',
+      home: 'South Korea', founded: 'Busan, 1958', panels: 'About 72% of LG’s large OLED capacity is in Guangzhou. The rest is in Paju, South Korea.', built: 'Reynosa. Plants in Poland and Indonesia supply other regions.',
       bugs: ['A channel logo left on for hours every day can burn in', 'Slow camera pans can stutter', 'No Google TV, and its home screen shows ads'] },
   ];
   const [U8000H, X90CL, U7SG, C6H] = TVS;
@@ -382,6 +437,19 @@
 
   $('delay').innerHTML = TVS.map(t => `<div class="${t.role === 'Finalist' ? '' : 'bench'}">${tag(t, 10.5)}<i style="width:${(t.delay / 17.8 * 100).toFixed(0)}%;background:${t.color}"></i><strong>${t.delay.toFixed(1)} ms</strong></div>`).join('');
   $('prices').innerHTML = TVS.map(t => `<div class="price" style="border-color:${t.color}"><p style="font-weight:700;margin-bottom:4px">${tag(t, 12.5)}</p><p class="big">${t.price}</p><p>${t.runs}</p><p class="small">${t.from}</p></div>`).join('');
+  const FLAGS = { China: 'china', Japan: 'japan', 'South Korea': 'korea', Mexico: 'mexico' };
+  const flag = country => `<svg class="flag true-color" width="33" height="22" aria-hidden="true"><use href="#flag-${FLAGS[country]}"/></svg>`;
+  // Neighbors from the same country share one cell on the left
+  const ROUTE = [U7SG, C6H, U8000H, X90CL];
+  $('route').innerHTML = `<table class="route"><thead><tr><th scope="col" colspan="2" style="width:31%">Company started in</th><td style="width:5%"></td><th scope="col">Most panels made in<span class="big">${flag('China')}China</span></th><td style="width:5%"></td><th scope="col">Most US sets assembled in<span class="big">${flag('Mexico')}Mexico</span></th></tr></thead><tbody>${ROUTE.map((t, i) => {
+    const same = ROUTE.filter(o => o.home === t.home).length, first = ROUTE[i - 1]?.home !== t.home, last = ROUTE[i + 1] && ROUTE[i + 1].home !== t.home;
+    const link = unsure => `<td class="link" aria-hidden="true"><i class="${unsure ? 'unsure' : ''}" style="border-color:${t.color}"></i></td>`;
+    return `<tr class="${t.role === 'Finalist' ? '' : 'bench'}">${first ? `<td class="home${i + same < ROUTE.length ? ' ends' : ''}" rowspan="${same}">${flag(t.home)}${t.home}</td>` : ''}<th scope="row" class="${last ? 'ends' : ''}">${logoLine(t, 14)}${t.founded}</th>${link(t.unsure)}<td>${t.panels}</td>${link()}<td>${t.built}</td></tr>`;
+  }).join('')}</tbody></table>`;
+  $('staff').innerHTML = ROUTE.map(t => {
+    const [oecd, mixed, not] = t.split, part = (n, name, style = '') => n ? `<span class="${name}" style="width:${n}%;${style}">${n < 10 ? '' : n + '%'}</span>` : '';
+    return `<div class="staff ${t.role === 'Finalist' ? '' : 'bench'}">${logo(t, 15)}<div class="split" role="img" aria-label="${oecd}% in OECD countries, ${mixed}% unclear, ${not}% outside the OECD" style="color:${INK}">${part(oecd, 'oecd', `background:${t.color};color:${t.role === 'Finalist' ? '#fff' : INK}`)}${part(mixed, 'mixed')}${part(not, 'not-oecd')}</div><p class="small">${t.staff}</p></div>`;
+  }).join('');
   $('bugs').innerHTML = [U7SG, C6H].map(t => `<div class="bugs" style="border-color:${t.color}"><h4>${tag(t, 18)}</h4><ul>${t.bugs.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('');
 
   document.querySelectorAll('[data-table]').forEach(el => {

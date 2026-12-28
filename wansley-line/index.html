@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walk the 35.6 Miles Georgia Power Wants</title>
+  <meta name="description" content="Georgia Power's planned Ashley Park–Wansley power line, mile by mile: what is on the ground now, what it could carry, and what holds up in the arguments over it." />
+  <meta name="darkreader-lock" />   <!-- the page is already dark, and recoloring would spoil the maps and photos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: only dark;
+      --ink: #10170f;        /* dark ground, and text on the light sections */
+      --paper: #edf2ea;      /* light ground, and text on the dark sections */
+      --soft: #c6d1c2;       /* body text on dark */
+      --faint: #b4c0b0;      /* small labels on dark */
+      --pink: #ff4f9a;       /* surveyors' tape: the proposed line */
+      --sign: #0b6b3a;       /* mile-marker green */
+      --yellow: #ffd23f;     /* data centers */
+      --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    }
+    body { background: var(--ink); color: var(--paper); font: 400 18px/1.5 Barlow, 'Helvetica Neue', Arial, sans-serif; }
+    svg, img { display: block; }
+    a { color: #ff9cc6; }
+    a:hover { color: #ffd0e3; }
+    .light a { color: #8a1450; }
+    .light a:hover { color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+    .light :focus-visible { outline-color: var(--ink); }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+    .light { background: var(--paper); color: var(--ink); }
+    h1, h2, .display { font-family: var(--display); font-weight: 700; }
+    h2 { font-size: clamp(40px, 5vw, 64px); line-height: 1; text-wrap: balance; }
+    h3 { font-size: 24px; font-weight: 600; line-height: 1.25; }
+    .soft { color: var(--soft); }
+    .note { font-size: 16px; color: var(--soft); max-width: 92ch; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+    /* Header: title on the left, the line and the state on the right */
+    header .wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between; padding-top: 56px; padding-bottom: 40px; }
+    .intro { flex: 999 1 560px; min-width: 0; }
+    h1 { font-size: clamp(52px, 6.6vw, 94px); line-height: .94; text-wrap: balance; margin-bottom: 20px; }
+    .intro p { max-width: 60ch; font-size: 20px; color: var(--soft); }
+    .maps { flex: 1 1 380px; max-width: 500px; min-width: 0; }
+    .maps > svg { width: 100%; background: #1a2418; margin-bottom: 16px; }
+    .maps div { display: flex; gap: 20px; align-items: center; font-size: 15px; color: var(--faint); }
+    .maps div svg { width: 140px; flex: none; }
+    .maps text { font-family: Barlow, Arial, sans-serif; font-weight: 600; fill: var(--paper); }
+    .maps .halo text { stroke: #1a2418; stroke-width: 9; paint-order: stroke; stroke-linejoin: round; font-size: 35px; }
+    .maps .halo .county { font-weight: 400; font-size: 33px; fill: #b9c6b4; }
+
+    /* The aerial strip: 8 photos end to end, 26,976px wide, slid under a fixed line */
+    #strip { position: relative; height: 340px; overflow: hidden; background: #24321f; cursor: grab; touch-action: pan-y; user-select: none; }
+    #strip.dragging { cursor: grabbing; }
+    #photos, #flags { position: absolute; top: 0; left: 50%; display: flex; width: 26976px; height: 100%; will-change: transform; }
+    #flags { pointer-events: none; }
+    #photos img { width: 3372px; height: 340px; flex: none; pointer-events: none; }
+    #strip .corridor { position: absolute; inset: 159px 0 auto; height: 22px; background: rgb(255 79 154 / .38); border: solid var(--pink); border-width: 1.5px 0; }
+    #strip .here { position: absolute; inset: 0 auto 0 50%; width: 2px; margin-left: -1px; background: #fff; }
+    #strip .tag { position: absolute; background: var(--ink); padding: 6px 12px; font-size: 15px; }
+    #strip .tag.what { left: 16px; top: 16px; }
+    #strip .tag.scale { left: 16px; bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    #strip .tag.scale i { width: 190px; height: 6px; border: 2px solid #fff; border-top: 0; }
+    #strip .tag.scale .short { display: none; }
+    #gmaps { right: 16px; bottom: 16px; min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+
+    .readout { display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: center; padding: 24px 0 20px; }
+    .mile { flex: none; min-width: 146px; padding: 8px 18px 10px; border: 3px solid #fff; border-radius: 10px; background: var(--sign); color: #fff; text-align: center; font: 600 20px/1.1 var(--display); }
+    .mile b { display: block; font-size: 52px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .readout dl { display: contents; }
+    .readout dl div { flex: 1 1 190px; }
+    .readout dl .stretch { flex: 2 1 340px; min-height: 132px; }
+    dt, .band-name { font-size: 15px; color: var(--faint); }
+    dd { font-size: 24px; font-weight: 600; line-height: 1.35; }
+    .stretch dd { font-size: 18px; font-weight: 400; line-height: 1.5; }
+
+    input[type=range] { appearance: none; display: block; width: 100%; height: 44px; background: none; cursor: ew-resize; }
+    input[type=range]::-webkit-slider-runnable-track { height: 4px; background: #5c6b59; }
+    input[type=range]::-moz-range-track { height: 4px; background: #5c6b59; }
+    input[type=range]::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -11px; border: 3px solid var(--ink); border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 2px var(--pink); }
+    input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 2px solid var(--ink); border-radius: 50%; background: var(--pink); }
+    .ends { display: flex; justify-content: space-between; gap: 20px; font-size: 15px; color: var(--soft); padding-bottom: 14px; }
+    .ends span:last-child { text-align: right; }
+
+    /* Stops above the slider, landmarks below it. --at is a share of the route; 13px is half the slider's thumb. */
+    #pins, #marks { position: relative; }
+    #pins > *, #marks > * { position: absolute; left: calc(13px + (100% - 26px) * var(--at)); transform: translateX(-50%); }
+    #pins { height: 26px; margin-bottom: -12px; }
+    .num { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--yellow); color: var(--ink); font: 700 17px/1 var(--display); }
+    #pins .num { cursor: pointer; }
+    #pins .num::after { content: ""; position: absolute; top: 24px; width: 2px; height: 10px; background: var(--yellow); }
+    .near .num, #pins .near { background: #fff; box-shadow: 0 0 0 3px var(--pink); }
+    #marks { height: 40px; margin-top: -8px; font-size: 15px; line-height: 1.2; color: var(--soft); white-space: nowrap; }
+    #marks > *::before { content: ""; display: block; width: 1px; height: 9px; margin: 0 auto 3px; background: #8fa08a; }
+    .stops { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .stops button { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 6px 14px 6px 9px; border: 2px solid #5c6b59; border-radius: 8px; background: none; color: var(--paper); font: 500 17px/1.2 Barlow, Arial, sans-serif; text-align: left; cursor: pointer; }
+    .stops button:hover, .stops .near button { border-color: var(--paper); }
+    .stops .num { flex: none; }
+    .stops + .note { padding-top: 10px; }
+    .flag { position: absolute; text-wrap: balance; display: flex; align-items: center; gap: 8px; width: max-content; max-width: 250px; transform: translateX(-50%); padding: 6px 12px; background: var(--ink); font-size: 15px; line-height: 1.25; }
+    .flag .num { flex: none; margin-left: -5px; }
+    .flag.north { top: 66px; }
+    .flag.south { bottom: 66px; }
+
+    /* Bands: the whole route as a bar, west to east */
+    .bands { padding: 18px 0 64px; }
+    .band-name { padding: 14px 0 4px; }
+    .band { display: flex; gap: 2px; height: 30px; font-size: 15px; font-weight: 600; line-height: 30px; }
+    .band > span { min-width: 0; overflow: hidden; white-space: nowrap; color: var(--ink); }
+    .band > span:not(:empty) { padding: 0 9px; }
+    #land { gap: 0; }
+    .beside { background: #4a5a46; }
+    .band > .beside { color: var(--paper); }
+    .new { background: var(--pink); }
+    .yates { background: #ffb3d1; }
+    .key { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 16px; color: var(--soft); padding-top: 10px; }
+    .key span { display: flex; align-items: center; gap: 8px; }
+    .key i { flex: none; width: 16px; height: 16px; }
+    .key.phone { display: none; }
+
+    .half { padding-top: 72px; padding-bottom: 72px; }
+    .half h2 { max-width: 20ch; margin-bottom: 32px; }
+    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 32px 36px; }
+    .cols .display { font-size: 34px; line-height: 1.1; margin-bottom: 8px; }
+    .cols h3 { margin-bottom: 6px; }
+
+    /* Capacity */
+    .capacity { padding-top: 80px; padding-bottom: 80px; }
+    .limit { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; }
+    .limit > div:last-child { flex: 1 1 460px; min-width: 0; }
+    .limit h2 { margin-bottom: 14px; }
+    .limit p { max-width: 64ch; }
+    .plate { flex: none; padding: 7px; border-radius: 14px; background: #fff; color: var(--ink); text-align: center; font: 600 34px/1 var(--display); }
+    .plate div { border: 4px solid var(--ink); border-radius: 9px; padding: 14px 30px 18px; }
+    .plate b { display: block; font-size: 104px; line-height: .95; font-weight: 700; }
+    .scale { margin-top: 48px; }
+    .scale > h3 { font-size: 22px; margin-bottom: 8px; }
+    .full { --gap: 4px; position: relative; display: flex; height: 88px; }
+    .full::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0, transparent calc(2.643% - var(--gap)), var(--ink) calc(2.643% - var(--gap)), var(--ink) 2.643%); }
+    .hatch { background: repeating-linear-gradient(135deg, var(--yellow) 0, var(--yellow) 7px, #5f6f3a 7px, #5f6f3a 14px); }
+    .bar { display: flex; gap: 3px; height: 44px; font-weight: 600; line-height: 44px; color: var(--ink); white-space: nowrap; }
+    .bar > span { overflow: hidden; }
+    .bar > span:not(:empty) { padding: 0 8px; }
+    .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 26px 40px; padding: 18px 0 12px; font-size: 17px; }
+    .parts.two { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
+    .parts h4 { display: flex; gap: 10px; align-items: baseline; font: 700 26px/1.1 var(--display); margin-bottom: 6px; }
+    .parts h4 i { flex: none; width: 16px; height: 16px; }
+    .parts h4 small { font-size: inherit; font-weight: 500; color: var(--faint); }
+    .parts p { color: var(--soft); }
+    .parts p + p { margin-top: 6px; color: var(--paper); }
+    .parts strong { font-weight: 600; }
+    .parts a { font-size: 16px; }
+    .hollow { border: 2px solid var(--yellow); }
+    .capacity .cols { margin-top: 48px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 28px 48px; }
+
+    /* Claims */
+    .claims { padding-top: 80px; padding-bottom: 64px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+    .filters button { min-height: 44px; padding: 8px 18px; border: 2px solid var(--ink); border-radius: 8px; background: none; color: var(--ink); font: 600 18px/1.3 Barlow, Arial, sans-serif; cursor: pointer; }
+    .filters button[aria-pressed=true] { background: var(--sign); border-color: var(--sign); color: #fff; }
+    .claims .key { color: #46523f; padding: 0 0 22px; }
+    .claims .key svg { width: 18px; height: 18px; }
+    .claim { display: flex; flex-wrap: wrap; gap: 12px 48px; border-top: 2px solid var(--ink); padding: 26px 0 30px; }
+    .claim[hidden] { display: none; }
+    .claim > div { flex: 1 1 340px; min-width: 0; }
+    .claim > div + div { flex: 2 1 460px; }
+    .claim .who { font-size: 16px; color: #46523f; }
+    .claim h3 { font: 700 36px/1.05 var(--display); text-wrap: balance; margin-top: 2px; }
+    .verdict { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 600; }
+    .verdict svg { width: 22px; height: 22px; flex: none; }
+    .claim p + p { margin-top: 10px; max-width: 66ch; }
+    .claim .source { font-size: 16px; }
+
+    .sides { padding-top: 72px; padding-bottom: 72px; }
+    .dates { background: var(--pink); color: var(--ink); }
+    .dates ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 32px 24px; padding-top: 56px; padding-bottom: 56px; font-weight: 500; }
+    .dates b { display: block; font: 700 40px/1 var(--display); }
+    footer p { max-width: 95ch; padding: 40px 0 56px; font-size: 15px; color: var(--faint); }
+
+    @media (max-width: 700px) {
+      .wrap { padding-left: 20px; padding-right: 20px; }
+      header .wrap { padding-top: 36px; gap: 32px; }
+      /* labels, or parts of them, that cannot fit inside a narrow bar */
+      .wide { display: none; }
+      .opt { font-size: 0; padding: 0 !important; }
+      .full { --gap: 2px; }
+      #pins .num { width: 18px; height: 18px; font-size: 13px; }
+      #pins .num::after { top: 18px; height: 16px; }
+      .flag { max-width: 200px; }
+      #strip .tag.scale i { width: 95px; }
+      #strip .tag.scale .short { display: inline; }
+      .key.phone { display: flex; }
+      .readout { gap: 18px 24px; }
+      .readout dl div { flex-basis: 40%; }
+      .readout dl .stretch { flex-basis: 100%; }
+      .maps div svg { width: 110px; }
+      .maps .halo text { font-size: 44px; }
+      .maps .halo .county { font-size: 40px; }
+      .claim h3 { font-size: 32px; }
+    }
+    @media (max-width: 370px) { #strip .tag.scale { display: none; } }   /* no room beside the Google Maps link */
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="intro">
+      <h1>Walk the 35.6&nbsp;miles Georgia&nbsp;Power wants</h1>
+      <p>A new 500-kilovolt power line would run from Plant Wansley to a substation in Fayette County. It crosses more than 330 parcels, and 20 to 30 homes would come down. Nothing has been built yet. Drag along the route to see what is there today.</p>
+    </div>
+    <div class="maps">
+      <svg viewBox="70 90 1070 370" role="img" aria-label="Map of the proposed line from Plant Wansley in the west to Ashley Park in the east. A white dot marks the mile chosen on the slider.">
+        <g fill="none" stroke-linejoin="round">
+          <path stroke="#5c6b59" stroke-width="2.5" d="M149.4 358.6L0.0 356.9L0.0 486.6L190.1 486.6L149.4 358.6ZM1198.9 213.7L1199.2 180.7L1176.1 149.6L1176.7 135.5L1174.0 114.0L1165.7 93.7L1131.8 93.2L1106.8 99.2L1080.3 106.8L1044.9 114.8L1004.8 126.7L1004.8 124.6L1003.0 125.0L1002.9 127.3L924.5 151.6L912.7 153.8L892.6 159.9L890.0 162.6L886.7 170.7L882.3 173.0L875.6 173.9L870.8 178.8L869.0 186.9L870.6 190.7L864.8 196.3L865.5 199.4L862.8 200.5L860.1 213.9L856.1 223.1L852.8 227.7L853.4 228.5L850.8 235.1L846.8 239.7L842.8 241.4L839.7 246.9L838.0 247.2L836.2 250.2L835.1 254.6L839.1 262.2L841.3 264.2L841.4 267.9L838.9 273.2L835.2 276.1L838.1 280.0L834.7 283.5L835.0 286.3L838.0 288.4L835.3 291.3L836.2 295.9L835.0 304.7L839.3 309.0L835.9 313.1L837.0 320.6L835.6 323.7L836.0 326.2L834.3 327.8L836.8 330.6L836.4 333.7L840.8 337.2L842.7 345.1L842.2 348.9L846.7 358.5L848.5 365.0L847.6 375.1L849.8 381.7L847.6 382.5L848.7 384.1L846.9 385.6L848.8 387.8L849.8 394.7L852.0 397.3L855.0 397.4L859.2 409.3L866.3 411.7L864.1 415.3L864.4 417.3L865.7 419.5L870.5 422.6L866.9 424.9L866.3 427.2L868.6 428.6L869.4 426.6L871.4 426.7L870.2 429.9L874.8 431.2L879.7 437.6L880.1 440.1L883.9 440.2L886.2 443.1L885.3 446.5L887.1 452.0L888.1 451.8L888.1 449.5L891.5 450.0L893.8 455.2L895.2 455.5L896.2 458.5L894.9 463.3L895.1 469.6L896.9 471.1L895.9 472.7L897.4 473.8L896.9 474.8L898.5 475.2L897.8 477.2L900.0 478.9L897.7 479.0L897.8 480.5L901.5 481.8L905.1 486.6L1200.0 486.6L1200.0 213.7L1198.9 213.7ZM342.7 45.7L476.4 44.9L476.5 38.9L486.6 39.0L486.5 45.3L513.2 44.3L515.1 30.2L519.6 17.3L527.1 10.2L534.6 0.0L344.0 0.0L342.7 45.7ZM901.5 481.8L897.8 480.5L897.7 479.0L900.0 478.9L897.8 477.2L898.5 475.2L896.9 474.8L897.4 473.8L895.9 472.7L896.9 471.1L895.1 469.6L894.9 463.3L896.2 458.5L895.2 455.5L893.8 455.2L891.5 450.0L888.1 449.5L888.1 451.8L887.1 452.0L885.3 446.5L886.2 443.1L883.9 440.2L880.1 440.1L879.7 437.6L874.8 431.2L870.2 429.9L871.4 426.7L869.4 426.6L868.6 428.6L866.3 427.2L866.9 424.9L870.5 422.6L865.7 419.5L864.4 417.3L864.1 415.3L866.3 411.7L859.2 409.3L855.0 397.4L852.0 397.3L849.6 394.3L848.8 387.8L846.9 385.6L848.7 384.1L847.6 382.5L849.8 381.7L847.6 375.1L848.5 365.0L846.7 358.5L842.2 348.9L842.7 345.1L840.8 337.2L836.4 333.7L836.8 330.6L834.3 327.8L836.0 326.2L835.6 323.7L837.0 320.6L835.9 313.1L839.3 309.0L835.0 304.7L836.2 295.9L835.3 291.3L838.0 288.4L835.0 286.3L834.7 283.5L838.1 280.0L835.2 276.1L838.9 273.2L841.4 267.9L841.3 264.2L839.1 262.2L835.0 254.0L837.0 248.7L839.7 246.9L842.5 241.7L846.8 239.7L850.8 235.1L853.4 228.5L852.8 227.7L856.1 223.1L860.0 214.2L862.8 200.5L865.5 199.4L864.6 197.0L865.8 195.5L845.1 194.4L844.7 177.1L769.4 176.3L766.5 176.3L766.5 177.6L764.9 176.4L758.8 176.6L758.8 177.7L757.3 177.7L757.1 180.3L754.8 180.4L754.6 177.8L723.6 176.4L655.1 178.4L439.1 177.6L437.3 197.3L431.8 209.6L426.4 213.9L411.9 218.5L398.7 216.8L394.1 217.8L381.7 231.2L362.2 246.8L348.6 252.1L337.9 264.9L337.0 270.6L338.3 281.9L336.4 286.6L323.4 290.7L319.1 294.8L316.8 302.0L316.9 305.6L319.0 309.9L316.8 315.2L314.5 317.3L296.6 323.4L290.5 333.4L286.9 334.8L276.7 335.3L272.2 333.1L263.9 326.0L256.8 329.4L236.3 309.4L224.3 302.9L216.1 294.6L210.1 291.7L204.9 291.3L200.8 293.1L195.9 300.4L196.3 303.7L202.6 315.7L203.1 320.3L201.9 323.4L181.4 338.5L156.7 346.9L153.2 349.5L149.4 358.6L190.1 486.6L905.1 486.6L901.5 481.8ZM527.1 10.2L518.5 19.2L515.1 30.2L513.6 43.0L511.5 48.9L490.2 62.7L484.3 69.2L479.9 87.6L471.8 98.5L471.1 104.2L474.4 108.9L483.4 116.1L491.6 135.6L498.5 143.0L502.4 149.1L503.4 152.7L502.0 156.5L493.5 164.7L479.9 172.7L471.6 173.2L450.9 169.8L442.7 173.3L439.1 177.6L655.1 178.4L723.6 176.4L754.6 177.8L754.8 180.4L757.1 180.3L757.3 177.7L758.8 177.7L758.8 176.6L764.9 176.4L766.5 177.6L766.5 176.3L769.4 176.3L844.7 177.1L845.1 194.4L853.5 194.3L853.5 195.7L866.3 195.4L870.6 190.7L869.0 186.9L870.8 178.8L875.6 173.9L882.3 173.0L886.7 170.7L890.0 162.6L892.6 159.9L912.7 153.8L924.5 151.6L1002.9 127.3L1003.0 125.0L1004.8 124.6L1004.8 126.7L1044.9 114.8L1131.8 93.2L1132.5 0.0L534.6 0.0L527.1 10.2ZM200.2 325.2L202.7 322.3L202.6 315.7L196.3 303.7L195.9 300.4L200.8 293.1L206.9 291.2L216.1 294.6L224.3 302.9L236.3 309.4L256.8 329.4L263.9 326.0L272.2 333.1L276.7 335.3L286.9 334.8L290.5 333.4L296.6 323.4L314.5 317.3L316.8 315.2L319.0 309.9L316.9 305.6L316.8 302.0L319.1 294.8L323.4 290.7L336.4 286.6L338.3 281.9L337.0 270.6L337.9 264.9L348.6 252.1L362.2 246.8L381.7 231.2L394.1 217.8L398.7 216.8L411.9 218.5L428.7 212.7L431.8 209.6L435.8 201.8L438.2 192.9L439.1 177.6L442.7 173.3L448.6 170.3L453.6 169.6L471.6 173.2L479.9 172.7L496.9 162.2L503.2 154.5L502.4 149.1L498.5 143.0L491.6 135.6L483.4 116.1L474.4 108.9L471.1 104.2L470.9 101.3L473.1 96.3L479.9 87.6L482.6 74.0L485.4 67.3L501.4 54.8L510.2 50.4L513.2 44.3L486.5 45.3L486.6 39.0L476.5 38.9L476.4 44.9L342.7 45.7L344.0 0.0L0.0 0.0L0.0 356.9L149.4 358.6L154.5 348.0L178.5 339.7L185.3 336.0L200.2 325.2Z"/>
+          <path stroke="#4f8fb5" stroke-width="7" d="M25.2 0.0L23.6 1.6L16.8 1.7L14.8 4.2L12.4 5.5L10.1 5.9L4.0 5.3L3.6 9.1L1.4 11.3L0.0 11.0M534.1 0.0L524.8 12.3L520.8 15.4L518.0 20.2L515.2 29.4L513.6 44.4L511.7 49.2L492.8 61.0L485.8 66.6L484.1 69.0L480.0 87.1L478.8 89.6L472.0 98.0L470.8 101.4L471.0 103.1L474.0 108.6L475.8 110.3L479.9 112.4L484.9 117.1L490.0 132.9L499.0 143.8L502.0 148.5L502.8 150.2L503.1 154.3L502.7 155.5L499.5 159.4L494.5 164.1L480.9 172.5L474.3 173.4L470.4 173.2L455.7 169.6L446.6 171.0L443.2 172.8L440.3 175.7L439.4 177.6L437.5 195.2L434.1 205.7L431.4 209.9L428.4 212.5L424.6 214.6L410.1 218.6L401.3 216.9L396.4 217.0L393.9 217.9L378.3 234.7L366.8 243.6L359.5 247.9L350.5 250.6L340.2 261.4L337.2 266.3L336.7 270.8L338.1 279.5L337.6 284.6L336.6 286.5L331.8 288.5L324.1 290.6L321.5 292.1L319.0 295.2L317.5 298.4L316.6 305.2L318.6 309.0L318.0 314.0L315.9 316.8L298.0 322.5L292.8 327.8L291.9 331.7L290.0 333.7L285.2 335.7L277.1 335.6L272.4 334.1L266.6 327.9L263.7 326.1L260.8 328.5L256.0 329.5L251.0 323.9L242.2 316.1L237.1 310.7L230.2 306.0L224.3 303.2L221.7 301.3L214.4 293.8L206.5 291.5L204.0 291.9L199.9 293.8L196.7 298.2L195.4 302.7L200.1 310.7L202.8 317.2L203.3 321.0L202.7 322.6L183.3 337.8L178.5 339.8L155.4 347.0L152.5 350.0L145.8 370.3L146.6 380.4L146.0 382.7L143.5 385.7L136.8 389.9L133.3 392.8L123.6 403.0L120.9 406.9L119.7 412.9L118.3 432.3L117.5 434.7L115.6 437.1L100.8 448.8L92.2 453.5L86.3 455.1L76.7 456.0L73.4 458.2L70.2 462.8L70.6 465.0L72.8 467.4L85.9 472.3L98.1 479.0L100.0 482.3L99.4 485.0L98.1 486.6"/>
+          <path stroke="#465443" stroke-width="8" d="M1063.8 0.0L1034.9 21.5L1008.5 47.5L996.6 62.1L991.8 66.5L983.4 71.6L907.6 111.1L874.3 134.3L855.0 145.3L835.7 160.7L829.9 169.4L811.9 203.7L793.5 224.8L758.0 271.8L742.4 297.8L720.6 318.6L691.8 335.0L667.0 352.7L662.2 357.7L639.1 395.3L613.5 426.1L610.7 430.9L607.3 440.9L600.0 486.6M600.6 486.6L607.9 440.6L610.6 432.3L613.3 427.5L640.6 393.7L662.4 357.9L667.2 352.9L690.9 336.0L721.5 318.4L742.2 298.7L745.5 294.6L760.4 269.3L794.4 224.3L811.9 204.3L833.5 164.1L836.7 160.3L853.0 147.3L873.8 135.3L907.9 111.5L991.7 67.3L996.5 63.0L1010.1 46.5L1035.3 21.7L1064.4 0.0"/>
+          <path stroke="#8fa08a" stroke-width="2.5" stroke-dasharray="9 7" d="M554.0 486.6L552.5 471.9L553.5 470.5M499.4 336.7L500.8 336.6L501.6 339.2L519.5 341.2L573.0 359.2L644.8 369.5L644.3 370.1M644.3 370.1L624.5 392.3L623.1 392.2M132.7 381.9L141.0 374.1L141.1 361.6L146.9 355.4L155.4 358.9L184.3 359.0L192.9 350.2L257.5 351.5L277.0 350.6L310.8 333.0L333.8 299.2L333.4 295.7L335.6 281.3L341.8 283.5L345.2 282.1M660.8 407.0L661.4 406.7L659.6 402.6L660.8 398.8L662.7 388.5L684.2 422.9L730.7 450.4L767.9 470.5L792.7 486.6M345.1 281.9L342.1 283.2L339.3 280.9L334.2 279.0L333.0 248.9L322.6 235.1L251.9 203.8L246.8 198.6L186.8 175.3L186.1 174.6M822.0 172.1L821.1 172.6M821.1 172.6L798.5 183.2L765.0 189.8L730.5 189.5L666.7 205.6L581.6 225.3L471.6 267.7L404.2 282.5L379.0 287.0L352.3 294.0L345.4 290.8L342.2 284.2L345.6 282.8M841.0 164.4L839.2 164.8M985.5 108.4L1038.8 93.6L1044.7 93.8L1044.7 92.0L1053.7 89.3M1053.7 89.3L1122.8 69.0L1143.3 52.1L1200.0 22.7M841.4 164.5L844.1 163.3L844.7 188.3L844.6 211.6L861.0 217.6L866.9 222.4L868.9 222.7L870.4 223.9M870.4 223.9L873.8 225.2L878.3 225.6L878.3 222.9L889.7 223.1L889.6 228.8L911.1 228.9L912.1 226.3L913.7 226.3M848.3 161.1L877.7 149.0L906.0 139.4L985.2 108.5M841.2 164.1L842.0 163.3L847.9 160.9M841.3 164.2L848.0 161.2M848.2 160.8L849.7 160.1M839.2 164.8L840.9 164.2M839.2 164.8L822.0 172.1M504.4 456.3L502.5 456.2L498.6 454.3L494.6 459.2L491.1 457.5L486.9 466.3L481.2 470.2L479.8 474.8L475.6 477.9L458.0 459.1L458.0 454.4L459.8 454.4L459.9 449.4L463.6 449.0L463.5 447.9M463.2 447.9L463.3 448.8L459.6 449.1L459.5 454.1L457.7 454.1L457.7 458.8L445.6 446.0L424.2 420.7L396.1 389.0L372.2 335.9L346.3 298.1L344.2 299.4M344.2 299.4L343.9 299.6M481.7 486.6L475.1 477.8L445.4 446.2L423.9 420.9L395.8 389.2L371.9 336.0L346.3 298.7L344.3 299.6M344.3 299.6L344.0 299.7M482.2 486.6L475.8 478.2L480.2 474.8L481.7 470.5L486.6 467.7L491.2 457.9L495.7 459.9L503.0 461.2L505.0 457.7L504.2 456.5M118.7 396.3L125.8 389.0L122.8 386.5M122.6 386.3L123.1 386.0L127.2 390.0L131.2 386.0L131.4 383.4L141.0 374.5L140.6 398.5L141.1 420.5L144.1 467.9L143.3 470.1L143.5 472.3L143.8 477.6L144.9 479.9L145.3 486.6M114.2 399.6L114.8 400.3L118.7 396.3M110.9 395.6L111.7 394.8L113.0 394.5L115.0 392.6L118.7 396.3M122.5 386.2L123.1 385.6L127.3 389.5L130.9 385.9L131.1 383.3L132.7 381.9M132.7 381.9L131.7 380.7M592.0 365.2L592.1 362.6L572.9 359.9L519.4 341.9L483.0 337.8L415.5 308.4L390.2 303.9L378.7 287.8L352.3 294.8L345.3 291.6L343.2 292.4L346.3 297.6L344.0 299.3M344.0 299.3L343.8 299.4M343.7 299.3L343.9 299.1M343.9 299.1L345.8 297.4L342.8 292.3L345.4 291.2L352.4 294.4L379.3 287.4L390.6 303.2L415.6 307.7L483.2 337.2L501.3 339.2L500.6 336.9L499.4 336.9M647.5 368.4L645.8 370.3L644.3 370.1M644.3 370.1L592.4 362.7L592.3 365.1M344.2 299.9L344.4 299.8M344.4 299.8L346.2 299.1L371.6 336.2L395.5 389.4L423.6 421.1L445.1 446.5L474.9 478.0L481.3 486.6M345.3 282.3L340.3 284.5L340.7 290.2L344.9 297.3L343.7 298.7M343.7 298.7L343.5 298.9M343.6 299.1L343.8 298.9M343.8 298.9L345.3 297.3L341.1 290.2L340.5 284.6L345.5 282.5M0.0 65.1L1.0 65.1M1.0 65.1L4.5 65.1M4.5 65.1L7.5 65.1M7.5 65.1L11.0 65.2L10.5 69.5L10.8 70.9M1200.0 207.5L1194.9 196.3L1186.2 196.0L1185.5 191.2L1182.2 179.4L1182.4 174.4L1183.5 173.7L1197.3 144.5L1196.7 143.1L1194.6 142.8M1194.6 142.8L1194.7 142.5M1194.7 142.5L1194.7 142.4M1194.7 142.4L1195.0 142.4M1194.7 142.4L1194.6 142.4M1194.6 142.4L1194.7 142.5M1194.7 142.5L1197.9 143.0L1200.0 137.5M1200.0 305.7L1198.4 309.3L1182.5 309.1L1167.5 314.3L1162.6 314.6L1162.6 316.0L1159.4 317.0L1154.9 324.3M1154.9 324.3L1155.1 324.5M1155.1 324.5L1155.3 324.6M1155.3 324.6L1155.6 324.4M1155.3 324.6L1155.5 324.3M1155.1 324.5L1155.3 324.2M1154.9 324.3L1153.3 326.8L1143.4 336.2L1143.6 338.7L1145.9 347.1L1108.1 392.1L1098.1 407.5L1098.8 407.9M1098.7 408.0L1098.0 407.7L1047.0 485.3M1047.0 485.3L1046.1 486.6M1098.8 407.9L1098.8 408.1M1098.8 408.1L1098.9 408.3M1098.7 408.0L1098.8 408.1M1047.0 485.3L1046.7 485.0L1047.5 482.7L1036.7 481.0L1035.3 480.2L1022.4 479.8L1022.5 463.2L1013.5 463.1L1014.2 440.0L1005.2 440.0L1004.3 438.4M1053.7 89.3L1052.7 86.7L1051.6 87.0M1051.6 87.0L1051.2 87.2M985.2 108.5L985.3 108.4M985.3 108.4L985.5 108.4M985.3 108.4L985.4 108.8M985.5 108.4L985.7 108.7M847.9 160.9L848.0 160.9M848.0 160.9L848.2 160.8M848.0 161.2L848.1 161.1M848.1 161.1L848.3 161.1M848.0 160.9L848.1 161.1M848.1 161.1L848.2 161.4M848.2 161.4L848.7 161.2M848.2 161.4L848.8 161.5M840.9 164.2L841.1 164.1M841.1 164.1L841.2 164.1M841.0 164.4L841.2 164.3M841.2 164.3L841.3 164.2M841.4 164.5L841.2 164.3M841.2 164.3L841.1 164.1M841.1 164.1L840.8 163.7M913.7 226.3L913.2 226.3M822.0 172.1L825.1 168.4M801.7 192.8L801.4 193.1L802.0 194.0L821.1 172.6M821.1 172.6L825.1 168.4M825.1 168.4L856.2 133.7M856.2 133.7L856.5 134.3L860.2 132.9L869.8 135.9L876.3 131.7L878.0 115.7L883.5 108.9L883.4 106.9L886.9 103.2M886.9 103.2L885.9 101.2L910.1 77.0L910.1 74.5L909.4 73.9L910.3 72.6L908.8 71.4L908.2 68.4M908.2 68.4L908.7 68.7M908.7 68.7L908.8 68.5M908.7 68.7L908.5 68.9M856.2 133.7L853.5 129.9M853.5 129.9L855.5 125.6L860.9 122.3L856.5 115.1L856.1 115.2M856.0 115.0L856.6 114.6L861.3 122.5L855.7 125.8L853.9 129.8L856.5 133.6L856.2 133.7M853.5 129.9L850.3 128.1L844.6 123.2L844.6 115.9L828.4 97.1L814.2 69.4L813.5 69.4L808.9 60.3L803.0 58.3L801.7 56.8M801.7 56.8L801.5 56.5M36.2 40.9L36.8 47.2L39.2 58.7L40.5 61.8L44.9 68.0L45.6 69.4L45.1 70.7M45.1 70.7L45.0 70.9M11.4 65.2L18.9 65.1L23.2 66.1L24.5 64.2L27.6 67.2L45.1 70.7M45.1 70.7L56.2 72.7L57.5 75.4L58.0 75.0M58.1 75.2L57.7 75.6L60.4 79.8M60.4 79.8L68.8 91.6L71.5 94.4M71.5 94.4L73.2 95.3M73.2 95.3L73.6 95.3M73.2 95.3L73.5 94.7L75.8 94.4M71.5 94.4L142.0 144.9L145.4 151.1L154.7 153.2L184.2 172.6L185.9 174.3M11.0 70.8L11.2 65.1L7.5 65.1M553.7 470.7L552.9 471.9L553.2 472.5L554.5 471.9M553.6 478.0L553.2 473.6M601.5 486.6L601.7 485.0L572.4 479.1L565.1 481.5L557.3 478.3L553.6 478.0M110.8 395.7L110.9 395.6M113.8 399.8L114.2 399.6M343.2 298.8L343.3 299.0M343.3 299.0L343.5 299.2M343.5 299.2L343.6 299.4M343.6 299.4L343.7 299.5M343.7 299.5L343.8 299.7M343.8 299.7L343.9 299.8M343.9 299.8L344.0 300.0M344.0 300.0L344.1 300.1M344.0 299.7L343.9 299.8M343.9 299.6L343.8 299.7M343.8 299.4L343.7 299.5M343.7 299.3L343.6 299.4M343.6 299.1L343.5 299.2M343.5 298.9L343.3 299.0M343.9 300.3L344.1 300.1M344.1 300.1L344.4 299.8M344.4 299.8L344.3 299.6M344.3 299.6L344.2 299.4M344.2 299.4L344.0 299.3M344.0 299.3L343.9 299.1M343.9 299.1L343.8 298.9M343.8 298.9L343.7 298.7M343.7 298.7L343.2 298.8M343.2 298.8L343.0 299.0M344.2 299.9L344.0 300.0M345.1 281.9L345.2 281.8L345.4 282.0M345.4 282.0L345.5 282.2M345.5 282.2L345.6 282.5M345.6 282.5L345.6 282.8M345.5 282.5L345.6 282.5M345.6 282.5L345.7 282.5M345.3 282.3L345.5 282.2M345.5 282.2L345.6 282.2M345.2 282.1L345.4 282.0M345.4 282.0L345.7 281.9M660.7 406.6L661.0 406.4L659.2 402.8L660.5 398.7L662.4 388.1L651.8 371.2L646.5 370.4L647.6 368.6M647.6 368.6L647.6 368.3M647.5 368.4L647.6 368.3M647.6 368.3L647.7 368.2M609.3 409.3L595.0 424.9M623.1 392.2L622.9 392.2M622.9 392.2L622.6 392.2M623.0 392.5L622.9 392.6M622.9 392.6L622.6 392.6M622.9 392.2L622.9 392.6M590.2 428.9L590.8 429.5L553.9 470.3M801.6 192.7L801.3 193.0L801.0 192.6L802.8 190.6M801.6 192.7L801.6 192.6M801.6 192.6L801.8 192.4M801.6 192.6L801.7 192.8M623.0 392.5L624.4 392.7L624.4 394.2M624.4 394.2L624.1 401.6L615.1 401.6L613.2 406.0L609.3 406.1L609.3 409.3M591.4 428.9L591.1 429.2L590.4 428.7M595.0 424.9L595.0 426.7L591.4 428.9M553.2 473.6L553.2 472.8L554.8 472.1M933.5 486.6L926.7 480.3L924.7 474.8L926.3 474.1M926.1 473.7L924.6 474.5L912.5 444.4L904.3 435.7L905.0 434.7L899.3 430.4L899.2 432.0M898.8 432.0L898.8 429.3L892.7 423.2L892.3 425.1L890.1 427.4L875.3 427.1L875.5 419.6L873.8 415.1L874.0 407.2L869.1 402.8L869.2 371.6M869.2 371.6L869.1 354.6L870.3 353.7L869.2 343.3L869.4 335.5L867.7 328.7L868.5 325.7L868.2 322.4M868.2 322.4L868.3 317.9L869.5 314.7L870.5 263.8L871.6 261.3L871.4 259.0L870.2 257.3L870.7 245.5L870.3 243.4L870.4 223.9M869.2 371.6L869.3 371.6L869.3 371.8M868.2 322.4L869.5 323.2L874.9 322.8L880.7 323.6L884.7 322.6L894.7 324.6L895.9 322.7M886.9 103.2L887.9 103.2M1117.3 70.3L1118.6 69.9M1122.7 68.6L1118.6 69.9"/>
+          <path stroke="#ff4f9a" stroke-width="10" d="M122.53 389.24L136.66 402.72L136.91 402.74L183.19 386.11L269.06 385.65L297.68 385.04L297.85 384.91L298.23 366.89L310.84 356.24L310.44 332.71L310.50 332.43L323.64 312.94L323.88 312.87L342.32 314.52L347.59 312.98L373.89 314.08L383.98 306.30L384.03 306.03L384.04 286.84L384.23 286.71L404.44 283.05L471.71 268.27L494.58 259.18L515.03 251.89L539.62 242.43L563.86 232.85L581.69 225.95L644.28 211.41L673.56 204.39L700.24 197.71L725.00 191.68L730.58 190.16L748.23 190.52L765.02 190.34L793.72 184.74L798.57 183.90L798.85 183.83L827.90 170.05L836.21 166.65L841.01 165.54L862.43 165.85L870.53 160.25L870.80 160.22L883.28 162.75L887.59 163.30L901.94 161.37L902.21 161.30L911.48 155.90L911.62 155.67L912.91 152.12L913.11 151.98L923.24 152.13L923.51 152.07L944.85 143.82L954.41 144.02L960.67 146.25L983.24 146.70L993.79 150.75L994.05 150.69L1004.49 144.44L1031.70 144.26L1059.93 156.30L1078.44 155.29L1078.65 155.36L1079.42 169.00L1078.39 170.75"/>
+        </g>
+        <g fill="#ff4f9a" stroke="#1a2418" stroke-width="4"><circle cx="118" cy="389" r="13"/><circle cx="1077" cy="173" r="13"/></g>
+        <g class="halo"><text class="county" x="560" y="350">Coweta</text><text class="county" x="970" y="345">Fayette</text><text x="148" y="440">Plant Wansley</text><text x="1105" y="236" text-anchor="end">Ashley Park</text></g>
+        <circle id="dot" r="17" fill="#fff" stroke="#10170f" stroke-width="6"/>
+      </svg>
+      <div>
+        <svg viewBox="-4 -4 308 351" role="img" aria-label="Georgia, with Heard, Coweta, Fulton and Fayette counties highlighted southwest of Atlanta">
+          <path fill="#1f2b1d" stroke="#7c8c78" stroke-width="2" d="M279.3 259.5L281.1 256.4L282.4 249.3L282.4 246.9L283.4 244.6L283.0 242.7L285.6 241.7L288.3 236.5L290.9 235.1L295.5 228.2L299.2 225.0L300.0 221.9L297.5 219.1L295.8 218.5L293.2 219.0L291.2 218.5L289.4 216.4L287.5 215.7L286.2 214.0L284.1 215.4L281.0 214.2L280.8 213.4L279.3 213.1L279.0 211.6L279.5 210.5L278.4 209.4L279.0 208.7L279.6 208.8L279.0 208.4L278.9 207.4L279.4 207.1L278.9 207.2L277.9 205.4L277.0 205.2L277.6 204.7L276.8 203.6L277.4 203.1L277.4 202.1L278.0 201.9L277.7 201.5L278.8 201.3L278.6 200.7L279.1 200.4L278.9 198.9L278.2 198.8L278.4 197.5L277.9 197.3L278.5 196.6L277.5 195.6L276.5 196.4L276.9 195.7L275.7 194.8L276.1 194.4L275.2 193.6L275.4 192.6L273.7 190.3L273.5 189.3L274.1 188.9L273.7 188.3L274.2 188.4L274.9 187.3L272.0 184.8L272.0 183.3L270.8 183.3L269.1 182.0L269.0 180.5L268.5 180.9L268.4 180.0L268.1 180.7L268.0 180.0L266.1 180.1L264.4 179.4L264.2 178.6L263.7 179.0L263.5 177.9L262.3 177.6L260.5 175.1L260.7 174.5L261.2 174.9L261.4 174.5L260.8 174.2L262.1 173.4L261.2 172.8L261.8 172.7L261.1 170.1L260.8 170.4L259.9 169.7L260.7 168.8L260.4 168.3L261.0 168.2L260.5 167.4L261.3 166.5L260.4 166.2L261.1 165.7L260.9 165.1L260.5 165.4L260.4 164.9L259.6 164.8L260.7 164.1L259.7 163.6L260.2 163.6L259.9 163.4L260.4 162.8L259.9 162.4L260.5 161.1L259.9 161.1L260.2 160.9L259.8 160.4L260.3 160.2L260.0 159.5L259.2 159.5L258.8 158.7L258.3 159.2L257.8 159.1L258.3 157.1L256.7 156.5L257.6 155.2L257.2 155.0L257.1 155.5L256.6 155.2L256.4 153.5L255.2 152.5L254.7 150.1L255.4 150.4L255.9 147.8L255.4 147.5L255.9 147.0L255.1 146.5L254.7 146.9L254.8 146.1L254.2 146.0L254.7 145.6L253.6 144.7L253.0 144.8L252.6 144.1L251.5 144.3L251.4 143.2L250.9 143.7L250.6 142.8L249.0 142.2L249.1 141.2L248.4 141.8L248.4 140.7L246.5 140.8L242.7 139.1L239.7 136.7L238.4 134.3L238.9 134.5L239.4 133.1L238.7 131.6L238.0 131.3L238.1 132.1L237.7 132.3L236.4 132.1L236.1 131.2L233.5 129.4L234.3 128.8L233.8 128.0L234.6 128.6L235.0 128.2L234.5 128.3L234.7 127.3L232.8 126.3L233.0 125.6L233.7 125.7L233.8 125.0L233.3 124.7L232.8 125.4L232.5 124.5L231.7 125.3L231.7 124.3L231.0 124.4L230.4 122.9L230.1 123.9L229.7 124.0L230.0 123.5L229.3 123.0L229.9 122.1L229.3 122.5L228.0 122.2L228.3 121.4L227.6 120.3L228.6 120.5L229.0 120.0L227.7 117.6L229.9 117.2L228.5 116.2L229.7 115.3L228.9 113.5L225.2 111.7L224.2 109.2L221.4 106.0L218.4 104.6L217.6 103.6L215.7 103.9L212.7 101.8L212.0 101.0L211.9 98.8L209.7 95.9L208.9 92.0L205.7 89.8L205.6 88.5L204.1 87.1L199.2 83.7L197.9 83.8L196.0 82.5L191.7 77.9L189.6 77.8L188.2 75.2L188.5 74.3L187.6 73.7L187.3 71.6L184.2 68.4L184.3 66.9L182.2 64.0L179.7 62.6L178.1 58.2L177.8 54.0L175.6 51.7L174.9 48.6L172.4 46.8L170.9 40.1L168.2 37.8L166.7 38.2L165.6 37.8L164.8 38.3L163.3 38.1L162.3 38.8L159.9 38.0L158.7 36.6L157.6 36.5L156.7 35.6L157.2 34.9L155.7 34.4L154.4 32.3L153.4 32.2L153.2 31.4L152.2 30.9L152.5 30.3L151.4 29.5L152.1 29.2L147.6 28.5L146.3 26.7L143.8 25.4L143.1 24.2L140.8 23.3L140.9 22.6L140.1 22.1L140.5 21.7L140.1 19.9L142.2 17.7L141.9 15.4L143.4 14.3L143.0 13.4L143.7 13.6L144.1 12.8L145.2 13.2L145.5 11.0L146.6 11.3L146.6 9.8L147.5 9.4L147.0 8.9L148.4 8.8L148.8 8.1L149.3 8.7L149.4 7.7L149.8 7.9L151.6 5.8L152.3 6.1L152.3 4.9L153.3 5.4L154.2 4.4L155.1 4.6L154.2 3.2L155.0 3.5L154.5 2.5L156.0 0.5L155.6 0.0L123.5 0.4L123.2 0.8L0.0 1.0L26.2 157.9L27.9 158.7L27.2 161.6L30.0 164.4L29.1 164.6L28.8 165.4L29.4 166.6L30.6 167.2L30.0 168.7L30.4 170.5L32.1 173.0L31.1 174.2L31.4 174.7L32.5 174.6L32.0 175.4L33.5 178.8L37.2 182.9L37.9 184.5L37.9 188.1L39.4 188.9L40.0 190.2L38.8 191.6L39.6 192.7L38.7 192.6L38.4 193.1L39.4 193.7L38.6 194.1L38.7 194.8L37.4 196.1L37.3 197.5L41.7 199.5L44.6 202.4L43.8 202.5L43.4 203.2L42.4 203.1L43.1 203.6L42.1 205.4L39.3 205.5L38.9 206.2L39.9 206.6L39.9 207.1L36.9 208.3L33.8 211.8L34.9 215.3L34.2 216.1L34.0 218.1L34.6 220.0L33.5 221.9L33.4 224.0L32.3 224.6L32.7 226.0L30.6 228.1L30.7 229.4L29.3 229.6L29.7 230.7L28.8 233.5L29.4 234.4L29.4 236.8L28.8 237.7L29.9 238.8L30.3 241.4L29.8 244.2L32.7 247.1L32.3 248.3L34.0 249.7L34.0 253.3L35.1 255.4L34.9 257.2L33.2 260.9L33.5 263.7L32.9 264.1L31.9 268.6L32.4 271.6L32.1 273.7L30.5 275.0L31.6 278.9L31.0 281.8L31.5 282.2L31.4 283.3L32.9 283.9L34.2 286.6L35.4 287.5L37.7 294.5L37.3 297.3L38.7 298.1L38.7 300.4L41.7 304.1L41.4 305.0L42.3 307.2L41.5 308.8L42.8 311.9L42.6 312.8L43.0 313.9L44.1 314.0L46.1 316.9L131.0 321.7L210.9 327.4L209.7 328.2L209.3 329.7L210.3 331.9L211.8 333.6L211.2 338.0L212.3 341.4L214.2 343.1L217.7 342.2L220.2 343.2L222.0 342.0L221.6 338.8L222.2 338.4L221.8 337.2L223.2 334.3L223.1 330.1L224.0 327.8L223.3 325.1L222.6 324.6L221.2 321.0L221.2 319.5L222.1 317.3L221.5 315.7L222.0 313.7L222.6 314.0L223.6 313.1L222.9 311.2L223.8 310.8L225.9 311.9L226.6 310.5L226.5 309.0L227.4 308.3L228.1 308.1L228.7 309.0L229.9 309.2L230.4 308.1L231.6 310.3L232.5 310.9L234.2 310.9L234.3 311.3L236.3 311.1L236.9 311.7L237.2 311.3L237.8 313.2L238.5 313.0L238.6 312.0L239.1 312.1L241.7 314.4L243.3 314.1L244.7 314.8L244.8 314.2L244.0 314.1L245.3 313.7L245.9 315.6L246.9 315.2L247.3 315.6L247.7 315.0L247.7 316.0L248.6 316.5L249.1 315.5L249.4 316.3L250.8 316.1L251.6 316.9L252.4 316.4L253.0 317.1L253.4 315.9L256.1 315.8L257.0 316.7L258.4 317.0L264.9 316.8L264.2 314.4L261.6 312.8L263.9 306.9L265.0 300.6L266.7 299.3L267.5 297.7L267.2 295.7L265.1 294.2L264.5 292.8L265.0 291.1L267.0 290.5L268.4 288.6L268.7 286.9L268.1 284.3L271.1 283.7L271.9 282.9L274.8 277.3L274.9 271.4L275.9 268.2L274.6 266.0L276.1 264.2L277.6 260.7L279.3 259.5Z"/>
+          <path fill="#5b7154" stroke="#10170f" d="M35.1 133.8L41.4 131.1L40.5 128.0L40.8 128.0L40.8 126.8L40.2 126.8L40.2 127.2L36.7 116.2L19.4 116.0L22.9 138.1L30.3 135.6L30.3 134.5L30.9 134.5L30.9 133.3L32.2 133.9L32.2 135.0L34.0 134.1L34.8 134.3L35.1 133.8ZM75.8 119.9L75.3 118.5L76.0 117.9L75.4 116.6L74.8 116.6L74.8 115.4L76.0 114.8L75.7 114.4L76.1 113.4L75.2 111.8L73.7 111.2L73.7 110.0L72.9 108.9L72.5 107.0L62.9 109.3L62.1 109.9L60.9 112.4L60.8 115.1L61.4 117.5L63.0 119.6L63.4 121.2L64.0 121.2L65.0 122.5L66.6 122.9L67.6 124.1L67.7 126.0L68.0 126.9L68.5 126.9L68.9 128.7L72.9 128.7L73.1 127.3L73.8 126.0L74.4 125.9L74.8 125.1L75.2 125.4L75.4 124.3L76.0 124.1L75.6 123.0L76.0 122.3L75.2 120.4L75.8 119.9ZM46.8 131.2L56.1 131.2L56.1 130.6L56.7 130.6L56.7 131.2L59.1 130.6L59.3 131.2L68.6 131.3L68.3 130.9L68.7 130.4L68.2 129.6L68.9 128.7L68.5 126.9L68.0 126.9L67.7 126.0L67.6 124.2L66.6 122.9L65.0 122.5L64.0 121.2L63.4 121.2L63.0 119.6L61.4 117.5L60.9 112.6L62.0 110.5L61.2 110.5L61.2 109.9L46.9 109.9L46.7 111.0L45.3 111.3L43.7 112.5L42.6 114.7L41.7 115.3L40.5 115.2L38.7 113.9L38.5 115.0L36.8 115.9L40.2 127.2L40.2 126.8L40.8 126.8L40.8 128.0L40.5 128.0L41.4 131.1L46.2 131.1L46.2 132.3L45.6 132.3L45.7 133.2L46.2 133.0L46.2 133.5L46.8 133.6L46.8 131.2ZM71.3 107.0L71.4 99.7L71.7 100.3L72.1 99.7L78.1 99.8L78.3 76.1L78.9 75.9L82.4 77.0L83.8 76.1L83.5 74.8L84.1 74.8L84.4 73.9L86.6 73.5L87.3 74.0L87.1 74.5L87.9 74.4L88.6 73.8L89.3 71.7L92.2 71.3L93.8 70.1L90.9 69.7L88.8 68.6L88.3 67.6L86.6 66.4L85.5 66.6L84.1 66.0L83.8 60.0L79.4 60.0L77.9 60.7L77.4 61.8L77.3 64.6L75.7 64.9L75.0 65.6L73.8 65.7L73.8 69.7L74.8 71.2L74.9 73.1L76.5 74.6L76.5 75.3L75.6 76.9L72.0 80.3L72.4 81.8L71.2 84.7L71.5 86.7L70.6 86.5L69.3 87.6L63.8 92.8L63.4 93.8L62.6 94.0L62.1 94.9L60.6 95.9L60.5 96.8L59.3 97.1L59.0 99.0L55.7 99.9L54.5 100.6L53.9 101.6L53.1 101.0L52.4 102.2L50.4 103.6L49.5 105.4L48.5 106.1L48.0 107.3L49.1 109.2L46.9 109.9L61.2 109.9L61.2 110.5L62.0 110.5L62.9 109.3L71.3 107.0Z"/>
+          <path fill="none" stroke="#ff4f9a" stroke-width="5" d="M69.4 109.7L69.5 109.1L68.8 109.2L67.8 108.7L66.8 108.7L66.5 109.0L64.7 108.7L63.6 109.0L63.2 109.3L62.1 109.3L61.8 109.5L60.9 109.5L59.6 110.1L58.4 110.3L57.2 110.3L51.9 111.6L48.1 113.1L45.0 113.7L45.0 114.4L44.6 114.7L42.8 114.6L42.4 115.3L42.4 116.1L41.9 116.5L41.9 117.1L37.9 117.2L36.3 117.8L35.7 117.3"/>
+          <circle cx="75.6" cy="92.2" r="4" fill="#edf2ea"/><text x="85" y="91" font-size="22">Atlanta</text>
+        </svg>
+        <p>Pink is the proposed line. Dashed lines are 115-kilovolt lines already there. The white dot follows the slider below. The east end is about 17 miles from Atlanta, the west end about 44.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section aria-label="The route, mile by mile">
+  <div id="strip">
+    <div id="photos"><img src="img/strip0.jpg" width="3372" height="340" alt="" loading="lazy" decoding="async" /><img src="img/strip1.jpg" width="3372" height="340" alt="" loading="lazy" decoding="async" /><img src="img/strip2.jpg" width="3372" height="340" alt="" loading="lazy" decoding="async" /><img src="img/strip3.jpg" width="3372" height="340" alt="" loading="lazy" decoding="async" /><img src="img/strip4.jpg" width="3372" height="340" alt="" loading="lazy" decoding="async" /><img src="img/strip5.jpg" width="3372" height="340" alt="" loading="lazy" decoding="async" /><img src="img/strip6.jpg" width="3372" height="340" alt="" loading="lazy" decoding="async" /><img src="img/strip7.jpg" width="3372" height="340" alt="" loading="lazy" decoding="async" /></div>
+    <div class="corridor"></div>
+    <div class="here"></div>
+    <div id="flags"></div>
+    <div class="tag what">Pink band: the 150-foot strip of land the line needs</div>
+    <div class="tag scale"><i></i><span class="wide">¼ mile</span><span class="short">⅛ mile</span></div>
+    <a class="tag" id="gmaps" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div>
+  <div class="wrap">
+    <div class="readout">
+      <div class="mile">Mile <b id="mile">13.0</b></div>
+      <dl>
+        <div><dt>County</dt><dd id="county"></dd></div>
+        <div><dt>On the ground today</dt><dd id="ground"></dd></div>
+        <div><dt>Next to an existing line?</dt><dd id="beside"></dd></div>
+        <div class="stretch"><dt id="stretch-name">This stretch</dt><dd id="stretch"></dd></div>
+      </dl>
+    </div>
+    <label class="sr-only" for="slider">Mile along the route</label>
+    <div id="pins" aria-hidden="true"></div>
+    <input type="range" id="slider" min="0" max="35.6" step="0.1" value="13" />
+    <div id="marks" aria-hidden="true"></div>
+    <div class="ends"><span>Plant Wansley, Heard County</span><span>Ashley Park, Fayette County</span></div>
+    <ul class="stops" id="stops" aria-label="Stops along the route"></ul>
+    <p class="note">The family home in the CBS story was in Coweta County. CBS did not say where, and we did not go looking.</p>
+    <div class="bands">
+      <div class="band-name">County</div>
+      <div class="band">
+        <span style="flex: 1.47; background: #c9d4c4"></span><span style="flex: 24.47; background: #9db096">Coweta, 24.5 miles</span><span class="opt" style="flex: 4.6; background: #c9d4c4">Fulton edge</span><span class="opt" style="flex: 5.07; background: #9db096">Fayette</span>
+      </div>
+      <div class="band-name">Next to a line that already exists</div>
+      <div class="band">
+        <span class="beside" style="flex: .6"></span><span class="new opt" style="flex: 7.3">New cut, 7.3 miles</span><span class="beside" style="flex: .8"></span><span class="yates opt" style="flex: 2.7">Plant Yates</span><span class="beside" style="flex: 15.6">Beside a <span class="wide">115 kV </span>line<span class="wide">, 15.6 miles</span></span><span class="new opt" style="flex: 8.1">New cut, 8.1 miles</span><span class="beside" style="flex: .5"></span>
+      </div>
+      <div class="key phone"><span><i class="new"></i>New cut, 15.4 miles</span><span><i class="yates"></i>Plant Yates</span></div>
+      <div class="band-name">Land under the line</div>
+      <div class="band" id="land" role="img" aria-label="Land cover from west to east. Mostly forest, with pasture through the middle and more built-up land near the east end."></div>
+      <div class="key"><span><i style="background: #3f8f57"></i>Forest 61%</span><span><i style="background: #e4c65a"></i>Pasture and hay 22%</span><span><i style="background: #f08a5b"></i>Built up 8%</span><span><i style="background: #c9d4c4"></i>Shrub, grass, bare 5%</span><span><i style="background: #6fb3e0"></i>Wetland and water 3%</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap half">
+    <h2>Half of it follows an existing line. Half is a new cut.</h2>
+    <div class="cols">
+      <div><h3 class="display">Miles 0 to 8</h3><p>The line leaves the plant, crosses the Chattahoochee at mile 0.3, then turns away from the existing corridor. The next seven miles have no line today. They are 78% forest.</p></div>
+      <div><h3 class="display">Miles 8 to 11</h3><p>It crosses Georgia Power’s own Plant Yates property. The approved Project Sail data center site is about a mile away.</p></div>
+      <div><h3 class="display">Miles 11 to 27</h3><p>The longest stretch beside an existing line, a 115-kilovolt one. The cleared strip gets wider rather than new. It crosses U.S. 29 at mile 24 and I-85 at mile 26.5.</p></div>
+      <div><h3 class="display">Miles 27 to 35.6</h3><p>Eight more miles of new cut along the Fulton and Fayette line, past neighborhoods north of Tyrone. This is the most built-up part of the route.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap capacity">
+  <div class="limit">
+    <div class="plate"><div>Load limit <b>3,800</b> megawatts, at most</div></div>
+    <div>
+      <h2>What the line could carry</h2>
+      <p class="soft">Georgia Power’s public filings black out this line’s rating, but they do name the cable. A Southern Company design sheet rates the same cable, at the same temperature limit, at 3,783 megavolt-amperes. That is roughly 3,800 megawatts, or the average use of about 2.8 million homes. For a sunny 104°F day, our own calculation comes out nearer 3,200.</p>
+    </div>
+  </div>
+
+  <div class="scale">
+    <h3>If it ran full, who would use the power, by Georgia Power’s estimate</h3>
+    <div class="full" role="img" aria-label="38 blocks of 100 megawatts. About 26 to 30 are for data centers and the rest for homes and other businesses."><div style="flex: 2648; background: var(--yellow)"></div><div class="hatch" style="flex: 378"></div><div style="flex: 757; background: #7fb08f"></div></div>
+    <div class="key"><span><i style="background: var(--yellow)"></i>Data centers, 2,650 megawatts</span><span><i class="hatch"></i>The estimate’s range, up to 3,030</span><span><i style="background: #7fb08f"></i>Homes and other businesses, at least 760</span><span>One block is 100 megawatts</span></div>
+    <p class="note" style="padding-top: 8px">Electricity takes the easiest path, whoever ordered it, so this split is an estimate and not something a meter could show.</p>
+  </div>
+
+  <div class="scale">
+    <h3>Being built at the west end, same scale</h3>
+    <div class="bar"><span style="flex: 0 0 38.4%; background: #dde6d8"><span class="wide">Wansley gas units, </span>1,453</span><span style="flex: 0 0 13.2%; background: #a9b7a5"><span class="wide">Battery, </span>500</span></div>
+    <div class="parts two">
+      <div><h4><i style="background: #DDE6D8"></i><span>Two gas units<small>, 1,453 megawatts</small></span></h4><p>They stand on the old plant’s coal yard. Georgia Power stopped burning coal here in 2022. The units burn gas, then use the leftover heat to make more power, and are planned to last 45 years.</p><p><strong>Ground was broken in April 2026. Due in August and December 2029.</strong> <a href="https://www.energy.gov/sites/default/files/2026-11/261106_GPC_Wansley%20CC_EnvReview_Completion%20-%20signed.pdf">Department of Energy</a></p></div>
+      <div><h4><i style="background: #A9B7A5"></i><span>Battery<small>, 500 megawatts</small></span></h4><p>It stores power for later and makes none of its own. It will plug into the same switchyard this line would leave from. We found no figure for how many hours it can run at full output.</p><p><strong>Due in November 2028.</strong> <a href="https://www.energy.gov/sites/default/files/2026-10/261021_GPC_Wansley%20BESS_EnvReview_Completion%20-%20signed.pdf">Department of Energy</a></p></div>
+    </div>
+    <p class="note">Together they equal about half of this line’s limit. Other 500-kilovolt lines already leave the plant, so not all of that power would travel on this one.</p>
+  </div>
+
+  <div class="scale">
+    <h3>Data center sites near the route, same scale</h3>
+    <div class="bar"><span style="flex: 0 0 23.8%; background: var(--yellow)"><span class="wide">Project Sail, </span>900</span><span class="opt" style="flex: 0 0 7.9%; background: #ffe07a">QTS, 300+</span><span style="flex: 0 0 2.5%; background: #ffedb0"></span></div>
+    <div class="parts">
+      <div><h4><i style="background: #FFD23F"></i><span>Project Sail<small>, up to 900 megawatts</small></span></h4><p>Nine buildings on 829 acres beside Plant Yates, about a mile from the route. Prologis and Atlas Development are behind it. The county approved the zoning 3–2 in April 2026.</p><p><strong>Not built. Residents have sued, and a January 12 vote could undo the zoning.</strong> <a href="https://www.desmog.com/2026/12/21/first-u-s-county-data-center-referendum-begins-in-georgia/">DeSmog</a></p></div>
+      <div><h4><i style="background: #FFE07A"></i><span>QTS Fayetteville<small>, 300+ megawatts</small></span></h4><p>That covers only the first two buildings, leased to Microsoft. About 16 are planned on 615 acres by 2032, so the full campus could use far more. It is 4.4 miles from Ashley Park, with its own 230-kilovolt lines to that substation.</p><p><strong>Open and still growing.</strong> <a href="https://nordsip.com/2026/08/07/afii-assesses-green-credentials-of-qts/">NordSIP</a></p></div>
+      <div><h4><i style="background: #FFEDB0"></i><span>Microsoft, Tyrone<small>, 96 megawatts</small></span></h4><p>Two buildings on about 146 acres along Georgia 74, roughly a third of a mile from the route. The town approved the zoning in March 2024.</p><p><strong>Not built. A site plan was under review in November 2026.</strong> <a href="https://tyronega.gov/node/1164">Town of Tyrone</a></p></div>
+      <div><h4><i class="hollow"></i><span>Project Pegasus<small>, no figure found</small></span></h4><p>Six buildings proposed on 232 acres near Palmetto, under a mile from the route. The land would have to be rezoned first.</p><p><strong>Proposed. The county hearing is tentatively set for January 21.</strong> <a href="https://www.times-herald.com/data_center/where-cowetas-five-proposed-data-centers-stand/article_55ee204a-0e00-43e4-9ad1-78c92b679d06.html">Newnan Times-Herald</a></p></div>
+      <div><h4><i class="hollow"></i><span>Project Peach<small>, no figure found</small></span></h4><p>A CyrusOne campus planned near Palmetto, roughly a third of a mile from the route. The county approved it in April 2025.</p><p><strong>Stalled. In October 2026 the county returned its 324 acres to rural zoning after missed deadlines.</strong> <a href="https://chayeshomes.com/blog/where-every-data-center-proposal-around-newnan-stands-before-the-dec-1-hearing">The Hayes Team</a></p></div>
+    </div>
+    <p class="note">No filing we found says any of these sites would use this line. Distances are approximate.</p>
+  </div>
+
+  <div class="cols">
+    <div><h3>Why the plan says it is needed</h3><p class="soft">An existing 500-kilovolt line, Villa Rica to Wansley, would overload if another part of the grid failed. This line would take some of that load.</p></div>
+    <div><h3>How full it might get</h3><p class="soft">Big lines normally keep room to spare, so the grid survives losing one. But the state plan already lists this line among those that could overload in an emergency in the 2030s. It proposes another line out of Wansley, 37 miles long, by 2030.</p></div>
+    <div><h3>The substation work was renamed</h3><p class="soft">The 2023 plan listed the Ashley Park substation work as QTS Fayetteville Transmission Needs. The 2025 plan lists the same project as Fayetteville Area Transmission Needs.</p></div>
+  </div>
+</section>
+
+<section class="light">
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <g id="yes"><circle cx="9" cy="9" r="7.5" fill="#10170f" stroke="#10170f" stroke-width="2"/></g>
+    <g id="part"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#10170f" stroke-width="2"/><path d="M9 1.5a7.5 7.5 0 0 0 0 15z" fill="#10170f"/></g>
+    <g id="open"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#10170f" stroke-width="2"/></g>
+  </svg>
+  <div class="wrap claims">
+    <h2>Eleven claims, checked</h2>
+    <div class="filters" role="group" aria-label="Show claims by who made them"><button type="button" data-show="all">All eleven</button><button type="button" data-show="critic">Landowners and critics</button><button type="button" data-show="company">Georgia Power</button><button type="button" data-show="press">News coverage</button></div>
+    <div class="key"><span><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#yes"/></svg>Supported</span><span><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#part"/></svg>Partly true</span><span><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#open"/></svg>Can’t be checked yet</span></div>
+    <article class="claim" data-who="critic">
+      <div><p class="who">Landowners</p><h3>The line is for data centers.</h3></div>
+      <div>
+        <p class="verdict"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#part"/></svg>Partly true</p>
+        <p>Mostly. Georgia Power told CBS that 70 to 80% of the line’s power would help serve data centers, with the rest for homes and other businesses. Asked by Fortune, the company could not confirm the figure.</p>
+        <p class="source"><a href="https://www.cbsnews.com/news/georgia-power-ai-data-centers-eminent-domain/">CBS News, July 2026</a></p>
+      </div>
+    </article>
+    <article class="claim" data-who="company">
+      <div><p class="who">Georgia Power</p><h3>It is not being built for a specific customer.</h3></div>
+      <div>
+        <p class="verdict"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#part"/></svg>Partly true</p>
+        <p>The filings for the line itself name none. But Georgia Power’s 2023 plan titled the substation work at the east end “QTS Fayetteville Transmission Needs,” and its chief executive tied the new gas plant at the west end to data center contracts.</p>
+        <p class="source"><a href="https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/220948/102128">Filing with state regulators, January 2025</a></p>
+      </div>
+    </article>
+    <article class="claim" data-who="company">
+      <div><p class="who">Georgia Power</p><h3>The line is needed to keep the grid reliable.</h3></div>
+      <div>
+        <p class="verdict"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#part"/></svg>Partly true</p>
+        <p>The regional plan does give a reliability reason: an existing 500-kilovolt line out of Wansley would overload if another part of the grid failed. The public version of the state plan blacks out the supporting details, so the size of the problem, and what is driving it, cannot be checked.</p>
+        <p class="source"><a href="https://www.southeasternrtp.com/docs/general/2024/2024_Regional_Transmission_Plan_and_Input_Assumptions.pdf">Southeastern regional transmission plan, 2024</a></p>
+      </div>
+    </article>
+    <article class="claim" data-who="press">
+      <div><p class="who">How the CBS report opens</p><h3>Homeowners must sell or the state will take the home.</h3></div>
+      <div>
+        <p class="verdict"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#part"/></svg>Partly true</p>
+        <p>The pressure is real, but the taker would not be the state. It would be Georgia Power, an investor-owned company, using a power that state law gives to utilities.</p>
+        <p class="source"><a href="https://law.justia.com/codes/georgia/title-22/chapter-3/article-8/section-22-3-161/">Georgia Code, Title 22</a></p>
+      </div>
+    </article>
+    <article class="claim" data-who="critic">
+      <div><p class="who">Landowners and headlines</p><h3>Homes on this route are being taken by eminent domain.</h3></div>
+      <div>
+        <p class="verdict"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#part"/></svg>Partly true</p>
+        <p>Land is, at least. We found six cases active in late 2026: four condemnation petitions in Fayette, several naming families, and two in Coweta over strips under half an acre on the route. The records we saw do not say if a house is involved, and the Fayette dockets do not name the project. The family in the CBS story sold by agreement.</p>
+        <p class="source"><a href="https://www.fayetteclerkofcourt.com/">Fayette court docket, December 2026</a></p>
+      </div>
+    </article>
+    <article class="claim" data-who="company">
+      <div><p class="who">Georgia Power</p><h3>Eminent domain is a last resort, used in under 1% of land deals.</h3></div>
+      <div>
+        <p class="verdict"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#open"/></svg>Can’t be checked yet</p>
+        <p>This is the company’s own count. In July it told Fortune it had used the power five times in a year, never on a home. Since then it has filed at least four condemnation cases in Fayette alone.</p>
+        <p class="source"><a href="https://fortune.com/2026/07/26/georgia-power-utility-company-eminent-domain-grid-expansion-data-center/">Fortune, July 2026</a></p>
+      </div>
+    </article>
+    <article class="claim" data-who="company">
+      <div><p class="who">Georgia Power</p><h3>Offers start at 125% of appraised value.</h3></div>
+      <div>
+        <p class="verdict"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#open"/></svg>Can’t be checked yet</p>
+        <p>Owners dispute the appraisals. One family put its offer $70,000 to $100,000 short. The company says it later agreed to pay $205,000 above the owner’s own appraisal. None of the appraisals are public.</p>
+        <p class="source"><a href="https://www.aol.com/news/georgia-residents-stand-lose-everything-163006156.html">New York Post via AOL, May 2026</a></p>
+      </div>
+    </article>
+    <article class="claim" data-who="press">
+      <div><p class="who">Some news coverage</p><h3>The new line follows an easement that already exists.</h3></div>
+      <div>
+        <p class="verdict"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#part"/></svg>Partly true</p>
+        <p>Half of it does. By the company’s legal notice and our own measurement, 17.4 miles run beside an existing line. The rest needs a new cut or crosses company land.</p>
+        <p class="source"><a href="https://www.fayette-news.net/news/georgia-power-schedules-public-input-meetings-for-transmission-line-project/article_b0b76590-2d66-4e0f-a626-6c796bc44c18.html">Legal notice, October 2025</a></p>
+      </div>
+    </article>
+    <article class="claim" data-who="critic">
+      <div><p class="who">Critics</p><h3>Power for data centers is not a public use.</h3></div>
+      <div>
+        <p class="verdict"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#open"/></svg>Can’t be checked yet</p>
+        <p>State law says economic development is not a public use. The same law says land for public utilities is one. In an earlier Fayette case, a judge condemned land for Georgia Power in October 2025 after ruling on the owner’s legal objections. We have not read that order.</p>
+        <p class="source"><a href="https://dca.georgia.gov/document/publications/house-bill-1313-full-text/download">Georgia House Bill 1313 (2006)</a></p>
+      </div>
+    </article>
+    <article class="claim" data-who="company">
+      <div><p class="who">Georgia Power</p><h3>Data centers will hold household bills down.</h3></div>
+      <div>
+        <p class="verdict"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#open"/></svg>Can’t be checked yet</p>
+        <p>A 2025 agreement commits the company to at least $8.50 a month of downward pressure on typical bills from 2029 to 2031. Whether bills fall is a forecast. Commission staff had found signed contracts justified only about a third of the new supply.</p>
+        <p class="source"><a href="https://www.gpb.org/news/2025/12/19/georgia-psc-gives-the-greenlight-georgia-powers-massive-data-center-spurred">GPB, December 2025</a></p>
+      </div>
+    </article>
+    <article class="claim" data-who="company">
+      <div><p class="who">Georgia Power</p><h3>Between 20 and 30 homes will be demolished.</h3></div>
+      <div>
+        <p class="verdict"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#yes"/></svg>Supported</p>
+        <p>Federal building data shows 26 residential buildings inside a 150-foot strip along the company’s preliminary route. The final number depends on the surveyed route and on who sells outright.</p>
+        <p class="source"><a href="https://gis-fema.hub.arcgis.com/pages/usa-structures">Our count, FEMA USA Structures</a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap sides cols" aria-label="The sides">
+  <div><h3>Landowners</h3><p class="soft">They say the offers start low, the threat of court hangs over the talks, and a private industry gets the benefit. One Coweta family has sold. A Palmetto homeowner was still refusing in June.</p></div>
+  <div><h3>Georgia Power</h3><p class="soft">It says the state is growing and the grid must keep up, that it starts at 125% of appraised value, and that overpaying would raise everyone’s rates.</p></div>
+  <div><h3>Regulators</h3><p class="soft">The Public Service Commission approved a plan with more than 1,000 miles of new lines in July 2025. State law leaves the route itself to the utility.</p></div>
+  <div><h3>Coweta voters</h3><p class="soft">On January 12 they decide whether to undo Project Sail’s zoning and ban data centers. The power line is not on the ballot.</p></div>
+</section>
+
+<section class="dates" aria-label="What happens next">
+  <ol class="wrap">
+    <li><b>Jan 6, 2027</b>Hearings in three Fayette land cases</li>
+    <li><b>Jan 12, 2027</b>Coweta data center vote</li>
+    <li><b>Early 2027</b>Clearing and grading start</li>
+    <li><b>Mid 2027</b>Line construction starts</li>
+    <li><b>Spring 2028</b>Georgia Power’s target finish</li>
+  </ol>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Checked December 28, 2026. The route is Georgia Power’s own preliminary map, which it says is not based on a field survey and may change. Aerial photos: USGS, straightened to follow the line, so sharp bends look stretched. Land cover: USGS, 2021. Map data © OpenStreetMap contributors. The load limit could be lower if equipment at either end is smaller than the cable. Homes are counted at 1,000 kilowatt-hours a month. Sources: <a href="https://www.georgiapower.com/about/grid-reliability/grid-improvements/grid-projects/transmission-projects/ashley-park.html">Georgia Power</a>, <a href="https://www.fayette-news.net/news/georgia-power-schedules-public-input-meetings-for-transmission-line-project/article_b0b76590-2d66-4e0f-a626-6c796bc44c18.html">legal notice</a>, <a href="https://www.cbsnews.com/news/georgia-power-ai-data-centers-eminent-domain/">CBS News</a>, <a href="https://www.times-herald.com/news/hundreds-of-property-owners-affected-by-new-ga-power-transmission-line/article_af0da274-cf13-4db3-a9ae-f83cfe56869b.html">Newnan Times-Herald</a>, <a href="https://www.gpb.org/news/2026/06/23/georgia-power-has-massive-plan-for-new-power-lines-what-does-mean-for-the-homes">GPB</a>, <a href="https://www.georgiapublicnotice.com/">Coweta legal notices</a>, <a href="https://www.fayetteclerkofcourt.com/">Fayette court docket</a>, <a href="https://fortune.com/2026/07/26/georgia-power-utility-company-eminent-domain-grid-expansion-data-center/">Fortune</a>, <a href="https://psc.ga.gov/search/facts-document/?documentId=225600">Georgia ten-year transmission plan</a>, <a href="https://www.nrc.gov/docs/ML0732/ML073240747.pdf">Southern Company 500-kilovolt design sheet, 2005</a>.</p>
+</footer>
+
+<script>
+  const STORE = 'wansley-line';
+  const LENGTH = 35.6;                 // miles
+  const PHOTOS_WIDTH = 26976;          // px, all eight photos
+  // Land cover in 360 steps, west to east
+  const LAND = "dfffffffffffffffffffffffffffffffdoffofffooffffffffffpppppwwwfffffffffffffofofffoppfffffffofffpffffpfffffffffffffpffppfpppffffpfffffpfwpfffffffffffppffffpffffffffwwwfppddpffwffffffffffpffffffffffppfffffpfffppffppdfffffppofffdddffpfffffffffppopdppppopfwffppdpfpfffwfpffpdffffooooofpppfwffddddddopfwfffffddffffffdfdpfffdfffppdffffffffffppfffffffpdppfdfffffffooppf";
+  const GROUND = {
+    f: ['Forest', '#3f8f57'], p: ['Pasture or hay', '#e4c65a'], d: ['Built up', '#f08a5b'],
+    o: ['Shrub or grass', '#c9d4c4'], w: ['Wetland', '#6fb3e0'], a: ['River', '#6fb3e0'],
+  };
+  // [last mile, county]
+  const COUNTIES = [[1.47, 'Heard'], [25.94, 'Coweta'], [28.57, 'Fulton'], [29.4, 'Fayette'], [30.7, 'Fulton and Fayette line'], [99, 'Fayette']];
+  // [last mile, next to an existing line?, note]
+  const STRETCHES = [
+    [.6, 'Yes, 500 kV', 'Leaves the plant and crosses the Chattahoochee beside a line that already does.'],
+    [7.9, 'No', 'New cut through western Coweta. No power line runs here today.'],
+    [8.7, 'Yes, 115 kV', 'Joins the corridor between the two power plants for less than a mile.'],
+    [11.4, 'No', 'Crosses Georgia Power’s Plant Yates property and U.S. 27 Alternate.'],
+    [27, 'Yes, 115 kV', 'Runs beside the Morrow–Yates line. The cleared strip gets wider.'],
+    [35.1, 'No', 'New cut along the Fulton and Fayette line, crossing Georgia 74 and 92.'],
+    [99, 'Yes, 230 and 500 kV', 'Follows an existing corridor into the Ashley Park substation.'],
+  ];
+  // Places tied to the story: [mile, name, label on the photo, which side of the line, note]
+  const STOPS = [
+    [0, 'Plant Wansley', 'Plant Wansley', 'north', 'The line would start here. Two gas units and a battery are being built at the plant.'],
+    [9.7, 'Project Sail', 'Project Sail site, 0.8 mile south ↓', 'south', 'The line crosses Plant Yates land. The Project Sail data center site is about 0.8 mile south.'],
+    [20.7, 'Two court cases', 'Two court cases, somewhere in this half mile', 'north', 'Georgia Power is in court over two strips in this half mile, each under half an acre. The legal notices are addressed to a company.'],
+    [24.3, 'Projects Peach and Pegasus', 'Projects Peach and Pegasus, under a mile south ↓', 'south', 'Two data center proposals near Palmetto, about 0.3 and 0.7 mile south. Peach has lost its zoning, and Pegasus still needs it.'],
+    [29.2, 'Microsoft’s Tyrone site', 'Microsoft’s planned site, a third of a mile south ↓', 'south', 'Microsoft plans two data center buildings about a third of a mile south.'],
+    [35.6, 'Ashley Park', 'Ashley Park substation', 'north', 'The line would end here. In October 2025, residents met at nearby Hopeful Baptist Church to organize against it. QTS is 4.4 miles south.'],
+  ];
+  // Things you can see in the photo: [mile, name, side]
+  const VISIBLE = [[.33, 'Chattahoochee River', 'north'], [19.4, 'B. T. Brown Reservoir', 'south'], [23.87, 'Palmetto Baptist Church', 'south']];
+  // Roads and water the line crosses or passes: [mile, name, room for it on a phone?]
+  const LANDMARKS = [[.3, 'River'], [10.7, 'U.S. 27 Alt', true], [15.1, 'Ga. 70'], [19.3, 'Reservoir', true], [24, 'U.S. 29'], [26.5, 'I-85', true], [29.8, 'Ga. 74'], [34.4, 'Ga. 92']];
+  // Map position of every tenth of a mile
+  const ROUTE = [[122.5,389.2],[124.7,391.4],[127.0,393.5],[129.2,395.6],[131.4,397.7],[133.6,399.8],[135.8,401.9],[138.5,402.2],[141.4,401.1],[144.2,400.1],[147.1,399.1],[150.0,398.0],[152.9,397.0],[155.8,395.9],[158.6,394.9],[161.5,393.9],[164.4,392.8],[167.3,391.8],[170.2,390.8],[173.0,389.7],[175.9,388.7],[178.8,387.6],[181.7,386.6],[184.7,386.1],[187.7,386.1],[190.8,386.1],[193.9,386.1],[196.9,386.0],[200.0,386.0],[203.0,386.0],[206.1,386.0],[209.2,386.0],[212.2,386.0],[215.3,385.9],[218.4,385.9],[221.4,385.9],[224.5,385.9],[227.5,385.9],[230.6,385.9],[233.7,385.8],[236.7,385.8],[239.8,385.8],[242.9,385.8],[245.9,385.8],[249.0,385.8],[252.0,385.7],[255.1,385.7],[258.2,385.7],[261.2,385.7],[264.3,385.7],[267.3,385.7],[270.4,385.6],[273.5,385.6],[276.5,385.5],[279.6,385.4],[282.7,385.4],[285.7,385.3],[288.8,385.2],[291.8,385.2],[294.9,385.1],[297.8,384.8],[297.9,381.8],[298.0,378.7],[298.0,375.7],[298.1,372.6],[298.2,369.5],[298.5,366.6],[300.9,364.6],[303.2,362.6],[305.6,360.7],[307.9,358.7],[310.3,356.7],[310.8,354.0],[310.8,350.9],[310.7,347.8],[310.7,344.8],[310.6,341.7],[310.5,338.6],[310.5,335.6],[310.5,332.5],[312.2,330.0],[313.9,327.4],[315.6,324.9],[317.3,322.4],[319.0,319.8],[320.7,317.3],[322.4,314.7],[324.5,312.9],[327.6,313.2],[330.6,313.5],[333.7,313.7],[336.7,314.0],[339.8,314.3],[342.8,314.4],[345.7,313.5],[348.7,313.0],[351.8,313.2],[354.8,313.3],[357.9,313.4],[361.0,313.5],[364.0,313.7],[367.1,313.8],[370.1,313.9],[373.2,314.1],[375.8,312.7],[378.2,310.8],[380.6,308.9],[383.0,307.0],[384.0,304.4],[384.0,301.4],[384.0,298.3],[384.0,295.2],[384.0,292.2],[384.0,289.1],[384.8,286.6],[387.8,286.1],[390.8,285.5],[393.8,285.0],[396.8,284.4],[399.9,283.9],[402.9,283.3],[405.9,282.7],[408.9,282.1],[411.8,281.4],[414.8,280.8],[417.8,280.1],[420.8,279.5],[423.8,278.8],[426.8,278.1],[429.8,277.5],[432.8,276.8],[435.8,276.2],[438.8,275.5],[441.8,274.9],[444.7,274.2],[447.7,273.5],[450.7,272.9],[453.7,272.2],[456.7,271.6],[459.7,270.9],[462.7,270.3],[465.7,269.6],[468.7,268.9],[471.7,268.3],[474.5,267.2],[477.4,266.0],[480.2,264.9],[483.1,263.8],[485.9,262.6],[488.7,261.5],[491.6,260.4],[494.4,259.2],[497.3,258.2],[500.2,257.2],[503.1,256.2],[506.0,255.1],[508.9,254.1],[511.7,253.1],[514.6,252.0],[517.5,250.9],[520.3,249.8],[523.2,248.7],[526.1,247.6],[528.9,246.5],[531.8,245.4],[534.6,244.3],[537.5,243.2],[540.3,242.1],[543.2,241.0],[546.0,239.9],[548.9,238.8],[551.7,237.6],[554.6,236.5],[557.4,235.4],[560.3,234.3],[563.1,233.1],[566.0,232.0],[568.8,230.9],[571.7,229.8],[574.6,228.7],[577.4,227.6],[580.3,226.5],[583.2,225.6],[586.2,224.9],[589.1,224.2],[592.1,223.5],[595.1,222.8],[598.1,222.1],[601.1,221.4],[604.1,220.7],[607.0,220.0],[610.0,219.4],[613.0,218.7],[616.0,218.0],[619.0,217.3],[622.0,216.6],[624.9,215.9],[627.9,215.2],[630.9,214.5],[633.9,213.8],[636.9,213.1],[639.9,212.4],[642.8,211.7],[645.8,211.0],[648.8,210.3],[651.8,209.6],[654.8,208.9],[657.7,208.2],[660.7,207.5],[663.7,206.8],[666.7,206.0],[669.6,205.3],[672.6,204.6],[675.6,203.9],[678.6,203.1],[681.5,202.4],[684.5,201.6],[687.5,200.9],[690.4,200.2],[693.4,199.4],[696.4,198.7],[699.4,197.9],[702.3,197.2],[705.3,196.5],[708.3,195.8],[711.3,195.0],[714.2,194.3],[717.2,193.6],[720.2,192.9],[723.2,192.1],[726.1,191.4],[729.1,190.6],[732.1,190.2],[735.1,190.2],[738.2,190.3],[741.3,190.4],[744.3,190.4],[747.4,190.5],[750.5,190.5],[753.5,190.5],[756.6,190.4],[759.6,190.4],[762.7,190.4],[765.8,190.2],[768.8,189.6],[771.8,189.0],[774.8,188.5],[777.8,187.9],[780.8,187.3],[783.8,186.7],[786.8,186.1],[789.8,185.5],[792.8,184.9],[795.8,184.4],[798.8,183.8],[801.6,182.5],[804.4,181.2],[807.1,179.9],[809.9,178.6],[812.7,177.3],[815.4,176.0],[818.2,174.7],[821.0,173.3],[823.7,172.0],[826.5,170.7],[829.3,169.5],[832.1,168.3],[835.0,167.1],[837.9,166.3],[840.9,165.6],[843.9,165.6],[847.0,165.6],[850.1,165.7],[853.1,165.7],[856.2,165.8],[859.2,165.8],[862.3,165.9],[864.8,164.2],[867.4,162.4],[869.9,160.7],[872.8,160.6],[875.8,161.2],[878.8,161.8],[881.8,162.4],[884.8,162.9],[887.8,163.3],[890.9,162.9],[893.9,162.5],[896.9,162.0],[900.0,161.6],[902.9,160.9],[905.5,159.4],[908.2,157.8],[910.8,156.3],[912.3,153.8],[914.2,152.0],[917.2,152.0],[920.3,152.1],[923.4,152.1],[926.2,151.0],[929.1,149.9],[931.9,148.8],[934.8,147.7],[937.6,146.6],[940.5,145.5],[943.4,144.4],[946.3,143.8],[949.4,143.9],[952.4,144.0],[955.4,144.4],[958.3,145.4],[961.2,146.3],[964.3,146.3],[967.4,146.4],[970.4,146.4],[973.5,146.5],[976.5,146.5],[979.6,146.6],[982.7,146.7],[985.6,147.6],[988.4,148.7],[991.3,149.8],[994.1,150.6],[996.8,149.1],[999.4,147.5],[1002.0,145.9],[1004.7,144.4],[1007.7,144.4],[1010.8,144.4],[1013.9,144.4],[1016.9,144.4],[1020.0,144.3],[1023.0,144.3],[1026.1,144.3],[1029.2,144.3],[1032.2,144.4],[1035.0,145.6],[1037.8,146.9],[1040.6,148.1],[1043.5,149.3],[1046.3,150.5],[1049.1,151.7],[1051.9,152.9],[1054.7,154.1],[1057.5,155.3],[1060.4,156.3],[1063.4,156.1],[1066.5,155.9],[1069.6,155.8],[1072.6,155.6],[1075.7,155.4],[1078.7,155.4],[1078.8,158.5],[1079.0,161.6],[1079.2,164.6],[1079.3,167.7],[1078.5,170.5]];
+
+  const $ = (id) => document.getElementById(id);
+  const state = { mile: 13, show: 'all' };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE));
+    if (saved?.mile >= 0 && saved.mile <= LENGTH) state.mile = saved.mile;
+    if (document.querySelector(`[data-show="${saved?.show}"]`)) state.show = saved.show;
+  } catch {}
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch {} };
+
+  function setMile(mile) {
+    state.mile = Math.min(LENGTH, Math.max(0, Math.round(mile * 10) / 10));
+    const at = (list) => list.find(([end]) => state.mile < end);
+    const county = at(COUNTIES)[1];
+    const [, beside, note] = at(STRETCHES);
+    $('slider').value = state.mile;
+    $('slider').setAttribute('aria-valuetext', `Mile ${state.mile.toFixed(1)}, ${county}`);
+    $('mile').textContent = state.mile.toFixed(1);
+    $('county').textContent = county;
+    $('beside').textContent = beside;
+    const near = STOPS.findIndex(([mile]) => Math.abs(mile - state.mile) < .3);
+    $('stretch-name').textContent = near < 0 ? 'This stretch' : STOPS[near][1];
+    $('stretch').textContent = near < 0 ? note : STOPS[near][4];
+    for (const list of [$('pins'), $('stops')]) [...list.children].forEach((el, i) => el.classList.toggle('near', i === near));
+    $('ground').textContent = GROUND[LAND[Math.min(359, Math.floor(state.mile / LENGTH * 360))]][0];
+    const [x, y] = ROUTE[Math.round(state.mile * 10)];
+    $('dot').setAttribute('cx', x);
+    $('dot').setAttribute('cy', y);
+  }
+  // Undo the map projection: 1,200 units span longitude -85.10 to -84.42, with latitude 33.595 at the top
+  function latLng(mile) {
+    const i = Math.min(ROUTE.length - 2, Math.floor(mile * 10));
+    const [x, y] = [0, 1].map((k) => ROUTE[i][k] + (ROUTE[i + 1][k] - ROUTE[i][k]) * (mile * 10 - i));
+    const degrees = .68 / 1200;
+    return `${(33.595 - y * degrees * Math.cos(33.48 * Math.PI / 180)).toFixed(5)},${(-85.10 + x * degrees).toFixed(5)}`;
+  }
+  // The photo follows the pointer exactly; the readout moves in tenths of a mile
+  const slide = (mile) => {
+    for (const layer of [$('photos'), $('flags')]) layer.style.transform = `translateX(${-mile / LENGTH * PHOTOS_WIDTH}px)`;
+    $('gmaps').href = `https://www.google.com/maps/@?api=1&map_action=map&basemap=satellite&zoom=16&center=${latLng(mile)}`;
+  };
+  const go = (mile) => { setMile(mile); slide(state.mile); };
+
+  $('slider').addEventListener('input', (e) => go(+e.target.value));
+  $('slider').addEventListener('change', save);
+
+  let drag = null;
+  $('strip').addEventListener('pointerdown', (e) => {
+    if (e.button || e.target.closest('a')) return;
+    drag = { x: e.clientX, mile: state.mile };
+    $('strip').setPointerCapture(e.pointerId);
+    $('strip').classList.add('dragging');
+  });
+  $('strip').addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const mile = Math.min(LENGTH, Math.max(0, drag.mile - (e.clientX - drag.x) / PHOTOS_WIDTH * LENGTH));
+    setMile(mile);
+    slide(mile);
+  });
+  for (const end of ['pointerup', 'pointercancel']) {
+    $('strip').addEventListener(end, () => {
+      if (!drag) return;
+      drag = null;
+      $('strip').classList.remove('dragging');
+      save();
+    });
+  }
+
+  function show(who) {
+    state.show = who;
+    for (const b of document.querySelectorAll('[data-show]')) b.setAttribute('aria-pressed', b.dataset.show === who);
+    for (const c of document.querySelectorAll('.claim')) c.hidden = who !== 'all' && c.dataset.who !== who;
+  }
+  for (const b of document.querySelectorAll('[data-show]')) b.addEventListener('click', () => { show(b.dataset.show); save(); });
+
+  const add = (parent, tag, className, text = '') => {
+    const el = parent.appendChild(document.createElement(tag));
+    el.className = className;
+    el.textContent = text;
+    return el;
+  };
+  const plant = (mile, side) => {
+    const flag = add($('flags'), 'div', `flag ${side}`);
+    flag.style.left = `${mile / LENGTH * 100}%`;
+    return flag;
+  };
+  STOPS.forEach(([mile, name, label, side], i) => {
+    const jump = () => { go(mile); save(); };
+    const pin = add($('pins'), 'button', 'num', i + 1);
+    pin.style.setProperty('--at', mile / LENGTH);
+    pin.tabIndex = -1;       // the list below does the same job for keyboards and screen readers
+    pin.title = name;
+    pin.addEventListener('click', jump);
+    const button = add(add($('stops'), 'li', ''), 'button', '');
+    button.type = 'button';
+    add(button, 'span', 'num', i + 1);
+    button.append(name);
+    button.addEventListener('click', jump);
+    const flag = plant(mile, side);
+    add(flag, 'span', 'num', i + 1);
+    flag.append(label);
+  });
+  for (const [mile, name, side] of VISIBLE) plant(mile, side).append(name);
+  for (const [mile, name, roomy] of LANDMARKS) add($('marks'), 'span', roomy ? '' : 'wide', name).style.setProperty('--at', mile / LENGTH);
+
+  for (const [run] of LAND.matchAll(/(.)\1*/g)) {
+    add($('land'), 'span', '').style.cssText = `flex: ${run.length}; background: ${GROUND[run[0]][1]}`;
+  }
+  go(state.mile);
+  show(state.show);
+  // Photos near the current mile load first; the rest follow so dragging never shows gaps
+  addEventListener('load', () => { for (const img of document.images) img.loading = 'eager'; });
+</script>
+</body>
+</html>

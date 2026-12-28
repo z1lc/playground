@@ -9,6 +9,11 @@
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin="" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css"
+    integrity="sha256-qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI="
+    crossorigin="" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -246,6 +251,14 @@
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
     crossorigin=""></script>
+  <script
+    src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"
+    integrity="sha256-6ZgdNFWrBbxJPxG37BYUjURFM1ci3B9I7/uKvM+Jbbk="
+    crossorigin=""></script>
+  <script
+    src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"
+    integrity="sha256-Hmz4yz61/ZCYeaob82o4P7UGyaWy27+rq85lopTdH8s="
+    crossorigin=""></script>
   <script>
   (function () {
     const STORE_KEY = 'monroe-safe-street:v1';
@@ -266,26 +279,31 @@
       threeLane: '#0891b2', fourLane: '#ea580c', outside: '#9aa4b2',
     };
 
+    // Neither basemap needs an API key.
     const BASEMAPS = {
-      osm: {
-        url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-        opts: { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' },
+      osm: function () {
+        return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        });
       },
-      light: {
-        url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-        opts: { maxZoom: 20, subdomains: 'abcd', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' },
+      // Vector map, drawn by MapLibre inside Leaflet.
+      light: function () {
+        return L.maplibreGL({
+          style: 'https://tiles.openfreemap.org/styles/positron',
+          attributionControl: { customAttribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' },
+        });
       },
     };
 
     const saved = loadState();
-    const map = L.map('map', { zoomControl: true, attributionControl: true });
+    const map = L.map('map', { zoomControl: true, attributionControl: true, maxZoom: 19 });
     L.control.scale({ imperial: true, metric: false }).addTo(map);
 
     let baseLayer = null;
     function setBasemap(key) {
       if (baseLayer) map.removeLayer(baseLayer);
-      const b = BASEMAPS[key] || BASEMAPS.osm;
-      baseLayer = L.tileLayer(b.url, b.opts);
+      baseLayer = (BASEMAPS[key] || BASEMAPS.osm)();
       baseLayer.addTo(map);
       state.basemap = key;
       document.querySelectorAll('#basemapToggle button').forEach(function (btn) {

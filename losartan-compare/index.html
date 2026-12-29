@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beta-blocker or losartan, with a dilated aorta</title>
+  <meta name="description" content="How two blood pressure drugs compare when the aorta is dilated: which comes first, what each is like to take, and what lifting studies have measured." />
+  <meta name="darkreader-lock" />   <!-- the page is already dark, and recoloring would spoil the blueprint -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@400;600&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: only dark;
+      --sheet: #0c3a78;   /* the paper; also text on solid bars */
+      --grid-fine: #113f7e;
+      --grid-bold: #194989;
+      --line: #ffffff;    /* drawing lines, headings, the beta-blocker */
+      --soft: #c3d9f3;    /* body text and construction lines */
+      --hot: #ffd84a;     /* losartan, dimensions, warnings */
+      --condensed: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+    }
+    body {
+      padding: clamp(10px, 2vw, 26px);
+      background-color: var(--sheet);
+      background-image:
+        linear-gradient(var(--grid-bold) 1px, transparent 1px), linear-gradient(90deg, var(--grid-bold) 1px, transparent 1px),
+        linear-gradient(var(--grid-fine) 1px, transparent 1px), linear-gradient(90deg, var(--grid-fine) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+      color: var(--soft);
+      font: 1.0625rem/1.5 'IBM Plex Sans', Arial, sans-serif;
+    }
+    .sheet { max-width: 1348px; margin: 0 auto; border: 3px solid var(--line); }
+    .drawing { padding: clamp(24px, 3.6vw, 46px) clamp(16px, 3.5vw, 46px); display: grid; gap: clamp(36px, 4vw, 48px); }
+    h1, h2, h3, h4 { font-family: var(--condensed); font-weight: 600; color: var(--line); text-wrap: balance; }
+    h1 { font-size: clamp(2.6rem, 6.2vw, 5.1rem); line-height: 1.03; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.15; }
+    h3 { font-size: 1.55rem; line-height: 1.25; }
+    h4 { font-size: 1.35rem; line-height: 1.3; }
+    b { font-weight: 600; color: var(--line); }
+    a { color: inherit; text-underline-offset: 3px; }
+    a:hover { color: var(--line); }
+    ul { list-style: none; }
+    .keep { white-space: nowrap; }
+    :focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+    .losartan { --pen: var(--hot); }
+    .beta { --pen: var(--line); }
+
+    header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 24px 40px; align-items: center; }
+    .summary { max-width: 44ch; margin-top: 22px; font-size: 1.35rem; line-height: 1.45; }
+    .hero { display: block; width: 100%; max-width: 400px; justify-self: end; }
+    svg { fill: none; stroke: var(--line); stroke-width: 3; }
+    svg text { fill: var(--line); stroke: none; font-family: var(--condensed); font-weight: 600; }
+    .center { stroke: var(--soft); stroke-width: 1.5; stroke-dasharray: 16 5 3 5; }
+    .dim { stroke: var(--hot); }
+    .dim-fill { fill: var(--hot); stroke: none; }
+    .pill { flex: none; width: var(--w, 112px); overflow: visible; stroke: var(--pen); stroke-width: 4; }
+    .pill .center { stroke-dasharray: 10 4 2 4; }
+
+    section { display: grid; gap: 18px; min-width: 0; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .box { padding: 26px clamp(18px, 2.4vw, 30px); border: 2px solid var(--pen, var(--line)); min-width: 0; }
+
+    /* Which one comes first? */
+    .advice { display: flex; flex-direction: column; gap: 18px; text-align: center; }
+    .advice h3 { text-align: left; }
+    .advice .steps { flex: 1; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1.6vw, 22px); }
+    .advice .steps:not(.both) { align-items: flex-start; }
+    .advice .step { flex: 1; display: grid; justify-items: center; gap: 8px; line-height: 1.4; }
+    .advice .step b { font-size: 1.25rem; color: var(--pen); }
+    .advice .slot { height: 112px; display: grid; place-items: center; }
+    .arrow { flex: none; width: 74px; margin-top: 46px; stroke: none; fill: var(--line); }
+    .or { font: 600 1.8rem/1.2 var(--condensed); color: var(--line); white-space: nowrap; }
+    .either { font-size: 1.25rem; font-weight: 600; color: var(--line); }
+    .goal { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--soft); text-align: left; color: var(--line); }
+    .goal b { color: var(--hot); }
+
+    /* What is each one like to take? */
+    .drug { display: grid; align-content: start; gap: 14px; }
+    .drug-head { display: flex; align-items: center; gap: 18px; min-height: 104px; padding-bottom: 14px; border-bottom: 1px dashed var(--soft); }
+    .drug-head h3 { font-size: 2.1rem; color: var(--pen); }
+    .drug h4 { color: var(--pen); }
+    .drug ul { display: grid; gap: 14px; }
+    .drug ul + h4 { margin-top: 8px; }
+    .drug li { position: relative; padding-left: 40px; line-height: 1.42; }
+    .drug li b { display: block; font-size: 1.13rem; }
+    .drug li::before {
+      content: ""; position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border: 2px solid var(--pen);
+      background: linear-gradient(var(--pen), var(--pen)) center / 14px 3px no-repeat;
+    }
+    .drug .up li::before {
+      background: linear-gradient(var(--pen), var(--pen)) center / 14px 3px no-repeat, linear-gradient(var(--pen), var(--pen)) center / 3px 14px no-repeat;
+    }
+
+    /* Good to know */
+    .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--line); border: 2px solid var(--line); }
+    .notes > div { padding: 22px clamp(18px, 2.2vw, 28px) 24px; background: var(--sheet); }
+    .notes p { margin-top: 6px; text-wrap: pretty; }
+
+    /* What studies have measured */
+    .lead { max-width: 74ch; font-size: 1.25rem; line-height: 1.45; color: var(--line); }
+    .chart { display: flex; flex-direction: column; gap: 18px; }
+    .chart figcaption p { margin-top: 4px; }
+    .chart > p { margin-top: auto; }
+    .lines { width: 100%; overflow: visible; }
+    .lines text { font-family: 'IBM Plex Sans', Arial, sans-serif; font-size: 17px; text-anchor: middle; paint-order: stroke; }
+    .lines text.label { text-anchor: start; }
+    .lines .light { font-weight: 400; fill: var(--soft); }
+    .lines .halo { stroke: var(--sheet); stroke-width: 8; stroke-linejoin: round; }
+    .lines circle { fill: var(--sheet); }
+    .key { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--line); }
+    .key span { display: flex; align-items: center; gap: 9px; }
+    .key i, .bar i, .stack i { display: block; border: 2px solid var(--line); background: var(--line); }
+    .key i { width: 18px; height: 18px; }
+    i.hatch { background: repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 9px); }
+    .bars { display: grid; gap: 18px; }
+    .bars > li { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 3px 14px; align-items: center; }
+    .bars .what { grid-row: span 2; text-align: right; line-height: 1.3; }
+    .bars .what small { display: block; font-size: 1rem; }
+    .bars .who { grid-column: 1 / -1; }
+    .bars .set { text-align: right; line-height: 1.2; }
+    .bar { display: flex; align-items: center; gap: 9px; }
+    .bar i { width: calc((100% - 48px) * var(--v) / 311); height: 26px; }
+    .narrow { display: none; }
+    .charts { display: grid; gap: 18px; }
+    .stack { display: grid; grid-template-columns: repeat(4, minmax(0, 104px)); gap: clamp(10px, 2.4vw, 34px); align-items: end; text-align: center; --k: 0.8px; }
+    .stack li { display: grid; color: var(--line); line-height: 1.35; }
+    .stack span { display: grid; place-items: center; border: 2px solid var(--line); height: calc(var(--v) * var(--k)); }
+    .stack .net { background: var(--line); color: var(--sheet); font-size: 1.3rem; font-weight: 600; }
+    .stack .push { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--line) 50%, var(--sheet)) 0 2px, transparent 2px 10px); border-bottom: 0; }
+    .stack .push em { padding: 1px 7px; background: var(--sheet); font-style: normal; font-weight: 600; }
+    .stack b { margin-top: 6px; font-size: 1rem; }
+    .warning { padding: 24px clamp(18px, 2.4vw, 30px); border: 3px solid var(--hot); color: var(--line); font-size: 1.25rem; line-height: 1.45; }
+    .warning b { color: var(--hot); }
+
+    footer { display: grid; grid-template-columns: minmax(0, 1fr) 300px; border-top: 3px solid var(--line); }
+    .sources { padding: 20px clamp(16px, 3.5vw, 46px) 22px; font-size: 0.9rem; line-height: 1.5; }
+    .sources p + p { margin-top: 8px; }
+    .title-block { border-left: 3px solid var(--line); display: grid; font: 400 1.15rem/1.35 var(--condensed); color: var(--line); }
+    .title-block p { padding: 14px 22px; display: flex; align-items: center; }
+    .title-block p + p { border-top: 2px solid var(--line); }
+
+    @media screen and (max-width: 860px) {
+      header, .pair, footer { grid-template-columns: minmax(0, 1fr); }
+      .hero { max-width: 260px; justify-self: center; }
+      .title-block { border-left: 0; border-top: 3px solid var(--line); }
+      .wide { display: none; }
+      .narrow { display: grid; }
+    }
+    @media screen and (max-width: 700px) {
+      .notes { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media screen and (max-width: 460px) {
+      .advice .steps:not(.both) { flex-direction: column; align-items: center; }
+      .advice .slot { height: auto; }
+      .arrow { width: 56px; transform: rotate(90deg); margin: 14px 0; }
+      .both .pill { --w: 84px !important; }
+      .bars > li { grid-template-columns: 104px minmax(0, 1fr); }
+      .stack b { min-height: 2lh; }   /* labels wrap, so keep the columns level */
+    }
+
+    /* On paper: blue lines on white, two letter pages */
+    @page { size: letter; margin: 0.45in; }
+    @media print {
+      :root { color-scheme: only light; --sheet: #ffffff; --line: #0c3a78; --soft: #33496a; --hot: #a34300; }
+      html { font-size: 10.6px; }
+      body { padding: 0; background: none; }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .sheet { max-width: none; border: 0; }
+      .drawing { padding: 0; gap: 13px; }
+      header { grid-template-columns: minmax(0, 1fr) 104px; gap: 20px; }
+      h1 { font-size: 3.5rem; }
+      h2 { font-size: 1.8rem; }
+      .summary { margin-top: 10px; }
+      section { gap: 9px; }
+      .pair { gap: 14px; }
+      .box { padding: 13px 16px; border-width: 1.5px; break-inside: avoid; }
+      .pill { width: calc(var(--w, 112px) * 0.62); }
+      .advice { gap: 8px; }
+      .advice .slot { height: 68px; }
+      .arrow { width: 44px; margin-top: 28px; }
+      .goal { padding-top: 8px; }
+      .drug, .drug ul { gap: 8px; }
+      .drug-head { min-height: 62px; padding-bottom: 8px; }
+      .drug li { padding-left: 24px; }
+      .drug li::before { width: 16px; height: 16px; border-width: 1.5px; background-size: 9px 2px; }
+      .drug .up li::before { background-size: 9px 2px, 2px 9px; }
+      .second-page { break-before: page; }
+      .notes { background: none; border: 0; gap: 10px 26px; }
+      .notes > div { padding: 0; }
+      .notes p { margin-top: 2px; }
+      .chart { gap: 8px; }
+      /* The three charts share one row */
+      .charts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .charts .pair { display: contents; }
+      .chart { padding: 12px 13px; }
+      .chart h4 { font-size: 1.2rem; }
+      .wide { display: none; }
+      .narrow { display: grid; }
+      .bars { gap: 8px; }
+      .bars > li { grid-template-columns: 68px minmax(0, 1fr); gap: 2px 8px; }
+      .bar { gap: 5px; }
+      .bar i { width: calc((100% - 30px) * var(--v) / 311); }
+      .bar i { height: 14px; border-width: 1.5px; }
+      .stack { --k: 0.46px; gap: 7px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .stack li { font-size: 0.9rem; }
+      .stack b { font-size: 0.9rem; min-height: 2lh; }
+      .key i { width: 12px; height: 12px; }
+      .warning { padding: 10px 16px; border-width: 2px; }
+      footer { display: block; border-top: 1.5px solid var(--line); margin-top: 6px; }
+      .sources { padding: 6px 0 0; font-size: 0.76rem; line-height: 1.35; }
+      .sources p + p { margin-top: 3px; }
+      .sources a { text-decoration: none; }
+      .title-block { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Drawn once, used at every size -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="tablet" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" /><path d="M28 60h64" /><path class="center" d="M60 2v116M2 60h12M106 60h12" /></symbol>
+    <symbol id="capsule" viewBox="0 0 180 100"><rect x="14" y="16" width="152" height="68" rx="34" /><path d="M90 16v68" /><path class="center" d="M0 50h180" /></symbol>
+  </svg>
+
+  <main class="sheet">
+    <div class="drawing">
+      <header>
+        <div>
+          <h1>Beta-blocker or losartan, with a dilated aorta</h1>
+          <p class="summary">US advice starts with a beta-blocker. European advice allows either one. Losartan is often easier to live with.</p>
+        </div>
+        <svg class="hero" viewBox="40 6 340 420" role="img" aria-label="Line drawing of an aorta rising from the heart and curving over, with its widest part marked dilated">
+          <path d="M96 404C60 330 40 230 74 158 104 92 172 58 238 62c80 6 128 66 130 148l2 210M214 404c-8-64-18-124-8-178 6-36 26-50 46-44 24 8 32 30 32 58l2 180" />
+          <path class="center" d="M150 420C118 320 104 226 142 176c32-48 84-64 128-50 42 16 56 56 57 100l1 194" />
+          <path d="M196 74l-6-60M226 62l-4-48M262 66l4-52M292 78l8-64M322 104l22-70M342 128l30-76" />
+          <path class="dim" d="M56 262h144M204 262l26 64h22" /><path class="dim-fill" d="M70 254l-18 8 18 8zM186 254l18 8-18 8z" />
+          <text x="247" y="352" text-anchor="middle" font-size="20" style="fill: var(--hot)">dilated</text>
+        </svg>
+      </header>
+
+      <section aria-labelledby="first">
+        <h2 id="first">Which one comes first?</h2>
+        <div class="pair">
+          <div class="box advice">
+            <h3>US advice</h3>
+            <div class="steps">
+              <div class="step beta"><div class="slot"><svg class="pill" viewBox="0 0 120 120" aria-hidden="true"><use href="#tablet" /></svg></div><p><b>Start with a <span class="keep">beta-blocker</span></b><br />Slows the heart and softens each beat</p></div>
+              <svg class="arrow" viewBox="0 0 74 20" aria-hidden="true"><path d="M0 8.5h58v3H0zM56 2l18 8-18 8z" /></svg>
+              <div class="step losartan"><div class="slot"><svg class="pill" style="--w: 168px" viewBox="0 0 180 100" aria-hidden="true"><use href="#capsule" /></svg></div><p><b>Add losartan if needed</b><br />Relaxes the arteries</p></div>
+            </div>
+            <p class="goal"><b>Goal:</b> blood pressure under 130/80</p>
+          </div>
+          <div class="box advice">
+            <h3>European advice</h3>
+            <div class="steps both">
+              <svg class="pill beta" style="--w: 128px" viewBox="0 0 120 120" role="img" aria-label="Beta-blocker"><use href="#tablet" /></svg>
+              <span class="or">and / or</span>
+              <svg class="pill losartan" style="--w: 190px" viewBox="0 0 180 100" role="img" aria-label="Losartan"><use href="#capsule" /></svg>
+            </div>
+            <p class="either">Start with either one, or both together</p>
+            <p class="goal"><b>Goal:</b> top number of 120 to 129, if side effects allow</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="take">
+        <h2 id="take">What is each one like to take?</h2>
+        <div class="pair">
+          <div class="box drug beta">
+            <div class="drug-head"><svg class="pill" style="--w: 90px" viewBox="0 0 120 120" aria-hidden="true"><use href="#tablet" /></svg><div><h3>Beta-blocker</h3><p>Metoprolol and atenolol are common ones</p></div></div>
+            <h4>Upsides</h4>
+            <ul class="up">
+              <li><b>Takes strain off the aorta</b>Each heartbeat is slower and gentler.</li>
+              <li><b>Helps with heart disease too</b>Also used for chest pain and after a heart attack.</li>
+            </ul>
+            <h4>Downsides</h4>
+            <ul>
+              <li><b>Can slow the heart too much</b>9 in 100 people, against 1 in 100 on losartan.</li>
+              <li><b>More tiredness and breathlessness</b>Cold hands and sexual problems are more common too.</li>
+              <li><b>Makes hard exercise harder</b>Trained runners were slower over 10 km on one.</li>
+              <li><b>A little weight gain</b>About 1 kg (2 to 3 pounds), mostly in the first few months.</li>
+              <li><b>More new cases of diabetes</b>8 in 100 people over about 5 years, against 6 on losartan.</li>
+              <li><b>Can't be stopped suddenly</b>The dose has to come down slowly, over 1 to 2 weeks.</li>
+            </ul>
+          </div>
+          <div class="box drug losartan">
+            <div class="drug-head"><svg class="pill" style="--w: 140px" viewBox="0 0 180 100" aria-hidden="true"><use href="#capsule" /></svg><div><h3>Losartan</h3><p>Part of a drug family called ARBs</p></div></div>
+            <h4>Upsides</h4>
+            <ul class="up">
+              <li><b>Fewer people quit over a health problem</b>13 in 100 people, against 18 on a beta-blocker.</li>
+              <li><b>Fewer strokes</b>5 in 100 people over about 5 years, against 7.</li>
+              <li><b>Protects the kidneys</b>In people with type 2 diabetes and kidney damage.</li>
+              <li><b>Little effect on fitness</b>Often a first choice for athletes with high blood pressure.</li>
+            </ul>
+            <h4>Downsides</h4>
+            <ul>
+              <li><b>Needs blood tests</b>It can raise potassium and affect the kidneys.</li>
+              <li><b>Doesn't mix well with ibuprofen</b>It can strain the kidneys and make losartan work less well.</li>
+              <li><b>A bit more low blood pressure and back pain</b>3 in 100 against 2, and 12 in 100 against 10.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="second-page" aria-labelledby="know">
+        <h2 id="know">Good to know</h2>
+        <div class="notes">
+          <div><h4>Does one protect the aorta better?</h4><p>It looks like a tie. In people with Marfan syndrome, a genetic condition that weakens the aorta, it grew at about the same rate on either drug. In everyone else, neither is well tested.</p></div>
+          <div><h4>How solid is the drug advice?</h4><p>Experts call it reasonable, not proven. It is also mainly for an aneurysm, a larger bulge. “Dilated” means widened, but by less than that.</p></div>
+          <div><h4>Could losartan come first in the US?</h4><p>Yes, if a beta-blocker isn't a good fit, or for someone with Marfan syndrome or kidney disease with protein in the urine.</p></div>
+          <div><h4>Who needs stricter exercise limits?</h4><p>Anyone with Marfan syndrome or another genetic cause, or a family history of aortic tears. The same width also counts for more in a smaller body.</p></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="studies">
+        <h2 id="studies">What studies have measured</h2>
+        <p class="lead">On either drug, US guidelines say to avoid heavy lifting with an aortic problem. These small studies show what lifting does to blood pressure, and why effort and breathing matter.</p>
+        <div class="charts">
+        <figure class="box chart">
+          <figcaption><h4>Going to exhaustion raises pressure, even with light weights</h4><p>Peak top blood pressure number during the lift</p></figcaption>
+          <svg class="lines wide" viewBox="0 0 1180 292" role="img" aria-label="Peak systolic pressure in sets taken to exhaustion. Two groups with high blood pressure: 225 and 215 at a one-rep max, 289 and 247 at 80 percent of max, 289 and 252 at 40 percent of max. Healthy men: 154 at a 4-rep max and 203 at a 20-rep max.">
+            <path class="center" d="M70 22v214M250 22v214M460 22v214M850 22v214M1110 22v214" />
+            <path style="stroke-width: 2" d="M0 236h1180" />
+            <path d="M70 96L460 24h650M70 107l390-36 650-5" /><path class="dim" d="M250 176l600-55" />
+            <circle cx="70" cy="96" r="8" /><circle cx="70" cy="107" r="8" /><circle cx="460" cy="24" r="8" /><circle cx="460" cy="71" r="8" /><circle cx="1110" cy="24" r="8" /><circle cx="1110" cy="66" r="8" />
+            <circle class="dim" cx="250" cy="176" r="8" /><circle class="dim" cx="850" cy="121" r="8" />
+            <text class="halo" x="70" y="79">225</text><text class="halo" x="70" y="135">215</text><text class="halo" x="460" y="7">289</text><text class="halo" x="460" y="54">247</text><text class="halo" x="1110" y="7">289</text><text class="halo" x="1110" y="50">252</text><text class="halo" x="250" y="159">154</text><text class="halo" x="850" y="104">203</text>
+            <text class="label halo" x="500" y="54">High blood pressure, <tspan class="light">21 people</tspan></text>
+            <text class="label halo" x="276" y="208"><tspan style="fill: var(--hot)">Healthy men,</tspan> <tspan class="light">13 people, no breath-holding</tspan></text>
+            <text x="70" y="262">1-rep max</text><text x="250" y="262">4-rep max</text><text x="460" y="262">8 reps</text><text x="850" y="262">20-rep max</text><text x="1110" y="262">25+ reps</text>
+            <text class="light" x="70" y="284">heaviest</text><text class="light" x="250" y="284">about 90%</text><text class="light" x="460" y="284">80% of max</text><text class="light" x="850" y="284">about half</text><text class="light" x="1110" y="284">40% of max</text>
+          </svg>
+          <!-- Narrow screens and paper get the same story as bars: the heaviest set against the lightest one -->
+          <div class="narrow" style="gap: 14px">
+            <p class="key"><span><i></i>Heavy</span><span><i class="hatch"></i>Light, many reps</span></p>
+            <ul class="bars">
+              <li><span class="who">11 people with high blood pressure</span><span class="set">1-rep max</span><span class="bar" style="--v: 225"><i></i><b>225</b></span><span class="set">40% of max</span><span class="bar" style="--v: 289"><i class="hatch"></i><b>289</b></span></li>
+              <li><span class="who">10 people with high blood pressure</span><span class="set">1-rep max</span><span class="bar" style="--v: 215"><i></i><b>215</b></span><span class="set">40% of max</span><span class="bar" style="--v: 252"><i class="hatch"></i><b>252</b></span></li>
+              <li><span class="who">13 healthy men, no breath-holding</span><span class="set">4-rep max</span><span class="bar" style="--v: 154"><i></i><b>154</b></span><span class="set">20-rep max</span><span class="bar" style="--v: 203"><i class="hatch"></i><b>203</b></span></li>
+            </ul>
+          </div>
+        </figure>
+        <div class="pair">
+          <figure class="box chart">
+            <figcaption><h4>Holding your breath raises it too</h4><p>Peak top number, same people and same weight</p></figcaption>
+            <p class="key" style="margin-top: 0"><span><i></i>Holding</span><span><i class="hatch"></i>Breathing out</span></p>
+            <ul class="bars">
+              <li><span class="what"><b>Leg press</b><small>1-rep max</small></span><span class="bar" style="--v: 311"><i></i><b>311</b></span><span class="bar" style="--v: 198"><i class="hatch"></i><b>198</b></span></li>
+              <li><span class="what"><b>Squat</b><small>half of 10-rep max</small></span><span class="bar" style="--v: 189"><i></i><b>189</b></span><span class="bar" style="--v: 162"><i class="hatch"></i><b>162</b></span></li>
+              <li><span class="what"><b>Squat</b><small>body weight only</small></span><span class="bar" style="--v: 173"><i></i><b>173</b></span><span class="bar" style="--v: 141"><i class="hatch"></i><b>141</b></span></li>
+            </ul>
+            <p>10 athletes on the leg press, 17 women on squats. In 44 other people, holding raised average pressure only a little, so the leg press gap may be unusually big.</p>
+          </figure>
+          <figure class="box chart">
+            <figcaption><h4>But your chest pushes back</h4><p>Pressure in the heart as each beat ends, with a brief breath-hold</p></figcaption>
+            <p class="key" style="margin-top: 0"><span><i></i>Net pressure</span><span><i class="hatch"></i>Cancelled by chest pressure</span></p>
+            <ul class="stack">
+              <li>120 total<span class="net" style="--v: 118">118</span><b>At rest</b></li>
+              <li>252 total<span class="push" style="--v: 112"><em>112</em></span><span class="net" style="--v: 140">140</span><b>80% of max</b></li>
+              <li>255 total<span class="push" style="--v: 112"><em>112</em></span><span class="net" style="--v: 143">143</span><b>95%</b></li>
+              <li>243 total<span class="push" style="--v: 111"><em>111</em></span><span class="net" style="--v: 132">132</span><b>1-rep max</b></li>
+            </ul>
+            <p>5 healthy young men. This is the heart, not the aorta, but the aorta starts there and sits in the same chest pressure.</p>
+          </figure>
+        </div>
+        </div>
+        <p class="warning"><b>What nobody knows yet.</b> Whether lifting changes the chance of a tear. None of these studies tested people with an unrepaired dilated aorta, so agree on your limits with your cardiologist first.</p>
+      </section>
+    </div>
+
+    <footer>
+      <div class="sources">
+        <p>General information, not medical advice. The drug advice names losartan's drug family (ARBs), not losartan itself. The “in 100” numbers come from one trial of 9,193 people aged 55 to 80 with high blood pressure and a thickened heart, not a dilated aorta. Its beta-blocker was atenolol, and a grant from losartan's maker funded it.</p>
+        <p><b>Drug sources:</b> US guidelines on <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9876736/">aortic disease (2022)</a> and <a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000001356">high blood pressure (2025)</a>, <a href="https://doi.org/10.1093/eurheartj/ehae179">European guideline on artery and aortic disease (2024)</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/11937178/">LIFE trial (2002)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7613630/">Marfan drug trials (2022)</a>, FDA labels for <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=394398e1-119e-4943-b414-27261f5d4842">losartan</a> and <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26d22b60-4414-40e3-9157-5e67340a0106">metoprolol</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/3993547/">runners (1985)</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/28067741/">athletes (2017)</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/11230280/">weight gain (2001)</a>.</p>
+        <p><b>Lifting sources:</b> exhaustion, <a href="https://pubmed.ncbi.nlm.nih.gov/24256097/">Souza 2015</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/21039760/">Gomides 2010</a> (values on placebo) and <a href="https://pubmed.ncbi.nlm.nih.gov/27285350/">Gjovaag 2016</a>; breathing, <a href="https://pubmed.ncbi.nlm.nih.gov/7741618/">Narloch 1995</a>, <a href="https://doi.org/10.14814/phy2.70831">Hummelmann 2026</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/42841366/">Allison 2026</a>; chest pressure, <a href="https://doi.org/10.1378/chest.119.1.150">Haykowsky 2001</a>. Most of these were read as abstracts only.</p>
+      </div>
+      <div class="title-block"><p><b>Beta-blocker or losartan</b></p><p>For a talk with your cardiologist</p><p>Drawings not to scale</p></div>
+    </footer>
+  </main>
+</body>
+</html>

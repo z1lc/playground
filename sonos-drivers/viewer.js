@@ -403,9 +403,21 @@
       applySettings();
       save();
     };
-    const pick = (role) => {
+    const pick = (role, clickedRow) => {
       const picked = state.picked[current.id] === role ? undefined : role;
+      const rows = $$(`#info-${current.id} .row`);
+      const before = rows.map((row) => row.getBoundingClientRect());
       change({ picked: { ...state.picked, [current.id]: picked } });
+      // The picked row is now first, see .row[aria-pressed] in index.html. Scroll before animating, which moves the rows.
+      $('aside').scrollTop = 0;
+      if (picked) clickedRow?.scrollIntoView({ block: 'nearest' }); // on phones it may have moved up out of sight
+      if (!reducedMotion) {
+        rows.forEach((row, i) => {
+          const { left, top } = row.getBoundingClientRect();
+          const from = `translate(${before[i].left - left}px, ${before[i].top - top}px)`;
+          row.animate([{ transform: from }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
+        });
+      }
       if (picked) fly(...current.model.view[picked]);
     };
 
@@ -570,7 +582,7 @@
     $('#zoom-in').onclick = () => zoom(0.8);
     $('#zoom-out').onclick = () => zoom(1.25);
     $$('.row').forEach((row) => {
-      row.onclick = () => pick(row.dataset.r);
+      row.onclick = () => pick(row.dataset.r, row);
     });
     stage.addEventListener('keydown', (event) => {
       const turn = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, 12], ArrowDown: [0, -12] }[event.key];

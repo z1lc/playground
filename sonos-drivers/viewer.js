@@ -32,6 +32,7 @@
   } catch {
     // Unreadable or blocked storage: start from the defaults.
   }
+  if (state.shell !== 'solid') state.shell = 'glass'; // an early version could save a third option
   const save = () => {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
@@ -195,7 +196,7 @@
         shell.add(mesh);
         return mesh;
       };
-      // Translucent internal part that stays when the shell is hidden (waveguide, baffle).
+      // Translucent internal part (waveguide, baffle).
       kit.guide = (geometry) => {
         const mesh = new T.Mesh(geometry, guideMaterial);
         mesh.renderOrder = 3;
@@ -209,7 +210,7 @@
       stage.append(labels);
       const targets = []; // meshes that can be clicked
       drivers.forEach((o) => addDriver(o, { model, root, labels, targets }));
-      return { id, model, root, shell, skins, drivers, labelled: drivers.filter((o) => o.tag), labels, targets };
+      return { id, model, root, skins, drivers, labelled: drivers.filter((o) => o.tag), labels, targets };
     };
 
     // Each driver is a group whose local +z is the direction it fires.
@@ -382,7 +383,6 @@
       drawFloor(getComputedStyle(document.body).color);
     };
     const applySettings = () => {
-      current.shell.visible = state.shell !== 'none';
       current.skins.forEach((mesh) => {
         mesh.material = state.shell === 'solid' ? mesh.userData.solid : glass;
       });
@@ -434,7 +434,6 @@
       const [az, el, distance] = flight ? flight.to : whereNow();
       fly(az, el, clamp(distance * factor, controls.minDistance, controls.maxDistance));
     };
-    const home = () => current.model.home ?? [35, 20];
 
     /* ---------- labels ---------- */
     const point = V(0, 0, 0);
@@ -541,7 +540,7 @@
       floor.position.y = current.model.floor.y;
       floor.scale.setScalar(current.model.floor.r);
       measure();
-      const [az, el, zoomed] = state.cameras[id] ?? [...home(), 1];
+      const [az, el, zoomed] = state.cameras[id] ?? [...(current.model.home ?? [35, 20]), 1];
       place(az, el, fitDistance * zoomed);
       scene.updateMatrixWorld(true);
       applySettings();
@@ -559,13 +558,6 @@
     document.fonts.ready.then(paint);
 
     /* ---------- controls ---------- */
-    $('#views').onclick = ({
-      target: {
-        dataset: { view },
-      },
-    }) => {
-      if (view) fly(...(view === 'home' ? home() : view.split(',').map(Number)));
-    };
     $('#shells').onclick = ({
       target: {
         dataset: { shell },

@@ -152,6 +152,7 @@
       const shell = new T.Group();
       const skins = [];
       root.add(shell);
+      root.visible = false; // show() turns it on, so a model that fails to build stays hidden
       scene.add(root);
 
       const kit = { T, V, dir, span, halfAt, loft, upright, shell };
@@ -208,6 +209,7 @@
       const drivers = model.build(kit);
       const labels = document.createElement('div');
       labels.className = 'labels';
+      labels.hidden = true;
       stage.append(labels);
       const targets = []; // meshes that can be clicked
       drivers.forEach((o) => addDriver(o, { model, root, labels, targets }));
@@ -471,13 +473,16 @@
         const dx = headOn ? 0 : (tipX - startX) / length;
         const dy = headOn ? 1 : (tipY - startY) / length;
         const label = { o, w, h, x: tipX + dx * (w / 2 + 5) - w / 2, y: tipY + dy * (h / 2 + (headOn ? 20 : 5)) - h / 2 };
+        const { x, y } = label;
         keepInside(label);
+        const pushed = label.x !== x || label.y !== y;
         // Only a label pushed back by the stage edge can land on its own arrowhead; slide it above or below.
-        const head = Math.min(length, (26 * o.thick * length) / o.len + 6);
+        // Behind a driver (labelAt), keep clear of the outer half of the line to it instead.
+        const head = o.labelAt ? length / 2 : Math.min(length, (26 * o.thick * length) / o.len + 6);
         const [left, right] = [tipX, tipX - dx * head].sort((a, b) => a - b);
         const [top, bottom] = [tipY, tipY - dy * head].sort((a, b) => a - b);
         const covers = label.x < right + 9 && label.x + w > left - 9 && label.y < bottom + 9 && label.y + h > top - 9;
-        if (!headOn && !o.labelAt && covers) label.y = dy < -0.35 ? top - h - 11 : bottom + 11;
+        if (!headOn && pushed && covers) label.y = dy < -0.35 ? top - h - 11 : bottom + 11;
         o.tag.classList.toggle('far', o.d.dot(facing) * (o.labelAt < 0 ? -1 : 1) < -0.75);
         return label;
       });
@@ -638,7 +643,13 @@
   };
 
   /* ---------- tabs ---------- */
+  const FAILED = 'This 3D model did not load. Check your connection and reload. The driver positions are still listed on this page.';
+  const NO_WEBGL = 'The 3D model needs WebGL, which this browser has turned off. The driver positions are still listed on this page.';
   let viewer = null;
+  const say = (text) => {
+    $('#message').textContent = text;
+    $('#message').hidden = !text;
+  };
   const openTab = (id) => {
     state.speaker = id;
     tabs.forEach((tab) => {
@@ -653,7 +664,15 @@
     $('#panel').setAttribute('aria-labelledby', `tab-${id}`);
     $('#title').textContent = $(`#info-${id}`).dataset.title;
     $('aside').scrollTop = 0;
-    viewer?.show(id);
+    if (viewer) {
+      try {
+        viewer.show(id);
+        say('');
+      } catch (error) {
+        console.error(error);
+        say(FAILED);
+      }
+    }
     save();
   };
   const choose = (id) => {
@@ -678,12 +697,9 @@
 
   try {
     viewer = createViewer();
-    openTab(state.speaker);
-    $('#message').remove();
   } catch (error) {
     console.error(error);
-    viewer = null;
-    openTab(state.speaker);
-    $('#message').textContent = 'The 3D model needs WebGL and could not start here. The driver positions are still listed on this page.';
+    say(document.createElement('canvas').getContext('webgl') ? FAILED : NO_WEBGL);
   }
+  openTab(state.speaker);
 }

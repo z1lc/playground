@@ -195,13 +195,17 @@
     // Each file in speakers/ adds one model here; viewer.js draws the one whose tab is open.
     const SPEAKERS = {};
     const addSpeaker = (id, model) => { SPEAKERS[id] = model; };
+
+    // GitHub Pages lets a browser keep each file for 10 minutes, so just after a deploy a new page could run with an old
+    // script and break. Asking for the scripts by the page's own date keeps them together.
+    const version = Date.parse(document.lastModified);
+    for (const file of ['speakers/era-100.js', 'speakers/era-300.js', 'speakers/five.js', 'speakers/move-2.js', 'speakers/arc-ultra.js', 'speakers/sub-4.js', 'viewer.js']) {
+      const script = document.createElement('script');
+      script.src = `${file}?v=${version}`;
+      script.async = false; // run them in this order
+      script.onerror = () => { document.querySelector('#message').textContent = 'Part of this page did not load. Check your connection and reload.'; };
+      document.body.append(script);
+    }
   </script>
-  <script src="speakers/era-100.js"></script>
-  <script src="speakers/era-300.js"></script>
-  <script src="speakers/five.js"></script>
-  <script src="speakers/move-2.js"></script>
-  <script src="speakers/arc-ultra.js"></script>
-  <script src="speakers/sub-4.js"></script>
-  <script src="viewer.js"></script>
 </body>
 </html>

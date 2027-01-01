@@ -2,7 +2,7 @@
    the two woofers face each other across the slot, and a bent port opens into it from above and below. */
 addSpeaker('sub-4', {
   target: [0, 0, 20],
-  fit: { up: 268, side: 345, phone: 420 },
+  fit: { up: 268, side: 345, phone: 320 },
   floor: { y: -199.5, r: 350 },
   home: [24, 17],
   view: { woof: [14, 24], exit: [62, 14] },

@@ -12,11 +12,12 @@
      build(kit) -> drivers      adds the cabinet with the kit below and returns the drivers:
        { r: role, n: label, s: direction in words, p: position, d: direction,
          lead: gap before the arrow starts, len: arrow length, m: [mouth half-sizes],
-         kind: 'cone' for a woofer, R, depth, horn, size, across, make: custom shape }
+         kind: 'cone' for a woofer, R, depth, horn, size, across, make: custom shape,
+         labelAt: where along d the label hangs if not at the arrow tip, negative = behind the driver }
    }) */
 {
   const STORE_KEY = 'sonos-drivers';
-  const ROLES = ['front', 'side', 'up', 'mid', 'woof'];
+  const ROLES = ['front', 'side', 'up', 'mid', 'woof', 'exit'];
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
@@ -307,7 +308,7 @@
         group.add(ring);
         return ring;
       });
-      o.tip = V(0, 0, o.lead + o.len + 4 * o.thick);
+      o.tip = V(0, 0, o.labelAt ?? o.lead + o.len + 4 * o.thick);
 
       if (!o.n) return;
       o.tag = document.createElement('button');
@@ -464,7 +465,7 @@
         const w = o.tag.offsetWidth;
         const h = o.tag.offsetHeight;
         const [tipX, tipY] = toScreen(o, o.tip);
-        const [startX, startY] = toScreen(o, point.set(0, 0, o.lead).clone());
+        const [startX, startY] = toScreen(o, V(0, 0, o.labelAt ? 0 : o.lead));
         const length = Math.hypot(tipX - startX, tipY - startY);
         const headOn = length < 14; // pointing at the viewer: put the label underneath
         const dx = headOn ? 0 : (tipX - startX) / length;
@@ -476,8 +477,8 @@
         const [left, right] = [tipX, tipX - dx * head].sort((a, b) => a - b);
         const [top, bottom] = [tipY, tipY - dy * head].sort((a, b) => a - b);
         const covers = label.x < right + 9 && label.x + w > left - 9 && label.y < bottom + 9 && label.y + h > top - 9;
-        if (!headOn && covers) label.y = dy < -0.35 ? top - h - 11 : bottom + 11;
-        o.tag.classList.toggle('far', o.d.dot(facing) < -0.75);
+        if (!headOn && !o.labelAt && covers) label.y = dy < -0.35 ? top - h - 11 : bottom + 11;
+        o.tag.classList.toggle('far', o.d.dot(facing) * (o.labelAt < 0 ? -1 : 1) < -0.75);
         return label;
       });
       list.sort((a, b) => a.y - b.y);

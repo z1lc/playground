@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sonos Driver Directions</title>
-  <meta name="description" content="Turn five Sonos speakers in 3D and see where each driver sits and which way it fires." />
+  <meta name="description" content="Turn six Sonos speakers in 3D and see where each driver sits and which way it fires." />
   <meta name="darkreader-lock" />   <!-- the page has its own dark mode, and recoloring would spoil the driver colours -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,6 +26,7 @@
       --up: #ec4899;
       --mid: #8b5cf6;
       --woof: #14b8a6;
+      --exit: #eab308;       /* an opening the sound leaves by, not a driver */
     }
     html, body { height: 100%; }
     body { margin: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--bg); color: var(--ink); font: 16px/1.5 'Hanken Grotesk', system-ui, sans-serif; overflow-x: clip; }
@@ -91,8 +92,8 @@
       .controls { padding: 0 28px 24px; }
     }
     @media (max-width: 520px) {
-      .tabs { gap: 2px; height: 54px; padding: 8px 6px 0; }
-      .tabs button { flex: 1 0 auto; padding: 0 7px; font-size: 15px; }
+      .tabs { gap: 1px; height: 54px; padding: 8px 6px 0; }
+      .tabs button { flex: 1 0 auto; padding: 0 5px; font-size: 14px; }
       .labels small { display: none; }
       .labels button { font-size: 13px; }
       .controls button { padding: 0 11px; }
@@ -106,6 +107,7 @@
     <button type="button" role="tab" id="tab-five" data-speaker="five" aria-controls="panel" aria-selected="false" tabindex="-1">Five</button>
     <button type="button" role="tab" id="tab-move-2" data-speaker="move-2" aria-controls="panel" aria-selected="false" tabindex="-1">Move 2</button>
     <button type="button" role="tab" id="tab-arc-ultra" data-speaker="arc-ultra" aria-controls="panel" aria-selected="false" tabindex="-1">Arc Ultra</button>
+    <button type="button" role="tab" id="tab-sub-4" data-speaker="sub-4" aria-controls="panel" aria-selected="false" tabindex="-1">Sub 4</button>
   </div>
   <div class="panel" id="panel" role="tabpanel">
     <section class="view">
@@ -174,6 +176,16 @@
         <p>Sonos’s <a href="https://www.sonos.com/en-us/shop/arc-ultra">shop page</a> lists nine tweeters, but only seven fit its total of fourteen drivers, and its drawing shows seven. The bar is 1178 mm wide, 75 mm tall and 110.6 mm deep. Product photos measure about 79 mm tall with the feet. Unofficial model; driver sizes are approximate.</p>
       </div>
       </div>
+      <div class="speaker" id="info-sub-4" data-title="Where the Sub 4’s two drivers point" hidden>
+        <button class="row" data-r="woof" aria-pressed="false" style="--c: var(--woof)"><b>Woofers (2)</b><em>Facing each other across the centre slot</em><span>One in each half of the box, set into the walls of the slot. Each is a 5 by 8 inch (13 by 20 cm) oval with its long side upright. They push toward each other at the same moment, so their forces cancel and the box shakes less.</span></button>
+        <button class="row" data-r="exit" aria-pressed="false" style="--c: var(--exit)"><b>Where the bass comes out</b><em>Front and back of the slot*</em><span>This is an opening, not a driver. The woofers and two bent ports, one above and one below, all open into it. Keep at least one side clear, and the front if it stands against a wall. Deep bass spreads all round, so which way the Sub faces matters little.</span></button>
+        <div class="note">
+          <p>* Inferred. Everything opens into the slot, and Sonos says to keep it clear, but it does not spell out the path. Left and right are as you face the front.</p>
+          <p>The woofers’ size and direction come from <a href="https://www.sonos.com/en-us/guides/sub">Sonos’s guide</a>. Their position and the ports are read from the exploded view on <a href="https://www.sonos.com/en-us/shop/sub-4">its shop page</a>, to within about 1 cm. The lower port is partly hidden there, so its bend to the right is a best reading. The waves show direction only, not measured coverage.</p>
+          <p>It can also lie flat. The woofers still face each other, but the slot then opens upward, so leave at least 2.5 cm above it.</p>
+          <p>The box is 402 mm wide, 389 mm tall and 158 mm deep. Unofficial model; the magnet and port sizes are approximate.</p>
+        </div>
+      </div>
     </aside>
   </div>
 
@@ -189,6 +201,7 @@
   <script src="speakers/five.js"></script>
   <script src="speakers/move-2.js"></script>
   <script src="speakers/arc-ultra.js"></script>
+  <script src="speakers/sub-4.js"></script>
   <script src="viewer.js"></script>
 </body>
 </html>

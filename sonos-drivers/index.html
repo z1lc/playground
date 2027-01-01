@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonos Driver Directions</title>
+  <meta name="description" content="Turn five Sonos speakers in 3D and see where each driver sits and which way it fires." />
+  <meta name="darkreader-lock" />   <!-- the page has its own dark mode, and recoloring would spoil the driver colours -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#eeeeeb, #1b1c1e);
+      --ink: light-dark(#131313, #f3f3f1);
+      --soft: light-dark(#55565a, #b2b4b8);
+      --button: light-dark(#ffffff, #2b2d30);
+      --panel: #0b0b0c;      /* tab strip and side panel, dark in both modes */
+      --panel-ink: #f3f3f1;
+      --panel-soft: #bfc0c4;
+      /* One colour per driver role, the same for every speaker. viewer.js reads these. */
+      --front: #3b82f6;
+      --side: #f97316;
+      --up: #ec4899;
+      --mid: #8b5cf6;
+      --woof: #14b8a6;
+    }
+    html, body { height: 100%; }
+    body { margin: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--bg); color: var(--ink); font: 16px/1.5 'Hanken Grotesk', system-ui, sans-serif; overflow-x: clip; }
+    button { font: inherit; cursor: pointer; border: 0; }
+    :focus-visible { outline: 3px solid var(--front); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    /* Tabs: the open one takes the stage's colour, so it reads as part of the page below */
+    .tabs { display: flex; gap: 4px; height: 56px; padding: 10px 20px 0; background: var(--panel); overflow: auto hidden; scrollbar-width: none; }
+    .tabs button { flex: none; min-height: 46px; padding: 0 18px; border-radius: 12px 12px 0 0; background: none; color: var(--panel-soft); font-weight: 500; white-space: nowrap; }
+    .tabs button:hover { background: #262629; color: var(--panel-ink); }
+    .tabs button[aria-selected="true"] { background: var(--bg); color: var(--ink); font-weight: 700; }
+    .tabs button:focus-visible { outline-offset: -4px; }
+
+    .view { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: min(86svh, 800px); }
+    header { padding: 20px 20px 0; }
+    h1 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+    header p { margin: 6px 0 0; color: var(--soft); }
+
+    #stage { position: relative; overflow: hidden; cursor: grab; }
+    #stage:active { cursor: grabbing; }
+    #stage:focus-visible { outline-offset: -4px; }
+    #stage canvas { display: block; position: absolute; inset: 0; }
+    #message { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; color: var(--soft); }
+    .labels button { position: absolute; left: 0; top: 0; padding: 4px 10px 5px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 500; line-height: 1.2; text-align: left; white-space: nowrap; will-change: transform; }
+    .labels i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--c); }
+    .labels small { display: block; font-size: 13px; font-weight: 400; opacity: .8; }
+    .labels .far { opacity: .38; }
+    .labels .dim { opacity: .25; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0 20px 18px; }
+    .controls div { display: flex; flex-wrap: wrap; gap: 4px; }
+    .controls button { min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 10px; background: var(--button); color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1; }
+    .controls button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+    aside { padding: 20px; background: var(--panel); box-shadow: 0 -1px var(--panel); color: var(--panel-ink); color-scheme: dark; }   /* the shadow closes a hairline under the tabs on scaled screens */
+    .speaker { display: grid; gap: 4px; align-content: start; }
+    .row { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 0 12px; width: 100%; padding: 12px; border-radius: 12px; background: none; color: inherit; text-align: left; align-content: start; }
+    .row:hover { background: #1a1a1c; }
+    .row[aria-pressed="true"] { background: #262629; }
+    .row::before { content: ""; width: 14px; height: 14px; margin-top: 6px; border-radius: 50%; background: var(--c); }
+    .row b { font-size: 19px; line-height: 1.3; }
+    .row em, .row span { grid-column: 2; }
+    .row em { font-style: normal; font-weight: 500; color: var(--c); filter: brightness(1.25); }
+    .row span { margin-top: 3px; color: var(--panel-soft); font-size: 15px; line-height: 1.45; }
+    .note { margin-top: 8px; padding: 14px 12px 6px; border-top: 1px solid #333333; color: var(--panel-soft); font-size: 14px; }
+    .note p { margin: 0 0 10px; }
+    .note a { color: #ffffff; }
+
+    @media (min-width: 600px) and (max-width: 899px) {
+      .speaker { grid-template-columns: 1fr 1fr; }
+      .note { grid-column: 1 / -1; }
+    }
+    @media (min-width: 900px) {
+      body { min-height: 670px; }
+      .tabs { height: 58px; padding: 12px 28px 0; }
+      .panel { display: grid; grid-template-columns: minmax(0, 1fr) 370px; min-height: 0; }
+      .view { height: 100%; min-height: 0; }
+      aside { overflow-y: auto; }
+      header { padding: 26px 28px 0; }
+      .controls { padding: 0 28px 24px; }
+    }
+    @media (max-width: 520px) {
+      .tabs { gap: 2px; height: 54px; padding: 8px 6px 0; }
+      .tabs button { flex: 1 0 auto; padding: 0 7px; font-size: 15px; }
+      .labels small { display: none; }
+      .labels button { font-size: 13px; }
+      .controls button { padding: 0 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="tabs" role="tablist" aria-label="Speaker">
+    <button type="button" role="tab" id="tab-era-100" data-speaker="era-100" aria-controls="panel" aria-selected="false" tabindex="-1">Era 100</button>
+    <button type="button" role="tab" id="tab-era-300" data-speaker="era-300" aria-controls="panel" aria-selected="false" tabindex="-1">Era 300</button>
+    <button type="button" role="tab" id="tab-five" data-speaker="five" aria-controls="panel" aria-selected="false" tabindex="-1">Five</button>
+    <button type="button" role="tab" id="tab-move-2" data-speaker="move-2" aria-controls="panel" aria-selected="false" tabindex="-1">Move 2</button>
+    <button type="button" role="tab" id="tab-arc-ultra" data-speaker="arc-ultra" aria-controls="panel" aria-selected="false" tabindex="-1">Arc Ultra</button>
+  </div>
+  <div class="panel" id="panel" role="tabpanel">
+    <section class="view">
+      <header>
+        <h1 id="title">Where Sonos speakers’ drivers point</h1>
+        <p>Drag to turn it. Pick an arrow to single it out.</p>
+      </header>
+      <div id="stage" tabindex="0" role="application" aria-label="3D model of the speaker. Arrow keys turn it, plus and minus zoom.">
+        <div id="message">Loading the 3D model…</div>
+      </div>
+      <div class="controls">
+        <div id="views" role="group" aria-label="View"><button type="button" data-view="home">Angle</button><button type="button" data-view="0,6">Front</button><button type="button" data-view="-90,6">Left</button><button type="button" data-view="90,6">Right</button><button type="button" data-view="180,14">Back</button><button type="button" data-view="0,89.9">Top</button></div>
+        <div id="shells" role="group" aria-label="Shell"><button type="button" data-shell="glass">See-through</button><button type="button" data-shell="solid">Solid</button><button type="button" data-shell="none">No shell</button></div>
+        <div role="group" aria-label="Motion and zoom"><button type="button" id="waves">Waves</button><button type="button" id="spin">Spin</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button></div>
+      </div>
+    </section>
+    <aside aria-label="The drivers">
+      <div class="speaker" id="info-era-100" data-title="Where the Era 100’s three drivers point" hidden>
+      <button class="row" data-r="side" aria-pressed="false" style="--c: var(--side)"><b>Tweeters (2)</b><em>50° out to the left and right*, level</em><span>Near the top, one on each front corner, about 8 cm apart. Each sits behind a curved waveguide cover that spreads its sound. They make left and right from one speaker. As surrounds, leave 20 cm clear around each speaker.</span></button>
+      <button class="row" data-r="woof" aria-pressed="false" style="--c: var(--woof)"><b>Mid-woofer</b><em>Straight ahead, level</em><span>Below the tweeters, in the middle of the front. It is an upright oval that fills most of the width. It plays the bass and the mid-range, including voices. Near a wall, leave 2.5 cm behind the speaker.</span></button>
+      <div class="note">
+        <p>* The Sonos pages linked here give no angle. <a href="https://www.techradar.com/reviews/sonos-era-100">TechRadar</a> reports 100° between the tweeters, so 50° each. Measuring a teardown photo gave 48° to 51°, so allow about 5° either way. “Level” is read from the same photos. Left and right are as you face the speaker.</p>
+        <p>Roles and spacing tips come from <a href="https://www.sonos.com/en-us/guides/era100">Sonos’s guide</a>. Positions come from <a href="https://www.ifixit.com/Guide/Sonos+Era+100+Tweeters+Replacement/186128">iFixit’s tweeter</a> and <a href="https://www.ifixit.com/Guide/Sonos+Era+100+Woofer+Replacement/186129">woofer</a> repair photos and <a href="https://stuff.co.za/wp-content/uploads/2023/03/Sonos-Era-100-explode-1024x1024.png">Sonos’s exploded view</a>, to within about 5 mm. The waves show direction only, not measured coverage.</p>
+        <p>The cabinet is 120 mm wide, 182.5 mm tall and 130.5 mm deep. Unofficial model. Driver sizes are those of the <a href="https://sonos.com/pdfs/productguides/en-us/Sonos_Era100Pro_SpecSheet_EN.pdf">Era 100 Pro</a>, which has the same cabinet size: 16 mm tweeters and a 91 by 112 mm woofer.</p>
+      </div>
+      </div>
+      <div class="speaker" id="info-era-300" data-title="Where the Era 300’s six drivers point" hidden>
+      <button class="row" data-r="front" aria-pressed="false" style="--c: var(--front)"><b>Front tweeter</b><em>Straight ahead, level</em><span>Behind the front grille, just above centre, at the throat of a wide flared waveguide. It holds the centre image. Sonos staff say it is muted when the speaker is used as a surround.</span></button>
+      <button class="row" data-r="side" aria-pressed="false" style="--c: var(--side)"><b>Side tweeters (2)</b><em>Out to each side, tilted up about 30°*</em><span>High on the flanks behind the waist, each in an oval horn. They create the stereo width. Leave 20 cm clear on both sides.</span></button>
+      <button class="row" data-r="up" aria-pressed="false" style="--c: var(--up)"><b>Up tweeter</b><em>Straight up</em><span>On top, behind the touch controls, at the bottom of a deep horn. It bounces Dolby Atmos height effects off the ceiling. Leave about 60 cm clear above.</span></button>
+      <button class="row" data-r="woof" aria-pressed="false" style="--c: var(--woof)"><b>Woofers (2)</b><em>Out to each side, level, about 10° forward*</em><span>Low on the flanks, under the side tweeters. They sit back to back with the up tweeter’s horn between them.</span></button>
+      <div class="note">
+        <p>* Estimated. Sonos says these drivers are angled but gives no degrees. Both figures are read by eye from photos, so allow about 10° either way. Left and right are as you face the speaker.</p>
+        <p>Roles come from <a href="https://www.sonos.com/en-us/shop/era-300">Sonos</a>. Positions come from <a href="https://www.expertreviews.co.uk/technology/headphones-audio/sonos-era-300-review">photos with the grilles off</a> and <a href="https://www.notebookcheck.net/Sonos-Era-300-review-A-smart-speaker-and-ideal-Dolby-Atmos-surround-speaker.736118.0.html">Sonos’s exploded view</a>. The waves show direction only, not measured coverage.</p>
+        <p>The cabinet is 260 mm wide, 185 mm tall and 160 mm deep. Some Sonos pages swap height and depth, but its product photos match 185 mm tall. Unofficial model; driver sizes are approximate.</p>
+      </div>
+      </div>
+      <div class="speaker" id="info-five" data-title="Where the Five’s six drivers point" hidden>
+      <button class="row" data-r="front" aria-pressed="false" style="--c: var(--front)"><b>Centre tweeter</b><em>Straight ahead</em><span>In the middle of the upper row, in a shallow dish behind the grille. Sonos says it is tuned for vocals. When the speaker stands on end, it does most of the treble work.</span></button>
+      <button class="row" data-r="side" aria-pressed="false" style="--c: var(--side)"><b>Side tweeters (2)</b><em>Out to each side, about 60° from straight ahead*</em><span>Either side of the centre tweeter, each at the inner end of a long horn that opens toward its own end of the speaker. They widen the stereo image.</span></button>
+      <button class="row" data-r="woof" aria-pressed="false" style="--c: var(--woof)"><b>Woofers (3)</b><em>Centre straight ahead, outer two about 7° outward*</em><span>Side by side in a row under the tweeters. The panel they are bolted to follows the curve of the front, which turns the outer two slightly away from the middle. They share one sealed box and play the bass and midrange.</span></button>
+      <div class="note">
+        <p>* Estimated. Sonos calls the side tweeters angled but gives no degrees, and does not mention an angle for the woofers. These angles are measured from photos and exploded views: allow about 10° either way for the tweeters and 3° for the woofers. Left and right are as you face the speaker.</p>
+        <p>The model lies flat, as Sonos advises for a single Five. In that position <a href="https://www.sonos.com/en-gb/shop/five">Sonos’s side photo</a> shows the whole speaker leaning back about 5°*, so the arrows tip up slightly. Stand it on end and it switches from stereo to mono. The side tweeter that would then face the ceiling is turned down, according to a <a href="https://www.expertreviews.co.uk/technology/tvs-home-cinema/streaming/sonos-play5-review-2015">review of the Play:5</a>. Sonos asks for 5 cm of space all round.</p>
+        <p>Roles and size come from <a href="https://www.sonos.com/en-us/guides/five">Sonos’s guide</a>. Positions come from <a href="https://www.ifixit.com/Guide/Sonos+Five+Midwoofer+Replacement/147133">iFixit’s photos with the grille off</a> and an <a href="https://www.audiosciencereview.com/forum/index.php?threads/sonos-five-smart-speaker-review.51409/">exploded view</a>. The horn angle was also checked against a <a href="https://derreparateur.ch/sonos/sonos-play5-gen2-reparatur/">repair photo of a second-generation Play:5</a>, which iFixit says is <a href="https://www.ifixit.com/Device/Sonos_Five">identical apart from its electronics</a>. The waves show direction only, not measured coverage.</p>
+        <p>The cabinet is 364 mm wide, 203 mm tall and 154 mm deep, and Sonos’s product photos match. Unofficial model; driver sizes are approximate.</p>
+      </div>
+      </div>
+      <div class="speaker" id="info-move-2" data-title="Where the Move 2’s three drivers point" hidden>
+      <button class="row" data-r="side" aria-pressed="false" style="--c: var(--side)"><b>Tweeters (2)</b><em>Angled about 45°* left and right, level</em><span>High on the front corners, about 40 mm below the top. Each dome sits behind a plate with a small shaped opening, under the grille. One plays the left channel and one the right, which gives stereo from a single speaker.</span></button>
+      <button class="row" data-r="woof" aria-pressed="false" style="--c: var(--woof)"><b>Mid-woofer</b><em>Straight ahead, level</em><span>In the centre of the front, just below the tweeters. It plays the voices and the bass for both channels. The carry handle is cut into the back behind it. Leave 2.5 cm clear behind the speaker.</span></button>
+      <div class="note">
+        <p>* Estimated. Sonos says the tweeters are angled but gives no degrees. The figure is measured from its exploded view and checked against a photo of the opened speaker, so allow about 5° either way. Left and right are as you face the speaker.</p>
+        <p>Roles come from <a href="https://www.sonos.com/en-us/shop/move-2">Sonos</a>, whose page also shows a close-up of the exploded view. Positions come from a <a href="https://hifimedia.hr/testovi/bezicni-zvucnici/item/test-sonos-move-2">copy of the full exploded view</a> and <a href="https://fccid.io/SBVRM044/Internal-Photos/9-2-S44-Internal-Photo-of-product-rev1-6529652">photos filed with the US regulator</a>. The <a href="https://www.sonos.com/en-us/guides/move2">user guide</a> gives the clearance. The waves show direction only, not measured coverage.</p>
+        <p>The cabinet is 160 mm wide, 241 mm tall and 127 mm deep. The user guide rounds the height and depth 1 mm differently. Unofficial model; driver sizes are approximate.</p>
+      </div>
+      </div>
+      <div class="speaker" id="info-arc-ultra" data-title="Where the Arc Ultra’s fourteen drivers point" hidden>
+      <button class="row" data-r="front" aria-pressed="false" style="--c: var(--front)"><b>Front tweeters (3)</b><em>Straight ahead, level</em><span>One in the centre and one near each end, each in a ribbed waveguide. The midrange drivers beside them play through the ribs.</span></button>
+      <button class="row" data-r="side" aria-pressed="false" style="--c: var(--side)"><b>Side tweeters (2)</b><em>Out of each end, about 10° forward*</em><span>Just inside the end grilles, each in a round horn. They send sound to both sides of the room. Keep both ends at least 30 cm from a wall.</span></button>
+      <button class="row" data-r="up" aria-pressed="false" style="--c: var(--up)"><b>Up tweeters (2)</b><em>Straight up, or within 10° of it*</em><span>Near each end, between two midrange drivers, in a short horn. They make Dolby Atmos height effects. Leave at least 10 cm between the bar and the TV.</span></button>
+      <button class="row" data-r="mid" aria-pressed="false" style="--c: var(--mid)"><b>Midrange drivers (6)</b><em>Straight ahead, level</em><span>In three pairs: either side of the centre tweeter, and just inside each end tweeter. They carry voices. Sonos calls them midwoofers.</span></button>
+      <button class="row" data-r="woof" aria-pressed="false" style="--c: var(--woof)"><b>Sound Motion woofer</b><em>Bass likely leaves the front*</em><span>A flat box right of centre. Its two cones face up and down and move in opposite directions, which cancels the shaking. The box is open at the front, behind a mesh window. Deep bass spreads all round, so this arrow matters least.</span></button>
+      <div class="note">
+        <p>* Estimated. Sonos says the tweeters are angled but gives no degrees, and does not say where the bass leaves. These are read by eye from its drawings, so allow about 10° either way. Left and right are as you face the soundbar.</p>
+        <p>The driver count comes from <a href="https://www.sonos.com/en-us/guides/arcultra">Sonos’s user guide</a>. Which way each driver faces, and where it sits to within about 1 cm, is read from <a href="https://www.sonos.com/en-us/blog/introducing-arc-ultra">Sonos’s exploded and see-through drawings</a>. The left end is assumed to mirror the right. The cone movement comes from <a href="https://www.techradar.com/televisions/soundbars/sonos-sound-motion-interview">an interview with a Sonos engineer</a>, and the woofer’s side from <a href="https://www.engadget.com/audio/speakers/what-is-sonos-sound-motion-technology-183313680.html">Engadget</a>. The waves show direction only, not measured coverage.</p>
+        <p>Sonos’s <a href="https://www.sonos.com/en-us/shop/arc-ultra">shop page</a> lists nine tweeters, but only seven fit its total of fourteen drivers, and its drawing shows seven. The bar is 1178 mm wide, 75 mm tall and 110.6 mm deep. Product photos measure about 79 mm tall with the feet. Unofficial model; driver sizes are approximate.</p>
+      </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script>
+    // Each file in speakers/ adds one model here; viewer.js draws the one whose tab is open.
+    const SPEAKERS = {};
+    const addSpeaker = (id, model) => { SPEAKERS[id] = model; };
+  </script>
+  <script src="speakers/era-100.js"></script>
+  <script src="speakers/era-300.js"></script>
+  <script src="speakers/five.js"></script>
+  <script src="speakers/move-2.js"></script>
+  <script src="speakers/arc-ultra.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
